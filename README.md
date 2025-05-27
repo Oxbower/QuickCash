@@ -2,7 +2,7 @@
 
 
 ## Getting Started
-Clone the project to locally and switch to master branch (this is our root development branch) all
+Clone the project locally and switch to master branch (this is our root development branch) all
 features being developed should branch off of master and make sure your PR points to master and not main.
 
 Make sure the phone API is 35 as the project uses that, should be the newest option.
