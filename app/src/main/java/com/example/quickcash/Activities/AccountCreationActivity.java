@@ -37,6 +37,10 @@ public class UIAccountCreation {
         onView(withId(com.example.quickcash.R.id.userEmail)).perform(typeText(account)),closeSoftKeyboard();
         onView(withId(com.example.quickcash.R.id.userPassword)).perform(typeText(password)),closeSoftKeyboard();
         onView(withId(com.example.quickcash.R.id.userPhone)).perform(typeText(phone)),closeSoftKeyboard();
+        onView(withId(R.id.userTypeSpinner)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is("Worker"))).perform(click());
+        onView(withId(R.id.userRole))
+                .check(matches(withSpinnerText(containsString("Worker"))));
 
         onView(withId(R.id.create)).perform(click());
 
