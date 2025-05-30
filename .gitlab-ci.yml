@@ -67,6 +67,9 @@ lintDebug:
   stage: build
   script:
     - ./gradlew -Pci --console=plain :app:lintDebug -PbuildDir=lint
+  only:
+    - main
+    - master
 
 # Make Project
 assembleDebug:
@@ -87,6 +90,9 @@ debugTests:
   stage: test
   script:
     - ./gradlew -Pci --console=plain :app:testDebug
+  only:
+    - main
+    - master
 
 unit_tests:
   stage: test
@@ -97,3 +103,6 @@ unit_tests:
     expire_in: 30 days
     paths:
       - app/build/reports/tests/
+    only:
+      - main
+      - master
