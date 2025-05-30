@@ -103,6 +103,6 @@ unit_tests:
     expire_in: 30 days
     paths:
       - app/build/reports/tests/
-    only:
-      - main
-      - master
+  only:
+    - main
+    - master
