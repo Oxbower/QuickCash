@@ -1,6 +1,5 @@
 package com.example.quickcash;
 
-import android.app.Activity;
 import android.os.Bundle;
 
 import androidx.activity.ComponentActivity;
