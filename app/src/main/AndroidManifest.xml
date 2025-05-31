@@ -17,7 +17,7 @@
             android:exported="true">
         </activity>
         <activity
-            android:name=".Activities.Dashboard"
+            android:name=".activities.Dashboard"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -26,11 +26,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".Activities.Login"
+            android:name=".activities.Login"
             android:exported="true">
         </activity>
         <activity
-            android:name=".Activities.AccountCreation"
+            android:name=".activities.AccountCreation"
             android:exported="true">
         </activity>
     </application>
