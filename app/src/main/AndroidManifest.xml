@@ -15,22 +15,21 @@
         <activity
             android:name=".MainActivity"
             android:exported="true">
-        </activity>
-        <activity
-            android:name=".Activities.Dashboard"
-            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <activity
-            android:name=".Activities.Login"
+            android:name=".activities.Dashboard"
             android:exported="true">
         </activity>
         <activity
-            android:name=".Activities.AccountCreation"
+            android:name=".activities.Login"
+            android:exported="true">
+        </activity>
+        <activity
+            android:name=".activities.AccountCreation"
             android:exported="true">
         </activity>
     </application>

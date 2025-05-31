@@ -67,6 +67,9 @@ lintDebug:
   stage: build
   script:
     - ./gradlew -Pci --console=plain :app:lintDebug -PbuildDir=lint
+  only:
+    - main
+    - master
 
 # Make Project
 assembleDebug:
@@ -77,6 +80,9 @@ assembleDebug:
   artifacts:
     paths:
       - app/build/outputs/
+  only:
+    - main
+    - master
 
 # Run all tests, if any fails, interrupt the pipeline(fail it)
 debugTests:
@@ -84,6 +90,9 @@ debugTests:
   stage: test
   script:
     - ./gradlew -Pci --console=plain :app:testDebug
+  only:
+    - main
+    - master
 
 unit_tests:
   stage: test
@@ -94,3 +103,6 @@ unit_tests:
     expire_in: 30 days
     paths:
       - app/build/reports/tests/
+  only:
+    - main
+    - master
