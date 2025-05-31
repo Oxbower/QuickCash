@@ -10,13 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash.utils.common.EnvironmentConstants;
-import com.google.firebase.database.DatabaseReference;
-
 public class RunApp extends AppCompatActivity {
-    EnvironmentConstants ENV = new EnvironmentConstants();
-    DatabaseReference db;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
