@@ -18,13 +18,15 @@ public class AccountCreationController {
             if (task.isSuccessful()) {
                 this.authAccount.setCurrentUser();
 
-                new UserModel(
+                UserModel user = new UserModel(
                         this.authAccount,
                         email,
                         name,
                         phone_number,
                         role
                 );
+
+                user.writeDocument();
 
                 this.authAccount.sendVerificationEmail();
                 Log.d(EnvironmentConstants.FIREBASE_TAG, "Account successfully created");
