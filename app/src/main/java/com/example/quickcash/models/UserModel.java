@@ -20,8 +20,6 @@ public class UserModel extends BaseModel implements Serializable {
         this.name = name;
         this.phone_number = phone_number;
         this.role = role;
-
-        writeDocument();
     }
 
     public void writeDocument() {

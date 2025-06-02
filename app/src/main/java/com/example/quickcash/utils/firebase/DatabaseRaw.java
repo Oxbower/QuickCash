@@ -18,12 +18,21 @@ import java.util.List;
 public final class DatabaseRaw {
     public static final String FIREBASE_DB_URL = EnvironmentConstants.FIREBASE_DB_URL;
 
+    /**
+     * Writes to the database, allows for nested documents by providing the name of the documents in the
+     * nestedDocument list, i.e., Posts -> Users -> Completed.
+     *
+     * @param collection name of the table the document is going to be sent to.
+     * @param nestedDocument name of the documents inside the collection, this can be nested by providing more strings
+     * @param object the model to be sent to the database for storage
+     * */
     public static <T> void writeDatabase(String collection, List<String> nestedDocument, T object) {
         DatabaseReference collectionReference = FirebaseDatabase.getInstance(FIREBASE_DB_URL).getReference(collection);
 
         Iterator<String> iterator = nestedDocument.iterator();
         while (iterator.hasNext()) {
-            collectionReference.child(iterator.next());
+            String document = iterator.next();
+            collectionReference = collectionReference.child(document);
         }
 
         collectionReference.setValue(object).addOnSuccessListener(aVoid -> {
