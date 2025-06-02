@@ -13,4 +13,25 @@ public class AccountCreationController {
         this.authAccount = authAccount;
     }
 
+    public void createNewUser(String email, String password, String name, String phone_number, String role) {
+        this.authAccount.createAccount(email, password, task -> {
+            if (task.isSuccessful()) {
+                this.authAccount.setCurrentUser();
+
+                new UserModel(
+                        this.authAccount,
+                        email,
+                        name,
+                        phone_number,
+                        role
+                );
+
+                this.authAccount.sendVerificationEmail();
+                Log.d(EnvironmentConstants.FIREBASE_TAG, "Account successfully created");
+            } else {
+                Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to create user account");
+            }
+        });
+    }
+
 }
