@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "322661284627",
+    "firebase_url": "https://quickcash-8e302-default-rtdb.firebaseio.com",
+    "project_id": "quickcash-8e302",
+    "storage_bucket": "quickcash-8e302.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:322661284627:android:399a2ca579821363c1b8e6",
+        "android_client_info": {
+          "package_name": "com.example.quickcash"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyX3Dg2saAaWwkw2H2s5rMbN3_gthhd4Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
