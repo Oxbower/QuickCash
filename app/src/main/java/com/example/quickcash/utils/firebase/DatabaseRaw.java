@@ -12,16 +12,21 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.Iterator;
+import java.util.List;
+
 public final class DatabaseRaw {
     public static final String FIREBASE_DB_URL = EnvironmentConstants.FIREBASE_DB_URL;
 
-    public static <T> void writeDatabase(String collection, T object) {
+    public static <T> void writeDatabase(String collection, List<String> nestedDocument, T object) {
         DatabaseReference collectionReference = FirebaseDatabase.getInstance(FIREBASE_DB_URL).getReference(collection);
 
-        BaseModel user = (BaseModel) object;
-        String uid = user.getUID();
+        Iterator<String> iterator = nestedDocument.iterator();
+        while (iterator.hasNext()) {
+            collectionReference.child(iterator.next());
+        }
 
-        collectionReference.child(uid).setValue(object).addOnSuccessListener(aVoid -> {
+        collectionReference.setValue(object).addOnSuccessListener(aVoid -> {
             Log.d(EnvironmentConstants.FIREBASE_TAG, String.format("Successful Write to DB in collection %s", collection));
         }).addOnFailureListener(e -> {
             Log.e(EnvironmentConstants.FIREBASE_TAG, String.format("Failed Write to DB in collection %s", collection));

@@ -5,6 +5,8 @@ import com.example.quickcash.utils.firebase.DatabaseRaw;
 import com.example.quickcash.utils.firebase.UserAccount;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserModel extends BaseModel implements Serializable {
     public String email;
@@ -23,7 +25,10 @@ public class UserModel extends BaseModel implements Serializable {
     }
 
     public void writeDocument() {
-        DatabaseRaw.writeDatabase(DatabaseCollections.USER_COLLECTION, this);
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(user.getUID());
+
+        DatabaseRaw.writeDatabase(DatabaseCollections.USER_COLLECTION, nestedDoc,this);
     }
 
     public void readDocument() {
