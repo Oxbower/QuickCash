@@ -41,6 +41,9 @@ public class AccountCreationTest {
     @Before
     public void setup() throws Exception{
         mockController = mock(AccountCreationController.class);
+        activity.getScenario().onActivity(actv -> {
+            actv.controller = mockController;
+        });
     }
 
     @Test

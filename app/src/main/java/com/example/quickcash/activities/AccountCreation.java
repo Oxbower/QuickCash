@@ -14,7 +14,7 @@ import android.widget.Spinner;
 import android.widget.Toast;
 
 public class AccountCreation extends RunApp {
-    private AccountCreationController controller;
+    public AccountCreationController controller;
 
     @Override
     protected void onCreate (Bundle savedInstance) {
@@ -22,6 +22,15 @@ public class AccountCreation extends RunApp {
         setContentView(R.layout.account_creation);
         setViewCompat(this);
 
+        //need for mocking to work properly!
+        if (this.controller == null) {
+            this.controller = new AccountCreationController(authAccount);
+        }
+
+        pageSetup();
+    }
+
+    protected void pageSetup() {
         EditText emailText = findViewById(R.id.userEmail);
         EditText nameText = findViewById(R.id.userName);
         EditText passwordText= findViewById(R.id.userPassword);
@@ -73,8 +82,6 @@ public class AccountCreation extends RunApp {
                 return;
             }
 
-
-            this.controller = new AccountCreationController(authAccount);
             this.controller.createNewUser(email,password,name,phone,role);
             Toast.makeText(this, "please check your email for verification",Toast.LENGTH_LONG).show();
 
