@@ -17,9 +17,12 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
+import android.util.Log;
+
 import com.example.quickcash.R;
 import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.controllers.AccountCreationController;
+import com.example.quickcash.utils.constants.EnvironmentConstants;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -33,17 +36,22 @@ public class AccountCreationTest {
 
     AccountCreationController mockController;
 
-    private String account = "123456@example.com";
-    private String password = "12345678";
-    private String phone = "1234567890";
-    private String name = "name";
+    private final String account = "123456@example.com";
+    private final String password = "12345678";
+    private final String phone = "1234567890";
+    private final String name = "name";
 
     @Before
-    public void setup() throws Exception{
-        mockController = mock(AccountCreationController.class);
-        activity.getScenario().onActivity(actv -> {
-            actv.controller = mockController;
-        });
+    public void setup() throws Exception {
+        try {
+            mockController = mock(AccountCreationController.class);
+            activity.getScenario().onActivity(actv -> {
+                actv.controller = mockController;
+            });
+        } catch (Exception e) {
+            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate mock controller. Aborting...");
+            throw new Exception(String.format("Espresso Test Aborted mock failed, %s", e));
+        }
     }
 
     @Test
@@ -114,10 +122,5 @@ public class AccountCreationTest {
         onView(withId(R.id.submitButton)).perform(click());
 
         verifyNoInteractions(mockController);
-    }
-
-    @After
-    public void teardown() throws Exception{
-
     }
 }
