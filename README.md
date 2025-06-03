@@ -9,7 +9,7 @@ Make sure the phone API is 35 as the project uses that, should be the newest opt
 
 ## Recommendations
 Put all activity classes inside the Activities folder in the com.example.quickcash folder makes
-it easier to find where a file belongs to if everything is separated by folders
+it easier to find where a file belongs to if everything is separated by folders.
 
 ## Navigating the backend
 This project follows the MVC protocol, activities need to use a controller to interact with other backend 
@@ -22,6 +22,6 @@ see https://firebase.google.com/docs/database/android/start for firebase RtDB
 All models should extend BaseModel and anything that you think would be reused by other models should be placed
 inside of the BaseModel.
 
-The read and write to the database has extensive comments and should be read before being used. see DatabaseRaw.java
+The read and write to the database has extensive comments and should be read before being used. see DatabaseRaw.java.
 
 Reads will require the use of the DataCallback interface to send the gathered snapshot to wherever its needed.

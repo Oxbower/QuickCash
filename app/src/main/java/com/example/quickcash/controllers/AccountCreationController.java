@@ -12,5 +12,4 @@ public class AccountCreationController {
     public AccountCreationController(UserAccount authAccount) {
         this.authAccount = authAccount;
     }
-
 }

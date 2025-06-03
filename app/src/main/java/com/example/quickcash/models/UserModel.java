@@ -10,28 +10,25 @@ import java.util.List;
 
 public class UserModel extends BaseModel implements Serializable {
     public String email;
-    public String phone_number;
+    public String phoneNumber;
     public String name;
     public String role;
 
     public UserModel () {}
 
-    public void setUserModel(UserAccount user, String email, String name, String phone_number, String role) {
+    public void setUserModel(UserAccount user, String email, String name, String phoneNumber, String role) {
         this.user = user;
         this.email = email;
         this.name = name;
-        this.phone_number = phone_number;
+        this.phoneNumber = phoneNumber;
         this.role = role;
     }
 
     public void writeDocument() {
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(user.getUID());
-
         DatabaseRaw.writeDatabase(DatabaseCollections.USER_COLLECTION, nestedDoc,this);
     }
 
-    public void readDocument() {
-
-    }
+    public void readDocument() {}
 }
