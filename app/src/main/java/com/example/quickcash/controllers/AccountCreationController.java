@@ -18,7 +18,8 @@ public class AccountCreationController {
             if (task.isSuccessful()) {
                 this.authAccount.setCurrentUser();
 
-                UserModel user = new UserModel(
+                UserModel user = new UserModel();
+                user.setUserModel(
                         this.authAccount,
                         email,
                         name,
