@@ -9,10 +9,16 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.quickcash.utils.firebase.UserAccount;
+
 public class RunApp extends AppCompatActivity {
+    //Use to check any account related things
+    public UserAccount authAccount;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        authAccount = new UserAccount();
     }
 
     protected void setViewCompat(ComponentActivity activity) {
