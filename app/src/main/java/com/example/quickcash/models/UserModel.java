@@ -14,7 +14,9 @@ public class UserModel extends BaseModel implements Serializable {
     public String name;
     public String role;
 
-    public UserModel (UserAccount user, String email, String name, String phone_number, String role) {
+    public UserModel () {}
+
+    public void setUserModel(UserAccount user, String email, String name, String phone_number, String role) {
         this.user = user;
         this.email = email;
         this.name = name;
