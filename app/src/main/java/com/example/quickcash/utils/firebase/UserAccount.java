@@ -17,12 +17,12 @@ public class UserAccount {
     /**
      * This class handles all account related functions
      * */
-    private final FirebaseAuth mAuth;
+    private final FirebaseAuth authToken;
     private FirebaseUser currentUser;
 
     public UserAccount() {
-        this.mAuth = FirebaseAuth.getInstance();
-        this.currentUser = mAuth.getCurrentUser();
+        this.authToken = FirebaseAuth.getInstance();
+        this.currentUser = authToken.getCurrentUser();
     }
 
     public void sendVerificationEmail() {
@@ -30,7 +30,7 @@ public class UserAccount {
                 .addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override
                     public void onComplete(@NonNull Task<Void> task) {
-                        Log.d(EnvironmentConstants.FIREBASE_TAG, "Verification Email Sent!");
+                        Log.d(EnvironmentConstants.FIREBASE_TAG, "Verification email sent!");
                     }
                 });
     }
@@ -41,11 +41,11 @@ public class UserAccount {
     }
 
     public void setCurrentUser() {
-        this.currentUser = mAuth.getCurrentUser();
+        this.currentUser = authToken.getCurrentUser();
     }
 
     public boolean isUserLoggedIn() {
-        return this.mAuth.getCurrentUser() != null;
+        return this.authToken.getCurrentUser() != null;
     }
 
     public FirebaseUser getCurrentAccount() {
@@ -65,7 +65,7 @@ public class UserAccount {
 
     public void createAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
         Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside createAccount");
-        this.mAuth.createUserWithEmailAndPassword(email, password)
+        this.authToken.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(listener);
     }
 }
