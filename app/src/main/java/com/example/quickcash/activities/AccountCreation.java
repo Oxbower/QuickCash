@@ -4,6 +4,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 
 import com.example.quickcash.controllers.AccountCreationController;
+import com.example.quickcash.utils.validation.AccountCreationValidation;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,12 +16,15 @@ import android.widget.Toast;
 
 public class AccountCreation extends RunApp {
     public AccountCreationController controller;
+    public AccountCreationValidation validation;
 
     @Override
     protected void onCreate (Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.account_creation);
         setViewCompat(this);
+
+        validation = new AccountCreationValidation();
 
         //need for mocking to work properly!
         if (this.controller == null) {
@@ -35,7 +39,7 @@ public class AccountCreation extends RunApp {
         EditText nameText = findViewById(R.id.userName);
         EditText passwordText= findViewById(R.id.userPassword);
         EditText phoneText = findViewById(R.id.userPhone);
-        String[] role_l ={"choose your role", "employer", "employee"};
+        String[] role_l ={"Select your role", "Employer", "Employee"};
         Spinner type = findViewById(R.id.userRole);
         Button create = findViewById(R.id.submitButton);
 
@@ -45,45 +49,36 @@ public class AccountCreation extends RunApp {
         type.setAdapter(adapter);
         type.setSelection(0);
 
-        create.setOnClickListener(view-> {
+        create.setOnClickListener(view -> {
             String email = emailText.getText().toString().trim();
             String password = passwordText.getText().toString().trim();
             String phone = phoneText.getText().toString().trim();
             String name = nameText.getText().toString().trim();
             String role = type.getSelectedItem().toString();
 
-            if (name.isEmpty() || email.isEmpty() || password.isEmpty() || phone.isEmpty()) {
-                Toast.makeText(this, "please fill up the blank", Toast.LENGTH_SHORT).show();
+            if (!validation.validateName(name)) {
+                Toast.makeText(this, "Please put in your name", Toast.LENGTH_SHORT).show();
                 return;
             }
-
-            if (name.contains(" ") || email.contains(" ") || password.contains(" ") || phone.contains(" ")) {
-                Toast.makeText(this, "please do not enter any space", Toast.LENGTH_SHORT).show();
+            if (!validation.validateEmail(email)) {
+                Toast.makeText(this, "Please put in a valid email", Toast.LENGTH_SHORT).show();
                 return;
             }
-
-            if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")) {
-                Toast.makeText(this, "please enter valid address", Toast.LENGTH_SHORT).show();
+            if (!validation.validatePassword(password)) {
+                Toast.makeText(this, "Please make sure you password is 8 characters long and have a mix of other characters", Toast.LENGTH_SHORT).show();
                 return;
             }
-
-            if (password.length() < 8) {
-                Toast.makeText(this, "8 digits password at least", Toast.LENGTH_SHORT).show();
+            if (!validation.validatePhoneNumber(phone)) {
+                Toast.makeText(this, "Not a valid phone number", Toast.LENGTH_SHORT).show();
                 return;
             }
-
-            if (!phone.matches("^\\d{10}$")) {
-                Toast.makeText(this, "please enter valid phone number", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            if(type.getSelectedItemPosition() == 0){
-                Toast.makeText(this,"please choose your role", Toast.LENGTH_SHORT).show();
+            if (!validation.validateRole(role)) {
+                Toast.makeText(this, "Not a valid role", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             this.controller.createNewUser(email,password,name,phone,role);
-            Toast.makeText(this, "please check your email for verification",Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Please verify your email",Toast.LENGTH_LONG).show();
 
             startActivity(new Intent(this, Login.class));
             finish();
