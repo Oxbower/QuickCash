@@ -77,11 +77,13 @@ public class AccountCreation extends RunApp {
                 return;
             }
 
-            this.controller.createNewUser(email,password,name,phone,role);
-            Toast.makeText(this, "Please verify your email",Toast.LENGTH_LONG).show();
-
-            startActivity(new Intent(this, Login.class));
-            finish();
+            if (this.controller.createNewUser(email, password, name, phone, role) != null) {
+                Toast.makeText(this, "Please verify your email",Toast.LENGTH_LONG).show();
+                startActivity(new Intent(this, Login.class));
+                finish();
+            } else {
+                Toast.makeText(this, "Failed creating user",Toast.LENGTH_LONG).show();
+            }
         });
     }
 }
