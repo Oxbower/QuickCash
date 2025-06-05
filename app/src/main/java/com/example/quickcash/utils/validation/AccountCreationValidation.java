@@ -1,8 +1,6 @@
 package com.example.quickcash.utils.validation;
 
-
 public class AccountCreationValidation {
-
     public boolean validateName(String name) {
         return name != null && !name.trim().isEmpty();
     }
@@ -14,11 +12,7 @@ public class AccountCreationValidation {
 
     public boolean validatePassword(String password) {
         if (password == null || password.contains(" ")) return false;
-        return password.length() >= 8
-                && password.matches(".*[A-Z].*")
-                && password.matches(".*[a-z].*")
-                && password.matches(".*\\d.*")
-                && password.matches(".*[!@#$%^&*()_+=\\-{}\\[\\]:\";'<>?,./].*");
+        return password.length() >= 8;
     }
 
     public boolean validatePhoneNumber(String phone) {
@@ -26,7 +20,7 @@ public class AccountCreationValidation {
     }
 
     public boolean validateRole(String role) {
-        return role != null && !role.trim().isEmpty() && !role.equals("Select your role");
+        return !role.equals("Select your role");
     }
 }
 
