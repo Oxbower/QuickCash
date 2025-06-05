@@ -25,6 +25,7 @@ public final class DatabaseRaw {
 
         if (nestedDocument != null) {
             Iterator<String> iterator = nestedDocument.iterator();
+
             while (iterator.hasNext()) {
                 String document = iterator.next();
                 collectionReference = collectionReference.child(document);
@@ -46,9 +47,9 @@ public final class DatabaseRaw {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
 
         collectionReference.setValue(object).addOnSuccessListener(aVoid -> {
-            Log.d(EnvironmentConstants.FIREBASE_TAG, String.format("Successful Write to DB in collection %s", collection));
+            Log.d(EnvironmentConstants.FIREBASE_TAG, String.format("Successful write to DB in collection %s", collection));
         }).addOnFailureListener(e -> {
-            Log.e(EnvironmentConstants.FIREBASE_TAG, String.format("Failed Write to DB in collection %s", collection));
+            Log.e(EnvironmentConstants.FIREBASE_TAG, String.format("Failed write to DB in collection %s", collection));
         });
     }
 
@@ -123,12 +124,15 @@ public final class DatabaseRaw {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 List<T> objectList = new ArrayList<>();
+
                 for (DataSnapshot document: snapshot.getChildren()) {
                     T parsedDocument = document.getValue(object);
+
                     if (parsedDocument != null) {
                         objectList.add(parsedDocument);
                     }
                 }
+
                 callback.onSuccess(objectList);
             }
 
@@ -156,12 +160,15 @@ public final class DatabaseRaw {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 List<T> objectList = new ArrayList<>();
+
                 for (DataSnapshot document: snapshot.getChildren()) {
                     T parsedDocument = document.getValue(object);
+
                     if (parsedDocument != null) {
                         objectList.add(parsedDocument);
                     }
                 }
+                
                 callback.onSuccess(objectList);
             }
 
