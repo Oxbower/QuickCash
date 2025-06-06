@@ -12,7 +12,6 @@ public class Login extends RunApp {
         super.onCreate(savedInstance);
         setContentView(R.layout.login);
         setViewCompat(this);
-
         startActivity(new Intent(this, AccountCreation.class));
     }
 }
