@@ -90,7 +90,6 @@ public class AccountCreation extends RunApp implements View.OnClickListener{
     }
 
     protected void moveToLoginActivity () {
-        Toast.makeText(this, "Please verify your email",Toast.LENGTH_LONG).show();
         startActivity(new Intent(this, Login.class));
         finish();
     }
