@@ -50,6 +50,7 @@ public class AccountCreationTest {
 
     @Test
     public void ifEmailNotValid () {
+        assertFalse(validation.validateEmail("goku @cloud.city.com"));
         assertFalse(validation.validateEmail("barretmidgar.com"));
         assertFalse(validation.validateEmail("@.c"));
     }
@@ -61,6 +62,7 @@ public class AccountCreationTest {
 
     @Test
     public void ifPhoneNumberNotValid () {
+        assertFalse(validation.validatePhoneNumber("1 23 5654"));
         assertFalse(validation.validatePhoneNumber("1"));
         assertFalse(validation.validatePhoneNumber("123456789"));
     }

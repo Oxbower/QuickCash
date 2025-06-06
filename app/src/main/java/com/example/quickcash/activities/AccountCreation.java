@@ -127,19 +127,19 @@ public class AccountCreation extends RunApp implements View.OnClickListener{
         String role = getRoleText();
 
         if (!validation.validateName(name)) {
-            message = EnvironmentConstants.INVALID_NAME;
+            message += EnvironmentConstants.INVALID_NAME + "\n";
         }
         if (!validation.validateEmail(email)) {
-            message = EnvironmentConstants.INVALID_EMAIL;
+            message += EnvironmentConstants.INVALID_EMAIL + "\n";
         }
         if (!validation.validatePassword(password)) {
-            message = EnvironmentConstants.INVALID_PASSWORD;
+            message += EnvironmentConstants.INVALID_PASSWORD + "\n";
         }
         if (!validation.validatePhoneNumber(phone)) {
-            message = EnvironmentConstants.INVALID_NUMBER;
+            message += EnvironmentConstants.INVALID_NUMBER + "\n";
         }
         if (!validation.validateRole(role)) {
-            message = EnvironmentConstants.INVALID_ROLE;
+            message += EnvironmentConstants.INVALID_ROLE + "\n";
         }
 
         if (message.isEmpty()) this.controller.createNewUser(email, password, name, phone, role);
