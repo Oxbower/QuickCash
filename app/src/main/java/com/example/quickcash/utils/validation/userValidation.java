@@ -2,11 +2,11 @@ package com.example.quickcash.utils.validation;
 
 public class userValidation {
     public boolean validateName(String name) {
-        return !name.trim().isEmpty() && name.matches("^[A-Z][a-z]+([\\-'\\s][A-Z][a-z]+)*$");
+        return name.matches("^[A-Z][a-z]+([\\-'\\s][A-Z][a-z]+)*$");
     }
 
     public boolean validateEmail(String email) {
-        return email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$");
+        return email.matches("(?i)^[a-z0-9+_.-]+@[a-z0-9.-]+\\.[a-z]{2,6}$");
     }
 
     public boolean validatePassword(String password) {
