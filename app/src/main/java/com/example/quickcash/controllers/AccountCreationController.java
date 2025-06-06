@@ -25,14 +25,7 @@ public class AccountCreationController {
                 this.authAccount.setCurrentUser();
 
                 UserModel user = new UserModel();
-
-                user.setUserModel(
-                        this.authAccount,
-                        email,
-                        name,
-                        phoneNumber,
-                        role
-                );
+                user.setUserModel(this.authAccount, email, name, phoneNumber, role);
 
                 user.writeDocument();
                 this.authAccount.sendVerificationEmail();
