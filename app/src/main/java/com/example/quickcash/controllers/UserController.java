@@ -7,11 +7,11 @@ import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.UserAccount;
 
-public class AccountCreationController {
+public class UserController {
     private final UserAccount authAccount;
     public FirebaseCallback<Object> callback;
 
-    public AccountCreationController(UserAccount authAccount) {
+    public UserController(UserAccount authAccount) {
         this.authAccount = authAccount;
     }
 
@@ -25,16 +25,35 @@ public class AccountCreationController {
                 this.authAccount.setCurrentUser();
 
                 UserModel user = new UserModel();
-                user.setUserModel(this.authAccount, email, name, phoneNumber, role);
+                user.setUserAccount(this.authAccount);
+                user.setUserModel(email, name, phoneNumber, role);
 
                 user.writeDocument();
                 this.authAccount.sendVerificationEmail();
                 Log.d(EnvironmentConstants.FIREBASE_TAG, "Account successfully created");
                 callback.onSuccess(true);
             }
+
             else {
                 Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to create user account");
                 callback.onError(new Exception("Failed to create new user in firebase"));
+            }
+        });
+    }
+
+    public void createNewLogin(String email, String password, String role) {
+        // Buggy logic
+        this.authAccount.loginAccount(email, password, task -> {
+            if (task.isSuccessful()) {
+                this.authAccount.setCurrentUser();
+
+                Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
+                callback.onSuccess(true);
+            }
+
+            else {
+                Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to login");
+                callback.onError(new Exception("Failed to login"));
             }
         });
     }

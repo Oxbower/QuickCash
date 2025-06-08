@@ -14,9 +14,7 @@ import com.google.firebase.auth.FirebaseUser;
 import org.jetbrains.annotations.NotNull;
 
 public class UserAccount {
-    /**
-     * This class handles all account related functions
-     * */
+    // This class handles all account related functions.
     private final FirebaseAuth authToken;
     private FirebaseUser currentUser;
 
@@ -55,8 +53,10 @@ public class UserAccount {
         // US3-Logout logic.
     }
 
-    public void loginAccount() {
-        // US2-Login logic.
+    public void loginAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
+        // Buggy logic? Needs to include role?
+        Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside loginAccount");
+        this.authToken.signInWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
 
     public String getUID() {

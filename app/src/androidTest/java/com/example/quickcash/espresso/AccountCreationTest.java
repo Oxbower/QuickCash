@@ -1,31 +1,27 @@
 package com.example.quickcash.espresso;
 
-import androidx.test.ext.junit.rules.ActivityScenarioRule;
-
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
-
 import static org.hamcrest.Matchers.allOf;
-
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 
 import android.util.Log;
 
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+
 import com.example.quickcash.R;
-import com.example.quickcash.controllers.AccountCreationController;
+import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
 
@@ -38,7 +34,7 @@ public class AccountCreationTest {
     public ActivityScenarioRule<com.example.quickcash.activities.AccountCreation> activity =
             new ActivityScenarioRule<>(com.example.quickcash.activities.AccountCreation.class);
 
-    AccountCreationController mockController;
+    UserController mockController;
     FirebaseCallback<Object> mockResponse;
 
     private final String account = "123456@example.com";
@@ -50,12 +46,10 @@ public class AccountCreationTest {
     @Before
     public void setup() throws Exception {
         try {
-            mockController = mock(AccountCreationController.class);
-
+            mockController = mock(UserController.class);
             mockResponse = new FirebaseCallback<Object>() {
                 @Override
                 public void onSuccess(Object data) {
-
                 }
 
                 @Override
@@ -64,11 +58,9 @@ public class AccountCreationTest {
             };
 
             mockController.setCallback(mockResponse);
-
             activity.getScenario().onActivity(activity -> {
                activity.dependencyInjection(mockController);
             });
-
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate mock controller. Aborting...");
             throw new Exception(String.format("Espresso Test Aborted mock failed, %s", e));

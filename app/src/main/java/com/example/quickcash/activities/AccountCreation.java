@@ -1,12 +1,5 @@
 package com.example.quickcash.activities;
 
-import com.example.quickcash.R;
-import com.example.quickcash.RunApp;
-import com.example.quickcash.controllers.AccountCreationController;
-import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.EnvironmentConstants;
-import com.example.quickcash.utils.validation.UserValidation;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -15,8 +8,15 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 
+import com.example.quickcash.R;
+import com.example.quickcash.RunApp;
+import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.validation.UserValidation;
+
 public class AccountCreation extends RunApp implements View.OnClickListener{
-    public AccountCreationController controller;
+    public UserController controller;
     public UserValidation validation;
 
     @Override
@@ -27,19 +27,17 @@ public class AccountCreation extends RunApp implements View.OnClickListener{
 
         validation = new UserValidation();
 
-        //need for mocking to work properly!
+        // Need for mocking to work properly!
         if (this.controller == null) {
-            this.controller = new AccountCreationController(authAccount);
+            this.controller = new UserController(authAccount);
         }
 
         this.loadRoleSpinner();
         this.loadRegistrationButton();
     }
 
-    /**
-     * mockito dependency injector, pass in the controllers to be mocked
-     * */
-    public void dependencyInjection (AccountCreationController controller) {
+    // Mockito dependency injector --> pass in the controller to be mocked.
+    public void dependencyInjection (UserController controller) {
         this.controller = controller;
     }
 
