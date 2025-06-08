@@ -5,7 +5,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.quickcash.models.DatabaseCallback;
+import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
 
 import com.google.firebase.database.DataSnapshot;
@@ -59,7 +59,7 @@ public final class DatabaseRaw {
      *                       document name in the list.
      * @param object the model to be keeping track of.
      * */
-    public static <T> void readDatabaseStaticSingleValue(String collection, DatabaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
+    public static <T> void readDatabaseStaticSingleValue(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
         collectionReference.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -70,7 +70,7 @@ public final class DatabaseRaw {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error);
+                callback.onError(error.toException());
             }
         });
     }
@@ -85,7 +85,7 @@ public final class DatabaseRaw {
      *                       document name in the list.
      * @param object the model to be keeping track of.
      * */
-    public static <T> void readDatabaseActiveSingleValue(String collection, DatabaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
+    public static <T> void readDatabaseActiveSingleValue(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
         collectionReference.addValueEventListener(new ValueEventListener() {
             @Override
@@ -96,7 +96,7 @@ public final class DatabaseRaw {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error);
+                callback.onError(error.toException());
             }
         });
     }
@@ -111,7 +111,7 @@ public final class DatabaseRaw {
      *                       document name in the list.
      * @param object the model to be keeping track of.
      * */
-    public static <T> void readDatabaseActiveCollection(String collection, DatabaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
+    public static <T> void readDatabaseActiveCollection(String collection, FirebaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
         collectionReference.addValueEventListener(new ValueEventListener() {
             @Override
@@ -131,7 +131,7 @@ public final class DatabaseRaw {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error);
+                callback.onError(error.toException());
             }
         });
     }
@@ -146,7 +146,7 @@ public final class DatabaseRaw {
      *                       document name in the list.
      * @param object the model to be keeping track of.
      * */
-    public static <T> void readDatabaseStaticCollection(String collection, DatabaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
+    public static <T> void readDatabaseStaticCollection(String collection, FirebaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
 
         collectionReference.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -167,7 +167,7 @@ public final class DatabaseRaw {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error);
+                callback.onError(error.toException());
             }
         });
     }

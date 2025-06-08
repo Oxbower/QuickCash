@@ -13,6 +13,7 @@ android {
         targetSdk 35
         versionCode 1
         versionName "1.0"
+
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -22,7 +23,6 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -30,18 +30,16 @@ android {
 }
 
 dependencies {
+
     implementation libs.appcompat
     implementation libs.material
     implementation libs.activity
     implementation libs.constraintlayout
     implementation libs.firebase.database
     implementation libs.firebase.auth
-    implementation libs.ext.junit
-
     testImplementation libs.junit
     testImplementation libs.mockito.core
-    testImplementation libs.mockito.inline
-
+    androidTestImplementation libs.mockito.android
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core
 }
