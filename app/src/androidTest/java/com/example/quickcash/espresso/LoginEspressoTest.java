@@ -1,4 +1,4 @@
-package com.example.quickcash;
+package com.example.quickcash.espresso;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -15,8 +15,10 @@ import android.app.Activity;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
+import com.example.quickcash.R;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.utils.firebase.UserAccount;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -203,7 +205,7 @@ public class LoginEspressoTest {
 
     @Test
     public void doesUIExistTest() {
-        onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
+        onView(ViewMatchers.withId(R.id.userEmail)).check(matches(isDisplayed()));
         onView(withId(R.id.userPassword)).check(matches(isDisplayed()));
         onView(withId(R.id.userRole)).check(matches(isDisplayed()));
         onView(withId(R.id.loginButton)).check(matches(isDisplayed()));
@@ -250,6 +252,4 @@ public class LoginEspressoTest {
         userAccount.loginAccount(mockAuth, email, password, role);
         verify(mockAuth, never()).getCurrentUser();
     }
-
-
 }

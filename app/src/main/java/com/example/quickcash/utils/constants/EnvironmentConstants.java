@@ -10,4 +10,5 @@ public final class EnvironmentConstants {
     public static final String INVALID_NAME = "Invalid name";
     public static final String INVALID_NUMBER = "Invalid phone number";
     public static final String INVALID_ROLE = "Invalid role";
+    public static final String INVALID_LOGIN = "Invalid login. Please try again.";
 }
