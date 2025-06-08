@@ -1,6 +1,6 @@
 package com.example.quickcash.unittests;
 
-import com.example.quickcash.utils.validation.userValidation;
+import com.example.quickcash.utils.validation.UserValidation;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -9,12 +9,12 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertFalse;
 
 public class AccountCreationTest {
-    userValidation validation;
+    UserValidation validation;
 
     @Before
     public void setup () throws Exception {
         try {
-            validation = new userValidation();
+            validation = new UserValidation();
         } catch (Exception e) {
             throw new Exception("Failed to instantiate validation class");
         }

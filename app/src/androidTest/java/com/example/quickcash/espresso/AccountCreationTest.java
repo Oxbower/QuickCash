@@ -44,7 +44,7 @@ public class AccountCreationTest {
     private final String account = "123456@example.com";
     private final String password = "a0(-=tT7dsa}";
     private final String phone = "1234567890";
-    private final String fullName = "name";
+    private final String fullName = "Name";
     private final String role = "Employer";
 
     @Before
@@ -108,7 +108,7 @@ public class AccountCreationTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NAME)));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NAME+"\n")));
 
         verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
     }
@@ -122,7 +122,7 @@ public class AccountCreationTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NUMBER)));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NUMBER+"\n")));
 
         verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
     }
@@ -136,7 +136,7 @@ public class AccountCreationTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_EMAIL)));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_EMAIL+"\n")));
 
         verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
     }
@@ -150,7 +150,7 @@ public class AccountCreationTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_PASSWORD)));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_PASSWORD+"\n")));
 
         verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
     }
@@ -162,7 +162,7 @@ public class AccountCreationTest {
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_ROLE)));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_ROLE+"\n")));
 
         verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
     }

@@ -1,8 +1,8 @@
 package com.example.quickcash.utils.validation;
 
-public class userValidation {
+public class UserValidation {
     public boolean validateName(String name) {
-        return name.matches("^[A-Z][a-z]+([\\-'\\s][A-Z][a-z]+)*$");
+        return name.matches("^[A-Za-z]+([\\-'\\s][A-Z][a-z]+)*$");
     }
 
     public boolean validateEmail(String email) {

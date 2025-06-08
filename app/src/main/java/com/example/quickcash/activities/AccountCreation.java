@@ -5,8 +5,7 @@ import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.AccountCreationController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
-import com.example.quickcash.utils.validation.userValidation;
-import com.google.firebase.database.DatabaseError;
+import com.example.quickcash.utils.validation.UserValidation;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,14 +14,10 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.Toast;
-
-import java.util.Objects;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AccountCreation extends RunApp implements View.OnClickListener{
     public AccountCreationController controller;
-    public userValidation validation;
+    public UserValidation validation;
 
     @Override
     protected void onCreate (Bundle savedInstance) {
@@ -30,7 +25,7 @@ public class AccountCreation extends RunApp implements View.OnClickListener{
         setContentView(R.layout.account_creation);
         setViewCompat(this);
 
-        validation = new userValidation();
+        validation = new UserValidation();
 
         //need for mocking to work properly!
         if (this.controller == null) {
