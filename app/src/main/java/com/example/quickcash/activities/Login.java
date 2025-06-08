@@ -1,9 +1,9 @@
 package com.example.quickcash.activities;
 
-import com.example.quickcash.RunApp;
-import com.example.quickcash.R;
-
 import android.os.Bundle;
+
+import com.example.quickcash.R;
+import com.example.quickcash.RunApp;
 
 public class Login extends RunApp {
     @Override

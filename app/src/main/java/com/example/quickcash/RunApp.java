@@ -12,7 +12,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.quickcash.utils.firebase.UserAccount;
 
 public class RunApp extends AppCompatActivity {
-    //Use to check any account related things
     public UserAccount authAccount;
 
     @Override
