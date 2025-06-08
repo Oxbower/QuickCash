@@ -1,6 +1,7 @@
 package com.example.quickcash;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
@@ -28,5 +29,10 @@ public class RunApp extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    protected void setStatusMessage (String status) {
+        TextView statusLabel = findViewById(R.id.statusLabel);
+        statusLabel.setText(status);
     }
 }
