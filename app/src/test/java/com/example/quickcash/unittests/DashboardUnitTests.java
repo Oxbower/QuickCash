@@ -25,8 +25,9 @@ public class DashboardUnitTests {
 
     @Test
     public void checkForUserRole() {
+        // Buggy -- Needs to be switched to UserAccount instead of UserModel.
         assertEquals("Employee", validator.isUserType(employeeUser));
-        assertEquals("Empl0yer", validator.isUserType(employerUser));
+        assertEquals("Employer", validator.isUserType(employerUser));
         assertNotEquals("Employer", validator.isUserType(employeeUser));
         assertNotEquals("Employee", validator.isUserType(employerUser));
     }
