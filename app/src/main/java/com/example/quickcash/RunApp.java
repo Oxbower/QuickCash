@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quickcash.utils.firebase.UserAccount;
 
-public class RunApp extends AppCompatActivity {
+public abstract class RunApp extends AppCompatActivity {
     public UserAccount authAccount;
 
     @Override

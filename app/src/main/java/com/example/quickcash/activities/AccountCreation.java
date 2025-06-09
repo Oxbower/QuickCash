@@ -15,7 +15,7 @@ import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
 import com.example.quickcash.utils.validation.UserValidation;
 
-public class AccountCreation extends RunApp implements View.OnClickListener{
+public class AccountCreation extends RunApp implements View.OnClickListener {
     public UserController controller;
     public UserValidation validation;
 
@@ -88,7 +88,7 @@ public class AccountCreation extends RunApp implements View.OnClickListener{
     }
 
     protected void failedAuth () {
-        String status = "Failed creating a new user account";
+        String status = "Failed creating a new user account.";
         setStatusMessage(status);
     }
 
