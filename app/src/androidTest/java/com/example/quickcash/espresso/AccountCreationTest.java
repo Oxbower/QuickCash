@@ -68,7 +68,7 @@ public class AccountCreationTest {
     }
 
     @Test
-    public void checkIfUIExists(){
+    public void checkIfUIExists() {
         onView(withId(R.id.userName)).check(matches(isDisplayed()));
         onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
         onView(withId(R.id.userPhone)).check(matches(isDisplayed()));
@@ -78,7 +78,18 @@ public class AccountCreationTest {
     }
 
     @Test
-    public void checkValidAccount(){
+    public void checkLoginButton() {
+        onView(withId(R.id.loginButton)).perform(click());
+        onView(withId(R.id.loginEmail)).check(matches(isDisplayed()));
+        onView(withId(R.id.loginPassword)).check(matches(isDisplayed()));
+        onView(withId(R.id.loginRole)).check(matches(isDisplayed()));
+        onView(withId(R.id.loginButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.forgotPasswordButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.createAccountButton)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void checkValidAccount() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
@@ -92,7 +103,7 @@ public class AccountCreationTest {
     }
 
     @Test
-    public void checkInvalidName(){
+    public void checkInvalidName() {
         onView(withId(R.id.userName)).perform(typeText(""), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
@@ -106,7 +117,7 @@ public class AccountCreationTest {
     }
 
     @Test
-    public void checkInvalidNumber(){
+    public void checkInvalidNumber() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText("123456"), closeSoftKeyboard());
@@ -120,7 +131,7 @@ public class AccountCreationTest {
     }
 
     @Test
-    public void checkInvalidEmail(){
+    public void checkInvalidEmail() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText("a@gmail"), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
@@ -134,7 +145,7 @@ public class AccountCreationTest {
     }
 
     @Test
-    public void checkInvalidPassword(){
+    public void checkInvalidPassword() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
@@ -148,7 +159,7 @@ public class AccountCreationTest {
     }
 
     @Test
-    public void checkInvalidRole(){
+    public void checkInvalidRole() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());

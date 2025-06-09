@@ -30,7 +30,7 @@ public abstract class RunApp extends AppCompatActivity {
         });
     }
 
-    protected void setStatusMessage (String status) {
+    protected void setStatusMessage(String status) {
         TextView statusLabel = findViewById(R.id.statusLabel);
         statusLabel.setText(status);
     }

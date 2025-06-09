@@ -29,7 +29,6 @@ public class LoginUnitTests {
 
             @Override
             public void onError(Exception e) {
-
             }
         };
         validator = new LoginValidation();

@@ -15,7 +15,7 @@ public class UserController {
         this.authAccount = authAccount;
     }
 
-    public void setCallback (FirebaseCallback<Object> callback) {
+    public void setCallback(FirebaseCallback<Object> callback) {
         this.callback = callback;
     }
 
