@@ -53,6 +53,7 @@ public class UserAccount {
     }
 
     public void logoutAccount() {
+        this.authToken.signOut();
     }
 
     public void loginAccount() {
