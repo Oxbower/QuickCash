@@ -3,6 +3,8 @@ package com.example.quickcash.activities;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.R;
 import com.example.quickcash.controllers.AccountCreationController;
+import com.example.quickcash.utils.firebase.UserAccount;
+import com.google.firebase.auth.FirebaseUser;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,7 +14,8 @@ import android.widget.Button;
 public class Dashboard extends RunApp {
 
     Button logoutBtn;
-    AccountCreationController User;
+    UserAccount AuthAccount = new UserAccount();
+    AccountCreationController User = new AccountCreationController(AuthAccount);
 
     @Override
     protected void onCreate (Bundle savedInstance) {
