@@ -1,4 +1,6 @@
 package com.example.quickcash.espresso;
+import com.example.quickcash.utils.firebase.UserAccount;
+import com.google.firebase.auth.FirebaseAuth;
 
 import com.example.quickcash.activities.Dashboard;
 
@@ -7,6 +9,8 @@ import static androidx.test.espresso.action.ViewActions.pressBack;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import com.example.quickcash.R;
 
 
@@ -27,13 +31,20 @@ public class DashboardTests {
     @Test
     public void logoutButtonRedirectUserToLogin() {
         Espresso.onView(withId(R.id.logoutBtn)).perform(click());
-        Espresso.onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
+        Espresso.onView(withId(R.id.loginEmail)).check(matches(isDisplayed()));
     }
 
     @Test
     public void userCannotReturnDashboardAfterLogout() {
         Espresso.onView(withId(R.id.logoutBtn)).perform(click());
         pressBack();
-        Espresso.onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
+        Espresso.onView(withId(R.id.loginEmail)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void userIsLoggedOutFromFirebase() {
+        UserAccount userAccount = new UserAccount();
+        userAccount.logoutAccount();
+        assertNull(FirebaseAuth.getInstance().getCurrentUser());
     }
 }

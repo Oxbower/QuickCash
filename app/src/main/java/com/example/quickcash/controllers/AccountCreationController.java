@@ -14,6 +14,6 @@ public class AccountCreationController {
     }
 
     public void logout() {
-        authAccount.logoutAccount();
+        this.authAccount.logoutAccount();
     }
 }
