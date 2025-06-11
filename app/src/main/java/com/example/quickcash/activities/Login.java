@@ -129,9 +129,7 @@ public class Login extends RunApp {
 
         if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
             message = EnvironmentConstants.INVALID_LOGIN;
-        }
-
-        else {
+        } else {
             // Buggy?
             controller.createNewLogin(email, password, role);
         }
