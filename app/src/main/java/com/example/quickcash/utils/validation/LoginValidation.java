@@ -2,6 +2,7 @@ package com.example.quickcash.utils.validation;
 
 public class LoginValidation {
     UserValidation inputValidator = new UserValidation();
+
     public boolean isValidEmail(String email) {
         return inputValidator.validateEmail(email);
     }

@@ -25,6 +25,8 @@ import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.testlib.InvalidUser;
+import com.example.quickcash.utils.testlib.ValidUser;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -37,11 +39,11 @@ public class AccountCreationTest {
     UserController mockController;
     FirebaseCallback<Object> mockResponse;
 
-    private final String fullName = "Name";
-    private final String email = "123456@example.com";
-    private final String password = "a0(-=tT7dsa}";
-    private final String phone = "1234567890";
-    private final String role = "Employer";
+    private final String fullName = ValidUser.NAME;
+    private final String email = ValidUser.EMAIL;
+    private final String password = ValidUser.PASSWORD;
+    private final String phone = ValidUser.PHONE_NUMBER;
+    private final String role = ValidUser.ROLE_EMPLOYEE;
 
     @Before
     public void setup() throws Exception {
@@ -49,12 +51,10 @@ public class AccountCreationTest {
             mockController = mock(UserController.class);
             mockResponse = new FirebaseCallback<Object>() {
                 @Override
-                public void onSuccess(Object data) {
-                }
+                public void onSuccess(Object data) {}
 
                 @Override
-                public void onError(Exception e) {
-                }
+                public void onError(Exception e) {}
             };
 
             mockController.setCallback(mockResponse);
@@ -104,7 +104,7 @@ public class AccountCreationTest {
 
     @Test
     public void checkInvalidName() {
-        onView(withId(R.id.userName)).perform(typeText(""), closeSoftKeyboard());
+        onView(withId(R.id.userName)).perform(typeText(InvalidUser.NAME), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
@@ -120,7 +120,7 @@ public class AccountCreationTest {
     public void checkInvalidNumber() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
-        onView(withId(R.id.userPhone)).perform(typeText("123456"), closeSoftKeyboard());
+        onView(withId(R.id.userPhone)).perform(typeText(InvalidUser.PHONE_NUMBER), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
@@ -133,7 +133,7 @@ public class AccountCreationTest {
     @Test
     public void checkInvalidEmail() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
-        onView(withId(R.id.userEmail)).perform(typeText("a@gmail"), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(InvalidUser.EMAIL), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
@@ -149,7 +149,7 @@ public class AccountCreationTest {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
-        onView(withId(R.id.userPassword)).perform(typeText("1"), closeSoftKeyboard());
+        onView(withId(R.id.userPassword)).perform(typeText(InvalidUser.PASSWORD), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());

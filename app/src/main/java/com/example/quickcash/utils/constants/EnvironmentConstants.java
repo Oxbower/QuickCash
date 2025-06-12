@@ -12,6 +12,7 @@ public final class EnvironmentConstants {
     public static final String INVALID_NUMBER = "Invalid phone number";
     public static final String INVALID_ROLE = "Invalid role";
     public static final String INVALID_LOGIN = "Invalid login. Please try again.";
+    public static final String FAILED_ACCOUNT_CREATION = "Failed creating a new user account.";
     public static final String FAILED_AUTH = "Failed to login user.";
     public static final String TMP_FORGOT_PASSWORD = "**FORGOT PASSWORD LOGIC**";
 }

@@ -93,11 +93,6 @@ public class AccountCreation extends RunApp implements View.OnClickListener {
         finish();
     }
 
-    protected void failedAuth() {
-        String status = "Failed creating a new user account.";
-        setStatusMessage(status);
-    }
-
     @Override
     public void onClick(View view) {
         String message = "";
@@ -111,7 +106,7 @@ public class AccountCreation extends RunApp implements View.OnClickListener {
 
                 @Override
                 public void onError(Exception e) {
-                    failedAuth();
+                    setStatusMessage(EnvironmentConstants.FAILED_ACCOUNT_CREATION);
                 }
             };
 

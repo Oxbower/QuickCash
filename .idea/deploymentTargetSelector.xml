@@ -13,9 +13,9 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="checkValidLoginCredentials()">
+      <SelectionState runConfigName="AccountCreationTest">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2025-06-12T16:07:07.937295800Z">
+        <DropdownSelection timestamp="2025-06-12T21:29:40.775162400Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\phill\.android\avd\Medium_Phone_-_QCash.avd" />
@@ -24,16 +24,7 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="checkInvalidLoginEmail()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="checkInvalidLoginPassword()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="LoginEspressoTests">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="checkInvalidLoginRole()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

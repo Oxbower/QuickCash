@@ -14,9 +14,7 @@ public class MainActivity extends RunApp {
 
         if (isLoggedIn()) {
             startActivity(new Intent(this, Dashboard.class));
-        }
-
-        else {
+        } else {
             startActivity(new Intent(this, Login.class));
         }
 

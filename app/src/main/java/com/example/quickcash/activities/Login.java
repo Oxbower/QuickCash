@@ -15,7 +15,7 @@ import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
 import com.example.quickcash.utils.validation.LoginValidation;
 
-public class Login extends RunApp {
+public class Login extends RunApp implements View.OnClickListener {
     public UserController controller;
     public LoginValidation validator;
 
@@ -56,7 +56,7 @@ public class Login extends RunApp {
 
     protected void loadLoginButton() {
         Button create = findViewById(R.id.loginButton);
-        create.setOnClickListener(this::onClickLogin);
+        create.setOnClickListener(this);
     }
 
     protected void loadForgotPasswordButton() {
@@ -84,10 +84,6 @@ public class Login extends RunApp {
         return roleText.getSelectedItem().toString().trim();
     }
 
-    protected void failedAuth() {
-        setStatusMessage(EnvironmentConstants.FAILED_AUTH);
-    }
-
     protected void moveToAccountCreation(View view) {
         startActivity(new Intent(this, AccountCreation.class));
         finish();
@@ -103,9 +99,8 @@ public class Login extends RunApp {
         finish();
     }
 
-    public void onClickLogin(View view) {
-        String message = "";
-
+    @Override
+    public void onClick(View view) {
         if (this.controller.callback == null) {
             FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
                 @Override
@@ -115,7 +110,7 @@ public class Login extends RunApp {
 
                 @Override
                 public void onError(Exception e) {
-                    failedAuth();
+                    setStatusMessage(EnvironmentConstants.FAILED_AUTH);
                 }
             };
 
@@ -128,9 +123,7 @@ public class Login extends RunApp {
 
         if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
             setStatusMessage(EnvironmentConstants.INVALID_LOGIN);
-        }
-
-        else {
+        } else {
             controller.createNewLogin(email, password, role);
         }
     }

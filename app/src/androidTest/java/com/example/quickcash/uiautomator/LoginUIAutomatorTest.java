@@ -22,6 +22,7 @@ import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.testlib.ValidUser;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -32,15 +33,16 @@ import org.junit.runner.RunWith;
 public class LoginUIAutomatorTest {
     @Rule
     public ActivityScenarioRule<Login> activity = new ActivityScenarioRule<>(Login.class);
+
     UserController mockController;
     FirebaseCallback<Object> mockResponse;
 
     private static final int LAUNCH_TIMEOUT = 5000;
     private UiDevice device;
     final String launcherPackage = "com.example.quickcash";
-    private final String email = "valid1@email.com";
-    private final String password = "Password123!";
-    private final String role = "Employee";
+    private final String email = ValidUser.EMAIL;
+    private final String password = ValidUser.PASSWORD;
+    private final String role = ValidUser.ROLE_EMPLOYEE;
 
     @Before
     public void setup() throws Exception {
@@ -48,12 +50,10 @@ public class LoginUIAutomatorTest {
             mockController = mock(UserController.class);
             mockResponse = new FirebaseCallback<Object>() {
                 @Override
-                public void onSuccess(Object data) {
-                }
+                public void onSuccess(Object data) {}
 
                 @Override
-                public void onError(Exception e) {
-                }
+                public void onError(Exception e) {}
             };
 
             mockController.setCallback(mockResponse);

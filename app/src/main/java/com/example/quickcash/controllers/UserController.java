@@ -32,9 +32,7 @@ public class UserController {
                 this.authAccount.sendVerificationEmail();
                 Log.d(EnvironmentConstants.FIREBASE_TAG, "Account successfully created");
                 callback.onSuccess(true);
-            }
-
-            else {
+            } else {
                 Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to create user account");
                 callback.onError(new Exception("Failed to create new user in firebase"));
             }
@@ -55,8 +53,7 @@ public class UserController {
                     }
 
                     @Override
-                    public void onError(Exception e) {
-                    }
+                    public void onError(Exception e) {}
                 };
                 UserModel user = new UserModel();
                 user.setUserAccount(this.authAccount);
@@ -66,15 +63,11 @@ public class UserController {
                     this.authAccount.logoutAccount();
                     Log.d(EnvironmentConstants.FIREBASE_TAG, "User role did not match expected role");
                     callback.onError(new Exception("Mismatch roles"));
-                }
-
-                else {
+                } else {
                     Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
                     callback.onSuccess(true);
                 }
-            }
-
-            else {
+            } else {
                 Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to login");
                 callback.onError(new Exception("Failed to login"));
             }

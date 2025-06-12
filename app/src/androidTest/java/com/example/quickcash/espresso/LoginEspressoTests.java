@@ -25,6 +25,7 @@ import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.testlib.ValidUser;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -37,9 +38,9 @@ public class LoginEspressoTests {
     UserController mockController;
     FirebaseCallback<Object> mockResponse;
 
-    private final String email = "valid@email.com";
-    private final String password = "Password123!";
-    private final String role = "Employee";
+    private final String email = ValidUser.EMAIL;
+    private final String password = ValidUser.PASSWORD;
+    private final String role = ValidUser.ROLE_EMPLOYEE;
 
     @Before
     public void setup() throws Exception {
@@ -47,12 +48,10 @@ public class LoginEspressoTests {
             mockController = mock(UserController.class);
             mockResponse = new FirebaseCallback<Object>() {
                 @Override
-                public void onSuccess(Object data) {
-                }
+                public void onSuccess(Object data) {}
 
                 @Override
-                public void onError(Exception e) {
-                }
+                public void onError(Exception e) {}
             };
 
             mockController.setCallback(mockResponse);
@@ -133,6 +132,7 @@ public class LoginEspressoTests {
         activity.getScenario().onActivity(activity -> {
             activity.setStatusMessage(EnvironmentConstants.FAILED_AUTH);
         });
+
         onView(withId(R.id.loginEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.loginPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.loginRole)).perform(click());

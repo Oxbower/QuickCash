@@ -33,7 +33,7 @@ public class UserAccount {
     }
 
     public boolean isVerifiedByEmail() {
-        //Always call for auth, Firebase does not check this automatically!
+        // Always call for auth, Firebase does not check this automatically!
         return this.currentUser.isEmailVerified();
     }
 
