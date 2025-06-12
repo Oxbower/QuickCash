@@ -4,28 +4,36 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2025-06-03T18:12:52.973011100Z">
+        <DropdownSelection timestamp="2025-06-12T15:29:05.952946800Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\47393\.android\avd\Medium_Phone.avd" />
+              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\phill\.android\avd\Medium_Phone_-_QCash.avd" />
             </handle>
           </Target>
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="checkForgotPasswordButton()">
+      <SelectionState runConfigName="checkValidLoginCredentials()">
+        <option name="selectionMode" value="DROPDOWN" />
+        <DropdownSelection timestamp="2025-06-12T16:07:07.937295800Z">
+          <Target type="DEFAULT_BOOT">
+            <handle>
+              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\phill\.android\avd\Medium_Phone_-_QCash.avd" />
+            </handle>
+          </Target>
+        </DropdownSelection>
+        <DialogSelection />
+      </SelectionState>
+      <SelectionState runConfigName="checkInvalidLoginEmail()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="checkCreateAccountButton()">
+      <SelectionState runConfigName="checkInvalidLoginPassword()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="checkInvalidRole()">
+      <SelectionState runConfigName="LoginEspressoTests">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="checkLoginButton()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="checkIfMovedToAccountCreation()">
+      <SelectionState runConfigName="checkInvalidLoginRole()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

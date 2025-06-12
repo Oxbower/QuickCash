@@ -45,16 +45,11 @@ public class UserAccount {
         return this.authToken.getCurrentUser() != null;
     }
 
-    public FirebaseUser getCurrentAccount() {
-        return this.currentUser;
-    }
-
     public void logoutAccount() {
         // US3-Logout logic.
     }
 
     public void loginAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
-        // Buggy logic? Needs to include role?
         Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside loginAccount");
         this.authToken.signInWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }

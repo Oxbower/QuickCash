@@ -85,8 +85,7 @@ public class Login extends RunApp {
     }
 
     protected void failedAuth() {
-        String status = "Failed to login user.";
-        setStatusMessage(status);
+        setStatusMessage(EnvironmentConstants.FAILED_AUTH);
     }
 
     protected void moveToAccountCreation(View view) {
@@ -108,7 +107,7 @@ public class Login extends RunApp {
         String message = "";
 
         if (this.controller.callback == null) {
-            FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<Object>() {
+            FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
                 @Override
                 public void onSuccess(Object data) {
                     moveToDashboardActivity();
@@ -128,12 +127,11 @@ public class Login extends RunApp {
         String role = getRoleText();
 
         if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
-            message = EnvironmentConstants.INVALID_LOGIN;
-        } else {
-            // Buggy?
-            controller.createNewLogin(email, password, role);
+            setStatusMessage(EnvironmentConstants.INVALID_LOGIN);
         }
 
-        setStatusMessage(message);
+        else {
+            controller.createNewLogin(email, password, role);
+        }
     }
 }

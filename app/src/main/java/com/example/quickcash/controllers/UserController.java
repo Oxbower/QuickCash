@@ -42,13 +42,36 @@ public class UserController {
     }
 
     public void createNewLogin(String email, String password, String role) {
-        // Buggy logic
+        final String[] userRole = {""};
+
         this.authAccount.loginAccount(email, password, task -> {
             if (task.isSuccessful()) {
                 this.authAccount.setCurrentUser();
 
-                Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
-                callback.onSuccess(true);
+                FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
+                    @Override
+                    public void onSuccess(UserModel data) {
+                        userRole[0] = data.role;
+                    }
+
+                    @Override
+                    public void onError(Exception e) {
+                    }
+                };
+                UserModel user = new UserModel();
+                user.setUserAccount(this.authAccount);
+                user.readDocument(userCallback);
+
+                if (!userRole[0].equals(role)) {
+                    this.authAccount.logoutAccount();
+                    Log.d(EnvironmentConstants.FIREBASE_TAG, "User role did not match expected role");
+                    callback.onError(new Exception("Mismatch roles"));
+                }
+
+                else {
+                    Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
+                    callback.onSuccess(true);
+                }
             }
 
             else {
@@ -56,5 +79,7 @@ public class UserController {
                 callback.onError(new Exception("Failed to login"));
             }
         });
+
+        Log.d(EnvironmentConstants.FIREBASE_TAG, "User role: " + userRole[0]);
     }
 }

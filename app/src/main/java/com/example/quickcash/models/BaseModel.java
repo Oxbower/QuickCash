@@ -11,7 +11,4 @@ public abstract class BaseModel {
     public String getUID() {
         return user.getUID();
     }
-
-    public abstract void writeDocument();
-    public abstract void readDocument();
 }
