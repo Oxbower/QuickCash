@@ -1,8 +1,11 @@
 package com.example.quickcash.unittests;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.firebase.UserAccount;
@@ -13,26 +16,29 @@ import org.junit.Test;
 
 public class DashboardUnitTests {
     DashboardValidation validator;
-    UserAccount mockUser;
+    UserAccount mockAuthManager;
     UserModel employeeUser;
     UserModel employerUser;
 
     @Before
     public void setup () {
         validator = new DashboardValidation();
-        mockUser = mock(new UserAccount());
-        // Something to set mock authToken...
+        mockAuthManager = mock(UserAccount.class);
+
         employeeUser = new UserModel();
-        employeeUser.setUserModel("employee@email.com", "Employee User", "1234567890", "Employee");
         employerUser = new UserModel();
+
+        employeeUser.setUserModel("employee@email.com", "Employee User", "1234567890", "Employee");
         employerUser.setUserModel("employer@email.com", "Employer User", "1234567890", "Employer");
     }
 
     @Test
     public void checkLoggedIn() {
-        // Buggy
-        assertFalse(validator.isLoggedIn(mockUser));
-        assertTrue(validator.isLoggedIn(mockUser));
+        when(mockAuthManager.isUserLoggedIn()).thenReturn(true);
+        assertTrue(validator.isLoggedIn(mockAuthManager));
+
+        when(mockAuthManager.isUserLoggedIn()).thenReturn(false);
+        assertFalse(validator.isLoggedIn(mockAuthManager));
     }
 
     @Test

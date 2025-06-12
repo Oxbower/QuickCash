@@ -45,7 +45,7 @@ public class UserAccount {
     }
 
     public boolean isUserLoggedIn() {
-        return this.authToken.getCurrentUser() != null;
+        return this.currentUser != null;
     }
 
     public FirebaseUser getCurrentAccount() {
