@@ -25,6 +25,9 @@ public class DashboardUnitTests {
         validator = new DashboardValidation();
         mockAuthManager = mock(UserAccount.class);
 
+        employeeUser = new UserModel();
+        employerUser = new UserModel();
+
         employeeUser.setUserModel("employee@email.com", "Employee User", "1234567890", "Employee");
         employerUser.setUserModel("employer@email.com", "Employer User", "1234567890", "Employer");
     }
