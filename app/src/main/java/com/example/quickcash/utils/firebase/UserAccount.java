@@ -14,9 +14,7 @@ import com.google.firebase.auth.FirebaseUser;
 import org.jetbrains.annotations.NotNull;
 
 public class UserAccount {
-    /**
-     * This class handles all account related functions
-     * */
+    // This class handles all account related functions.
     private final FirebaseAuth authToken;
     private FirebaseUser currentUser;
 
@@ -26,17 +24,16 @@ public class UserAccount {
     }
 
     public void sendVerificationEmail() {
-        this.currentUser.sendEmailVerification()
-                .addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(@NonNull Task<Void> task) {
-                        Log.d(EnvironmentConstants.FIREBASE_TAG, "Verification email sent!");
-                    }
-                });
+        this.currentUser.sendEmailVerification().addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                Log.d(EnvironmentConstants.FIREBASE_TAG, "Verification email sent!");
+            }
+        });
     }
 
     public boolean isVerifiedByEmail() {
-        //Always call for auth, Firebase does not check this automatically!
+        // Always call for auth, Firebase does not check this automatically!
         return this.currentUser.isEmailVerified();
     }
 
@@ -48,15 +45,13 @@ public class UserAccount {
         return this.authToken.getCurrentUser() != null;
     }
 
-    public FirebaseUser getCurrentAccount() {
-        return this.currentUser;
-    }
-
     public void logoutAccount() {
+        // US3-Logout logic.
     }
 
-    public void loginAccount() {
-
+    public void loginAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
+        Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside loginAccount");
+        this.authToken.signInWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
 
     public String getUID() {
@@ -65,7 +60,6 @@ public class UserAccount {
 
     public void createAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
         Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside createAccount");
-        this.authToken.createUserWithEmailAndPassword(email, password)
-                .addOnCompleteListener(listener);
+        this.authToken.createUserWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
 }
