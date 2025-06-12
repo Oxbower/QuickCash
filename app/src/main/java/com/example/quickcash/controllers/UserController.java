@@ -65,7 +65,7 @@ public class UserController {
                 if (!userRole[0].equals(role)) {
                     this.authAccount.logoutAccount();
                     Log.d(EnvironmentConstants.FIREBASE_TAG, "User role did not match expected role");
-                    callback.onSuccess(false);
+                    callback.onError(new Exception("Mismatch roles"));
                 }
 
                 else {

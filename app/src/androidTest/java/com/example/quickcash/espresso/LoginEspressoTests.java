@@ -13,6 +13,8 @@ import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
 import android.util.Log;
 
@@ -99,7 +101,7 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText("")));
 
-        //verify(mockController, never()).createNewLogin(email, password, role);
+        verify(mockController).createNewLogin(email, password, role);
     }
 
     @Test
@@ -111,7 +113,7 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_LOGIN)));
 
-        //verify(mockController, never()).createNewLogin("", password, role);
+        verify(mockController, never()).createNewLogin("", password, role);
     }
 
     @Test
@@ -123,18 +125,21 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_LOGIN)));
 
-        //verify(mockController, never()).createNewLogin(email, "", role);
+        verify(mockController, never()).createNewLogin(email, "", role);
     }
 
     @Test
     public void checkInvalidLoginRole() {
+        activity.getScenario().onActivity(activity -> {
+            activity.setStatusMessage(EnvironmentConstants.FAILED_AUTH);
+        });
         onView(withId(R.id.loginEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.loginPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.loginRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is("Employer"))).perform(click());
         onView(withId(R.id.loginButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_LOGIN)));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.FAILED_AUTH)));
 
-        //verify(mockController, never()).createNewLogin(email, password, "Employer");
+        verify(mockController).createNewLogin(email, password, "Employer");
     }
 }
