@@ -3,8 +3,7 @@ package com.example.quickcash.unittests;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.example.quickcash.utils.testlib.InvalidUser;
-import com.example.quickcash.utils.testlib.ValidUser;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.validation.LoginValidation;
 
 import org.junit.Before;
@@ -25,21 +24,21 @@ public class LoginUnitTests {
     @Test
     public void checkIfEmailValid() {
         assertFalse(validator.isValidEmail(""));
-        assertFalse(validator.isValidEmail(InvalidUser.EMAIL));
-        assertTrue(validator.isValidEmail(ValidUser.EMAIL));
+        assertFalse(validator.isValidEmail(TestConstants.InvalidUser.EMAIL));
+        assertTrue(validator.isValidEmail(TestConstants.ValidUser.EMAIL));
     }
 
     @Test
     public void checkIfPasswordValid() {
         assertFalse(validator.isValidPassword(""));
-        assertFalse(validator.isValidPassword(InvalidUser.PASSWORD));
-        assertTrue(validator.isValidPassword(ValidUser.PASSWORD));
+        assertFalse(validator.isValidPassword(TestConstants.InvalidUser.PASSWORD));
+        assertTrue(validator.isValidPassword(TestConstants.ValidUser.PASSWORD));
     }
 
     @Test
     public void checkIfRoleValid() {
-        assertFalse(validator.isValidRole(InvalidUser.ROLE));
-        assertTrue(validator.isValidRole(ValidUser.ROLE_EMPLOYEE));
-        assertTrue(validator.isValidRole(ValidUser.ROLE_EMPLOYER));
+        assertFalse(validator.isValidRole(TestConstants.InvalidUser.ROLE));
+        assertTrue(validator.isValidRole(TestConstants.ValidUser.ROLE_EMPLOYEE));
+        assertTrue(validator.isValidRole(TestConstants.ValidUser.ROLE_EMPLOYER));
     }
 }

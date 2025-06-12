@@ -22,7 +22,7 @@ import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
-import com.example.quickcash.utils.testlib.ValidUser;
+import com.example.quickcash.utils.constants.TestConstants;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -40,9 +40,9 @@ public class LoginUIAutomatorTest {
     private static final int LAUNCH_TIMEOUT = 5000;
     private UiDevice device;
     final String launcherPackage = "com.example.quickcash";
-    private final String email = ValidUser.EMAIL;
-    private final String password = ValidUser.PASSWORD;
-    private final String role = ValidUser.ROLE_EMPLOYEE;
+    private final String email = TestConstants.ValidUser.EMAIL;
+    private final String password = TestConstants.ValidUser.PASSWORD;
+    private final String role = TestConstants.ValidUser.ROLE_EMPLOYEE;
 
     @Before
     public void setup() throws Exception {

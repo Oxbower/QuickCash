@@ -25,8 +25,7 @@ import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
-import com.example.quickcash.utils.testlib.InvalidUser;
-import com.example.quickcash.utils.testlib.ValidUser;
+import com.example.quickcash.utils.constants.TestConstants;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -39,11 +38,11 @@ public class AccountCreationTest {
     UserController mockController;
     FirebaseCallback<Object> mockResponse;
 
-    private final String fullName = ValidUser.NAME;
-    private final String email = ValidUser.EMAIL;
-    private final String password = ValidUser.PASSWORD;
-    private final String phone = ValidUser.PHONE_NUMBER;
-    private final String role = ValidUser.ROLE_EMPLOYEE;
+    private final String fullName = TestConstants.ValidUser.NAME;
+    private final String email = TestConstants.ValidUser.EMAIL;
+    private final String password = TestConstants.ValidUser.PASSWORD;
+    private final String phone = TestConstants.ValidUser.PHONE_NUMBER;
+    private final String role = TestConstants.ValidUser.ROLE_EMPLOYEE;
 
     @Before
     public void setup() throws Exception {
@@ -104,7 +103,7 @@ public class AccountCreationTest {
 
     @Test
     public void checkInvalidName() {
-        onView(withId(R.id.userName)).perform(typeText(InvalidUser.NAME), closeSoftKeyboard());
+        onView(withId(R.id.userName)).perform(typeText(TestConstants.InvalidUser.NAME), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
@@ -120,7 +119,7 @@ public class AccountCreationTest {
     public void checkInvalidNumber() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
-        onView(withId(R.id.userPhone)).perform(typeText(InvalidUser.PHONE_NUMBER), closeSoftKeyboard());
+        onView(withId(R.id.userPhone)).perform(typeText(TestConstants.InvalidUser.PHONE_NUMBER), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
@@ -133,7 +132,7 @@ public class AccountCreationTest {
     @Test
     public void checkInvalidEmail() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
-        onView(withId(R.id.userEmail)).perform(typeText(InvalidUser.EMAIL), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(TestConstants.InvalidUser.EMAIL), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
@@ -149,7 +148,7 @@ public class AccountCreationTest {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
-        onView(withId(R.id.userPassword)).perform(typeText(InvalidUser.PASSWORD), closeSoftKeyboard());
+        onView(withId(R.id.userPassword)).perform(typeText(TestConstants.InvalidUser.PASSWORD), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
