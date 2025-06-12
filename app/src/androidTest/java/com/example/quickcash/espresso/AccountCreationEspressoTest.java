@@ -20,7 +20,6 @@ import static org.hamcrest.Matchers.allOf;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 
 import android.util.Log;
 
@@ -33,7 +32,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
-public class AccountCreationTest {
+public class AccountCreationEspressoTest {
     @Rule
     public ActivityScenarioRule<com.example.quickcash.activities.AccountCreation> activity =
             new ActivityScenarioRule<>(com.example.quickcash.activities.AccountCreation.class);
