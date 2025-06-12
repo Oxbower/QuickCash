@@ -1,5 +1,6 @@
 package com.example.quickcash.models;
 
+import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
 import com.example.quickcash.utils.firebase.UserAccount;
@@ -33,5 +34,9 @@ public class UserModel extends BaseModel implements Serializable {
         DatabaseRaw.writeDatabase(DatabaseCollections.USER_COLLECTION, nestedDoc,this);
     }
 
-    public void readDocument() {}
+    public void readDocument(FirebaseCallback<T> callback) {
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(user.getUID());
+        DatabaseRaw.readDatabaseStaticSingleValue(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, this);
+    }
 }

@@ -47,6 +47,21 @@ public class UserController {
             if (task.isSuccessful()) {
                 this.authAccount.setCurrentUser();
 
+                FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
+                    @Override
+                    public void onSuccess(UserModel data) {
+
+                    }
+
+                    @Override
+                    public void onError(Exception e) {
+
+                    }
+                };
+                UserModel user = new UserModel();
+                user.setUserAccount(this.authAccount);
+                user.readDocument(userCallback);
+
                 Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
                 callback.onSuccess(true);
             }

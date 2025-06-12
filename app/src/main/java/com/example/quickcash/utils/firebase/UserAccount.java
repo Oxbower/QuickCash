@@ -17,10 +17,12 @@ public class UserAccount {
     // This class handles all account related functions.
     private final FirebaseAuth authToken;
     private FirebaseUser currentUser;
+    private String userRole;
 
     public UserAccount() {
         this.authToken = FirebaseAuth.getInstance();
         this.currentUser = authToken.getCurrentUser();
+        this.userRole = "AAHHHHHH";
     }
 
     public void sendVerificationEmail() {
@@ -45,10 +47,6 @@ public class UserAccount {
         return this.authToken.getCurrentUser() != null;
     }
 
-    public FirebaseUser getCurrentAccount() {
-        return this.currentUser;
-    }
-
     public void logoutAccount() {
         // US3-Logout logic.
     }
@@ -66,5 +64,13 @@ public class UserAccount {
     public void createAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
         Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside createAccount");
         this.authToken.createUserWithEmailAndPassword(email, password).addOnCompleteListener(listener);
+    }
+
+    public String getUserRole() {
+        return this.userRole;
+    }
+
+    public void setUserRole() {
+
     }
 }
