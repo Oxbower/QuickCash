@@ -1,32 +1,31 @@
 package com.example.quickcash.espresso;
 
-import androidx.test.ext.junit.rules.ActivityScenarioRule;
-
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
-
 import static org.hamcrest.Matchers.allOf;
-
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
 import android.util.Log;
 
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+
 import com.example.quickcash.R;
-import com.example.quickcash.controllers.AccountCreationController;
+import com.example.quickcash.activities.AccountCreation;
+import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.constants.TestConstants;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -34,135 +33,139 @@ import org.junit.Test;
 
 public class AccountCreationEspressoTest {
     @Rule
-    public ActivityScenarioRule<com.example.quickcash.activities.AccountCreation> activity =
-            new ActivityScenarioRule<>(com.example.quickcash.activities.AccountCreation.class);
+    public ActivityScenarioRule<AccountCreation> activity = new ActivityScenarioRule<>(AccountCreation.class);
 
-    AccountCreationController mockController;
+    UserController mockController;
     FirebaseCallback<Object> mockResponse;
 
-    private final String account = "123456@example.com";
-    private final String password = "a0(-=tT7dsa}";
-    private final String phone = "1234567890";
-    private final String fullName = "Name";
-    private final String role = "Employer";
+    private final String fullName = TestConstants.ValidUser.NAME;
+    private final String email = TestConstants.ValidUser.EMAIL;
+    private final String password = TestConstants.ValidUser.PASSWORD;
+    private final String phone = TestConstants.ValidUser.PHONE_NUMBER;
+    private final String role = TestConstants.ValidUser.ROLE_EMPLOYEE;
 
     @Before
     public void setup() throws Exception {
         try {
-            mockController = mock(AccountCreationController.class);
-
+            mockController = mock(UserController.class);
             mockResponse = new FirebaseCallback<Object>() {
                 @Override
-                public void onSuccess(Object data) {
-
-                }
+                public void onSuccess(Object data) {}
 
                 @Override
-                public void onError(Exception e) {
-                }
+                public void onError(Exception e) {}
             };
 
             mockController.setCallback(mockResponse);
-
             activity.getScenario().onActivity(activity -> {
                activity.dependencyInjection(mockController);
             });
-
         } catch (Exception e) {
-            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate mock controller. Aborting...");
-            throw new Exception(String.format("Espresso Test Aborted mock failed, %s", e));
+            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate email mock controller. Aborting...");
+            throw new Exception(String.format("Account espresso test aborted; mock failed, %s.", e));
         }
     }
 
     @Test
-    public void checkIfUIExists(){
+    public void checkIfUIExists() {
         onView(withId(R.id.userName)).check(matches(isDisplayed()));
         onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
-        onView(withId(R.id.userPassword)).check(matches(isDisplayed()));
         onView(withId(R.id.userPhone)).check(matches(isDisplayed()));
+        onView(withId(R.id.userPassword)).check(matches(isDisplayed()));
         onView(withId(R.id.userRole)).check(matches(isDisplayed()));
         onView(withId(R.id.submitButton)).check(matches(isDisplayed()));
     }
 
     @Test
-    public void checkValidAccount(){
+    public void checkLoginButton() {
+        onView(withId(R.id.loginButton)).perform(click());
+        onView(withId(R.id.loginEmail)).check(matches(isDisplayed()));
+        onView(withId(R.id.loginPassword)).check(matches(isDisplayed()));
+        onView(withId(R.id.loginRole)).check(matches(isDisplayed()));
+        onView(withId(R.id.loginButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.forgotPasswordButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.createAccountButton)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void checkValidAccount() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
-        onView(withId(R.id.userEmail)).perform(typeText(account), closeSoftKeyboard());
-        onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
+        onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText("")));
 
-        verify(mockController).createNewUser(account, password, fullName, phone, role);
+        verify(mockController).createNewUser(email, password, fullName, phone, role);
     }
 
     @Test
-    public void checkInvalidName(){
-        onView(withId(R.id.userName)).perform(typeText(""), closeSoftKeyboard());
-        onView(withId(R.id.userEmail)).perform(typeText(account), closeSoftKeyboard());
-        onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
+    public void checkInvalidName() {
+        onView(withId(R.id.userName)).perform(typeText(TestConstants.InvalidUser.NAME), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
+        onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NAME+"\n")));
 
-        verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
     }
 
     @Test
-    public void checkInvalidNumber(){
+    public void checkInvalidNumber() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
-        onView(withId(R.id.userEmail)).perform(typeText(account), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
+        onView(withId(R.id.userPhone)).perform(typeText(TestConstants.InvalidUser.PHONE_NUMBER), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
-        onView(withId(R.id.userPhone)).perform(typeText("123456"), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NUMBER+"\n")));
 
-        verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
     }
 
     @Test
-    public void checkInvalidEmail(){
+    public void checkInvalidEmail() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
-        onView(withId(R.id.userEmail)).perform(typeText("a@gmail"), closeSoftKeyboard());
-        onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(TestConstants.InvalidUser.EMAIL), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
+        onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_EMAIL+"\n")));
 
-        verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
     }
 
     @Test
-    public void checkInvalidPassword(){
+    public void checkInvalidPassword() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
-        onView(withId(R.id.userEmail)).perform(typeText(account), closeSoftKeyboard());
-        onView(withId(R.id.userPassword)).perform(typeText("1"), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
+        onView(withId(R.id.userPassword)).perform(typeText(TestConstants.InvalidUser.PASSWORD), closeSoftKeyboard());
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_PASSWORD+"\n")));
 
-        verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
     }
 
     @Test
-    public void checkInvalidRole(){
+    public void checkInvalidRole() {
         onView(withId(R.id.userName)).perform(typeText(fullName), closeSoftKeyboard());
-        onView(withId(R.id.userEmail)).perform(typeText(account), closeSoftKeyboard());
-        onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
+        onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.submitButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_ROLE+"\n")));
 
-        verify(mockController, never()).createNewUser(account, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
     }
 }

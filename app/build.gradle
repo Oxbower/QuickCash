@@ -37,6 +37,8 @@ dependencies {
     implementation libs.constraintlayout
     implementation libs.firebase.database
     implementation libs.firebase.auth
+    implementation libs.ext.junit
+    implementation libs.uiautomator
     testImplementation libs.junit
     testImplementation libs.mockito.core
     androidTestImplementation libs.mockito.android

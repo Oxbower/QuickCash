@@ -18,7 +18,6 @@ import com.example.quickcash.utils.validation.DashboardValidation;
 public class Dashboard extends RunApp {
     public DashboardController controller;
     public DashboardValidation validator;
-    public UserAccount authAccount;
 
     // UI components
     private TextView welcomeMessage;
