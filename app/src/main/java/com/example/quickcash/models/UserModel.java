@@ -34,9 +34,9 @@ public class UserModel extends BaseModel implements Serializable {
         DatabaseRaw.writeDatabase(DatabaseCollections.USER_COLLECTION, nestedDoc,this);
     }
 
-    public void readDocument(FirebaseCallback<T> callback) {
+    public void readDocument(FirebaseCallback<UserModel> callback) {
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(user.getUID());
-        DatabaseRaw.readDatabaseStaticSingleValue(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, this);
+        DatabaseRaw.readDatabaseStaticSingleValue(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, UserModel.class);
     }
 }

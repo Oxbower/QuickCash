@@ -132,7 +132,6 @@ public class Login extends RunApp {
         }
 
         else {
-            // Buggy?
             controller.createNewLogin(email, password, role);
         }
 
