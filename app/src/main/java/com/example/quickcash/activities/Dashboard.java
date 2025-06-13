@@ -2,9 +2,7 @@ package com.example.quickcash.activities;
 
 import com.example.quickcash.RunApp;
 import com.example.quickcash.R;
-import com.example.quickcash.controllers.AccountCreationController;
-import com.example.quickcash.utils.firebase.UserAccount;
-import com.google.firebase.auth.FirebaseUser;
+import com.example.quickcash.controllers.UserController;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,17 +10,30 @@ import android.view.View;
 import android.widget.Button;
 
 public class Dashboard extends RunApp {
-
     Button logoutBtn;
-    UserAccount AuthAccount = new UserAccount();
-    AccountCreationController User = new AccountCreationController(AuthAccount);
+    UserController userController;
 
     @Override
     protected void onCreate (Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.dashboard);
         setViewCompat(this);
+
+        dependencyInjection();
         exitAccount();
+    }
+
+    public void dependencyInjection () {
+        this.userController = new UserController(this.authAccount);
+    }
+
+    public void dependencyInjection (UserController userController) {
+        this.userController = userController;
+    }
+
+    public void switchLoginActivity() {
+        startActivity(new Intent(this, Login.class));
+        finish();
     }
 
     private void exitAccount() {
@@ -30,9 +41,8 @@ public class Dashboard extends RunApp {
         logoutBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                User.logout();
-                startActivity(new Intent(Dashboard.this, Login.class));
-                finish();
+                userController.logout();
+                switchLoginActivity();
             }
         });
     }
