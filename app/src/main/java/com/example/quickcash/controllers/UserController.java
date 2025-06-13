@@ -75,4 +75,8 @@ public class UserController {
 
         Log.d(EnvironmentConstants.FIREBASE_TAG, "User role: " + userRole[0]);
     }
+
+    public void logout() {
+        this.authAccount.logoutAccount();
+    }
 }
