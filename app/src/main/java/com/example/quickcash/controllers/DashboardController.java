@@ -42,7 +42,7 @@ public class DashboardController {
 
     public void setCurrentUser(UserModel user) {
         this.currentUser = user;
-        if (user != null && user.role != null && !user.role.isEmpty()) {
+        if (user != null) {
             this.currentUser.role = user.role;
         }
     }
