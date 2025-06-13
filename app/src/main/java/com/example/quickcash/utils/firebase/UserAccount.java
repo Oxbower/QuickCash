@@ -62,4 +62,8 @@ public class UserAccount {
         Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside createAccount");
         this.authToken.createUserWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
+
+    public void resetPassword(@NonNull String email, @NonNull OnCompleteListener<Void> listener) {
+        this.authToken.sendPasswordResetEmail(email).addOnCompleteListener(listener);
+    }
 }

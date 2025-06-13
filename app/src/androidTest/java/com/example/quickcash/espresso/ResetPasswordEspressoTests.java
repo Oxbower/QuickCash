@@ -17,6 +17,7 @@ import android.util.Log;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
+import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -29,7 +30,7 @@ import org.junit.Test;
 
 public class ResetPasswordEspressoTests {
     @Rule
-    public ActivityScenarioRule<ResetPassword> activity = new ActivityScenarioRule<>(ResetPassword.class);
+    public ActivityScenarioRule<ForgotPassword> activity = new ActivityScenarioRule<>(ForgotPassword.class);
 
     UserController mockController;
     FirebaseCallback<Object> mockResponse;

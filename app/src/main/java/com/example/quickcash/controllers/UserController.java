@@ -75,4 +75,16 @@ public class UserController {
 
         Log.d(EnvironmentConstants.FIREBASE_TAG, "User role: " + userRole[0]);
     }
+
+    public void createNewPasswordReset(String email) {
+        this.authAccount.resetPassword(email, task -> {
+            if (task.isSuccessful()) {
+                Log.d(EnvironmentConstants.FIREBASE_TAG, "Reset link was sent to your email");
+                callback.onSuccess(true);
+            } else {
+                Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to send reset link");
+                callback.onError(new Exception("Failed to send reset link"));
+            }
+        });
+    }
 }
