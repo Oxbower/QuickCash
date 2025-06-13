@@ -135,11 +135,6 @@ public class Dashboard extends RunApp {
         // Check if we're dealing with an employer
         boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
 
-        // Update UI based on role
-        if (activePostsEmpty != null) {
-            activePostsEmpty.setText(isEmployer ? "No active postings" : "No active jobs");
-        }
-
         // Show/hide sections based on role
         if (activePosts != null) {
             activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
