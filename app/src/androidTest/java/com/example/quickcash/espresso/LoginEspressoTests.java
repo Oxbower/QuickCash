@@ -24,7 +24,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 
 import org.junit.Before;

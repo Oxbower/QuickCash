@@ -17,9 +17,9 @@
     <string name="welcome_message">Welcome,</string>
     <string name="tmp_account_name">User Name!</string>
     <string name="profile_icon_description">User Profile Icon</string>
-    <string name="active_jobs_title">Active Jobs:</string>
-    <string name="completed_jobs_title">Completed Jobs:</string>
-    <string name="active_postings_title">Active Postings:</string>
+    <string name="active_jobs_title">Current Jobs</string>
+    <string name="completed_jobs_title">Completed Jobs</string>
+    <string name="active_postings_title">Active Postings</string>
     <string name="no_active_jobs">No active jobs</string>
     <string name="no_recent_jobs">No recently completed jobs</string>
     <string name="no_active_posts">No active postings</string>

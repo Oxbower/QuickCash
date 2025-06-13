@@ -12,7 +12,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.validation.UserValidation;
 
 public class AccountCreation extends RunApp implements View.OnClickListener {
@@ -29,7 +29,7 @@ public class AccountCreation extends RunApp implements View.OnClickListener {
 
         // Need for mocking to work properly!
         if (this.controller == null) {
-            this.controller = new UserController(authAccount);
+            this.controller = new UserController(authManager);
         }
 
         this.loadRoleSpinner();

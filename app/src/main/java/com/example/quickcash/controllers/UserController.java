@@ -4,14 +4,14 @@ import android.util.Log;
 
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.EnvironmentConstants;
-import com.example.quickcash.utils.firebase.UserAccount;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.firebase.AuthManager;
 
 public class UserController {
-    private final UserAccount authAccount;
+    private final AuthManager authAccount;
     public FirebaseCallback<Object> callback;
 
-    public UserController(UserAccount authAccount) {
+    public UserController(AuthManager authAccount) {
         this.authAccount = authAccount;
     }
 
@@ -25,7 +25,7 @@ public class UserController {
                 this.authAccount.setCurrentUser();
 
                 UserModel user = new UserModel();
-                user.setUserAccount(this.authAccount);
+                user.setAuthManager(this.authAccount);
                 user.setUserModel(email, name, phoneNumber, role);
 
                 user.writeDocument();
@@ -59,20 +59,20 @@ public class UserController {
                             Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
                             callback.onSuccess(true);
                         }
+
+                        Log.d(EnvironmentConstants.FIREBASE_TAG, "User role: " + userRole[0]);
                     }
 
                     @Override
                     public void onError(Exception e) {}
                 };
                 UserModel user = new UserModel();
-                user.setUserAccount(this.authAccount);
+                user.setAuthManager(this.authAccount);
                 user.readDocument(userCallback);
             } else {
                 Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to login");
                 callback.onError(new Exception("Failed to login"));
             }
         });
-
-        Log.d(EnvironmentConstants.FIREBASE_TAG, "User role: " + userRole[0]);
     }
 }

@@ -6,50 +6,99 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import android.util.Log;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.example.quickcash.R;
+import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.firebase.UserAccount;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.firebase.AuthManager;
 
+import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 
 public class DashboardEspressoTest {
-    public ActivityScenarioRule<com.example.quickcash.activities.Dashboard> activity =
-            new ActivityScenarioRule<>(com.example.quickcash.activities.Dashboard.class);
+    @Rule
+    public ActivityScenarioRule<Dashboard> activity = new ActivityScenarioRule<>(Dashboard.class);
 
     public DashboardController mockController;
-
-    public UserAccount fakeAccount;
+    public AuthManager fakeAuthManager;
     public UserModel fakeEmployeeUser;
     public UserModel fakeEmployerUser;
 
+    public String welcomeMessage;
 
-    @Test
+    private void mockCallback(UserModel user) {
+        doAnswer(invoke -> {
+            FirebaseCallback<UserModel> callback = invoke.getArgument(0);
+            callback.onSuccess(user);
+            return null;
+        }).when(mockController).getUser(any(FirebaseCallback.class));
+    }
+
+    private void setCurrentUser(UserModel[] storedUser) {
+        doAnswer(invoke -> {
+            storedUser[0] = invoke.getArgument(0);
+            return null;
+        }).when(mockController).setCurrentUser(any(UserModel.class));
+
+        when(mockController.getUserName()).thenAnswer(invoke -> storedUser[0].name);
+        when(mockController.getUserRole()).thenAnswer(invoke -> storedUser[0].role);
+        when(mockController.getCurrentUser()).thenAnswer(invoke -> storedUser[0]);
+    }
+
+    private void instantiateStrings () {
+        welcomeMessage = InstrumentationRegistry.getInstrumentation().getTargetContext().getString(R.string.welcome_message);
+    }
+
+    @Before
     public void setup() throws Exception {
-        //TODO: need to add a force activity switch on main to land
-        //  on dashboard without having to perform login
-        mockController = mock(DashboardController.class);
+        try {
+            this.instantiateStrings();
 
-        //TODO: convert to mocks after I have a clearer idea of how we are handling injections
-        fakeAccount = new UserAccount();
-        fakeEmployeeUser = new UserModel();
+            mockController = mock(DashboardController.class);
 
-        fakeEmployeeUser.setUserModel(fakeAccount, "test@email.com", "Employee User", "1234567890", "Employee");
-        fakeEmployerUser.setUserModel(fakeAccount, "test@email.com", "Employer User", "1234567890", "Employer");
+            fakeAuthManager = mock(AuthManager.class);
+            when(fakeAuthManager.getUID()).thenReturn("123456789");
 
-        activity.getScenario().onActivity(activity -> {
-           activity.dependencyInjection(fakeAccount, fakeEmployeeUser, mockController);
-        });
+            fakeEmployeeUser = new UserModel();
+            fakeEmployerUser = new UserModel();
+
+            fakeEmployeeUser.setUserModel(TestConstants.ValidUser.EMAIL, TestConstants.ValidUser.NAME, TestConstants.ValidUser.PHONE_NUMBER, TestConstants.ValidUser.ROLE_EMPLOYEE);
+            fakeEmployerUser.setUserModel(TestConstants.ValidUser.EMAIL, TestConstants.ValidUser.NAME, TestConstants.ValidUser.PHONE_NUMBER, TestConstants.ValidUser.ROLE_EMPLOYER);
+
+            fakeEmployerUser.setAuthManager(fakeAuthManager);
+            fakeEmployeeUser.setAuthManager(fakeAuthManager);
+
+            final UserModel[] storedUser = new UserModel[1];
+            this.setCurrentUser(storedUser);
+
+            this.mockCallback(fakeEmployeeUser);
+
+            activity.getScenario().onActivity(activity -> {
+                activity.dependencyInjection(fakeAuthManager, mockController);
+            });
+        }
+        catch (Exception e) {
+            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate dashboard mock controller. Aborting...");
+            throw new Exception(String.format("Dashboard espresso test aborted; mock failed, %s.", e));
+        }
     }
 
     @Test
     public void checkToolBarExists () {
-        //TODO: Rename and fix as necessary, should exist for both variants
-
         //top tool bar
         onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
@@ -58,8 +107,8 @@ public class DashboardEspressoTest {
         //bottom tool bar
         onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));
         onView(withId(R.id.homeButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.userButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.searchButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.profileButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.postingsButton)).check(matches(isDisplayed()));
     }
 
     @Test
@@ -71,28 +120,32 @@ public class DashboardEspressoTest {
 
     @Test
     public void checkWelcomeMessage () {
-        onView(withId(R.id.welcomeMessage)).check(matches(withText("Welcome")));
-        onView(withId(R.id.userName)).check(matches(withText("Test User")));
+        onView(withId(R.id.welcomeMessage)).check(matches(withText(welcomeMessage)));
+        onView(withId(R.id.userName)).check(matches(withText(TestConstants.ValidUser.NAME)));
     }
 
     @Test
     public void checkEmployeeDashboard () {
+        this.mockCallback(fakeEmployeeUser);
+
         activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(fakeAccount, fakeEmployeeUser, mockController);
+            activity.dependencyInjection(fakeAuthManager, mockController);
         });
 
-        onView(withId(R.id.currentJobs)).check(matches(isDisplayed()));
+        onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
         onView(withId(R.id.completedJobs)).check(matches(isDisplayed()));
     }
 
     @Test
     public void checkEmployerDashboard () {
+        this.mockCallback(fakeEmployerUser);
+
         activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(fakeAccount, fakeEmployerUser, mockController);
+            activity.dependencyInjection(fakeAuthManager, mockController);
         });
 
-        onView(withId(R.id.currentJobs)).check(matches(isDisplayed()));
+        onView(withId(R.id.activePosts)).check(matches(isDisplayed()));
         onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
-        onView(withId(R.id.comepletedJobs)).check(matches(isDisplayed()));
+        onView(withId(R.id.completedJobs)).check(matches(isDisplayed()));
     }
 }

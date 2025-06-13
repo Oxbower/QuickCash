@@ -4,7 +4,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -13,14 +13,14 @@ import com.google.firebase.auth.FirebaseUser;
 
 import org.jetbrains.annotations.NotNull;
 
-public class UserAccount {
+public class AuthManager {
     // This class handles all account related functions.
-    private final FirebaseAuth authToken;
+    private final FirebaseAuth authManager;
     private FirebaseUser currentUser;
 
-    public UserAccount() {
-        this.authToken = FirebaseAuth.getInstance();
-        this.currentUser = authToken.getCurrentUser();
+    public AuthManager() {
+        this.authManager = FirebaseAuth.getInstance();
+        this.currentUser = authManager.getCurrentUser();
     }
 
     public void sendVerificationEmail() {
@@ -38,7 +38,7 @@ public class UserAccount {
     }
 
     public void setCurrentUser() {
-        this.currentUser = authToken.getCurrentUser();
+        this.currentUser = authManager.getCurrentUser();
     }
 
     public boolean isUserLoggedIn() {
@@ -51,7 +51,7 @@ public class UserAccount {
 
     public void loginAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
         Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside loginAccount");
-        this.authToken.signInWithEmailAndPassword(email, password).addOnCompleteListener(listener);
+        this.authManager.signInWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
 
     public String getUID() {
@@ -60,6 +60,6 @@ public class UserAccount {
 
     public void createAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
         Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside createAccount");
-        this.authToken.createUserWithEmailAndPassword(email, password).addOnCompleteListener(listener);
+        this.authManager.createUserWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
 }

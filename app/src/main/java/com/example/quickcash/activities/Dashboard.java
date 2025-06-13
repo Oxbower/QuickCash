@@ -1,6 +1,8 @@
 package com.example.quickcash.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -12,7 +14,10 @@ import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.firebase.UserAccount;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
 
 public class Dashboard extends RunApp {
@@ -23,17 +28,16 @@ public class Dashboard extends RunApp {
     private TextView welcomeMessage;
     private TextView userName;
     private ImageView userPicture;
-    private LinearLayout currentJobs;
+    private LinearLayout activePosts;
     private LinearLayout activeJobs;
     private LinearLayout completedJobs;
-    private LinearLayout comepletedJobs; // For the typo in the test
-    private TextView currentJobsTitle;
-    private TextView currentJobsEmpty;
+    private TextView activePostsTitle;
+    private TextView activePostsEmpty;
     private TextView activeJobsEmpty;
     private TextView completedJobsEmpty;
     private Button homeButton;
-    private Button userButton;
-    private Button searchButton;
+    private Button profileButton;
+    private Button postingsButton;
     private Button logoutButton;
 
     @Override
@@ -42,10 +46,24 @@ public class Dashboard extends RunApp {
         setContentView(R.layout.dashboard);
         setViewCompat(this);
 
-        dependencyInjection();
         initializeUI();
         setupListeners();
-        onLoad();
+
+        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+
+        if (!isDebug) {
+            dependencyInjection();
+            onLoad();
+
+            try {
+                validator.isLoggedIn(this.authManager);
+            }
+            catch (Exception e) {
+                Log.e(EnvironmentConstants.FAILED_AUTH, "Auth Failure: This user is not logged in");
+                startActivity(new Intent(this, Login.class));
+                finish();
+            }
+        }
     }
 
     private void initializeUI() {
@@ -53,17 +71,17 @@ public class Dashboard extends RunApp {
         welcomeMessage = findViewById(R.id.welcomeMessage);
         userName = findViewById(R.id.userName);
         userPicture = findViewById(R.id.userPicture);
-        currentJobs = findViewById(R.id.currentJobs);
+        activePosts = findViewById(R.id.activePosts);
         activeJobs = findViewById(R.id.activeJobs);
         completedJobs = findViewById(R.id.completedJobs);
-        comepletedJobs = findViewById(R.id.comepletedJobs); // For the typo in the test
-        currentJobsTitle = findViewById(R.id.currentJobsTitle);
-        currentJobsEmpty = findViewById(R.id.currentJobsEmpty);
+        completedJobs = findViewById(R.id.completedJobs);
+        activePostsTitle = findViewById(R.id.activePostsTitle);
+        activePostsEmpty = findViewById(R.id.activePostsEmpty);
         activeJobsEmpty = findViewById(R.id.activeJobsEmpty);
         completedJobsEmpty = findViewById(R.id.completedJobsEmpty);
         homeButton = findViewById(R.id.homeButton);
-        userButton = findViewById(R.id.userButton);
-        searchButton = findViewById(R.id.searchButton);
+        profileButton = findViewById(R.id.profileButton);
+        postingsButton = findViewById(R.id.postingsButton);
         logoutButton = findViewById(R.id.logoutButton);
     }
 
@@ -73,11 +91,11 @@ public class Dashboard extends RunApp {
             Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show();
         });
 
-        userButton.setOnClickListener(v -> {
+        profileButton.setOnClickListener(v -> {
             Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show();
         });
 
-        searchButton.setOnClickListener(v -> {
+        postingsButton.setOnClickListener(v -> {
             Toast.makeText(this, "Search clicked", Toast.LENGTH_SHORT).show();
         });
 
@@ -87,68 +105,61 @@ public class Dashboard extends RunApp {
     }
 
     public void dependencyInjection() {
-        authAccount = new UserAccount();
-        controller = new DashboardController();
-        validator = new DashboardValidation();
+        this.controller = new DashboardController(this.authManager);
+        this.validator = new DashboardValidation();
     }
 
-    public void dependencyInjection(UserAccount account, UserModel user, DashboardController controller) {
-        this.authAccount = account;
+    public void dependencyInjection(AuthManager authManager, DashboardController controller) {
+        this.authManager = authManager;
         this.controller = controller;
+        this.validator = new DashboardValidation();
 
-        // Update UI with user data if available
-        if (user != null) {
-            controller.setCurrentUser(user);
-
-            // Update UI
-            if (userName != null) {
-                userName.setText(user.name);
-            }
-
-            // Set up dashboard based on role
-            dashboardSwitcher(user.role);
-        }
+        onLoad();
     }
 
     public void dashboardSwitcher() {
         String userRole = controller.getUserRole();
+        String validatedRole = validator.isUserType(controller.getCurrentUser());
+
+        if (!validatedRole.equals(userRole)) {
+            Log.e(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
+            startActivity(new Intent(this, Login.class));
+            finish();
+        }
+
+        Log.d(EnvironmentConstants.ESPRESSO_TAG, "User Role: " + userRole);
         dashboardSwitcher(userRole);
     }
 
     public void dashboardSwitcher(String userRole) {
         // Check if we're dealing with an employer
-        boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("employer");
-
-        // Update UI based on role
-        if (currentJobsTitle != null) {
-            currentJobsTitle.setText(isEmployer ? "Current Postings" : "Current Jobs");
-        }
-
-        if (currentJobsEmpty != null) {
-            currentJobsEmpty.setText(isEmployer ? "No active postings" : "No active jobs");
-        }
+        boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
 
         // Show/hide sections based on role
-        if (activeJobs != null) {
-            activeJobs.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
-        }
-
-        if (comepletedJobs != null) {
-            comepletedJobs.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
+        if (activePosts != null) {
+            activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
         }
     }
 
     public void onLoad() {
-        // Set initial UI state
-        if (welcomeMessage != null) {
-            welcomeMessage.setText("Welcome");
-        }
+        // Get data from the backend
+        controller.getUser(new FirebaseCallback<UserModel>() {
+            @Override
+            public void onSuccess(UserModel data) {
+                controller.setCurrentUser(data);
 
-        if (userName != null) {
-            userName.setText(controller.getUserName());
-        }
+                if (userName != null) {
+                    userName.setText(controller.getUserName());
+                }
 
-        // Set up dashboard based on role
-        dashboardSwitcher();
+                // Set up dashboard based on role
+                dashboardSwitcher();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Log.e(EnvironmentConstants.FAILED_AUTH, "Fatal Error: No user attached to login");
+            }
+        });
     }
 }
