@@ -19,9 +19,16 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
+import com.example.quickcash.controllers.UserController;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
 public class Dashboard extends RunApp {
     public DashboardController controller;
+    public UserController userController;
     public DashboardValidation validator;
 
     // UI components
@@ -101,20 +108,29 @@ public class Dashboard extends RunApp {
 
         logoutButton.setOnClickListener(v -> {
             Toast.makeText(this, "Logout clicked", Toast.LENGTH_SHORT).show();
+            userController.logout();
+            switchLoginActivity();
         });
     }
 
     public void dependencyInjection() {
         this.controller = new DashboardController(this.authManager);
+        this.userController = new UserController(this.authManager);
         this.validator = new DashboardValidation();
     }
 
-    public void dependencyInjection(AuthManager authManager, DashboardController controller) {
+    public void dependencyInjection(AuthManager authManager, DashboardController controller, UserController userController) {
         this.authManager = authManager;
         this.controller = controller;
+        this.userController = userController;
         this.validator = new DashboardValidation();
 
         onLoad();
+    }
+
+    public void switchLoginActivity() {
+        startActivity(new Intent(this, Login.class));
+        finish();
     }
 
     public void dashboardSwitcher() {

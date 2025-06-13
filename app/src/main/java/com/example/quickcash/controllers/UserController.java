@@ -75,4 +75,8 @@ public class UserController {
             }
         });
     }
+
+    public void logout() {
+        this.authAccount.logoutAccount();
+    }
 }

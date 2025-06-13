@@ -45,8 +45,14 @@ public class AuthManager {
         return this.currentUser != null;
     }
 
+    public FirebaseUser getCurrentAccount() {
+        return this.currentUser;
+    }
+
     public void logoutAccount() {
         // US3-Logout logic.
+        this.authToken.signOut();
+        this.currentUser = null;
     }
 
     public void loginAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
