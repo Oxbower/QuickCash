@@ -132,7 +132,7 @@
                             android:layout_height="wrap_content"
                             android:padding="8dp"
                             android:background="@drawable/content_section_banner"
-                            android:text="@string/active_jobs_title"
+                            android:text="@string/active_postings_title"
                             android:textColor="@color/white"
                             android:textSize="18sp"
                             android:textStyle="bold" />

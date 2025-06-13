@@ -136,10 +136,6 @@ public class Dashboard extends RunApp {
         boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
 
         // Update UI based on role
-        if (activePostsTitle != null) {
-            activePostsTitle.setText(isEmployer ? "Current Postings" : "Current Jobs");
-        }
-
         if (activePostsEmpty != null) {
             activePostsEmpty.setText(isEmployer ? "No active postings" : "No active jobs");
         }
