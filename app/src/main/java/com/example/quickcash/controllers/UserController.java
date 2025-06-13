@@ -50,6 +50,15 @@ public class UserController {
                     @Override
                     public void onSuccess(UserModel data) {
                         userRole[0] = data.role;
+
+                        if (!userRole[0].equals(role)) {
+                            authAccount.logoutAccount();
+                            Log.d(EnvironmentConstants.FIREBASE_TAG, "User role did not match expected role" + userRole[0]);
+                            callback.onError(new Exception("Mismatch roles"));
+                        } else {
+                            Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
+                            callback.onSuccess(true);
+                        }
                     }
 
                     @Override
@@ -58,15 +67,6 @@ public class UserController {
                 UserModel user = new UserModel();
                 user.setUserAccount(this.authAccount);
                 user.readDocument(userCallback);
-
-                if (!userRole[0].equals(role)) {
-                    this.authAccount.logoutAccount();
-                    Log.d(EnvironmentConstants.FIREBASE_TAG, "User role did not match expected role");
-                    callback.onError(new Exception("Mismatch roles"));
-                } else {
-                    Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
-                    callback.onSuccess(true);
-                }
             } else {
                 Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to login");
                 callback.onError(new Exception("Failed to login"));
