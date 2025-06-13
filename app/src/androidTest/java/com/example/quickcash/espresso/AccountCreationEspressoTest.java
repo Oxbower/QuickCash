@@ -24,14 +24,14 @@ import com.example.quickcash.R;
 import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
-public class AccountCreationTest {
+public class AccountCreationEspressoTest {
     @Rule
     public ActivityScenarioRule<AccountCreation> activity = new ActivityScenarioRule<>(AccountCreation.class);
 
