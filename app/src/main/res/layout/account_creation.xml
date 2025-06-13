@@ -13,7 +13,7 @@
     <androidx.cardview.widget.CardView
         android:layout_width="390dp"
         android:layout_height="wrap_content"
-        android:layout_margin="30dp"
+        android:layout_margin="15dp"
         android:background="@color/white"
         app:cardCornerRadius="15dp"
         app:cardElevation="10dp"

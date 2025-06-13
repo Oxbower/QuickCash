@@ -5,54 +5,55 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#f5f5f5"
+    android:background="@color/bg_grey"
+    android:outlineAmbientShadowColor="@color/black"
     tools:context=".activities.Dashboard">
 
     <!-- Top Toolbar -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#8c9eff"
+        android:layout_height="70dp"
         android:orientation="horizontal"
-        android:padding="8dp"
+        android:gravity="center_vertical"
+        android:padding="10dp"
+        android:background="@color/bar_grey"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
             android:id="@+id/appLogo"
+            android:src="@android:drawable/ic_menu_myplaces"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:src="@android:drawable/ic_menu_myplaces"
-            android:layout_gravity="center_vertical" />
+            android:layout_gravity="center_vertical"
+            android:contentDescription="@string/logo_description" />
 
-        <TextView
+        <!-- Used to space logo from logout button; temporary -->
+        <View
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="QuickCash"
-            android:textColor="#ffffff"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginStart="8dp"
-            android:layout_gravity="center_vertical" />
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <Button
             android:id="@+id/logoutButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Logout"
-            android:textColor="#ffffff"
-            android:background="?android:attr/selectableItemBackground" />
+            android:layout_gravity="center_vertical"
+            android:backgroundTint="@color/company_color"
+            android:text="@string/logout_button"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
     </LinearLayout>
 
+    <!-- Main Content -->
     <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
+        android:layout_width="390dp"
         android:layout_height="0dp"
-        android:layout_margin="16dp"
-        app:cardCornerRadius="8dp"
-        app:cardElevation="4dp"
+        android:layout_margin="15dp"
+        app:cardCornerRadius="15dp"
+        app:cardElevation="5dp"
         app:layout_constraintBottom_toTopOf="@+id/bottomBar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -63,11 +64,13 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <!-- Header with profile -->
+            <!-- Header with Profile -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
+                android:paddingStart="26dp"
+                android:paddingEnd="26dp"
                 android:padding="16dp">
 
                 <LinearLayout
@@ -80,28 +83,29 @@
                         android:id="@+id/welcomeMessage"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Welcome"
-                        android:textSize="16sp" />
+                        android:text="@string/welcome_message"
+                        android:textSize="22sp" />
 
                     <TextView
                         android:id="@+id/userName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Test User"
-                        android:textSize="24sp"
+                        android:text="@string/tmp_account_name"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
                 <ImageView
                     android:id="@+id/userPicture"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="#757575"
                     android:src="@android:drawable/ic_menu_gallery"
-                    android:layout_gravity="center_vertical" />
+                    android:layout_width="65dp"
+                    android:layout_height="65dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="@color/tmp_grey"
+                    android:contentDescription="@string/profile_icon_description" />
             </LinearLayout>
 
-            <!-- Content sections -->
+            <!-- Content Sections -->
             <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
@@ -113,49 +117,9 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Current Jobs/Postings Section -->
+                    <!-- Active Job Postings Section (Employer only) -->
                     <LinearLayout
-                        android:id="@+id/currentJobs"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
-
-                        <TextView
-                            android:id="@+id/currentJobsTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="#8c9eff"
-                            android:padding="12dp"
-                            android:text="Current Jobs"
-                            android:textColor="#ffffff"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/currentJobsEmpty"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="#eeeeee"
-                            android:padding="16dp"
-                            android:text="No active jobs"
-                            android:textAlignment="center" />
-
-                        <LinearLayout
-                            android:id="@+id/currentJobsContent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="#b0c4ff"
-                            android:minHeight="60dp"
-                            android:orientation="vertical"
-                            android:padding="16dp"
-                            android:visibility="gone" />
-
-                    </LinearLayout>
-
-                    <!-- Active Jobs Section (Employer only) -->
-                    <LinearLayout
-                        android:id="@+id/activeJobs"
+                        android:id="@+id/activePosts"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
@@ -163,33 +127,76 @@
                         android:visibility="gone">
 
                         <TextView
+                            android:id="@+id/activePostsTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="8dp"
+                            android:background="@drawable/content_section_banner"
+                            android:text="@string/active_jobs_title"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/activePostsEmpty"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp"
+                            android:background="@drawable/content_section_scrollable"
+                            android:text="@string/no_recent_jobs"
+                            android:textSize="16sp"
+                            android:textAlignment="center" />
+
+                        <LinearLayout
+                            android:id="@+id/activePostsContent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="60dp"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:background="@color/pale_company_color"
+                            android:visibility="gone" />
+
+                    </LinearLayout>
+
+                    <!-- Current Jobs/Postings Section -->
+                    <LinearLayout
+                        android:id="@+id/activeJobs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
                             android:id="@+id/activeJobsTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="#8c9eff"
-                            android:padding="12dp"
-                            android:text="Active Jobs"
-                            android:textColor="#ffffff"
-                            android:textSize="16sp"
+                            android:paddingStart="16dp"
+                            android:padding="8dp"
+                            android:background="@drawable/content_section_banner"
+                            android:text="@string/active_jobs_title"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/activeJobsEmpty"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="#eeeeee"
                             android:padding="16dp"
-                            android:text="No active jobs"
+                            android:background="@drawable/content_section_scrollable"
+                            android:text="@string/no_active_jobs"
+                            android:textSize="16sp"
                             android:textAlignment="center" />
 
                         <LinearLayout
                             android:id="@+id/activeJobsContent"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="#b0c4ff"
                             android:minHeight="60dp"
                             android:orientation="vertical"
                             android:padding="16dp"
+                            android:background="@color/pale_company_color"
                             android:visibility="gone" />
 
                     </LinearLayout>
@@ -205,30 +212,32 @@
                             android:id="@+id/completedJobsTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="#8c9eff"
-                            android:padding="12dp"
-                            android:text="Completed Jobs"
-                            android:textColor="#ffffff"
-                            android:textSize="16sp"
+                            android:paddingStart="16dp"
+                            android:padding="8dp"
+                            android:background="@drawable/content_section_banner"
+                            android:text="@string/completed_jobs_title"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/completedJobsEmpty"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="#eeeeee"
                             android:padding="16dp"
-                            android:text="No recent completed jobs"
+                            android:background="@drawable/content_section_scrollable"
+                            android:text="@string/no_recent_jobs"
+                            android:textSize="16sp"
                             android:textAlignment="center" />
 
                         <LinearLayout
                             android:id="@+id/completedJobsContent"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="#b0c4ff"
                             android:minHeight="60dp"
                             android:orientation="vertical"
                             android:padding="16dp"
+                            android:background="@color/pale_company_color"
                             android:visibility="gone" />
 
                     </LinearLayout>
@@ -241,10 +250,11 @@
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#e0e0e0"
+        android:layout_height="70dp"
         android:orientation="horizontal"
-        android:padding="8dp"
+        android:gravity="center_vertical"
+        android:padding="10dp"
+        android:background="@color/bar_grey"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -252,31 +262,34 @@
         <Button
             android:id="@+id/homeButton"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#8c9eff"
-            android:text="Home"
-            android:textColor="#ffffff" />
+            android:backgroundTint="@color/company_color"
+            android:text="@string/home_button"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
 
         <Button
-            android:id="@+id/userButton"
+            android:id="@+id/profileButton"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#8c9eff"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:text="Profile"
-            android:textColor="#ffffff" />
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:backgroundTint="@color/company_color"
+            android:text="@string/profile_button"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
 
         <Button
-            android:id="@+id/searchButton"
+            android:id="@+id/postingsButton"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#8c9eff"
-            android:text="Search"
-            android:textColor="#ffffff" />
+            android:backgroundTint="@color/company_color"
+            android:text="@string/postings_button"
+            android:textColor="@color/white"
+            android:textSize="16sp"/>
     </LinearLayout>
 
     <TextView
