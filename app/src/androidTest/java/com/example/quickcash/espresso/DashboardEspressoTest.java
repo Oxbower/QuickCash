@@ -20,6 +20,7 @@ import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 
@@ -66,8 +67,8 @@ public class DashboardEspressoTest {
             fakeEmployeeUser = new UserModel();
             fakeEmployerUser = new UserModel();
 
-            fakeEmployeeUser.setUserModel("test@email.com", "Employee User", "1234567890", "Employee");
-            fakeEmployerUser.setUserModel("test@email.com", "Employer User", "1234567890", "Employer");
+            fakeEmployeeUser.setUserModel(TestConstants.ValidUser.EMAIL, TestConstants.ValidUser.NAME, TestConstants.ValidUser.PHONE_NUMBER, TestConstants.ValidUser.ROLE_EMPLOYEE);
+            fakeEmployerUser.setUserModel(TestConstants.ValidUser.EMAIL, TestConstants.ValidUser.NAME, TestConstants.ValidUser.PHONE_NUMBER, TestConstants.ValidUser.ROLE_EMPLOYER);
 
             fakeEmployerUser.setAuthManager(fakeAuthManager);
             fakeEmployeeUser.setAuthManager(fakeAuthManager);
@@ -111,7 +112,7 @@ public class DashboardEspressoTest {
     @Test
     public void checkWelcomeMessage () {
         onView(withId(R.id.welcomeMessage)).check(matches(withText("Welcome")));
-        onView(withId(R.id.userName)).check(matches(withText("Employee User")));
+        onView(withId(R.id.userName)).check(matches(withText(TestConstants.ValidUser.NAME)));
     }
 
     @Test

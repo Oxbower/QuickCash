@@ -170,10 +170,5 @@ public class Dashboard extends RunApp {
                 Log.e(EnvironmentConstants.FAILED_AUTH, "Fatal Error: No user attached to login");
             }
         });
-
-        // Set initial UI state
-        if (welcomeMessage != null) {
-            welcomeMessage.setText("Welcome");
-        }
     }
 }
