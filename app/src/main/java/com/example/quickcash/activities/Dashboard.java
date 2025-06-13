@@ -59,8 +59,9 @@ public class Dashboard extends RunApp {
                 validator.isLoggedIn(this.authManager);
             }
             catch (Exception e) {
-                startActivity(new Intent(this, Login.class));
                 Log.e(EnvironmentConstants.FAILED_AUTH, "Auth Failure: This user is not logged in");
+                startActivity(new Intent(this, Login.class));
+                finish();
             }
         }
     }
@@ -122,6 +123,8 @@ public class Dashboard extends RunApp {
 
         if (!validatedRole.equals(userRole)) {
             Log.e(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
+            startActivity(new Intent(this, Login.class));
+            finish();
         }
 
         Log.d(EnvironmentConstants.ESPRESSO_TAG, "User Role: " + userRole);
