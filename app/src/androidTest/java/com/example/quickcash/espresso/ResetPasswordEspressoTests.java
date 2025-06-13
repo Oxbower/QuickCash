@@ -29,7 +29,7 @@ import org.junit.Test;
 
 public class ResetPasswordEspressoTests {
     @Rule
-    public ActivityScenarioRule<Login> activity = new ActivityScenarioRule<>(Login.class);
+    public ActivityScenarioRule<ResetPassword> activity = new ActivityScenarioRule<>(ResetPassword.class);
 
     UserController mockController;
     FirebaseCallback<Object> mockResponse;
