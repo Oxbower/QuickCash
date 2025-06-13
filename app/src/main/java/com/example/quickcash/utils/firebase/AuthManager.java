@@ -51,7 +51,7 @@ public class AuthManager {
 
     public void logoutAccount() {
         // US3-Logout logic.
-        this.authToken.signOut();
+        this.authManager.signOut();
         this.currentUser = null;
     }
 
