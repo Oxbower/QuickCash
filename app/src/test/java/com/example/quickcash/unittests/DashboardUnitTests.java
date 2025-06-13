@@ -8,7 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.firebase.UserAccount;
+import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
 
 import org.junit.Before;
@@ -16,14 +16,14 @@ import org.junit.Test;
 
 public class DashboardUnitTests {
     DashboardValidation validator;
-    UserAccount mockAuthManager;
+    AuthManager mockAuthManager;
     UserModel employeeUser;
     UserModel employerUser;
 
     @Before
     public void setup () {
         validator = new DashboardValidation();
-        mockAuthManager = mock(UserAccount.class);
+        mockAuthManager = mock(AuthManager.class);
 
         employeeUser = new UserModel();
         employerUser = new UserModel();

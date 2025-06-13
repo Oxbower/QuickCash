@@ -1,26 +1,28 @@
 package com.example.quickcash.controllers;
 
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.firebase.UserAccount;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.firebase.AuthManager;
 
 public class DashboardController {
     private UserModel currentUser;
-    private String userRole = "employee"; // Default role
 
-    public DashboardController() {
+    public DashboardController(AuthManager authManager) {
         // Default constructor
         currentUser = new UserModel();
-        currentUser.name = "Test User";
-        currentUser.email = "user@example.com";
-        currentUser.phoneNumber = "123-456-7890";
+        currentUser.setAuthManager(authManager);
+    }
+
+    public void getUser(FirebaseCallback<UserModel> callback) {
+        currentUser.readDocument(callback);
     }
 
     public String getUserRole() {
-        return userRole;
+        return currentUser.role != null ? currentUser.role : "Employee";
     }
 
     public void setUserRole(String role) {
-        this.userRole = role;
+        this.currentUser.role = role;
     }
 
     public String getUserName() {
@@ -41,7 +43,7 @@ public class DashboardController {
     public void setCurrentUser(UserModel user) {
         this.currentUser = user;
         if (user != null && user.role != null && !user.role.isEmpty()) {
-            this.userRole = user.role;
+            this.currentUser.role = user.role;
         }
     }
 

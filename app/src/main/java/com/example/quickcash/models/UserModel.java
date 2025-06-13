@@ -3,7 +3,7 @@ package com.example.quickcash.models;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
-import com.example.quickcash.utils.firebase.UserAccount;
+import com.example.quickcash.utils.firebase.AuthManager;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -24,7 +24,7 @@ public class UserModel extends BaseModel implements Serializable {
         this.role = role;
     }
 
-    public void setUserAccount(UserAccount user) {
+    public void setAuthManager(AuthManager user) {
         this.user = user;
     }
 
