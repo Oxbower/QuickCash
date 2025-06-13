@@ -1,6 +1,7 @@
 package com.example.quickcash;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
@@ -11,8 +12,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quickcash.utils.firebase.UserAccount;
 
-public class RunApp extends AppCompatActivity {
-    //Use to check any account related things
+public abstract class RunApp extends AppCompatActivity {
     public UserAccount authAccount;
 
     @Override
@@ -28,5 +28,10 @@ public class RunApp extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    public void setStatusMessage(String status) {
+        TextView statusLabel = findViewById(R.id.statusLabel);
+        statusLabel.setText(status);
     }
 }

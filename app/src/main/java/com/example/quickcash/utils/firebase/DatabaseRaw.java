@@ -5,8 +5,9 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.quickcash.models.DatabaseCallback;
+import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.EnvironmentConstants;
+
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -14,7 +15,6 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public final class DatabaseRaw {
@@ -24,10 +24,7 @@ public final class DatabaseRaw {
         DatabaseReference collectionReference = FirebaseDatabase.getInstance(FIREBASE_DB_URL).getReference(collection);
 
         if (nestedDocument != null) {
-            Iterator<String> iterator = nestedDocument.iterator();
-
-            while (iterator.hasNext()) {
-                String document = iterator.next();
+            for (String document : nestedDocument) {
                 collectionReference = collectionReference.child(document);
             }
         }
@@ -45,7 +42,6 @@ public final class DatabaseRaw {
      * */
     public static <T> void writeDatabase(String collection, List<String> nestedDocument, T object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
-
         collectionReference.setValue(object).addOnSuccessListener(aVoid -> {
             Log.d(EnvironmentConstants.FIREBASE_TAG, String.format("Successful write to DB in collection %s", collection));
         }).addOnFailureListener(e -> {
@@ -58,14 +54,13 @@ public final class DatabaseRaw {
      * the name of the documents in the nestedDocument list, i.e., Posts -> Users -> Completed.
      *
      * @param collection name of the table the document is inside of.
-     * @param callback data callback function so the returned values by the database can be read
+     * @param callback data callback function so the returned values by the database can be read.
      * @param nestedDocument document to get inside of a collection can read from nested documents by providing correct
      *                       document name in the list.
      * @param object the model to be keeping track of.
      * */
-    public static <T> void readDatabaseStaticSingleValue(String collection, DatabaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
+    public static <T> void readDatabaseStaticSingleValue(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
-
         collectionReference.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -75,7 +70,7 @@ public final class DatabaseRaw {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error);
+                callback.onError(error.toException());
             }
         });
     }
@@ -85,14 +80,13 @@ public final class DatabaseRaw {
      * nested querying by providing the name of the documents in the nestedDocument list, i.e., Post -> Users -> Completed.
      *
      * @param collection name of the table the document is inside of.
-     * @param callback data callback function so the returned values by the database can be read
+     * @param callback data callback function so the returned values by the database can be read.
      * @param nestedDocument document to get inside of a collection can read from nested documents by providing correct
      *                       document name in the list.
      * @param object the model to be keeping track of.
      * */
-    public static <T> void readDatabaseActiveSingleValue(String collection, DatabaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
+    public static <T> void readDatabaseActiveSingleValue(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
-
         collectionReference.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -102,7 +96,7 @@ public final class DatabaseRaw {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error);
+                callback.onError(error.toException());
             }
         });
     }
@@ -112,14 +106,13 @@ public final class DatabaseRaw {
      * allows nested querying by providing the name of the documents in the nestedDocument list, i.e., Post -> Users -> Completed.
      *
      * @param collection name of the table the document is inside of.
-     * @param callback data callback function so the returned values by the database can be read
+     * @param callback data callback function so the returned values by the database can be read.
      * @param nestedDocument document to get inside of a collection can read from nested documents by providing correct
      *                       document name in the list.
      * @param object the model to be keeping track of.
      * */
-    public static <T> void readDatabaseActiveCollection(String collection, DatabaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
+    public static <T> void readDatabaseActiveCollection(String collection, FirebaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
-
         collectionReference.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -138,7 +131,7 @@ public final class DatabaseRaw {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error);
+                callback.onError(error.toException());
             }
         });
     }
@@ -148,12 +141,12 @@ public final class DatabaseRaw {
      * allows nested querying by providing the name of the documents in the nestedDocument list, i.e., Post -> Users -> Completed.
      *
      * @param collection name of the table the document is inside of.
-     * @param callback data callback function so the returned values by the database can be read
+     * @param callback data callback function so the returned values by the database can be read.
      * @param nestedDocument document to get inside of a collection can read from nested documents by providing correct
      *                       document name in the list.
      * @param object the model to be keeping track of.
      * */
-    public static <T> void readDatabaseStaticCollection(String collection, DatabaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
+    public static <T> void readDatabaseStaticCollection(String collection, FirebaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
 
         collectionReference.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -174,7 +167,7 @@ public final class DatabaseRaw {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error);
+                callback.onError(error.toException());
             }
         });
     }
