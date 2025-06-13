@@ -28,16 +28,16 @@ public class Dashboard extends RunApp {
     private TextView welcomeMessage;
     private TextView userName;
     private ImageView userPicture;
-    private LinearLayout currentJobs;
+    private LinearLayout activePosts;
     private LinearLayout activeJobs;
     private LinearLayout completedJobs;
-    private TextView currentJobsTitle;
-    private TextView currentJobsEmpty;
+    private TextView activePostsTitle;
+    private TextView activePostsEmpty;
     private TextView activeJobsEmpty;
     private TextView completedJobsEmpty;
     private Button homeButton;
-    private Button userButton;
-    private Button searchButton;
+    private Button profileButton;
+    private Button postingsButton;
     private Button logoutButton;
 
     @Override
@@ -71,17 +71,17 @@ public class Dashboard extends RunApp {
         welcomeMessage = findViewById(R.id.welcomeMessage);
         userName = findViewById(R.id.userName);
         userPicture = findViewById(R.id.userPicture);
-        currentJobs = findViewById(R.id.currentJobs);
+        activePosts = findViewById(R.id.activePosts);
         activeJobs = findViewById(R.id.activeJobs);
         completedJobs = findViewById(R.id.completedJobs);
         completedJobs = findViewById(R.id.completedJobs);
-        currentJobsTitle = findViewById(R.id.currentJobsTitle);
-        currentJobsEmpty = findViewById(R.id.currentJobsEmpty);
+        activePostsTitle = findViewById(R.id.activePostsTitle);
+        activePostsEmpty = findViewById(R.id.activePostsEmpty);
         activeJobsEmpty = findViewById(R.id.activeJobsEmpty);
         completedJobsEmpty = findViewById(R.id.completedJobsEmpty);
         homeButton = findViewById(R.id.homeButton);
-        userButton = findViewById(R.id.userButton);
-        searchButton = findViewById(R.id.searchButton);
+        profileButton = findViewById(R.id.profileButton);
+        postingsButton = findViewById(R.id.postingsButton);
         logoutButton = findViewById(R.id.logoutButton);
     }
 
@@ -91,11 +91,11 @@ public class Dashboard extends RunApp {
             Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show();
         });
 
-        userButton.setOnClickListener(v -> {
+        profileButton.setOnClickListener(v -> {
             Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show();
         });
 
-        searchButton.setOnClickListener(v -> {
+        postingsButton.setOnClickListener(v -> {
             Toast.makeText(this, "Search clicked", Toast.LENGTH_SHORT).show();
         });
 
@@ -136,17 +136,17 @@ public class Dashboard extends RunApp {
         boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
 
         // Update UI based on role
-        if (currentJobsTitle != null) {
-            currentJobsTitle.setText(isEmployer ? "Current Postings" : "Current Jobs");
+        if (activePostsTitle != null) {
+            activePostsTitle.setText(isEmployer ? "Current Postings" : "Current Jobs");
         }
 
-        if (currentJobsEmpty != null) {
-            currentJobsEmpty.setText(isEmployer ? "No active postings" : "No active jobs");
+        if (activePostsEmpty != null) {
+            activePostsEmpty.setText(isEmployer ? "No active postings" : "No active jobs");
         }
 
         // Show/hide sections based on role
-        if (activeJobs != null) {
-            activeJobs.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
+        if (activePosts != null) {
+            activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
         }
     }
 

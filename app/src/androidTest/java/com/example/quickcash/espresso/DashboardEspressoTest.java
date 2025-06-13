@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 import android.util.Log;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.Dashboard;
@@ -37,6 +38,8 @@ public class DashboardEspressoTest {
     public UserModel fakeEmployeeUser;
     public UserModel fakeEmployerUser;
 
+    public String welcomeMessage;
+
     private void mockCallback(UserModel user) {
         doAnswer(invoke -> {
             FirebaseCallback<UserModel> callback = invoke.getArgument(0);
@@ -56,9 +59,15 @@ public class DashboardEspressoTest {
         when(mockController.getCurrentUser()).thenAnswer(invoke -> storedUser[0]);
     }
 
+    private void instantiateStrings () {
+        welcomeMessage = InstrumentationRegistry.getInstrumentation().getTargetContext().getString(R.string.welcome_message);
+    }
+
     @Before
     public void setup() throws Exception {
         try {
+            this.instantiateStrings();
+
             mockController = mock(DashboardController.class);
 
             fakeAuthManager = mock(AuthManager.class);
@@ -98,8 +107,8 @@ public class DashboardEspressoTest {
         //bottom tool bar
         onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));
         onView(withId(R.id.homeButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.userButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.searchButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.profileButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.postingsButton)).check(matches(isDisplayed()));
     }
 
     @Test
@@ -111,7 +120,7 @@ public class DashboardEspressoTest {
 
     @Test
     public void checkWelcomeMessage () {
-        onView(withId(R.id.welcomeMessage)).check(matches(withText("Welcome")));
+        onView(withId(R.id.welcomeMessage)).check(matches(withText(welcomeMessage)));
         onView(withId(R.id.userName)).check(matches(withText(TestConstants.ValidUser.NAME)));
     }
 
@@ -123,7 +132,7 @@ public class DashboardEspressoTest {
             activity.dependencyInjection(fakeAuthManager, mockController);
         });
 
-        onView(withId(R.id.currentJobs)).check(matches(isDisplayed()));
+        onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
         onView(withId(R.id.completedJobs)).check(matches(isDisplayed()));
     }
 
@@ -135,7 +144,7 @@ public class DashboardEspressoTest {
             activity.dependencyInjection(fakeAuthManager, mockController);
         });
 
-        onView(withId(R.id.currentJobs)).check(matches(isDisplayed()));
+        onView(withId(R.id.activePosts)).check(matches(isDisplayed()));
         onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
         onView(withId(R.id.completedJobs)).check(matches(isDisplayed()));
     }
