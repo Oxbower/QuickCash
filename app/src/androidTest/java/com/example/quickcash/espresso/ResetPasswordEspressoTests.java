@@ -74,7 +74,7 @@ public class ResetPasswordEspressoTests {
 
     @Test
     public void checkInvalidEmail() {
-        onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
+        onView(withId(R.id.userEmail)).perform(typeText(""), closeSoftKeyboard());
         onView(withId(R.id.resetBtn)).perform(click());
 
         verify(mockController, never()).createNewPasswordReset(email);
