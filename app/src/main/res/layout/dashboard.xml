@@ -13,21 +13,21 @@
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
+        android:layout_height="80dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="10dp"
-        android:background="@color/bar_grey"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:background="@color/bg_grey"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
             android:id="@+id/appLogo"
-            android:src="@android:drawable/ic_menu_myplaces"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_gravity="center_vertical"
+            android:src="@drawable/qcash_logo"
+            android:layout_width="145dp"
+            android:layout_height="wrap_content"
             android:contentDescription="@string/logo_description" />
 
         <!-- Used to space logo from logout button; temporary -->
@@ -40,7 +40,6 @@
             android:id="@+id/logoutButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
             android:backgroundTint="@color/company_color"
             android:text="@string/logout_button"
             android:textColor="@color/white"
@@ -51,7 +50,10 @@
     <androidx.cardview.widget.CardView
         android:layout_width="390dp"
         android:layout_height="0dp"
-        android:layout_margin="15dp"
+        android:layout_marginTop="0dp"
+        android:layout_marginBottom="15dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
         app:cardCornerRadius="15dp"
         app:cardElevation="5dp"
         app:layout_constraintBottom_toTopOf="@+id/bottomBar"
@@ -101,7 +103,7 @@
                     android:layout_width="65dp"
                     android:layout_height="65dp"
                     android:layout_gravity="center_vertical"
-                    android:background="@color/tmp_grey"
+                    android:background="@color/company_color"
                     android:contentDescription="@string/profile_icon_description" />
             </LinearLayout>
 
@@ -130,6 +132,7 @@
                             android:id="@+id/activePostsTitle"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:paddingStart="16dp"
                             android:padding="8dp"
                             android:background="@drawable/content_section_banner"
                             android:text="@string/active_postings_title"
@@ -154,7 +157,7 @@
                             android:minHeight="60dp"
                             android:orientation="vertical"
                             android:padding="16dp"
-                            android:background="@color/pale_company_color"
+                            android:background="@color/company_color_pale"
                             android:visibility="gone" />
 
                     </LinearLayout>
@@ -196,7 +199,7 @@
                             android:minHeight="60dp"
                             android:orientation="vertical"
                             android:padding="16dp"
-                            android:background="@color/pale_company_color"
+                            android:background="@color/company_color_pale"
                             android:visibility="gone" />
 
                     </LinearLayout>
@@ -237,7 +240,7 @@
                             android:minHeight="60dp"
                             android:orientation="vertical"
                             android:padding="16dp"
-                            android:background="@color/pale_company_color"
+                            android:background="@color/company_color_pale"
                             android:visibility="gone" />
 
                     </LinearLayout>
@@ -250,11 +253,11 @@
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
+        android:layout_height="80dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="10dp"
-        android:background="@color/bar_grey"
+        android:background="@color/company_color"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -264,7 +267,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="@color/company_color"
+            android:backgroundTint="@color/company_color_pale"
             android:text="@string/home_button"
             android:textColor="@color/white"
             android:textSize="16sp" />
@@ -276,7 +279,7 @@
             android:layout_weight="1"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
-            android:backgroundTint="@color/company_color"
+            android:backgroundTint="@color/company_color_pale"
             android:text="@string/profile_button"
             android:textColor="@color/white"
             android:textSize="16sp" />
@@ -286,21 +289,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="@color/company_color"
+            android:backgroundTint="@color/company_color_pale"
             android:text="@string/postings_button"
             android:textColor="@color/white"
             android:textSize="16sp"/>
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/statusLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text=""
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>

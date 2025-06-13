@@ -14,7 +14,7 @@
         android:layout_width="390dp"
         android:layout_height="wrap_content"
         android:layout_margin="15dp"
-        android:background="@color/white"
+        android:backgroundTint="@color/bg_grey"
         app:cardCornerRadius="15dp"
         app:cardElevation="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -29,12 +29,13 @@
             android:padding="24dp">
 
             <ImageView
-                android:layout_width="220dp"
+                android:id="@+id/appLogo"
+                android:src="@drawable/qcash_logo"
+                android:layout_width="wrap_content"
                 android:layout_height="125dp"
                 android:layout_margin="10dp"
                 android:scaleType="centerCrop"
                 android:layout_gravity="center"
-                android:background="@color/tmp_grey"
                 android:contentDescription="@string/logo_description" />
 
             <TextView
@@ -49,8 +50,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="10dp"
+                android:paddingStart="15dp"
+                android:background="@drawable/user_input_background"
                 android:autofillHints="@string/name_hint"
-                android:hint="@string/name_hint" />
+                android:hint="@string/name_hint"
+                android:textColorHint="@color/tmp_grey" />
 
             <EditText
                 android:id="@+id/userEmail"
@@ -58,8 +62,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="10dp"
+                android:paddingStart="15dp"
+                android:background="@drawable/user_input_background"
                 android:hint="@string/email_hint"
-                android:autofillHints="@string/email_hint" />
+                android:autofillHints="@string/email_hint"
+                android:textColorHint="@color/tmp_grey" />
 
             <EditText
                 android:id="@+id/userPhone"
@@ -67,8 +74,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="10dp"
+                android:paddingStart="15dp"
+                android:background="@drawable/user_input_background"
                 android:hint="@string/phone_hint"
-                android:autofillHints="@string/phone_hint" />
+                android:autofillHints="@string/phone_hint"
+                android:textColorHint="@color/tmp_grey" />
 
             <EditText
                 android:id="@+id/userPassword"
@@ -76,14 +86,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="10dp"
+                android:paddingStart="15dp"
+                android:background="@drawable/user_input_background"
                 android:hint="@string/password_hint"
-                android:autofillHints="@string/password_hint" />
+                android:autofillHints="@string/password_hint"
+                android:textColorHint="@color/tmp_grey" />
 
             <Spinner
                 android:id="@+id/userRole"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="10dp"
+                android:paddingStart="15dp"
+                android:background="@drawable/user_input_background"
                 android:hint="@string/role_hint" />
 
             <Button
@@ -92,10 +107,11 @@
                 android:layout_height="50dp"
                 android:layout_gravity="center"
                 android:layout_marginTop="25dp"
-                android:backgroundTint="@color/company_color"
+                android:backgroundTint="@color/company_color_secondary"
                 android:text="@string/account_button"
                 android:textColor="@color/white"
-                android:textSize="20sp" />
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/loginButton"
@@ -105,11 +121,10 @@
                 android:layout_marginTop="10dp"
                 android:paddingStart="40dp"
                 android:paddingEnd="40dp"
-                android:backgroundTint="@color/pale_company_color"
+                android:backgroundTint="@color/company_color_secondary_pale"
                 android:text="@string/login_button"
                 android:textSize="16sp" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
