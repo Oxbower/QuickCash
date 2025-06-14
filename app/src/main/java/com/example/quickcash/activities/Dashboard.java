@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -13,18 +13,13 @@ import android.widget.Toast;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.DashboardController;
+import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
-import com.example.quickcash.controllers.UserController;
-
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
 
 public class Dashboard extends RunApp {
     public DashboardController controller;
@@ -42,10 +37,10 @@ public class Dashboard extends RunApp {
     private TextView activePostsEmpty;
     private TextView activeJobsEmpty;
     private TextView completedJobsEmpty;
-    private Button homeButton;
-    private Button profileButton;
-    private Button postingsButton;
-    private Button logoutButton;
+    private ImageButton homeButton;
+    private ImageButton profileButton;
+    private ImageButton postingsButton;
+    private ImageButton logoutButton;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
