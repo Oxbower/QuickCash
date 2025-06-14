@@ -1,10 +1,11 @@
-package com.example.quickcash.utils.constants;
+package com.example.quickcash.utils.constants.env;
 
 public final class EnvironmentConstants {
     public static final String FIREBASE_DB_URL = "https://quickcash-8e302-default-rtdb.firebaseio.com/";
     public static final String FIREBASE_TAG = "Firebase";
     public static final String ESPRESSO_TAG = "Espresso";
     public static final String UIAUTOMATOR_TAG = "UI Automator";
+    public static final String VALIDATOR_TAG = "Validator";
 
     public static final String INVALID_EMAIL = "Invalid email";
     public static final String INVALID_PASSWORD = "Invalid password, must contain at least 8 characters, 1 number and a special character";

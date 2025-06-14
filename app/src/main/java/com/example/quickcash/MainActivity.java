@@ -2,9 +2,12 @@ package com.example.quickcash;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.activities.Login;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 
 public class MainActivity extends RunApp {
     @Override
@@ -13,8 +16,11 @@ public class MainActivity extends RunApp {
         setContentView(R.layout.activity_main);
 
         if (isLoggedIn()) {
-            startActivity(new Intent(this, Dashboard.class));
-        } else {
+            Intent dashboardIntent = new Intent(this, Dashboard.class);
+            dashboardIntent.putExtra("DEBUG", false);
+            startActivity(dashboardIntent);
+        }
+        else {
             startActivity(new Intent(this, Login.class));
         }
 
@@ -22,6 +28,12 @@ public class MainActivity extends RunApp {
     }
 
     protected boolean isLoggedIn() {
-        return false;
+        try {
+            return authManager.isUserLoggedIn();
+        }
+        catch (Exception e) {
+            Log.e(EnvironmentConstants.FAILED_AUTH, "No login session detected");
+            return false;
+        }
     }
 }
