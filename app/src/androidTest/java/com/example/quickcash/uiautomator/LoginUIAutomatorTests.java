@@ -30,12 +30,12 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
-public class LoginUIAutomatorTest {
+public class LoginUIAutomatorTests {
     @Rule
     public ActivityScenarioRule<Login> activity = new ActivityScenarioRule<>(Login.class);
 
-    UserController mockController;
-    FirebaseCallback<Object> mockResponse;
+    private UserController mockController;
+    private FirebaseCallback<Object> mockResponse;
 
     private static final int LAUNCH_TIMEOUT = 5000;
     private UiDevice device;
@@ -48,15 +48,8 @@ public class LoginUIAutomatorTest {
     public void setup() throws Exception {
         try {
             mockController = mock(UserController.class);
-            mockResponse = new FirebaseCallback<Object>() {
-                @Override
-                public void onSuccess(Object data) {}
+            mockResponse = mock(FirebaseCallback.class);
 
-                @Override
-                public void onError(Exception e) {}
-            };
-
-            mockController.setCallback(mockResponse);
             activity.getScenario().onActivity(activity -> {
                 activity.dependencyInjection(mockController);
             });

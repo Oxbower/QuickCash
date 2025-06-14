@@ -12,31 +12,33 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
-
-import android.util.Log;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.Logger;
 
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
-public class AccountCreationEspressoTest {
+public class AccountCreationEspressoTests {
     @Rule
     public ActivityScenarioRule<AccountCreation> activity = new ActivityScenarioRule<>(AccountCreation.class);
 
-    UserController mockController;
-    FirebaseCallback<Object> mockResponse;
+    private UserController mockController;
+    private AuthManager mockAuthManager;
 
     private final String fullName = TestConstants.ValidUser.NAME;
     private final String email = TestConstants.ValidUser.EMAIL;
@@ -48,20 +50,13 @@ public class AccountCreationEspressoTest {
     public void setup() throws Exception {
         try {
             mockController = mock(UserController.class);
-            mockResponse = new FirebaseCallback<Object>() {
-                @Override
-                public void onSuccess(Object data) {}
+            mockAuthManager = mock(AuthManager.class);
 
-                @Override
-                public void onError(Exception e) {}
-            };
-
-            mockController.setCallback(mockResponse);
             activity.getScenario().onActivity(activity -> {
-               activity.dependencyInjection(mockController);
+               activity.dependencyInjection(mockAuthManager, mockController);
             });
         } catch (Exception e) {
-            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate email mock controller. Aborting...");
+            Logger.error(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate email mock controller. Aborting...");
             throw new Exception(String.format("Account espresso test aborted; mock failed, %s.", e));
         }
     }
@@ -98,7 +93,7 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.submitButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText("")));
 
-        verify(mockController).createNewUser(email, password, fullName, phone, role);
+        verify(mockController).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
 
     @Test
@@ -110,9 +105,9 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NAME+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NAME + "\n")));
 
-        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
 
     @Test
@@ -124,9 +119,9 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NUMBER+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NUMBER + "\n")));
 
-        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
 
     @Test
@@ -138,9 +133,9 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_EMAIL+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_EMAIL + "\n")));
 
-        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
 
     @Test
@@ -152,9 +147,9 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_PASSWORD+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_PASSWORD + "\n")));
 
-        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
 
     @Test
@@ -164,8 +159,8 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_ROLE+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_ROLE + "\n")));
 
-        verify(mockController, never()).createNewUser(email, password, fullName, phone, role);
+        verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
 }

@@ -8,6 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.example.quickcash.models.UserModel;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
 
@@ -15,10 +16,17 @@ import org.junit.Before;
 import org.junit.Test;
 
 public class DashboardUnitTests {
-    DashboardValidation validator;
-    AuthManager mockAuthManager;
-    UserModel employeeUser;
-    UserModel employerUser;
+    private DashboardValidation validator;
+    private AuthManager mockAuthManager;
+    private UserModel employeeUser;
+    private UserModel employerUser;
+
+    private String email = TestConstants.ValidUser.EMAIL;
+    private String password = TestConstants.ValidUser.PASSWORD;
+    private String name = TestConstants.ValidUser.NAME;
+    private String phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
+    private String employee = TestConstants.ValidUser.ROLE_EMPLOYEE;
+    private String employer = TestConstants.ValidUser.ROLE_EMPLOYER;
 
     @Before
     public void setup () {
@@ -28,8 +36,8 @@ public class DashboardUnitTests {
         employeeUser = new UserModel();
         employerUser = new UserModel();
 
-        employeeUser.setUserModel("employee@email.com", "Employee User", "1234567890", "Employee");
-        employerUser.setUserModel("employer@email.com", "Employer User", "1234567890", "Employer");
+        employeeUser.setUserModel(email, password, name, phoneNumber, employee);
+        employerUser.setUserModel(email, password, name, phoneNumber, employer);
     }
 
     @Test

@@ -7,7 +7,8 @@ import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -18,11 +19,10 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.ForgotPassword;
-import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -32,8 +32,7 @@ public class ResetPasswordEspressoTests {
     @Rule
     public ActivityScenarioRule<ForgotPassword> activity = new ActivityScenarioRule<>(ForgotPassword.class);
 
-    UserController mockController;
-    FirebaseCallback<Object> mockResponse;
+    private UserController mockController;
 
     private final String email = TestConstants.ValidUser.EMAIL;
 
@@ -41,15 +40,7 @@ public class ResetPasswordEspressoTests {
     public void setup() throws Exception {
         try {
             mockController = mock(UserController.class);
-            mockResponse = new FirebaseCallback<Object>() {
-                @Override
-                public void onSuccess(Object data) {}
 
-                @Override
-                public void onError(Exception e) {}
-            };
-
-            mockController.setCallback(mockResponse);
             activity.getScenario().onActivity(activity -> {
                 activity.dependencyInjection(mockController);
             });
@@ -62,22 +53,22 @@ public class ResetPasswordEspressoTests {
     @Test
     public void checkIfForgotPasswordUIExists() {
         onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
-        onView(withId(R.id.resetBtn)).check(matches(isDisplayed()));
+        onView(withId(R.id.resetButton)).check(matches(isDisplayed()));
     }
 
     @Test
     public void checkValidEmail() {
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
-        onView(withId(R.id.resetBtn)).perform(click());
+        onView(withId(R.id.resetButton)).perform(click());
 
-        verify(mockController).createNewPasswordReset(email);
+        verify(mockController).createNewPasswordReset(any(FirebaseCallback.class), eq(email));
     }
 
     @Test
     public void checkInvalidEmail() {
         onView(withId(R.id.userEmail)).perform(typeText(""), closeSoftKeyboard());
-        onView(withId(R.id.resetBtn)).perform(click());
+        onView(withId(R.id.resetButton)).perform(click());
 
-        verify(mockController, never()).createNewPasswordReset(email);
+        verify(mockController, never()).createNewPasswordReset(any(FirebaseCallback.class), eq(email));
     }
 }

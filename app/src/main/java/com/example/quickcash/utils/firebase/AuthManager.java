@@ -1,10 +1,9 @@
 package com.example.quickcash.utils.firebase;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.lib.Logger;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -23,20 +22,6 @@ public class AuthManager {
         this.currentUser = authManager.getCurrentUser();
     }
 
-    public void sendVerificationEmail() {
-        this.currentUser.sendEmailVerification().addOnCompleteListener(new OnCompleteListener<Void>() {
-            @Override
-            public void onComplete(@NonNull Task<Void> task) {
-                Log.d(EnvironmentConstants.FIREBASE_TAG, "Verification email sent!");
-            }
-        });
-    }
-
-    public boolean isVerifiedByEmail() {
-        // Always call for auth, Firebase does not check this automatically!
-        return this.currentUser.isEmailVerified();
-    }
-
     public void setCurrentUser() {
         this.currentUser = authManager.getCurrentUser();
     }
@@ -45,19 +30,13 @@ public class AuthManager {
         return this.currentUser != null;
     }
 
+    public boolean isVerifiedByEmail() {
+        // Always call for auth, Firebase does not check this automatically!
+        return this.currentUser.isEmailVerified();
+    }
+
     public FirebaseUser getCurrentAccount() {
         return this.currentUser;
-    }
-
-    public void logoutAccount() {
-        // US3-Logout logic.
-        this.authManager.signOut();
-        this.currentUser = null;
-    }
-
-    public void loginAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
-        Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside loginAccount");
-        this.authManager.signInWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
 
     public String getUID() {
@@ -65,11 +44,30 @@ public class AuthManager {
     }
 
     public void createAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
-        Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside createAccount");
+        Logger.debug(EnvironmentConstants.FIREBASE_AUTH_TAG, "Creating user...");
         this.authManager.createUserWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
 
-    public void resetPassword(@NonNull String email, @NonNull OnCompleteListener<Void> listener) {
+    public void loginAccount(@NonNull String email, @NonNull String password, @NotNull OnCompleteListener<AuthResult> listener) {
+        Logger.debug(EnvironmentConstants.FIREBASE_AUTH_TAG, "Logging-in user...");
+        this.authManager.signInWithEmailAndPassword(email, password).addOnCompleteListener(listener);
+    }
+
+    public void logoutAccount() {
+        this.authManager.signOut();
+        this.currentUser = null;
+    }
+
+    public void resetPassword(@NonNull String email, @NotNull OnCompleteListener<Void> listener) {
         this.authManager.sendPasswordResetEmail(email).addOnCompleteListener(listener);
+    }
+
+    public void sendVerificationEmail() {
+        this.currentUser.sendEmailVerification().addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Verification email sent!");
+            }
+        });
     }
 }

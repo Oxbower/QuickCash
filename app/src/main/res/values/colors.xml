@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="company_slate">#615FDF</color>
+    <color name="company_mint">#2EBF8A</color>
+    <color name="company_periwinkle">#CBCAFF</color>
+    <color name="company_aquamarine">#7EE4BF</color>
+    <color name="background_grey">#ECECEC</color>
+    <color name="medium_grey">#CACACA</color>
+    <color name="dark_grey">#676767</color>
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
-    <color name="company_color">#706EE5</color>
-    <color name="company_color_secondary">#2EBF8A</color>
-    <color name="company_color_pale">#CBCAFF</color>
-    <color name="company_color_secondary_pale">#7EE4BF</color>
-    <color name="bg_grey">#ECECEC</color>
-    <color name="bar_grey">#CACACA</color>
-    <color name="tmp_grey">#676767</color>
 </resources>
