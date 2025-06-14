@@ -21,7 +21,7 @@ import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 
 import org.junit.Before;
@@ -54,8 +54,8 @@ public class ResetPasswordEspressoTests {
                 activity.dependencyInjection(mockController);
             });
         } catch (Exception e) {
-            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate login mock controller. Aborting...");
-            throw new Exception(String.format("Login espresso test aborted; mock failed, %s.", e));
+            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate reset password mock controller. Aborting...");
+            throw new Exception(String.format("Reset password espresso test aborted; mock failed, %s.", e));
         }
     }
 

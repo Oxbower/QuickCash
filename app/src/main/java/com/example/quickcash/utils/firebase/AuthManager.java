@@ -70,6 +70,6 @@ public class AuthManager {
     }
 
     public void resetPassword(@NonNull String email, @NonNull OnCompleteListener<Void> listener) {
-        this.authToken.sendPasswordResetEmail(email).addOnCompleteListener(listener);
+        this.authManager.sendPasswordResetEmail(email).addOnCompleteListener(listener);
     }
 }
