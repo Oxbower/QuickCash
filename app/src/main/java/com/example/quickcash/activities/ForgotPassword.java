@@ -24,6 +24,7 @@ public class ForgotPassword extends RunApp {
     private TextView statusMsg;
     private EditText emailField;
     private Button resetButton;
+    private Button loginButton;
 
     //Inputs
     private String message;
@@ -60,11 +61,16 @@ public class ForgotPassword extends RunApp {
         statusMsg = findViewById(R.id.statusLabel);
         emailField = findViewById(R.id.userEmail);
         resetButton = findViewById(R.id.resetButton);
+        loginButton = findViewById(R.id.loginButton);
     }
 
     private void setupListeners() {
         resetButton.setOnClickListener(v -> {
             if (validateInput()) onClick();
+        });
+
+        loginButton.setOnClickListener(v -> {
+            moveToLoginActivity(this);
         });
     }
 
