@@ -70,7 +70,7 @@ public class LoginEspressoTests {
     @Test
     public void checkForgotPasswordButton() {
         onView(withId(R.id.forgotPasswordButton)).perform(click());
-        onView(withId(R.id.resetBtn)).check(matches(isDisplayed()));
+        onView(withId(R.id.resetButton)).check(matches(isDisplayed()));
     }
 
     @Test
