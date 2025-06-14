@@ -89,10 +89,10 @@ public class UserController {
     public <T> void createNewPasswordReset(FirebaseCallback<T> callback, String email) {
         this.authManager.resetPassword(email, task -> {
             if (task.isSuccessful()) {
-                Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Reset link was sent to your email");
+                Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, EnvironmentConstants.SUCCESSFUL_RESET_PASSWORD);
                 callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             } else {
-                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, "Failed to send reset link");
+                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, EnvironmentConstants.FAILED_RESET_PASSWORD);
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });

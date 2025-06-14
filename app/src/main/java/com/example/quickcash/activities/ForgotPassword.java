@@ -90,7 +90,7 @@ public class ForgotPassword extends RunApp {
         FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<Object> response) {
-                statusMsg.setText(EnvironmentConstants.SUCCESS_RESET_PASSWORD);
+                statusMsg.setText(EnvironmentConstants.SUCCESSFUL_RESET_PASSWORD);
             }
 
             @Override
