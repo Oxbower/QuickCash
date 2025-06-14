@@ -1,5 +1,6 @@
 package com.example.quickcash.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -59,7 +60,9 @@ public class ForgotPassword extends RunApp implements View.OnClickListener{
 
                 @Override
                 public void onSuccess(Object data) {
-                    statusMsg.setText("Reset link has been sent to your email");
+                    statusMsg.setText(EnvironmentConstants.SUCCESSFUL_RESET_PASSWORD);
+                    Intent intent = new Intent(ForgotPassword.this, Login.class);
+                    startActivity(intent);
                 }
 
                 @Override

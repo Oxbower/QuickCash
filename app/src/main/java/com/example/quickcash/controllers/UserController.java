@@ -83,11 +83,11 @@ public class UserController {
     public void createNewPasswordReset(String email) {
         this.authAccount.resetPassword(email, task -> {
             if (task.isSuccessful()) {
-                Log.d(EnvironmentConstants.FIREBASE_TAG, "Reset link was sent to your email");
+                Log.d(EnvironmentConstants.FIREBASE_TAG, EnvironmentConstants.SUCCESSFUL_RESET_PASSWORD);
                 callback.onSuccess(true);
             } else {
-                Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to send reset link");
-                callback.onError(new Exception("Failed to send reset link"));
+                Log.e(EnvironmentConstants.FIREBASE_TAG, EnvironmentConstants.FAILED_RESET_PASSWORD);
+                callback.onError(new Exception(EnvironmentConstants.FAILED_RESET_PASSWORD));
             }
         });
     }
