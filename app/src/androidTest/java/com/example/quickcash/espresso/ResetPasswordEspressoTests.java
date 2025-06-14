@@ -7,7 +7,6 @@ import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -18,11 +17,10 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.ForgotPassword;
-import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -62,13 +60,13 @@ public class ResetPasswordEspressoTests {
     @Test
     public void checkIfForgotPasswordUIExists() {
         onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
-        onView(withId(R.id.resetBtn)).check(matches(isDisplayed()));
+        onView(withId(R.id.resetButton)).check(matches(isDisplayed()));
     }
 
     @Test
     public void checkValidEmail() {
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
-        onView(withId(R.id.resetBtn)).perform(click());
+        onView(withId(R.id.resetButton)).perform(click());
 
         verify(mockController).createNewPasswordReset(email);
     }
@@ -76,7 +74,7 @@ public class ResetPasswordEspressoTests {
     @Test
     public void checkInvalidEmail() {
         onView(withId(R.id.userEmail)).perform(typeText(""), closeSoftKeyboard());
-        onView(withId(R.id.resetBtn)).perform(click());
+        onView(withId(R.id.resetButton)).perform(click());
 
         verify(mockController, never()).createNewPasswordReset(email);
     }

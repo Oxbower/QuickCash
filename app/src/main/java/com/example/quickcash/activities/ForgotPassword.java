@@ -25,7 +25,7 @@ public class ForgotPassword extends RunApp implements View.OnClickListener{
     private void initializeUI() {
         statusMsg = findViewById(R.id.statusLabel);
         emailField = findViewById(R.id.userEmail);
-        resetButton = findViewById(R.id.resetBtn);
+        resetButton = findViewById(R.id.resetButton);
     }
 
     @Override

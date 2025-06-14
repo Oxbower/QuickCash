@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_grey"
+    android:background="@color/background_grey"
     android:outlineAmbientShadowColor="@color/black"
     tools:context=".activities.Dashboard">
 
@@ -18,7 +18,7 @@
         android:gravity="center_vertical"
         android:paddingStart="15dp"
         android:paddingEnd="15dp"
-        android:background="@color/bg_grey"
+        android:background="@color/background_grey"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -40,7 +40,7 @@
             android:id="@+id/logoutButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/company_color"
+            android:backgroundTint="@color/company_slate"
             android:text="@string/logout_button"
             android:textColor="@color/white"
             android:textSize="16sp" />
@@ -103,7 +103,7 @@
                     android:layout_width="65dp"
                     android:layout_height="65dp"
                     android:layout_gravity="center_vertical"
-                    android:background="@color/company_color"
+                    android:background="@color/company_slate"
                     android:contentDescription="@string/profile_icon_description" />
             </LinearLayout>
 
@@ -157,7 +157,7 @@
                             android:minHeight="60dp"
                             android:orientation="vertical"
                             android:padding="16dp"
-                            android:background="@color/company_color_pale"
+                            android:background="@color/company_periwinkle"
                             android:visibility="gone" />
 
                     </LinearLayout>
@@ -199,7 +199,7 @@
                             android:minHeight="60dp"
                             android:orientation="vertical"
                             android:padding="16dp"
-                            android:background="@color/company_color_pale"
+                            android:background="@color/company_periwinkle"
                             android:visibility="gone" />
 
                     </LinearLayout>
@@ -240,7 +240,7 @@
                             android:minHeight="60dp"
                             android:orientation="vertical"
                             android:padding="16dp"
-                            android:background="@color/company_color_pale"
+                            android:background="@color/company_periwinkle"
                             android:visibility="gone" />
 
                     </LinearLayout>
@@ -257,7 +257,7 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:padding="10dp"
-        android:background="@color/company_color"
+        android:background="@color/company_slate"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -267,7 +267,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="@color/company_color_pale"
+            android:backgroundTint="@color/company_periwinkle"
             android:text="@string/home_button"
             android:textColor="@color/white"
             android:textSize="16sp" />
@@ -279,7 +279,7 @@
             android:layout_weight="1"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
-            android:backgroundTint="@color/company_color_pale"
+            android:backgroundTint="@color/company_periwinkle"
             android:text="@string/profile_button"
             android:textColor="@color/white"
             android:textSize="16sp" />
@@ -289,7 +289,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:backgroundTint="@color/company_color_pale"
+            android:backgroundTint="@color/company_periwinkle"
             android:text="@string/postings_button"
             android:textColor="@color/white"
             android:textSize="16sp"/>
