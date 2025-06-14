@@ -68,4 +68,8 @@ public class AuthManager {
         Log.d(EnvironmentConstants.FIREBASE_TAG, "Inside createAccount");
         this.authManager.createUserWithEmailAndPassword(email, password).addOnCompleteListener(listener);
     }
+
+    public void resetPassword(@NonNull String email, @NonNull OnCompleteListener<Void> listener) {
+        this.authManager.sendPasswordResetEmail(email).addOnCompleteListener(listener);
+    }
 }

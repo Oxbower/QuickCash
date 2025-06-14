@@ -90,8 +90,8 @@ public class Login extends RunApp implements View.OnClickListener {
     }
 
     protected void moveToForgotPassword(View view) {
-        // Forgot password logic.
-        setStatusMessage(EnvironmentConstants.TMP_FORGOT_PASSWORD);
+        startActivity(new Intent(this, ForgotPassword.class));
+        finish();
     }
 
     protected void moveToDashboardActivity() {

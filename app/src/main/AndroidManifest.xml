@@ -32,6 +32,10 @@
             android:name=".activities.AccountCreation"
             android:exported="true">
         </activity>
+        <activity
+            android:name=".activities.ForgotPassword"
+            android:exported="true">
+        </activity>
     </application>
 
 </manifest>
