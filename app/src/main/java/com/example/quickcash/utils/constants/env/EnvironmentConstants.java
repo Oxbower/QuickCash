@@ -18,5 +18,4 @@ public final class EnvironmentConstants {
     public static final String FAILED_RESET_PASSWORD = "Failed to send reset link to your email";
     public static final String SUCCESSFUL_RESET_PASSWORD = "Reset link was sent to your email";
     public static final String UNVERIFIED = "Your email is unverified";
-    public static final String TMP_FORGOT_PASSWORD = "**FORGOT PASSWORD LOGIC**";
 }
