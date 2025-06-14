@@ -17,6 +17,7 @@ import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.validation.LoginValidation;
 
 public class Login extends RunApp {
@@ -121,7 +122,11 @@ public class Login extends RunApp {
 
             @Override
             public void onError(Response<UserModel> response) {
-                setStatusMessage(EnvironmentConstants.FAILED_AUTH);
+                if (response.message.equals(ResponseTypes.FORBIDDEN)) {
+                    setStatusMessage(EnvironmentConstants.UNVERIFIED);
+                } else {
+                    setStatusMessage(EnvironmentConstants.FAILED_AUTH);
+                }
             }
         };
 

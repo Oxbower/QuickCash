@@ -47,6 +47,13 @@ public class UserController {
                         UserModel user = response.data;
                         String userRole = user.role;
 
+                        if (!authManager.isVerifiedByEmail()) {
+                            authManager.logoutAccount();
+                            Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "User not verified");
+                            callback.onError(new Response<>(false, null, ResponseTypes.FORBIDDEN));
+                            return;
+                        }
+
                         if (!userRole.equals(role)) {
                             authManager.logoutAccount();
                             Logger.warning(EnvironmentConstants.FIREBASE_AUTH_TAG, "User role did not match expected role");
