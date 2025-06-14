@@ -1,5 +1,6 @@
 package com.example.quickcash.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -11,13 +12,33 @@ import android.widget.Spinner;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.validation.LoginValidation;
 
-public class Login extends RunApp implements View.OnClickListener {
-    public UserController controller;
-    public LoginValidation validator;
+public class Login extends RunApp {
+    private Context viewContext;
+    private UserController controller;
+    private LoginValidation validator;
+
+    //UI
+    private Spinner roleSelect;
+    private EditText emailText;
+    private EditText passwordText;
+    private Button loginButton;
+    private Button createAccountButton;
+    private Button forgotPasswordButton;
+
+    //String
+    private String message;
+    private String email;
+    private String password;
+    private String role;
+
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -25,108 +46,91 @@ public class Login extends RunApp implements View.OnClickListener {
         setContentView(R.layout.login);
         setViewCompat(this);
 
-        validator = new LoginValidation();
+        viewContext = Login.this;
 
-        // Need for mocking to work properly!
-        if (this.controller == null) {
-            this.controller = new UserController(authManager);
+        this.initializeUI();
+        this.setupListeners();
+
+        this.message = "";
+
+        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+
+        if (!isDebug) {
+            this.dependencyInjection();
         }
-
-        this.loadRoleSpinner();
-        this.loadLoginButton();
-        this.loadForgotPasswordButton();
-        this.loadCreateAccountButton();
     }
 
-    // Mockito dependency injector --> pass in the controller to be mocked.
+    public void dependencyInjection() {
+        this.controller = new UserController(authManager);
+        this.validator = new LoginValidation();
+    }
+
     public void dependencyInjection(UserController controller) {
+        this.validator = new LoginValidation();
         this.controller = controller;
     }
 
-    protected void loadRoleSpinner() {
+    private void initializeUI() {
         String[] roles ={"Select your role", "Employer", "Employee"};
-        Spinner type = findViewById(R.id.loginRole);
-
+        roleSelect = findViewById(R.id.loginRole);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, roles);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        type.setAdapter(adapter);
-        type.setSelection(0);
+        roleSelect.setAdapter(adapter);
+        roleSelect.setSelection(0);
+
+        loginButton = findViewById(R.id.loginButton);
+        emailText = findViewById(R.id.loginEmail);
+        passwordText = findViewById(R.id.loginPassword);
+        createAccountButton = findViewById(R.id.createAccountButton);
+        forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
     }
 
-    protected void loadLoginButton() {
-        Button create = findViewById(R.id.loginButton);
-        create.setOnClickListener(this);
+    private void setupListeners() {
+        loginButton.setOnClickListener(v -> {
+            if (validateInput()) onClick();
+        });
+
+        forgotPasswordButton.setOnClickListener(v -> {
+            moveToForgotPassword(viewContext);
+        });
+
+        createAccountButton.setOnClickListener(v -> {
+            moveToAccountCreation(viewContext);
+        });
     }
 
-    protected void loadForgotPasswordButton() {
-        Button create = findViewById(R.id.forgotPasswordButton);
-        create.setOnClickListener(this::moveToForgotPassword);
-    }
-
-    protected void loadCreateAccountButton() {
-        Button create = findViewById(R.id.createAccountButton);
-        create.setOnClickListener(this::moveToAccountCreation);
-    }
-
-    protected String getEmailText() {
-        EditText emailText = findViewById(R.id.loginEmail);
-        return emailText.getText().toString().trim();
-    }
-
-    protected String getPasswordText() {
-        EditText passwordText = findViewById(R.id.loginPassword);
-        return passwordText.getText().toString().trim();
-    }
-
-    protected String getRoleText() {
-        Spinner roleText = findViewById(R.id.loginRole);
-        return roleText.getSelectedItem().toString().trim();
-    }
-
-    protected void moveToAccountCreation(View view) {
-        startActivity(new Intent(this, AccountCreation.class));
-        finish();
-    }
-
-    protected void moveToForgotPassword(View view) {
-        startActivity(new Intent(this, ForgotPassword.class));
-        finish();
-    }
-
-    protected void moveToDashboardActivity() {
-        Intent dashboardIntent = new Intent(this, Dashboard.class);
-        dashboardIntent.putExtra("DEBUG", false);
-        startActivity(dashboardIntent);
-        finish();
-    }
-
-    @Override
-    public void onClick(View view) {
-        if (this.controller.callback == null) {
-            FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
-                @Override
-                public void onSuccess(Object data) {
-                    moveToDashboardActivity();
-                }
-
-                @Override
-                public void onError(Exception e) {
-                    setStatusMessage(EnvironmentConstants.FAILED_AUTH);
-                }
-            };
-
-            this.controller.setCallback(firebaseResponse);
-        }
-
-        String email = getEmailText();
-        String password = getPasswordText();
-        String role = getRoleText();
+    private boolean validateInput() {
+        email = emailText.getText().toString().trim();
+        password = passwordText.getText().toString().trim();
+        role = roleSelect.getSelectedItem().toString().trim();
+        boolean validationSuccess = true;
 
         if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
             setStatusMessage(EnvironmentConstants.INVALID_LOGIN);
-        } else {
-            controller.createNewLogin(email, password, role);
+            validationSuccess = false;
         }
+
+        return validationSuccess;
+    }
+
+    public void onClick() {
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<UserModel> response) {
+                moveToDashboardActivity(viewContext);
+            }
+
+            @Override
+            public void onError(Response<UserModel> response) {
+                if (response.message.equals(ResponseTypes.FORBIDDEN)) {
+                    setStatusMessage(EnvironmentConstants.UNVERIFIED);
+                } else {
+                    setStatusMessage(EnvironmentConstants.FAILED_AUTH);
+                }
+            }
+        };
+
+        this.controller.createNewLogin(firebaseResponse, email, password, role);
     }
 }

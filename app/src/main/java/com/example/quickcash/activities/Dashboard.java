@@ -1,5 +1,6 @@
 package com.example.quickcash.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -19,12 +20,16 @@ import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.DashboardValidation;
+import com.example.quickcash.controllers.UserController;
 
 public class Dashboard extends RunApp {
-    public DashboardController controller;
-    public UserController userController;
-    public DashboardValidation validator;
+    private Context viewContext;
+    private DashboardController controller;
+    private UserController userController;
+    private DashboardValidation validator;
 
     // UI components
     private TextView welcomeMessage;
@@ -48,20 +53,22 @@ public class Dashboard extends RunApp {
         setContentView(R.layout.dashboard);
         setViewCompat(this);
 
-        initializeUI();
-        setupListeners();
+        viewContext = Dashboard.this;
+
+        this.initializeUI();
+        this.setupListeners();
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
-            dependencyInjection();
-            onLoad();
+            this.dependencyInjection();
+            this.onLoad();
 
             try {
                 validator.isLoggedIn(this.authManager);
             }
             catch (Exception e) {
-                Log.e(EnvironmentConstants.FAILED_AUTH, "Auth Failure: This user is not logged in");
+                Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Auth Failure: This user is not logged in");
                 startActivity(new Intent(this, Login.class));
                 finish();
             }
@@ -104,11 +111,11 @@ public class Dashboard extends RunApp {
         logoutButton.setOnClickListener(v -> {
             Toast.makeText(this, "Logout clicked", Toast.LENGTH_SHORT).show();
             userController.logout();
-            switchLoginActivity();
+            moveToLoginActivity(viewContext);
         });
     }
 
-    public void dependencyInjection() {
+    private void dependencyInjection() {
         this.controller = new DashboardController(this.authManager);
         this.userController = new UserController(this.authManager);
         this.validator = new DashboardValidation();
@@ -123,22 +130,17 @@ public class Dashboard extends RunApp {
         onLoad();
     }
 
-    public void switchLoginActivity() {
-        startActivity(new Intent(this, Login.class));
-        finish();
-    }
-
     public void dashboardSwitcher() {
         String userRole = controller.getUserRole();
         String validatedRole = validator.isUserType(controller.getCurrentUser());
 
         if (!validatedRole.equals(userRole)) {
-            Log.e(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
+            Logger.error(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
             startActivity(new Intent(this, Login.class));
             finish();
         }
 
-        Log.d(EnvironmentConstants.ESPRESSO_TAG, "User Role: " + userRole);
+        Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "current user role: " + userRole);
         dashboardSwitcher(userRole);
     }
 
@@ -154,10 +156,11 @@ public class Dashboard extends RunApp {
 
     public void onLoad() {
         // Get data from the backend
-        controller.getUser(new FirebaseCallback<UserModel>() {
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
-            public void onSuccess(UserModel data) {
-                controller.setCurrentUser(data);
+            public void onSuccess(Response<UserModel> response) {
+                UserModel user = response.data;
+                controller.setCurrentUser(user);
 
                 if (userName != null) {
                     userName.setText(controller.getUserName());
@@ -168,9 +171,11 @@ public class Dashboard extends RunApp {
             }
 
             @Override
-            public void onError(Exception e) {
-                Log.e(EnvironmentConstants.FAILED_AUTH, "Fatal Error: No user attached to login");
+            public void onError(Response<UserModel> response) {
+                Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Fatal Error: No user attached to login");
             }
-        });
+        };
+
+        controller.getUser(firebaseResponse);
     }
 }

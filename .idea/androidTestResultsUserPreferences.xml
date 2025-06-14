@@ -149,6 +149,19 @@
             </AndroidTestResultsTableState>
           </value>
         </entry>
+        <entry key="715463443">
+          <value>
+            <AndroidTestResultsTableState>
+              <option name="preferredColumnWidths">
+                <map>
+                  <entry key="Duration" value="90" />
+                  <entry key="Medium_Phone_API_35" value="120" />
+                  <entry key="Tests" value="360" />
+                </map>
+              </option>
+            </AndroidTestResultsTableState>
+          </value>
+        </entry>
         <entry key="781820884">
           <value>
             <AndroidTestResultsTableState>
@@ -222,6 +235,7 @@
                 <map>
                   <entry key="Duration" value="90" />
                   <entry key="Medium_Phone_-_QCash" value="120" />
+                  <entry key="Medium_Phone_API_35" value="120" />
                   <entry key="Tests" value="360" />
                 </map>
               </option>
