@@ -1,6 +1,7 @@
 package com.example.quickcash.activities;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -58,7 +59,7 @@ public class ForgotPassword extends RunApp {
     private void initializeUI() {
         statusMsg = findViewById(R.id.statusLabel);
         emailField = findViewById(R.id.userEmail);
-        resetButton = findViewById(R.id.resetBtn);
+        resetButton = findViewById(R.id.resetButton);
     }
 
     private void setupListeners() {

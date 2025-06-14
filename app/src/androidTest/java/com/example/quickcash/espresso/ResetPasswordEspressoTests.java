@@ -55,13 +55,13 @@ public class ResetPasswordEspressoTests {
     @Test
     public void checkIfForgotPasswordUIExists() {
         onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
-        onView(withId(R.id.resetBtn)).check(matches(isDisplayed()));
+        onView(withId(R.id.resetButton)).check(matches(isDisplayed()));
     }
 
     @Test
     public void checkValidEmail() {
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
-        onView(withId(R.id.resetBtn)).perform(click());
+        onView(withId(R.id.resetButton)).perform(click());
 
         verify(mockController).createNewPasswordReset(any(FirebaseCallback.class), eq(email));
     }
@@ -69,7 +69,7 @@ public class ResetPasswordEspressoTests {
     @Test
     public void checkInvalidEmail() {
         onView(withId(R.id.userEmail)).perform(typeText(""), closeSoftKeyboard());
-        onView(withId(R.id.resetBtn)).perform(click());
+        onView(withId(R.id.resetButton)).perform(click());
 
         verify(mockController, never()).createNewPasswordReset(any(FirebaseCallback.class), eq(email));
     }
