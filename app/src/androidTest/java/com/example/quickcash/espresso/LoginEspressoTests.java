@@ -46,15 +46,8 @@ public class LoginEspressoTests {
     public void setup() throws Exception {
         try {
             mockController = mock(UserController.class);
-            mockResponse = new FirebaseCallback<Object>() {
-                @Override
-                public void onSuccess(Object data) {}
+            mockResponse = mock(FirebaseCallback.class);
 
-                @Override
-                public void onError(Exception e) {}
-            };
-
-            mockController.setCallback(mockResponse);
             activity.getScenario().onActivity(activity -> {
                 activity.dependencyInjection(mockController);
             });
@@ -100,7 +93,7 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText("")));
 
-        verify(mockController).createNewLogin(email, password, role);
+        verify(mockController).createNewLogin(mockResponse, email, password, role);
     }
 
     @Test
@@ -112,7 +105,7 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_LOGIN)));
 
-        verify(mockController, never()).createNewLogin("", password, role);
+        verify(mockController, never()).createNewLogin(mockResponse, "", password, role);
     }
 
     @Test
@@ -124,7 +117,7 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_LOGIN)));
 
-        verify(mockController, never()).createNewLogin(email, "", role);
+        verify(mockController, never()).createNewLogin(mockResponse, email, "", role);
     }
 
     @Test
@@ -140,6 +133,6 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.FAILED_AUTH)));
 
-        verify(mockController).createNewLogin(email, password, "Employer");
+        verify(mockController).createNewLogin(mockResponse, email, password, "Employer");
     }
 }

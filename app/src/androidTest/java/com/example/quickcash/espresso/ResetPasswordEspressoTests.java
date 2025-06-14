@@ -41,15 +41,8 @@ public class ResetPasswordEspressoTests {
     public void setup() throws Exception {
         try {
             mockController = mock(UserController.class);
-            mockResponse = new FirebaseCallback<Object>() {
-                @Override
-                public void onSuccess(Object data) {}
+            mockResponse = mock(FirebaseCallback.class);
 
-                @Override
-                public void onError(Exception e) {}
-            };
-
-            mockController.setCallback(mockResponse);
             activity.getScenario().onActivity(activity -> {
                 activity.dependencyInjection(mockController);
             });
@@ -70,7 +63,7 @@ public class ResetPasswordEspressoTests {
         onView(withId(R.id.userEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.resetBtn)).perform(click());
 
-        verify(mockController).createNewPasswordReset(email);
+        verify(mockController).createNewPasswordReset(mockResponse, email);
     }
 
     @Test
@@ -78,6 +71,6 @@ public class ResetPasswordEspressoTests {
         onView(withId(R.id.userEmail)).perform(typeText(""), closeSoftKeyboard());
         onView(withId(R.id.resetBtn)).perform(click());
 
-        verify(mockController, never()).createNewPasswordReset(email);
+        verify(mockController, never()).createNewPasswordReset(mockResponse, email);
     }
 }

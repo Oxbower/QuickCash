@@ -25,8 +25,10 @@ import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
 
@@ -38,9 +40,9 @@ public class DashboardEspressoTest {
     @Rule
     public ActivityScenarioRule<Dashboard> activity = new ActivityScenarioRule<>(Dashboard.class);
 
-    public DashboardController mockDashboardController;
-    public UserController mockUserController;
-    public AuthManager mockAuthManager;
+    private DashboardController mockDashboardController;
+    private UserController mockUserController;
+    private AuthManager mockAuthManager;
     public UserModel fakeEmployeeUser;
     public UserModel fakeEmployerUser;
 
@@ -50,7 +52,7 @@ public class DashboardEspressoTest {
     private void mockCallback(UserModel user) {
         doAnswer(invoke -> {
             FirebaseCallback<UserModel> callback = invoke.getArgument(0);
-            callback.onSuccess(user);
+            callback.onSuccess(new Response<>(true, user, ResponseTypes.SUCCESS));
             return null;
         }).when(mockDashboardController).getUser(any(FirebaseCallback.class));
     }
@@ -85,8 +87,18 @@ public class DashboardEspressoTest {
             fakeEmployeeUser = new UserModel();
             fakeEmployerUser = new UserModel();
 
-            fakeEmployeeUser.setUserModel(TestConstants.ValidUser.EMAIL, TestConstants.ValidUser.NAME, TestConstants.ValidUser.PHONE_NUMBER, TestConstants.ValidUser.ROLE_EMPLOYEE);
-            fakeEmployerUser.setUserModel(TestConstants.ValidUser.EMAIL, TestConstants.ValidUser.NAME, TestConstants.ValidUser.PHONE_NUMBER, TestConstants.ValidUser.ROLE_EMPLOYER);
+            fakeEmployeeUser.setUserModel(
+                    TestConstants.ValidUser.EMAIL,
+                    TestConstants.ValidUser.PASSWORD,
+                    TestConstants.ValidUser.NAME,
+                    TestConstants.ValidUser.PHONE_NUMBER,
+                    TestConstants.ValidUser.ROLE_EMPLOYEE);
+            fakeEmployerUser.setUserModel(
+                    TestConstants.ValidUser.EMAIL,
+                    TestConstants.ValidUser.PASSWORD,
+                    TestConstants.ValidUser.NAME,
+                    TestConstants.ValidUser.PHONE_NUMBER,
+                    TestConstants.ValidUser.ROLE_EMPLOYER);
 
             fakeEmployerUser.setAuthManager(mockAuthManager);
             fakeEmployeeUser.setAuthManager(mockAuthManager);

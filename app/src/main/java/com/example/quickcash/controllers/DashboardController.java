@@ -14,7 +14,7 @@ public class DashboardController {
     }
 
     public void getUser(FirebaseCallback<UserModel> callback) {
-        currentUser.readDocument(callback);
+        currentUser.readDocument(callback, UserModel.class);
     }
 
     public String getUserRole() {

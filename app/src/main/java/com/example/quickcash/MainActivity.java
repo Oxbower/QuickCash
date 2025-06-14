@@ -2,12 +2,11 @@ package com.example.quickcash;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
-import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.lib.Logger;
 
 public class MainActivity extends RunApp {
     @Override
@@ -32,7 +31,7 @@ public class MainActivity extends RunApp {
             return authManager.isUserLoggedIn();
         }
         catch (Exception e) {
-            Log.e(EnvironmentConstants.FAILED_AUTH, "No login session detected");
+            Logger.info(EnvironmentConstants.FIREBASE_AUTH_TAG, "No login session detected");
             return false;
         }
     }

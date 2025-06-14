@@ -8,6 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.example.quickcash.models.UserModel;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
 
@@ -28,8 +29,8 @@ public class DashboardUnitTests {
         employeeUser = new UserModel();
         employerUser = new UserModel();
 
-        employeeUser.setUserModel("employee@email.com", "Employee User", "1234567890", "Employee");
-        employerUser.setUserModel("employer@email.com", "Employer User", "1234567890", "Employer");
+        employeeUser.setUserModel(TestConstants.ValidUser.EMAIL, TestConstants.ValidUser.PASSWORD, TestConstants.ValidUser.NAME, TestConstants.ValidUser.PHONE_NUMBER, TestConstants.ValidUser.ROLE_EMPLOYEE);
+        employerUser.setUserModel(TestConstants.ValidUser.EMAIL, TestConstants.ValidUser.PASSWORD, TestConstants.ValidUser.NAME, TestConstants.ValidUser.PHONE_NUMBER, TestConstants.ValidUser.ROLE_EMPLOYER);
     }
 
     @Test

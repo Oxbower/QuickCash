@@ -1,13 +1,15 @@
 package com.example.quickcash.utils.firebase;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.constants.env.ResponseTypes;
+import com.example.quickcash.utils.lib.Logger;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -18,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class DatabaseRaw {
-    private static final String FIREBASE_DB_URL = EnvironmentConstants.FIREBASE_DB_URL;
+    private static final String FIREBASE_DB_URL = EnvironmentSettings.FIREBASE_DB_URL;
 
     private static DatabaseReference parseReference(String collection, @Nullable List<String> nestedDocument) {
         DatabaseReference collectionReference = FirebaseDatabase.getInstance(FIREBASE_DB_URL).getReference(collection);
@@ -43,9 +45,9 @@ public final class DatabaseRaw {
     public static <T> void writeDatabase(String collection, List<String> nestedDocument, T object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
         collectionReference.setValue(object).addOnSuccessListener(aVoid -> {
-            Log.d(EnvironmentConstants.FIREBASE_TAG, String.format("Successful write to DB in collection %s", collection));
+            Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Successful write to DB in collection %s", collection));
         }).addOnFailureListener(e -> {
-            Log.e(EnvironmentConstants.FIREBASE_TAG, String.format("Failed write to DB in collection %s", collection));
+            Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed write to DB in collection %s", collection));
         });
     }
 
@@ -65,12 +67,12 @@ public final class DatabaseRaw {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 T document = snapshot.getValue(object);
-                callback.onSuccess(document);
+                callback.onSuccess(new Response<>(true, document, ResponseTypes.SUCCESS));
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error.toException());
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });
     }
@@ -91,12 +93,12 @@ public final class DatabaseRaw {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 T document = snapshot.getValue(object);
-                callback.onSuccess(document);
+                callback.onSuccess(new Response<>(true, document, ResponseTypes.SUCCESS));
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error.toException());
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });
     }
@@ -126,12 +128,12 @@ public final class DatabaseRaw {
                     }
                 }
 
-                callback.onSuccess(objectList);
+                callback.onSuccess(new Response<>(true, objectList, ResponseTypes.SUCCESS));
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error.toException());
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });
     }
@@ -161,13 +163,13 @@ public final class DatabaseRaw {
                         objectList.add(parsedDocument);
                     }
                 }
-                
-                callback.onSuccess(objectList);
+
+                callback.onSuccess(new Response<>(true, objectList, ResponseTypes.SUCCESS));
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(error.toException());
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });
     }

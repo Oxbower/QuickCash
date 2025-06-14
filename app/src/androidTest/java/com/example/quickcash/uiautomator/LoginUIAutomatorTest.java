@@ -48,15 +48,8 @@ public class LoginUIAutomatorTest {
     public void setup() throws Exception {
         try {
             mockController = mock(UserController.class);
-            mockResponse = new FirebaseCallback<Object>() {
-                @Override
-                public void onSuccess(Object data) {}
+            mockResponse = mock(FirebaseCallback.class);
 
-                @Override
-                public void onError(Exception e) {}
-            };
-
-            mockController.setCallback(mockResponse);
             activity.getScenario().onActivity(activity -> {
                 activity.dependencyInjection(mockController);
             });

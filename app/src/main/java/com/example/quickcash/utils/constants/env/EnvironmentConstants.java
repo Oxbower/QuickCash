@@ -1,8 +1,8 @@
 package com.example.quickcash.utils.constants.env;
 
 public final class EnvironmentConstants {
-    public static final String FIREBASE_DB_URL = "https://quickcash-8e302-default-rtdb.firebaseio.com/";
-    public static final String FIREBASE_TAG = "Firebase";
+    public static final String FIREBASE_DATABASE_TAG = "FirebaseRTDB";
+    public static final String FIREBASE_AUTH_TAG = "FirebaseAuth";
     public static final String ESPRESSO_TAG = "Espresso";
     public static final String UIAUTOMATOR_TAG = "UI Automator";
     public static final String VALIDATOR_TAG = "Validator";
@@ -15,6 +15,7 @@ public final class EnvironmentConstants {
     public static final String INVALID_LOGIN = "Invalid login. Please try again.";
     public static final String FAILED_ACCOUNT_CREATION = "Failed creating a new user account.";
     public static final String FAILED_AUTH = "Failed to login user.";
+    public static final String SUCCESS_RESET_PASSWORD = "Reset link has been sent to your email";
     public static final String FAILED_RESET_PASSWORD = "Failed to send reset link to your email";
     public static final String TMP_FORGOT_PASSWORD = "**FORGOT PASSWORD LOGIC**";
 }

@@ -11,8 +11,10 @@ import android.widget.Spinner;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.validation.LoginValidation;
 
 public class Login extends RunApp implements View.OnClickListener {
@@ -27,18 +29,17 @@ public class Login extends RunApp implements View.OnClickListener {
 
         validator = new LoginValidation();
 
-        // Need for mocking to work properly!
-        if (this.controller == null) {
-            this.controller = new UserController(authManager);
-        }
-
+        this.dependencyInjection();
         this.loadRoleSpinner();
         this.loadLoginButton();
         this.loadForgotPasswordButton();
         this.loadCreateAccountButton();
     }
 
-    // Mockito dependency injector --> pass in the controller to be mocked.
+    public void dependencyInjection() {
+        this.controller = new UserController(authManager);
+    }
+
     public void dependencyInjection(UserController controller) {
         this.controller = controller;
     }
@@ -85,7 +86,9 @@ public class Login extends RunApp implements View.OnClickListener {
     }
 
     protected void moveToAccountCreation(View view) {
-        startActivity(new Intent(this, AccountCreation.class));
+        Intent accountCreationIntent = new Intent(this, AccountCreation.class);
+        accountCreationIntent.putExtra("DEBUG", false);
+        startActivity(accountCreationIntent);
         finish();
     }
 
@@ -103,21 +106,17 @@ public class Login extends RunApp implements View.OnClickListener {
 
     @Override
     public void onClick(View view) {
-        if (this.controller.callback == null) {
-            FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
-                @Override
-                public void onSuccess(Object data) {
-                    moveToDashboardActivity();
-                }
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<UserModel> response) {
+                moveToDashboardActivity();
+            }
 
-                @Override
-                public void onError(Exception e) {
-                    setStatusMessage(EnvironmentConstants.FAILED_AUTH);
-                }
-            };
-
-            this.controller.setCallback(firebaseResponse);
-        }
+            @Override
+            public void onError(Response<UserModel> response) {
+                setStatusMessage(EnvironmentConstants.FAILED_AUTH);
+            }
+        };
 
         String email = getEmailText();
         String password = getPasswordText();
@@ -126,7 +125,7 @@ public class Login extends RunApp implements View.OnClickListener {
         if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
             setStatusMessage(EnvironmentConstants.INVALID_LOGIN);
         } else {
-            controller.createNewLogin(email, password, role);
+            controller.createNewLogin(firebaseResponse, email, password, role);
         }
     }
 }

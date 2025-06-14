@@ -11,6 +11,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.validation.LoginValidation;
 
 public class ForgotPassword extends RunApp implements View.OnClickListener{
@@ -52,23 +53,23 @@ public class ForgotPassword extends RunApp implements View.OnClickListener{
     @Override
     public void onClick(View view) {
         String email = emailField.getText().toString().trim();
+
         if (!validator.isValidEmail(email)) {
             setStatusMessage(EnvironmentConstants.INVALID_EMAIL);
         } else {
             FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
-
                 @Override
-                public void onSuccess(Object data) {
-                    statusMsg.setText("Reset link has been sent to your email");
+                public void onSuccess(Response<Object> response) {
+                    statusMsg.setText(EnvironmentConstants.SUCCESS_RESET_PASSWORD);
                 }
 
                 @Override
-                public void onError(Exception e) {
+                public void onError(Response<Object> response) {
                     statusMsg.setText(EnvironmentConstants.FAILED_RESET_PASSWORD);
                 }
             };
-            controller.setCallback(firebaseResponse);
-            controller.createNewPasswordReset(email);
+
+            controller.createNewPasswordReset(firebaseResponse, email);
         }
     }
 }

@@ -1,93 +1,92 @@
 package com.example.quickcash.controllers;
 
-import android.util.Log;
-
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.lib.Logger;
 
 public class UserController {
-    private final AuthManager authAccount;
-    public FirebaseCallback<Object> callback;
+    private final AuthManager authManager;
 
-    public UserController(AuthManager authAccount) {
-        this.authAccount = authAccount;
+    public UserController(AuthManager authManager) {
+        this.authManager = authManager;
     }
 
-    public void setCallback(FirebaseCallback<Object> callback) {
-        this.callback = callback;
-    }
-
-    public void createNewUser(String email, String password, String name, String phoneNumber, String role) {
-        this.authAccount.createAccount(email, password, task -> {
+    public <T> void createNewUser(FirebaseCallback<T> callback, UserModel user) {
+        this.authManager.createAccount(user.email, user.password, task -> {
             if (task.isSuccessful()) {
-                this.authAccount.setCurrentUser();
+                this.authManager.setCurrentUser();
 
-                UserModel user = new UserModel();
-                user.setAuthManager(this.authAccount);
-                user.setUserModel(email, name, phoneNumber, role);
-
+                user.setAuthManager(this.authManager);
                 user.writeDocument();
-                this.authAccount.sendVerificationEmail();
-                Log.d(EnvironmentConstants.FIREBASE_TAG, "Account successfully created");
-                callback.onSuccess(true);
+
+                this.authManager.sendVerificationEmail();
+                Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Account successfully created");
+                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             } else {
-                Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to create user account");
-                callback.onError(new Exception("Failed to create new user in firebase"));
+                Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to create user account");
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });
     }
 
-    public void createNewLogin(String email, String password, String role) {
-        final String[] userRole = {""};
-
-        this.authAccount.loginAccount(email, password, task -> {
+    public <T> void createNewLogin(FirebaseCallback<T> callback, String email, String password, String role) {
+        this.authManager.loginAccount(email, password, task -> {
+            // If login is successful
             if (task.isSuccessful()) {
-                this.authAccount.setCurrentUser();
+                this.authManager.setCurrentUser();
 
+                // This handles the validation logic after pulling the user role from the backend
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
-                    public void onSuccess(UserModel data) {
-                        userRole[0] = data.role;
+                    public void onSuccess(Response<UserModel> response) {
+                        // If user was successfully pulled from the database
+                        UserModel user = response.data;
+                        String userRole = user.role;
 
-                        if (!userRole[0].equals(role)) {
-                            authAccount.logoutAccount();
-                            Log.d(EnvironmentConstants.FIREBASE_TAG, "User role did not match expected role" + userRole[0]);
-                            callback.onError(new Exception("Mismatch roles"));
+                        if (!userRole.equals(role)) {
+                            authManager.logoutAccount();
+                            Logger.warning(EnvironmentConstants.FIREBASE_AUTH_TAG, "User role did not match expected role");
+                            callback.onError(new Response<>(false, null, ResponseTypes.UNAUTHORIZED));
                         } else {
-                            Log.d(EnvironmentConstants.FIREBASE_TAG, "Successful login");
-                            callback.onSuccess(true);
+                            Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Successful login");
+                            callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
                         }
-
-                        Log.d(EnvironmentConstants.FIREBASE_TAG, "User role: " + userRole[0]);
                     }
 
                     @Override
-                    public void onError(Exception e) {}
+                    public void onError(Response<UserModel> response) {
+                        // Returns an error response that fetch from database is unsuccessful
+                        callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
+                    }
                 };
+
                 UserModel user = new UserModel();
-                user.setAuthManager(this.authAccount);
-                user.readDocument(userCallback);
+                user.setAuthManager(this.authManager);
+                user.readDocument(userCallback, UserModel.class);
             } else {
-                Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to login");
-                callback.onError(new Exception("Failed to login"));
+                // if login is not successful
+                Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to login");
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });
     }
 
     public void logout() {
-        this.authAccount.logoutAccount();
+        this.authManager.logoutAccount();
     }
 
-    public void createNewPasswordReset(String email) {
-        this.authAccount.resetPassword(email, task -> {
+    public <T> void createNewPasswordReset(FirebaseCallback<T> callback, String email) {
+        this.authManager.resetPassword(email, task -> {
             if (task.isSuccessful()) {
-                Log.d(EnvironmentConstants.FIREBASE_TAG, "Reset link was sent to your email");
-                callback.onSuccess(true);
+                Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Reset link was sent to your email");
+                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             } else {
-                Log.e(EnvironmentConstants.FIREBASE_TAG, "Failed to send reset link");
-                callback.onError(new Exception("Failed to send reset link"));
+                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, "Failed to send reset link");
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });
     }
