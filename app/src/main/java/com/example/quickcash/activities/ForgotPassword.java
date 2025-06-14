@@ -10,7 +10,7 @@ import com.example.quickcash.RunApp;
 import com.example.quickcash.R;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.validation.LoginValidation;
 
 public class ForgotPassword extends RunApp implements View.OnClickListener{
@@ -22,6 +22,12 @@ public class ForgotPassword extends RunApp implements View.OnClickListener{
     public UserController controller;
     public LoginValidation validator;
 
+    private void initializeUI() {
+        statusMsg = findViewById(R.id.statusLabel);
+        emailField = findViewById(R.id.userEmail);
+        resetButton = findViewById(R.id.resetBtn);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
@@ -31,12 +37,10 @@ public class ForgotPassword extends RunApp implements View.OnClickListener{
         validator = new LoginValidation();
 
         if (this.controller == null) {
-            this.controller = new UserController(authAccount);
+            this.controller = new UserController(authManager);
         }
 
-        statusMsg = findViewById(R.id.statusLabel);
-        emailField = findViewById(R.id.userEmail);
-        resetButton = findViewById(R.id.resetBtn);
+        initializeUI();
 
         resetButton.setOnClickListener(this);
     }
