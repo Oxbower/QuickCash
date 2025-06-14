@@ -35,15 +35,12 @@ public class UserController {
 
     public <T> void createNewLogin(FirebaseCallback<T> callback, String email, String password, String role) {
         this.authManager.loginAccount(email, password, task -> {
-            // If login is successful
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
 
-                // This handles the validation logic after pulling the user role from the backend
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
-                        // If user was successfully pulled from the database
                         UserModel user = response.data;
                         String userRole = user.role;
 
@@ -66,7 +63,6 @@ public class UserController {
 
                     @Override
                     public void onError(Response<UserModel> response) {
-                        // Returns an error response that fetch from database is unsuccessful
                         callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
                     }
                 };
@@ -75,7 +71,6 @@ public class UserController {
                 user.setAuthManager(this.authManager);
                 user.readDocument(userCallback, UserModel.class);
             } else {
-                // if login is not successful
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to login");
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }

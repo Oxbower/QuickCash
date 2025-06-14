@@ -8,7 +8,7 @@ import com.example.quickcash.utils.validation.UserValidation;
 import org.junit.Before;
 import org.junit.Test;
 
-public class AccountCreationTest {
+public class AccountCreationTests {
     UserValidation validation;
 
     @Before

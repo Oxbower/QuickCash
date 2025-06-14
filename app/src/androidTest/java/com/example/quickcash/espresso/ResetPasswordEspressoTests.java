@@ -7,7 +7,6 @@ import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -20,11 +19,10 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.ForgotPassword;
-import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 
 import org.junit.Before;
 import org.junit.Rule;

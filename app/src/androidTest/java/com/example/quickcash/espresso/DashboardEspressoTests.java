@@ -36,16 +36,16 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
-public class DashboardEspressoTest {
+public class DashboardEspressoTests {
     @Rule
     public ActivityScenarioRule<Dashboard> activity = new ActivityScenarioRule<>(Dashboard.class);
 
     private DashboardController mockDashboardController;
     private UserController mockUserController;
     private AuthManager mockAuthManager;
+
     public UserModel fakeEmployeeUser;
     public UserModel fakeEmployerUser;
-
     public DashboardValidation dashboardValidation;
     public String welcomeMessage;
 
@@ -68,7 +68,7 @@ public class DashboardEspressoTest {
         when(mockDashboardController.getCurrentUser()).thenAnswer(invoke -> storedUser[0]);
     }
 
-    private void instantiateStrings () {
+    private void instantiateStrings() {
         welcomeMessage = InstrumentationRegistry.getInstrumentation().getTargetContext().getString(R.string.welcome_message);
     }
 
@@ -105,27 +105,22 @@ public class DashboardEspressoTest {
 
             final UserModel[] storedUser = new UserModel[1];
             this.setCurrentUser(storedUser);
-
             this.mockCallback(fakeEmployeeUser);
 
             activity.getScenario().onActivity(activity -> {
                 activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
             });
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate dashboard mock controller. Aborting...");
             throw new Exception(String.format("Dashboard espresso test aborted; mock failed, %s.", e));
         }
     }
 
     @Test
-    public void checkToolBarExists () {
-        //top tool bar
+    public void checkToolBarExists() {
         onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
         onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
-
-        //bottom tool bar
         onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));
         onView(withId(R.id.homeButton)).check(matches(isDisplayed()));
         onView(withId(R.id.profileButton)).check(matches(isDisplayed()));
@@ -133,20 +128,20 @@ public class DashboardEspressoTest {
     }
 
     @Test
-    public void checkCommonFragments () {
+    public void checkCommonFragments() {
         onView(withId(R.id.welcomeMessage)).check(matches(isDisplayed()));
         onView(withId(R.id.userName)).check(matches(isDisplayed()));
         onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
     }
 
     @Test
-    public void checkWelcomeMessage () {
+    public void checkWelcomeMessage() {
         onView(withId(R.id.welcomeMessage)).check(matches(withText(welcomeMessage)));
         onView(withId(R.id.userName)).check(matches(withText(TestConstants.ValidUser.NAME)));
     }
 
     @Test
-    public void checkEmployeeDashboard () {
+    public void checkEmployeeDashboard() {
         this.mockCallback(fakeEmployeeUser);
 
         activity.getScenario().onActivity(activity -> {
@@ -158,7 +153,7 @@ public class DashboardEspressoTest {
     }
 
     @Test
-    public void checkEmployerDashboard () {
+    public void checkEmployerDashboard() {
         this.mockCallback(fakeEmployerUser);
 
         activity.getScenario().onActivity(activity -> {
@@ -178,15 +173,14 @@ public class DashboardEspressoTest {
     @Test
     public void logoutRedirectUserToLogin() {
         onView(withId(R.id.logoutButton)).perform(click());
-        verify(mockUserController).logout(); //verify logout was pinged
+        verify(mockUserController).logout();
         onView(withId(R.id.loginEmail)).check(matches(isDisplayed()));
     }
 
     @Test
     public void unauthorizedAfterLogout() {
         onView(withId(R.id.logoutButton)).perform(click());
-        verify(mockUserController).logout(); //verify logout was pinged
-
+        verify(mockUserController).logout();
         when(mockAuthManager.isUserLoggedIn()).thenReturn(false);
         assertFalse(dashboardValidation.isLoggedIn(this.mockAuthManager));
     }

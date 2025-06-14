@@ -4,19 +4,15 @@ import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
-import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -28,9 +24,8 @@ import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
 
@@ -38,7 +33,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
-public class AccountCreationEspressoTest {
+public class AccountCreationEspressoTests {
     @Rule
     public ActivityScenarioRule<AccountCreation> activity = new ActivityScenarioRule<>(AccountCreation.class);
 
@@ -110,7 +105,7 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NAME+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NAME + "\n")));
 
         verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
@@ -124,7 +119,7 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NUMBER+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_NUMBER + "\n")));
 
         verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
@@ -138,7 +133,7 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_EMAIL+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_EMAIL + "\n")));
 
         verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
@@ -152,7 +147,7 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userRole)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(role))).perform(click());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_PASSWORD+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_PASSWORD + "\n")));
 
         verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }
@@ -164,7 +159,7 @@ public class AccountCreationEspressoTest {
         onView(withId(R.id.userPhone)).perform(typeText(phone), closeSoftKeyboard());
         onView(withId(R.id.userPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.submitButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_ROLE+"\n")));
+        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_ROLE + "\n")));
 
         verify(mockController, never()).createNewUser(any(FirebaseCallback.class), any(UserModel.class));
     }

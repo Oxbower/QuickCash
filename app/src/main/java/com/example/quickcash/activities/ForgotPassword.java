@@ -1,17 +1,16 @@
 package com.example.quickcash.activities;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import com.example.quickcash.RunApp;
 import com.example.quickcash.R;
+import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.LoginValidation;
@@ -20,13 +19,13 @@ public class ForgotPassword extends RunApp {
     private UserController controller;
     private LoginValidation validator;
 
-    //UI
+    // UI components.
     private TextView statusMsg;
     private EditText emailField;
     private Button resetButton;
     private Button loginButton;
 
-    //Inputs
+    // Inputs.
     private String message;
     private String email;
 
@@ -38,7 +37,6 @@ public class ForgotPassword extends RunApp {
 
         this.initializeUI();
         this.setupListeners();
-
         this.message = "";
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
@@ -78,7 +76,6 @@ public class ForgotPassword extends RunApp {
 
     private boolean validateInput() {
         email = emailField.getText().toString().trim();
-
         boolean validationSuccess = true;
 
         if (!validator.isValidEmail(email)) {

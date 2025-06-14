@@ -12,7 +12,7 @@ import java.util.List;
 
 public class UserModel extends BaseModel implements Serializable {
     @Exclude
-    public String password; //this does not get saved to the database, only here to lessen args
+    public String password; // This does not get saved to the database; only here to lessen args.
     public String email;
     public String phoneNumber;
     public String name;

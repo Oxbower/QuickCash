@@ -24,7 +24,6 @@ public class AccountCreation extends RunApp {
     private UserController controller;
     private UserValidation validator;
 
-    //UI elements
     private Spinner roleSelect;
     private Button createAccountButton;
     private Button loginButton;
@@ -33,14 +32,12 @@ public class AccountCreation extends RunApp {
     private EditText passwordText;
     private EditText phoneText;
 
-    //Inputs
     private String message;
     private String email;
     private String password;
     private String phone;
     private String name;
     private String role;
-
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -49,10 +46,8 @@ public class AccountCreation extends RunApp {
         setViewCompat(this);
 
         viewContext = AccountCreation.this;
-
         this.initializeUI();
         this.setupListeners();
-
         this.message = "";
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
@@ -75,7 +70,7 @@ public class AccountCreation extends RunApp {
     }
 
     private void initializeUI() {
-        String[] roles ={"Select your role", "Employer", "Employee"};
+        String[] roles = {"Select your role", "Employer", "Employee"};
         roleSelect = findViewById(R.id.userRole);
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
