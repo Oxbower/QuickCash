@@ -12,6 +12,8 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -36,7 +38,6 @@ public class LoginEspressoTests {
     public ActivityScenarioRule<Login> activity = new ActivityScenarioRule<>(Login.class);
 
     UserController mockController;
-    FirebaseCallback<Object> mockResponse;
 
     private final String email = TestConstants.ValidUser.EMAIL;
     private final String password = TestConstants.ValidUser.PASSWORD;
@@ -69,7 +70,7 @@ public class LoginEspressoTests {
     @Test
     public void checkForgotPasswordButton() {
         onView(withId(R.id.forgotPasswordButton)).perform(click());
-        onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.TMP_FORGOT_PASSWORD)));
+        onView(withId(R.id.resetBtn)).check(matches(isDisplayed()));
     }
 
     @Test
@@ -92,7 +93,7 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText("")));
 
-        verify(mockController).createNewLogin(mockResponse, email, password, role);
+        verify(mockController).createNewLogin(any(FirebaseCallback.class), eq(email), eq(password), eq(role));
     }
 
     @Test
@@ -104,7 +105,7 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_LOGIN)));
 
-        verify(mockController, never()).createNewLogin(mockResponse, "", password, role);
+        verify(mockController, never()).createNewLogin(any(FirebaseCallback.class), eq(""), eq(password), eq(role));
     }
 
     @Test
@@ -116,7 +117,7 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.INVALID_LOGIN)));
 
-        verify(mockController, never()).createNewLogin(mockResponse, email, "", role);
+        verify(mockController, never()).createNewLogin(any(FirebaseCallback.class), eq(email), eq(""), eq(role));
     }
 
     @Test
@@ -132,6 +133,6 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.FAILED_AUTH)));
 
-        verify(mockController).createNewLogin(mockResponse, email, password, "Employer");
+        verify(mockController).createNewLogin(any(FirebaseCallback.class), eq(email), eq(password), eq("Employer"));
     }
 }

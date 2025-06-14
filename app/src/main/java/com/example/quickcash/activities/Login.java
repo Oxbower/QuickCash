@@ -50,6 +50,8 @@ public class Login extends RunApp {
         this.initializeUI();
         this.setupListeners();
 
+        this.message = "";
+
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
@@ -98,16 +100,15 @@ public class Login extends RunApp {
     }
 
     private boolean validateInput() {
-        message = "";
         email = emailText.getText().toString().trim();
         password = passwordText.getText().toString().trim();
         role = roleSelect.getSelectedItem().toString().trim();
 
         if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
             message = EnvironmentConstants.INVALID_LOGIN;
+            setStatusMessage(message);
         }
 
-        setStatusMessage(message);
         return message.isEmpty();
     }
 
