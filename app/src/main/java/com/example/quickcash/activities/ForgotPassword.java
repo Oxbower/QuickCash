@@ -51,8 +51,12 @@ public class ForgotPassword extends RunApp implements View.OnClickListener{
 
     @Override
     public void onClick(View view) {
-        if (this.controller.callback == null) {
+        String email = emailField.getText().toString().trim();
+        if (!validator.isValidEmail(email)) {
+            setStatusMessage(EnvironmentConstants.INVALID_EMAIL);
+        } else {
             FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
+
                 @Override
                 public void onSuccess(Object data) {
                     statusMsg.setText("Reset link has been sent to your email");
@@ -63,28 +67,8 @@ public class ForgotPassword extends RunApp implements View.OnClickListener{
                     statusMsg.setText(EnvironmentConstants.FAILED_RESET_PASSWORD);
                 }
             };
-
-            this.controller.setCallback(firebaseResponse);
-        }
-
-        String email = emailField.getText().toString().trim();
-        if (!validator.isValidEmail(email)) {
-            setStatusMessage(EnvironmentConstants.INVALID_EMAIL);
-        } else {
-                FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
-
-                    @Override
-                    public void onSuccess(Object data) {
-                        statusMsg.setText("Reset link has been sent to your email");
-                    }
-
-                    @Override
-                    public void onError(Exception e) {
-                        statusMsg.setText(EnvironmentConstants.FAILED_RESET_PASSWORD);
-                    }
-                };
-                controller.setCallback(firebaseResponse);
-                controller.createNewPasswordReset(email);
+            controller.setCallback(firebaseResponse);
+            controller.createNewPasswordReset(email);
         }
     }
 }
