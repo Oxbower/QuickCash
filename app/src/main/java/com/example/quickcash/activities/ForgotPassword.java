@@ -19,13 +19,11 @@ public class ForgotPassword extends RunApp {
     private UserController controller;
     private LoginValidation validator;
 
-    // UI components.
     private TextView statusMsg;
     private EditText emailField;
     private Button resetButton;
     private Button loginButton;
 
-    // Inputs.
     private String message;
     private String email;
 

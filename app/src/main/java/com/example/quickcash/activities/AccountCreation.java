@@ -103,21 +103,11 @@ public class AccountCreation extends RunApp {
         name = nameText.getText().toString().trim();
         role = roleSelect.getSelectedItem().toString().trim();
 
-        if (!validator.validateName(name)) {
-            message += EnvironmentConstants.INVALID_NAME + "\n";
-        }
-        if (!validator.validateEmail(email)) {
-            message += EnvironmentConstants.INVALID_EMAIL + "\n";
-        }
-        if (!validator.validatePassword(password)) {
-            message += EnvironmentConstants.INVALID_PASSWORD + "\n";
-        }
-        if (!validator.validatePhoneNumber(phone)) {
-            message += EnvironmentConstants.INVALID_NUMBER + "\n";
-        }
-        if (!validator.validateRole(role)) {
-            message += EnvironmentConstants.INVALID_ROLE + "\n";
-        }
+        if (!validator.validateName(name)) message += EnvironmentConstants.INVALID_NAME + "\n";
+        if (!validator.validateEmail(email)) message += EnvironmentConstants.INVALID_EMAIL + "\n";
+        if (!validator.validatePassword(password)) message += EnvironmentConstants.INVALID_PASSWORD + "\n";
+        if (!validator.validatePhoneNumber(phone)) message += EnvironmentConstants.INVALID_NUMBER + "\n";
+        if (!validator.validateRole(role)) message += EnvironmentConstants.INVALID_ROLE + "\n";
 
         setStatusMessage(message);
         return message.isEmpty();

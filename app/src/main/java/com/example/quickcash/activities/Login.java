@@ -23,7 +23,6 @@ public class Login extends RunApp {
     private UserController controller;
     private LoginValidation validator;
 
-    // UI components.
     private Spinner roleSelect;
     private EditText emailText;
     private EditText passwordText;
@@ -31,7 +30,6 @@ public class Login extends RunApp {
     private Button createAccountButton;
     private Button forgotPasswordButton;
 
-    // Inputs.
     private String message;
     private String email;
     private String password;
@@ -50,9 +48,7 @@ public class Login extends RunApp {
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
-        if (!isDebug) {
-            this.dependencyInjection();
-        }
+        if (!isDebug) this.dependencyInjection();
     }
 
     public void dependencyInjection() {

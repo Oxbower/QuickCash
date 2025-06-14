@@ -139,10 +139,7 @@ public class Dashboard extends RunApp {
 
     public void dashboardSwitcher(String userRole) {
         boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
-
-        if (activePosts != null) {
-            activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
-        }
+        if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
     public void onLoad() {
@@ -152,9 +149,7 @@ public class Dashboard extends RunApp {
                 UserModel user = response.data;
                 controller.setCurrentUser(user);
 
-                if (userName != null) {
-                    userName.setText(controller.getUserName());
-                }
+                if (userName != null) userName.setText(controller.getUserName());
 
                 dashboardSwitcher();
             }
