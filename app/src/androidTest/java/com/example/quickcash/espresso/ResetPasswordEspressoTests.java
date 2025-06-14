@@ -34,7 +34,7 @@ public class ResetPasswordEspressoTests {
     @Rule
     public ActivityScenarioRule<ForgotPassword> activity = new ActivityScenarioRule<>(ForgotPassword.class);
 
-    UserController mockController;
+    private UserController mockController;
 
     private final String email = TestConstants.ValidUser.EMAIL;
 

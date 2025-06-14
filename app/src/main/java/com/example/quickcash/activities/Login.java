@@ -92,11 +92,11 @@ public class Login extends RunApp {
         });
 
         forgotPasswordButton.setOnClickListener(v -> {
-            moveToForgotPassword(this);
+            moveToForgotPassword(viewContext);
         });
 
         createAccountButton.setOnClickListener(v -> {
-            moveToAccountCreation(this);
+            moveToAccountCreation(viewContext);
         });
     }
 
@@ -104,13 +104,14 @@ public class Login extends RunApp {
         email = emailText.getText().toString().trim();
         password = passwordText.getText().toString().trim();
         role = roleSelect.getSelectedItem().toString().trim();
+        boolean validationSuccess = true;
 
         if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
-            message = EnvironmentConstants.INVALID_LOGIN;
-            setStatusMessage(message);
+            setStatusMessage(EnvironmentConstants.INVALID_LOGIN);
+            validationSuccess = false;
         }
 
-        return message.isEmpty();
+        return validationSuccess;
     }
 
     public void onClick() {

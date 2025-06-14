@@ -111,7 +111,7 @@ public class Dashboard extends RunApp {
         logoutButton.setOnClickListener(v -> {
             Toast.makeText(this, "Logout clicked", Toast.LENGTH_SHORT).show();
             userController.logout();
-            moveToLoginActivity(this);
+            moveToLoginActivity(viewContext);
         });
     }
 

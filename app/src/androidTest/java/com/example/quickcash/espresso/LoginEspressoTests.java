@@ -37,7 +37,7 @@ public class LoginEspressoTests {
     @Rule
     public ActivityScenarioRule<Login> activity = new ActivityScenarioRule<>(Login.class);
 
-    UserController mockController;
+    private UserController mockController;
 
     private final String email = TestConstants.ValidUser.EMAIL;
     private final String password = TestConstants.ValidUser.PASSWORD;

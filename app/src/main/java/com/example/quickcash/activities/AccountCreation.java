@@ -53,6 +53,8 @@ public class AccountCreation extends RunApp {
         this.initializeUI();
         this.setupListeners();
 
+        this.message = "";
+
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
@@ -91,7 +93,7 @@ public class AccountCreation extends RunApp {
 
     private void setupListeners() {
         loginButton.setOnClickListener(v -> {
-            this.moveToLoginActivity(this);
+            this.moveToLoginActivity(viewContext);
         });
 
         createAccountButton.setOnClickListener(v -> {
@@ -100,7 +102,6 @@ public class AccountCreation extends RunApp {
     }
 
     private boolean validateInput() {
-        message = "";
         email = emailText.getText().toString().trim();
         password = passwordText.getText().toString().trim();
         phone = phoneText.getText().toString().trim();
@@ -126,8 +127,6 @@ public class AccountCreation extends RunApp {
         setStatusMessage(message);
         return message.isEmpty();
     }
-
-
 
     public void onClick() {
         FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {

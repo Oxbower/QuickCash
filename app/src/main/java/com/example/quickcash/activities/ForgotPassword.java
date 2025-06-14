@@ -39,6 +39,8 @@ public class ForgotPassword extends RunApp {
         this.initializeUI();
         this.setupListeners();
 
+        this.message = "";
+
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
@@ -75,15 +77,16 @@ public class ForgotPassword extends RunApp {
     }
 
     private boolean validateInput() {
-        message = "";
         email = emailField.getText().toString().trim();
 
+        boolean validationSuccess = true;
+
         if (!validator.isValidEmail(email)) {
-            message = EnvironmentConstants.INVALID_EMAIL;
+            setStatusMessage(EnvironmentConstants.INVALID_EMAIL);
+            validationSuccess = false;
         }
 
-        setStatusMessage(message);
-        return message.isEmpty();
+        return validationSuccess;
     }
 
     public void onClick() {

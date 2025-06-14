@@ -63,9 +63,9 @@ public abstract class RunApp extends AppCompatActivity {
     }
 
     protected void moveToLoginActivity(Context context) {
-        Intent LoginIntent = new Intent(context, Login.class);
-        LoginIntent.putExtra("DEBUG", false);
-        startActivity(LoginIntent);
+        Intent loginIntent = new Intent(context, Login.class);
+        loginIntent.putExtra("DEBUG", false);
+        startActivity(loginIntent);
         finish();
     }
 }
