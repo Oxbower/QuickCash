@@ -1,9 +1,7 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -14,8 +12,8 @@ import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.validation.LoginValidation;
@@ -25,7 +23,6 @@ public class Login extends RunApp {
     private UserController controller;
     private LoginValidation validator;
 
-    //UI
     private Spinner roleSelect;
     private EditText emailText;
     private EditText passwordText;
@@ -33,12 +30,10 @@ public class Login extends RunApp {
     private Button createAccountButton;
     private Button forgotPasswordButton;
 
-    //String
     private String message;
     private String email;
     private String password;
     private String role;
-
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -47,17 +42,13 @@ public class Login extends RunApp {
         setViewCompat(this);
 
         viewContext = Login.this;
-
         this.initializeUI();
         this.setupListeners();
-
         this.message = "";
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
-        if (!isDebug) {
-            this.dependencyInjection();
-        }
+        if (!isDebug) this.dependencyInjection();
     }
 
     public void dependencyInjection() {
@@ -71,7 +62,7 @@ public class Login extends RunApp {
     }
 
     private void initializeUI() {
-        String[] roles ={"Select your role", "Employer", "Employee"};
+        String[] roles = {"Select your role", "Employer", "Employee"};
         roleSelect = findViewById(R.id.loginRole);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, roles);

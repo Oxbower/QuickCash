@@ -3,7 +3,6 @@ package com.example.quickcash.activities;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -17,13 +16,12 @@ import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.DashboardValidation;
-import com.example.quickcash.controllers.UserController;
 
 public class Dashboard extends RunApp {
     private Context viewContext;
@@ -31,7 +29,6 @@ public class Dashboard extends RunApp {
     private UserController userController;
     private DashboardValidation validator;
 
-    // UI components
     private TextView welcomeMessage;
     private TextView userName;
     private ImageView userPicture;
@@ -54,7 +51,6 @@ public class Dashboard extends RunApp {
         setViewCompat(this);
 
         viewContext = Dashboard.this;
-
         this.initializeUI();
         this.setupListeners();
 
@@ -66,8 +62,7 @@ public class Dashboard extends RunApp {
 
             try {
                 validator.isLoggedIn(this.authManager);
-            }
-            catch (Exception e) {
+            } catch (Exception e) {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Auth Failure: This user is not logged in");
                 startActivity(new Intent(this, Login.class));
                 finish();
@@ -76,7 +71,6 @@ public class Dashboard extends RunApp {
     }
 
     private void initializeUI() {
-        // Find all the views
         welcomeMessage = findViewById(R.id.welcomeMessage);
         userName = findViewById(R.id.userName);
         userPicture = findViewById(R.id.userPicture);
@@ -95,7 +89,6 @@ public class Dashboard extends RunApp {
     }
 
     private void setupListeners() {
-        // Set up click listeners for buttons
         homeButton.setOnClickListener(v -> {
             Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show();
         });
@@ -105,7 +98,7 @@ public class Dashboard extends RunApp {
         });
 
         postingsButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Search clicked", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
         });
 
         logoutButton.setOnClickListener(v -> {
@@ -145,28 +138,19 @@ public class Dashboard extends RunApp {
     }
 
     public void dashboardSwitcher(String userRole) {
-        // Check if we're dealing with an employer
         boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
-
-        // Show/hide sections based on role
-        if (activePosts != null) {
-            activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
-        }
+        if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
     public void onLoad() {
-        // Get data from the backend
         FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<UserModel> response) {
                 UserModel user = response.data;
                 controller.setCurrentUser(user);
 
-                if (userName != null) {
-                    userName.setText(controller.getUserName());
-                }
+                if (userName != null) userName.setText(controller.getUserName());
 
-                // Set up dashboard based on role
                 dashboardSwitcher();
             }
 

@@ -1,6 +1,5 @@
 package com.example.quickcash.utils;
 
-
 public class Response<T> {
     public boolean success;
     public T data;
