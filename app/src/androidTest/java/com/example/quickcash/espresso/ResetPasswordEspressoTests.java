@@ -54,8 +54,8 @@ public class ResetPasswordEspressoTests {
                 activity.dependencyInjection(mockController);
             });
         } catch (Exception e) {
-            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate login mock controller. Aborting...");
-            throw new Exception(String.format("Login espresso test aborted; mock failed, %s.", e));
+            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate reset password mock controller. Aborting...");
+            throw new Exception(String.format("Reset password espresso test aborted; mock failed, %s.", e));
         }
     }
 
