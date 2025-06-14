@@ -15,12 +15,10 @@ public class MainActivity extends RunApp {
         setContentView(R.layout.activity_main);
 
         if (isLoggedIn()) {
-            Intent dashboardIntent = new Intent(this, Dashboard.class);
-            dashboardIntent.putExtra("DEBUG", false);
-            startActivity(dashboardIntent);
+            moveToDashboardActivity(this);
         }
         else {
-            startActivity(new Intent(this, Login.class));
+            moveToLoginActivity(this);
         }
 
         finish();

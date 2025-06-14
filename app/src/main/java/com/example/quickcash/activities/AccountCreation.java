@@ -1,6 +1,6 @@
 package com.example.quickcash.activities;
 
-import android.content.Intent;
+import android.content.Context;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -20,6 +20,7 @@ import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.UserValidation;
 
 public class AccountCreation extends RunApp {
+    private Context viewContext;
     private UserController controller;
     private UserValidation validator;
 
@@ -46,6 +47,8 @@ public class AccountCreation extends RunApp {
         super.onCreate(savedInstance);
         setContentView(R.layout.account_creation);
         setViewCompat(this);
+
+        viewContext = AccountCreation.this;
 
         this.initializeUI();
         this.setupListeners();
@@ -88,7 +91,7 @@ public class AccountCreation extends RunApp {
 
     private void setupListeners() {
         loginButton.setOnClickListener(v -> {
-            this.switchLoginActivity();
+            this.moveToLoginActivity(this);
         });
 
         createAccountButton.setOnClickListener(v -> {
@@ -96,7 +99,7 @@ public class AccountCreation extends RunApp {
         });
     }
 
-    protected boolean validateInput() {
+    private boolean validateInput() {
         message = "";
         email = emailText.getText().toString().trim();
         password = passwordText.getText().toString().trim();
@@ -124,16 +127,13 @@ public class AccountCreation extends RunApp {
         return message.isEmpty();
     }
 
-    protected void switchLoginActivity() {
-        startActivity(new Intent(this, Login.class));
-        finish();
-    }
+
 
     public void onClick() {
         FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<Object> response) {
-                switchLoginActivity();
+                moveToLoginActivity(viewContext);
             }
 
             @Override
@@ -144,6 +144,6 @@ public class AccountCreation extends RunApp {
 
         UserModel user = new UserModel();
         user.setUserModel(email, password, name, phone, role);
-        if (message.isEmpty()) this.controller.createNewUser(firebaseResponse, user);
+        this.controller.createNewUser(firebaseResponse, user);
     }
 }

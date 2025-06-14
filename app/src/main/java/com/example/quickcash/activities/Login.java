@@ -1,5 +1,6 @@
 package com.example.quickcash.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -15,11 +16,28 @@ import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.validation.LoginValidation;
 
-public class Login extends RunApp implements View.OnClickListener {
-    public UserController controller;
-    public LoginValidation validator;
+public class Login extends RunApp {
+    private Context viewContext;
+    private UserController controller;
+    private LoginValidation validator;
+
+    //UI
+    private Spinner roleSelect;
+    private EditText emailText;
+    private EditText passwordText;
+    private Button loginButton;
+    private Button createAccountButton;
+    private Button forgotPasswordButton;
+
+    //String
+    private String message;
+    private String email;
+    private String password;
+    private String role;
+
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -27,89 +45,77 @@ public class Login extends RunApp implements View.OnClickListener {
         setContentView(R.layout.login);
         setViewCompat(this);
 
-        validator = new LoginValidation();
+        viewContext = Login.this;
 
-        this.dependencyInjection();
-        this.loadRoleSpinner();
-        this.loadLoginButton();
-        this.loadForgotPasswordButton();
-        this.loadCreateAccountButton();
+        this.initializeUI();
+        this.setupListeners();
+
+        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+
+        if (!isDebug) {
+            this.dependencyInjection();
+        }
     }
 
     public void dependencyInjection() {
         this.controller = new UserController(authManager);
+        this.validator = new LoginValidation();
     }
 
     public void dependencyInjection(UserController controller) {
+        this.validator = new LoginValidation();
         this.controller = controller;
     }
 
-    protected void loadRoleSpinner() {
+    private void initializeUI() {
         String[] roles ={"Select your role", "Employer", "Employee"};
-        Spinner type = findViewById(R.id.loginRole);
-
+        roleSelect = findViewById(R.id.loginRole);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, roles);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        type.setAdapter(adapter);
-        type.setSelection(0);
+        roleSelect.setAdapter(adapter);
+        roleSelect.setSelection(0);
+
+        loginButton = findViewById(R.id.loginButton);
+        emailText = findViewById(R.id.loginEmail);
+        passwordText = findViewById(R.id.loginPassword);
+        createAccountButton = findViewById(R.id.createAccountButton);
+        forgotPasswordButton = findViewById(R.id.forgotPasswordButton);
     }
 
-    protected void loadLoginButton() {
-        Button create = findViewById(R.id.loginButton);
-        create.setOnClickListener(this);
+    private void setupListeners() {
+        loginButton.setOnClickListener(v -> {
+            if (validateInput()) onClick();
+        });
+
+        forgotPasswordButton.setOnClickListener(v -> {
+            moveToForgotPassword(this);
+        });
+
+        createAccountButton.setOnClickListener(v -> {
+            moveToAccountCreation(this);
+        });
     }
 
-    protected void loadForgotPasswordButton() {
-        Button create = findViewById(R.id.forgotPasswordButton);
-        create.setOnClickListener(this::moveToForgotPassword);
+    private boolean validateInput() {
+        message = "";
+        email = emailText.getText().toString().trim();
+        password = passwordText.getText().toString().trim();
+        role = roleSelect.getSelectedItem().toString().trim();
+
+        if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
+            message = EnvironmentConstants.INVALID_LOGIN;
+        }
+
+        setStatusMessage(message);
+        return message.isEmpty();
     }
 
-    protected void loadCreateAccountButton() {
-        Button create = findViewById(R.id.createAccountButton);
-        create.setOnClickListener(this::moveToAccountCreation);
-    }
-
-    protected String getEmailText() {
-        EditText emailText = findViewById(R.id.loginEmail);
-        return emailText.getText().toString().trim();
-    }
-
-    protected String getPasswordText() {
-        EditText passwordText = findViewById(R.id.loginPassword);
-        return passwordText.getText().toString().trim();
-    }
-
-    protected String getRoleText() {
-        Spinner roleText = findViewById(R.id.loginRole);
-        return roleText.getSelectedItem().toString().trim();
-    }
-
-    protected void moveToAccountCreation(View view) {
-        Intent accountCreationIntent = new Intent(this, AccountCreation.class);
-        accountCreationIntent.putExtra("DEBUG", false);
-        startActivity(accountCreationIntent);
-        finish();
-    }
-
-    protected void moveToForgotPassword(View view) {
-        startActivity(new Intent(this, ForgotPassword.class));
-        finish();
-    }
-
-    protected void moveToDashboardActivity() {
-        Intent dashboardIntent = new Intent(this, Dashboard.class);
-        dashboardIntent.putExtra("DEBUG", false);
-        startActivity(dashboardIntent);
-        finish();
-    }
-
-    @Override
-    public void onClick(View view) {
+    public void onClick() {
         FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<UserModel> response) {
-                moveToDashboardActivity();
+                moveToDashboardActivity(viewContext);
             }
 
             @Override
@@ -118,14 +124,6 @@ public class Login extends RunApp implements View.OnClickListener {
             }
         };
 
-        String email = getEmailText();
-        String password = getPasswordText();
-        String role = getRoleText();
-
-        if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
-            setStatusMessage(EnvironmentConstants.INVALID_LOGIN);
-        } else {
-            controller.createNewLogin(firebaseResponse, email, password, role);
-        }
+        this.controller.createNewLogin(firebaseResponse, email, password, role);
     }
 }

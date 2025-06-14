@@ -1,5 +1,6 @@
 package com.example.quickcash.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -23,9 +24,10 @@ import com.example.quickcash.utils.validation.DashboardValidation;
 import com.example.quickcash.controllers.UserController;
 
 public class Dashboard extends RunApp {
-    public DashboardController controller;
-    public UserController userController;
-    public DashboardValidation validator;
+    private Context viewContext;
+    private DashboardController controller;
+    private UserController userController;
+    private DashboardValidation validator;
 
     // UI components
     private TextView welcomeMessage;
@@ -48,6 +50,8 @@ public class Dashboard extends RunApp {
         super.onCreate(savedInstance);
         setContentView(R.layout.dashboard);
         setViewCompat(this);
+
+        viewContext = Dashboard.this;
 
         this.initializeUI();
         this.setupListeners();
@@ -105,7 +109,7 @@ public class Dashboard extends RunApp {
         logoutButton.setOnClickListener(v -> {
             Toast.makeText(this, "Logout clicked", Toast.LENGTH_SHORT).show();
             userController.logout();
-            switchLoginActivity();
+            moveToLoginActivity(this);
         });
     }
 
@@ -122,11 +126,6 @@ public class Dashboard extends RunApp {
         this.validator = new DashboardValidation();
 
         onLoad();
-    }
-
-    public void switchLoginActivity() {
-        startActivity(new Intent(this, Login.class));
-        finish();
     }
 
     public void dashboardSwitcher() {

@@ -46,7 +46,6 @@ public class LoginEspressoTests {
     public void setup() throws Exception {
         try {
             mockController = mock(UserController.class);
-            mockResponse = mock(FirebaseCallback.class);
 
             activity.getScenario().onActivity(activity -> {
                 activity.dependencyInjection(mockController);

@@ -1,5 +1,7 @@
 package com.example.quickcash;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
@@ -10,6 +12,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.quickcash.activities.AccountCreation;
+import com.example.quickcash.activities.Dashboard;
+import com.example.quickcash.activities.ForgotPassword;
+import com.example.quickcash.activities.Login;
 import com.example.quickcash.utils.firebase.AuthManager;
 
 public abstract class RunApp extends AppCompatActivity {
@@ -33,5 +39,33 @@ public abstract class RunApp extends AppCompatActivity {
     public void setStatusMessage(String status) {
         TextView statusLabel = findViewById(R.id.statusLabel);
         statusLabel.setText(status);
+    }
+
+    protected void moveToAccountCreation(Context context) {
+        Intent accountCreationIntent = new Intent(context, AccountCreation.class);
+        accountCreationIntent.putExtra("DEBUG", false);
+        startActivity(accountCreationIntent);
+        finish();
+    }
+
+    protected void moveToForgotPassword(Context context) {
+        Intent forgotPasswordIntent = new Intent(context, ForgotPassword.class);
+        forgotPasswordIntent.putExtra("DEBUG", false);
+        startActivity(forgotPasswordIntent);
+        finish();
+    }
+
+    protected void moveToDashboardActivity(Context context) {
+        Intent dashboardIntent = new Intent(context, Dashboard.class);
+        dashboardIntent.putExtra("DEBUG", false);
+        startActivity(dashboardIntent);
+        finish();
+    }
+
+    protected void moveToLoginActivity(Context context) {
+        Intent LoginIntent = new Intent(context, Login.class);
+        LoginIntent.putExtra("DEBUG", false);
+        startActivity(LoginIntent);
+        finish();
     }
 }
