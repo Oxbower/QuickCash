@@ -1,11 +1,11 @@
 package com.example.quickcash.models;
 
-import com.example.quickcash.utils.firebase.UserAccount;
+import com.example.quickcash.utils.firebase.AuthManager;
 import com.google.firebase.database.Exclude;
 
 public abstract class BaseModel {
     @Exclude
-    public UserAccount user;
+    public AuthManager user;
 
     @Exclude
     public String getUID() {

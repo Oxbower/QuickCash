@@ -10,15 +10,15 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.quickcash.utils.firebase.UserAccount;
+import com.example.quickcash.utils.firebase.AuthManager;
 
 public abstract class RunApp extends AppCompatActivity {
-    public UserAccount authAccount;
+    public AuthManager authManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        authAccount = new UserAccount();
+        authManager = new AuthManager();
     }
 
     protected void setViewCompat(ComponentActivity activity) {
