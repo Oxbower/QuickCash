@@ -38,7 +38,7 @@
 
         <ImageButton
             android:id="@+id/logoutButton"
-            android:src="@drawable/logout_default"
+            android:src="@drawable/logout_button"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:scaleType="fitCenter"
@@ -264,7 +264,7 @@
 
         <ImageButton
             android:id="@+id/homeButton"
-            android:src="@drawable/home_default"
+            android:src="@drawable/home_button"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_weight="1"
@@ -274,7 +274,7 @@
 
         <ImageButton
             android:id="@+id/profileButton"
-            android:src="@drawable/profile_default"
+            android:src="@drawable/profile_button"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_weight="1"
@@ -286,7 +286,7 @@
 
         <ImageButton
             android:id="@+id/postingsButton"
-            android:src="@drawable/postings_default"
+            android:src="@drawable/postings_button"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_weight="1"
