@@ -37,9 +37,10 @@ public class JobCreationTests {
         String pay = "16";
         String description = "fake job description";
         String jobType = "Technology";
+        String startDate = "2025-06-25";
 
         PostModel post = new PostModel();
-        post.setPostModel(posterId, title, address, duration, pay, description, jobType);
+        post.setPostModel(posterId, title, address, duration, pay, description, jobType, startDate);
 
         try(MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
             PostModel[] capturedPost = new PostModel[1];
@@ -62,6 +63,7 @@ public class JobCreationTests {
             assertEquals(pay, actualPost.pay);
             assertEquals(description, actualPost.description);
             assertEquals(jobType, actualPost.jobType);
+            assertEquals(startDate, actualPost.startDate);
         }
     }
 }
