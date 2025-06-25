@@ -12,11 +12,15 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
+import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.lib.Logger;
 
@@ -82,6 +86,8 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
         onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
 
     @Test
@@ -97,6 +103,8 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
         onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
 
     @Test
@@ -113,6 +121,8 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
         onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
 
     @Test
@@ -129,6 +139,8 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
         onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
 
     @Test
@@ -144,6 +156,8 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
         onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
 
     @Test
@@ -158,6 +172,8 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
         onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
 
     @Test
@@ -172,5 +188,7 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
 }
