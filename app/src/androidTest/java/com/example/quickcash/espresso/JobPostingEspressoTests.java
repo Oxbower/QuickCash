@@ -1,0 +1,194 @@
+package com.example.quickcash.espresso;
+
+import static androidx.test.espresso.Espresso.onData;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+
+import static org.hamcrest.CoreMatchers.instanceOf;
+import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.Matchers.allOf;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+
+import com.example.quickcash.R;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.lib.Logger;
+
+import org.junit.Before;
+import org.junit.Test;
+
+public class JobPostingEspressoTests {
+    ActivityScenarioRule<JobPost> activity = new ActivityScenarioRule<>(JobPost.class);
+
+    private PostingController mockController;
+
+    private final String title = "Test Title";
+    private final String description = "Test";
+    private final String rateFixed = "Fixed";
+    private final String amount = "$200";
+    private final String when = "Jan 22";
+    private final String location = "Hobbiton, Shire";
+    private final String duration = "3 hours";
+    private final String category = "Manual Labour";
+    private final String urgency = "High";
+
+
+    @Before
+    public void setup() throws Exception {
+        try {
+            mockController = mock(PostingController.class);
+
+            activity.getScenario().onActivity(activity -> {
+               activity.dependencyInjection(mockController);
+            });
+        }
+        catch (Exception e) {
+            Logger.error(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate mock controller. Aborting...");
+            throw new Exception(String.format("Job posting espresso test aborted; mock failed. %s", e));
+        }
+    }
+
+    @Test
+    public void checkIfUIExists() {
+        onView(withId(R.id.title)).check(matches(isDisplayed()));
+        onView(withId(R.id.description)).check(matches(isDisplayed()));
+        onView(withId(R.id.rate)).check(matches(isDisplayed()));
+        onView(withId(R.id.when)).check(matches(isDisplayed()));
+        onView(withId(R.id.location)).check(matches(isDisplayed()));
+        onView(withId(R.id.duration)).check(matches(isDisplayed()));
+        onView(withId(R.id.category)).check(matches(isDisplayed()));
+        onView(withId(R.id.urgency)).check(matches(isDisplayed()));
+        onView(withId(R.id.postButton)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void checkValidPost() {
+        onView(withId(R.id.title)).perform(typeText(title), closeSoftKeyboard());
+        onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
+        onView(withId(R.id.rate)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
+        onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.when)).perform(typeText(when), closeSoftKeyboard());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.category)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
+        onView(withId(R.id.urgency)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
+    }
+
+    @Test
+    public void checkInvalidRate() {
+        onView(withId(R.id.title)).perform(typeText(title), closeSoftKeyboard());
+        onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
+        onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.when)).perform(typeText(when), closeSoftKeyboard());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.category)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
+        onView(withId(R.id.urgency)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
+    }
+
+    @Test
+    public void checkInvalidTitle() {
+        onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
+        onView(withId(R.id.rate)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
+        onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.when)).perform(typeText(when), closeSoftKeyboard());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.category)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
+        onView(withId(R.id.urgency)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
+    }
+
+    @Test
+    public void checkInvalidDate() {
+        onView(withId(R.id.title)).perform(typeText(title), closeSoftKeyboard());
+        onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
+        onView(withId(R.id.rate)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
+        onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.category)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
+        onView(withId(R.id.urgency)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
+    }
+
+    @Test
+    public void checkInvalidDuration() {
+        onView(withId(R.id.title)).perform(typeText(title), closeSoftKeyboard());
+        onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
+        onView(withId(R.id.rate)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
+        onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        onView(withId(R.id.category)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
+        onView(withId(R.id.urgency)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
+    }
+
+    @Test
+    public void checkInvalidCategory() {
+        onView(withId(R.id.title)).perform(typeText(title), closeSoftKeyboard());
+        onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
+        onView(withId(R.id.rate)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
+        onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.urgency)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
+    }
+
+    @Test
+    public void checkInvalidUrgency() {
+        onView(withId(R.id.title)).perform(typeText(title), closeSoftKeyboard());
+        onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
+        onView(withId(R.id.rate)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
+        onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.category)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
+        onView(withId(R.id.postButton)).perform(click());
+
+        verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
+    }
+}
