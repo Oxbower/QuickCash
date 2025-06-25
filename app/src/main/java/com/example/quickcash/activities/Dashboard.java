@@ -47,7 +47,7 @@ public class Dashboard extends RunApp {
     @Override
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
-        setContentView(R.layout.dashboard);
+        setContentView(R.layout.dashboard_assembled);
         setViewCompat(this);
 
         viewContext = Dashboard.this;
