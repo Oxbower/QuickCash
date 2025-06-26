@@ -20,17 +20,24 @@ import static org.mockito.Mockito.verify;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
+import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.lib.Logger;
+import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.activities.JobPost;
+import com.example.quickcash.models.PostModel;
 
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 
 public class JobPostingEspressoTests {
-    ActivityScenarioRule<JobPost> activity = new ActivityScenarioRule<>(JobPost.class);
 
-    private PostingController mockController;
+    @Rule
+    public ActivityScenarioRule<JobPost> activity = new ActivityScenarioRule<>(JobPost.class);
+
+    private PostController mockController;
 
     private final String title = "Test Title";
     private final String description = "Test";
@@ -46,7 +53,7 @@ public class JobPostingEspressoTests {
     @Before
     public void setup() throws Exception {
         try {
-            mockController = mock(PostingController.class);
+            mockController = mock(PostController.class);
 
             activity.getScenario().onActivity(activity -> {
                activity.dependencyInjection(mockController);
