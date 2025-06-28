@@ -53,7 +53,7 @@ public class JobCreationTests {
                 return null;
             });
 
-            postController.createPost(mockCallback, post);
+            postController.createNewPost(mockCallback, post);
             PostModel actualPost = capturedPost[0];
 
             assertEquals(posterId, actualPost.posterId);
