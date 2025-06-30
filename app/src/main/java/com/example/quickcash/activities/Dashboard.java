@@ -94,7 +94,7 @@ public class Dashboard extends RunApp {
         });
 
         profileButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, AccountSettings.class));
         });
 
         postingsButton.setOnClickListener(v -> {
