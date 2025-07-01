@@ -74,6 +74,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/accountName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Account Name"
@@ -144,15 +145,33 @@
                     android:orientation="vertical"
                     android:layout_margin="16dp">
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Account Details"
+                        android:orientation="horizontal"
                         android:background="@drawable/content_section_banner"
-                        android:textColor="@color/white"
-                        android:textStyle="bold"
-                        android:textSize="16sp"
-                        android:padding="12dp" />
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Account Details"
+                            android:textColor="@color/white"
+                            android:textStyle="bold"
+                            android:textSize="16sp" />
+
+                        <Button
+                            android:id="@+id/editButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Edit"
+                            android:textSize="12sp"
+                            android:textColor="#FFFFFF"
+                            android:background="@drawable/button_rounded_purple"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="4dp" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -170,6 +189,7 @@
                             android:layout_marginBottom="4dp" />
 
                         <EditText
+                            android:id="@+id/nameField"
                             android:layout_width="match_parent"
                             android:layout_height="40dp"
                             android:background="@drawable/input_field_grey"
@@ -187,6 +207,7 @@
                             android:layout_marginBottom="4dp" />
 
                         <EditText
+                            android:id="@+id/emailField"
                             android:layout_width="match_parent"
                             android:layout_height="40dp"
                             android:background="@drawable/input_field_grey"
@@ -195,7 +216,8 @@
                             android:layout_marginBottom="16dp"
                             android:enabled="false" />
 
-                        <TextView
+                        <Button
+                            android:id="@+id/changePasswordButton"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
                             android:text="Change Password"
@@ -203,18 +225,17 @@
                             android:textColor="#FFFFFF"
                             android:textSize="14sp"
                             android:textStyle="bold"
-                            android:gravity="center"
                             android:layout_marginBottom="12dp" />
 
-                        <TextView
+                        <Button
+                            android:id="@+id/addPayPalButton"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
                             android:text="Add PayPal Account"
                             android:background="@drawable/button_rounded_purple"
                             android:textColor="#FFFFFF"
                             android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
 
