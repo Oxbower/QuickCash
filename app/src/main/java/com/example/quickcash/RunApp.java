@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.activities.ForgotPassword;
+import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.utils.firebase.AuthManager;
 
@@ -66,6 +67,13 @@ public abstract class RunApp extends AppCompatActivity {
         Intent loginIntent = new Intent(context, Login.class);
         loginIntent.putExtra("DEBUG", false);
         startActivity(loginIntent);
+        finish();
+    }
+
+    protected void moveToJobPostActivity(Context context) {
+        Intent jobPostIntent = new Intent(context, JobPost.class);
+        jobPostIntent.putExtra("DEBUG", false);
+        startActivity(jobPostIntent);
         finish();
     }
 }

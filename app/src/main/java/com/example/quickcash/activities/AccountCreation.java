@@ -114,14 +114,14 @@ public class AccountCreation extends RunApp {
     }
 
     public void onClick() {
-        FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<Object> response) {
+            public void onSuccess(Response<UserModel> response) {
                 moveToLoginActivity(viewContext);
             }
 
             @Override
-            public void onError(Response<Object> response) {
+            public void onError(Response<UserModel> response) {
                 setStatusMessage(EnvironmentConstants.FAILED_ACCOUNT_CREATION);
             }
         };

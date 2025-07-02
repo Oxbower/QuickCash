@@ -44,6 +44,7 @@ dependencies {
     implementation libs.ext.junit
     implementation libs.uiautomator
     implementation libs.play.services.maps
+    implementation libs.gms.play.services.maps
     testImplementation libs.junit
     testImplementation libs.mockito.core
     androidTestImplementation libs.mockito.android
