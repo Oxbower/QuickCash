@@ -20,8 +20,8 @@ import static org.mockito.Mockito.verify;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
-import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.controllers.PostController;
@@ -39,18 +39,18 @@ public class JobPostingEspressoTests {
     public ActivityScenarioRule<JobPost> activity = new ActivityScenarioRule<>(JobPost.class);
     private PostController mockController;
 
-    private final String title = "Test Title";
-    private final String description = "Test";
-    private final String rateFixed = "Fixed";
-    private final String amount = "$200";
-    private final String day = "2";
-    private final String month = "December";
-    private final String year = "2025";
-    private final String location = "Hobbiton, Shire";
-    private final String duration = "3";
-    private final String durationUnit = "Weeks";
-    private final String category = "Manual Labour";
-    private final String urgency = "High";
+    private final String title = TestConstants.JobPost.TITLE;
+    private final String description = TestConstants.JobPost.DESCRIPTION;
+    private final String rateFixed = TestConstants.JobPost.RATE;
+    private final String amount = TestConstants.JobPost.PAY;
+    private final String day = TestConstants.JobPost.START_DAY;
+    private final String month = TestConstants.JobPost.START_MONTH;
+    private final String year = TestConstants.JobPost.START_YEAR;
+    private final String location = TestConstants.JobPost.ADDRESS;
+    private final String duration = TestConstants.JobPost.DURATION;
+    private final String durationUnit = TestConstants.JobPost.DURATION_UNIT;
+    private final String category = TestConstants.JobPost.JOB_TYPE;
+    private final String urgency = TestConstants.JobPost.URGENCY;
 
 
     @Before

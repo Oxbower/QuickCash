@@ -5,5 +5,5 @@ public final class DatabaseCollections {
 
     public static final String POST_COLLECTION = "Posts";
 
-    public static final String CATEGORY_COLLECTION = "Category";
+    public static final String CATEGORY_COLLECTION = "Categories";
 }

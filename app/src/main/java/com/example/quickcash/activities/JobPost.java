@@ -132,7 +132,7 @@ public class JobPost extends RunApp {
 
     public void loadCategorySpinner() {
         List<String> categories = new ArrayList<>();
-        categories.add("Select Job Category");
+        categories.add(getString(R.string.base_category_item));
         categories.add("Babysitting");
         categories.add("Yard Work");
         categories.add("Manual Labour");
@@ -147,7 +147,7 @@ public class JobPost extends RunApp {
 
     public void loadUrgencySpinner() {
         List<String> urgencies = new ArrayList<>();
-        urgencies.add("Select Urgency Level");
+        urgencies.add(getString(R.string.base_urgency_item));
         urgencies.add("Low");
         urgencies.add("High");
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
@@ -181,19 +181,21 @@ public class JobPost extends RunApp {
         if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
         if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
         if (locationText.trim().isEmpty()) message += EnvironmentConstants.INVALID_LOCATION + "\n";
-        if (urgencyText.equalsIgnoreCase("select urgency level")) message += EnvironmentConstants.INVALID_URGENCY + "\n";
-        if (categoryText.equalsIgnoreCase("select job category")) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
+        if (urgencyText.equals("select urgency level")) message += EnvironmentConstants.INVALID_URGENCY + "\n";
+        if (categoryText.equals("select job category")) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
 
         setStatusMessage(message);
         return message.isEmpty();
     }
 
-    public void dependencyInjection() {
+    private void dependencyInjection() {
+        //Should only be used in this class
         this.controller = new PostController(this.authManager);
         this.validator = new PostValidation();
     }
 
     public void dependencyInjection(PostController controller, PostValidation validator) {
+        //Allows mocked dependency for testing
         this.controller = controller;
         this.validator = validator;
     }

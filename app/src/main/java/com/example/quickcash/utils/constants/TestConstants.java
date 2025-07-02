@@ -29,5 +29,9 @@ public class TestConstants {
         public static final String DESCRIPTION = "fake job description";
         public static final String JOB_TYPE = "Technology";
         public static final String START_DATE = "25-June-2025";
+        public static final String START_DAY = "25";
+        public static final String START_MONTH = "June";
+        public static final String START_YEAR = "2025";
+
     }
 }

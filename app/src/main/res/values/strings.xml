@@ -39,4 +39,8 @@
     <string name="no_recent_jobs">No recently completed jobs</string>
     <string name="no_active_posts">No active postings</string>
     <string name="title_activity_maps">MapsActivity</string>
+
+    <string name="base_urgency_item">Select Urgency Level</string>
+    <string name="base_category_item">Select Job Category</string>
+
 </resources>
