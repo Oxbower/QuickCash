@@ -7,7 +7,7 @@ public class PostValidation {
         return date.matches("^(0?[1-9]|[12]\\d|3[01])-[A-Za-z]+-\\d{4}$");
     }
 
-    public boolean validatePositive(String value) {
+    public boolean validatePositiveNumber(String value) {
         return !value.isEmpty() && 0 <= parseInt(value);
     }
 }

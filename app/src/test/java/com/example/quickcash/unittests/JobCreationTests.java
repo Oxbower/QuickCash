@@ -1,6 +1,6 @@
 package com.example.quickcash.unittests;
 
-import static org.junit.Assert.assertEquals;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -18,10 +18,8 @@ import com.example.quickcash.models.PostModel;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.mockito.Mock;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
-import org.mockito.MockitoAnnotations;
 
 public class JobCreationTests {
     private AuthManager mockAuthManager;
@@ -37,24 +35,23 @@ public class JobCreationTests {
 
     @Test
     public void checkCorrectJobPostStructure() {
-        String posterId = "fake123";
-        String title = "test creating job post";
-        String address = "419 Parkland Drive";
-        String duration = "5";
-        String durationUnit = "Hours";
-        String urgency = "High";
-        String rate = "Fixed";
-        String pay = "16";
-        String description = "fake job description";
-        String jobType = "Technology";
-        String startDate = "25-June-2025";
+        String posterId = POSTER_ID;
+        String title = TITLE;
+        String address = ADDRESS;
+        String duration = DURATION;
+        String durationUnit = DURATION_UNIT;
+        String urgency = URGENCY;
+        String rate = RATE;
+        String pay = PAY;
+        String description = DESCRIPTION;
+        String jobType = JOB_TYPE;
+        String startDate = START_DATE;
 
         PostModel post = new PostModel();
         post.setAuthManager(mockAuthManager);
         post.setPostModel(title, address, duration, durationUnit, pay, description, jobType, startDate, urgency, rate);
 
         try(MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
-
             mockedStatic.when(() ->
                     DatabaseRaw.writeDatabase(anyString(), any(), anyList(), any(PostModel.class))
             ).thenAnswer(i -> {
