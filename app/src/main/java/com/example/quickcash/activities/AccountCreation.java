@@ -97,6 +97,7 @@ public class AccountCreation extends RunApp {
     }
 
     private boolean validateInput() {
+        message = "";
         email = emailText.getText().toString().trim();
         password = passwordText.getText().toString().trim();
         phone = phoneText.getText().toString().trim();

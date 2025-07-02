@@ -40,6 +40,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
             String title,
             String address,
             String duration,
+            String durationUnit,
             String pay,
             String description,
             String category,
