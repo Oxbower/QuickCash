@@ -1,5 +1,6 @@
 package com.example.quickcash.activities;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -9,51 +10,119 @@ import android.widget.Spinner;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.PostModel;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.lib.Logger;
+import com.example.quickcash.utils.validation.PostValidation;
 
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
 
 public class JobPost extends RunApp {
+    private Context viewContext;
+    private PostController controller;
+    private PostValidation validator;
 
     private EditText title;
     private EditText description;
     private EditText amount;
-    private EditText when;
+    private EditText day;
+    private Spinner month;
+    private EditText year;
     private EditText location;
     private EditText duration;
+    private Spinner durationUnit;
     private Spinner rate;
     private Spinner category;
     private Spinner urgency;
     private Button postButton;
 
+    private String titleText;
+    private String descriptionText;
+    private String amountText;
+    private String dateText;
+    private String locationText;
+    private String durationText;
+    private String durationUnitText;
+    private String rateText;
+    private String categoryText;
+    private String urgencyText;
+    private String message;
+
     @Override
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.job_post);
+        setViewCompat(this);
+
+        viewContext = JobPost.this;
+        this.message = "";
 
         this.initializeUI();
-        this.loadRateSpinner();
-        this.loadCategorySpinner();
-        this.loadUrgencySpinner();
+        this.loadSpinners();
+        this.setupListeners();
+
+        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+
+        if (!isDebug) {
+            Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
+            this.dependencyInjection();
+        }
     }
     private void initializeUI() {
         title = findViewById(R.id.title);
         description = findViewById(R.id.description);
         rate = findViewById(R.id.rate);
         amount = findViewById(R.id.amount);
-        when = findViewById(R.id.when);
+        day = findViewById(R.id.day);
+        month = findViewById(R.id.month);
+        year = findViewById(R.id.year);
         location = findViewById(R.id.location);
         duration = findViewById(R.id.duration);
+        durationUnit = findViewById(R.id.durationUnit);
         category = findViewById(R.id.category);
         urgency = findViewById(R.id.urgency);
         postButton = findViewById(R.id.postButton);
     }
 
+    private void loadSpinners() {
+        this.loadDurationUnitSpinner();
+        this.loadRateSpinner();
+        this.loadMonthSpinner();
+        this.loadCategorySpinner();
+        this.loadUrgencySpinner();
+    }
+
+    private void loadMonthSpinner() {
+        List<String> months = new ArrayList<>();
+        for (Month month: Month.values()) {
+            String monthName = month.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault());
+            months.add(monthName);
+        }
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, months);
+        month.setAdapter(adapter);
+    }
+
+    public void loadDurationUnitSpinner() {
+        List<String> units = new ArrayList<>();
+        units.add("Hours");
+        units.add("Days");
+        units.add("Weeks");
+        units.add("Months");
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, units);
+        durationUnit.setAdapter(adapter);
+    }
+
     public void loadRateSpinner() {
         List<String> rates = new ArrayList<>();
-        rates.add("Select Rate");
-        rates.add("Fixed");
         rates.add("Hourly");
+        rates.add("Fixed");
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, rates);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -86,8 +155,73 @@ public class JobPost extends RunApp {
         urgency.setAdapter(spinnerAdapter);
     }
 
+    private void setupListeners() {
+        postButton.setOnClickListener(v -> {
+            if (validateInput()) onClick();
+        });
+    }
 
-    public void dependencyInjection(PostController controller) {
-        // logic to be implemented
+    private boolean validateInput () {
+        message = "";
+        titleText = title.getText().toString().trim();
+        descriptionText = description.getText().toString().trim();
+        amountText = amount.getText().toString().trim();
+        dateText = day.getText().toString().trim() + "-" + month.getSelectedItem().toString().trim() + "-" + year.getText().toString().trim();
+        locationText = location.getText().toString().trim();
+        durationText = duration.getText().toString().trim();
+        durationUnitText = durationUnit.getSelectedItem().toString().trim();
+        rateText = rate.getSelectedItem().toString().trim();
+        categoryText = category.getSelectedItem().toString().trim();
+        urgencyText = urgency.getSelectedItem().toString().trim();
+
+        if (!validator.validateDate(dateText)) message += EnvironmentConstants.INVALID_DATE + "\n";
+        if (!validator.validatePositive(amountText)) message += EnvironmentConstants.INVALID_AMOUNT + "\n";
+        if (!validator.validatePositive(durationText)) message += EnvironmentConstants.INVALID_DURATION + "\n";
+        if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
+        if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
+        if (locationText.trim().isEmpty()) message += EnvironmentConstants.INVALID_LOCATION + "\n";
+        if (urgencyText.equalsIgnoreCase("select urgency level")) message += EnvironmentConstants.INVALID_URGENCY + "\n";
+        if (categoryText.equalsIgnoreCase("select job category")) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
+
+        setStatusMessage(message);
+        return message.isEmpty();
+    }
+
+    public void dependencyInjection() {
+        this.controller = new PostController(this.authManager);
+        this.validator = new PostValidation();
+    }
+
+    public void dependencyInjection(PostController controller, PostValidation validator) {
+        this.controller = controller;
+        this.validator = validator;
+    }
+
+    public void onClick() {
+        FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<PostModel> response) {
+                moveToDashboardActivity(viewContext);
+            }
+
+            @Override
+            public void onError(Response<PostModel> response) {
+                setStatusMessage(EnvironmentConstants.FAILED_POSTING_JOB);
+            }
+        };
+
+        PostModel post = new PostModel();
+        post.setPostModel(
+                titleText,
+                locationText,
+                durationText,
+                durationUnitText,
+                amountText,
+                descriptionText,
+                categoryText,
+                dateText,
+                urgencyText,
+                rateText);
+        this.controller.createNewPost(firebaseResponse, post);
     }
 }
