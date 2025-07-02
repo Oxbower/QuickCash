@@ -23,7 +23,7 @@ public class PostController {
 
             @Override
             public void onError(Response<PostModel> response) {
-                callback.onSuccess(new Response<>(true, null, ResponseTypes.SERVER_ERROR));
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         };
 
