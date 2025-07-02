@@ -16,6 +16,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public String title;
     public String address;
     public String duration;
+    public String durationUnit;
     public String rate;
     public String pay;
     public String description;
@@ -51,6 +52,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.title = title;
         this.address = address;
         this.duration = duration;
+        this.durationUnit = durationUnit;
         this.rate = rate;
         this.pay = pay;
         this.description = description;
