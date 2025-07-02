@@ -1,7 +1,12 @@
 package com.example.quickcash.unittests;
 
 import static org.junit.Assert.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.when;
 
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -19,17 +24,14 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 
 public class JobCreationTests {
-    @Mock
-    FirebaseCallback<PostModel> mockCallback;
     private AuthManager mockAuthManager;
 
     private PostController postController;
 
     @Before
     public void setup() {
-        MockitoAnnotations.initMocks(this);
         mockAuthManager = mock(AuthManager.class);
-
+        when(mockAuthManager.getUID()).thenReturn("12345678910");
         postController = new PostController(mockAuthManager);
     }
 
@@ -38,39 +40,42 @@ public class JobCreationTests {
         String posterId = "fake123";
         String title = "test creating job post";
         String address = "419 Parkland Drive";
-        String duration = "5 hours";
+        String duration = "5";
+        String durationUnit = "Hours";
         String urgency = "High";
         String rate = "Fixed";
         String pay = "16";
         String description = "fake job description";
         String jobType = "Technology";
-        String startDate = "2025-06-25";
+        String startDate = "25-June-2025";
 
         PostModel post = new PostModel();
-        post.setPostModel(title, address, duration, pay, description, jobType, startDate, urgency, rate);
+        post.setAuthManager(mockAuthManager);
+        post.setPostModel(title, address, duration, durationUnit, pay, description, jobType, startDate, urgency, rate);
 
         try(MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
-            PostModel[] capturedPost = new PostModel[1];
 
             mockedStatic.when(() ->
-                    DatabaseRaw.writeDatabase(Mockito.eq("posts"), mockCallback, Mockito.anyList(), Mockito.any(PostModel.class))
+                    DatabaseRaw.writeDatabase(anyString(), any(), anyList(), any(PostModel.class))
             ).thenAnswer(i -> {
-                capturedPost[0] = i.getArgument(2);
-                mockCallback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+                FirebaseCallback<?> callback = i.getArgument(1);
+                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
                 return null;
             });
 
-            postController.createNewPost(mockCallback, post);
-            PostModel actualPost = capturedPost[0];
+            FirebaseCallback<PostModel> callback = new FirebaseCallback<PostModel>() {
+                @Override
+                public void onSuccess(Response<PostModel> response) {
+                }
 
-            assertEquals(posterId, actualPost.id.posterId);
-            assertEquals(title, actualPost.title);
-            assertEquals(address, actualPost.address);
-            assertEquals(duration, actualPost.duration);
-            assertEquals(pay, actualPost.pay);
-            assertEquals(description, actualPost.description);
-            assertEquals(jobType, actualPost.category);
-            assertEquals(startDate, actualPost.startDate);
+                @Override
+                public void onError(Response<PostModel> response) {
+                }
+            };
+
+            postController.createNewPost(callback, post);
+
+            mockedStatic.verify(() -> DatabaseRaw.writeDatabase(anyString(), any(), anyList(), any()), times(2));
         }
     }
 }

@@ -19,6 +19,9 @@ public final class EnvironmentConstants {
     public static final String INVALID_TITLE = "Invalid title.";
     public static final String INVALID_DESCRIPTION = "Invalid description.";
     public static final String INVALID_LOCATION = "Invalid description.";
+    public static final String INVALID_URGENCY = "Invalid urgency.";
+    public static final String INVALID_CATEGORY = "Invalid category.";
+
 
     public static final String FAILED_ACCOUNT_CREATION = "Failed creating a new user account.";
     public static final String FAILED_AUTH = "Failed to login user.";

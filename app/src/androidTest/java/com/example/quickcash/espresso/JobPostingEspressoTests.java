@@ -27,6 +27,7 @@ import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.utils.validation.PostValidation;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -36,16 +37,18 @@ public class JobPostingEspressoTests {
 
     @Rule
     public ActivityScenarioRule<JobPost> activity = new ActivityScenarioRule<>(JobPost.class);
-
     private PostController mockController;
 
     private final String title = "Test Title";
     private final String description = "Test";
     private final String rateFixed = "Fixed";
     private final String amount = "$200";
-    private final String when = "Jan 22";
+    private final String day = "2";
+    private final String month = "December";
+    private final String year = "2025";
     private final String location = "Hobbiton, Shire";
-    private final String duration = "3 hours";
+    private final String duration = "3";
+    private final String durationUnit = "Weeks";
     private final String category = "Manual Labour";
     private final String urgency = "High";
 
@@ -56,7 +59,7 @@ public class JobPostingEspressoTests {
             mockController = mock(PostController.class);
 
             activity.getScenario().onActivity(activity -> {
-               activity.dependencyInjection(mockController);
+               activity.dependencyInjection(mockController, new PostValidation());
             });
         }
         catch (Exception e) {
@@ -70,9 +73,12 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.title)).check(matches(isDisplayed()));
         onView(withId(R.id.description)).check(matches(isDisplayed()));
         onView(withId(R.id.rate)).check(matches(isDisplayed()));
-        onView(withId(R.id.when)).check(matches(isDisplayed()));
+        onView(withId(R.id.day)).check(matches(isDisplayed()));
+        onView(withId(R.id.month)).check(matches(isDisplayed()));
+        onView(withId(R.id.year)).check(matches(isDisplayed()));
         onView(withId(R.id.location)).check(matches(isDisplayed()));
         onView(withId(R.id.duration)).check(matches(isDisplayed()));
+        onView(withId(R.id.durationUnit)).check(matches(isDisplayed()));
         onView(withId(R.id.category)).check(matches(isDisplayed()));
         onView(withId(R.id.urgency)).check(matches(isDisplayed()));
         onView(withId(R.id.postButton)).check(matches(isDisplayed()));
@@ -85,9 +91,14 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.rate)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
-        onView(withId(R.id.when)).perform(typeText(when), closeSoftKeyboard());
+        onView(withId(R.id.day)).perform(typeText(day), closeSoftKeyboard());
+        onView(withId(R.id.month)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
+        onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.durationUnit)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
@@ -101,10 +112,14 @@ public class JobPostingEspressoTests {
     public void checkInvalidRate() {
         onView(withId(R.id.title)).perform(typeText(title), closeSoftKeyboard());
         onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
-        onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
-        onView(withId(R.id.when)).perform(typeText(when), closeSoftKeyboard());
+        onView(withId(R.id.day)).perform(typeText(day), closeSoftKeyboard());
+        onView(withId(R.id.month)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
+        onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.durationUnit)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
@@ -120,9 +135,14 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.rate)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
-        onView(withId(R.id.when)).perform(typeText(when), closeSoftKeyboard());
+        onView(withId(R.id.day)).perform(typeText(day), closeSoftKeyboard());
+        onView(withId(R.id.month)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
+        onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.durationUnit)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
@@ -141,6 +161,8 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.durationUnit)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
@@ -156,6 +178,10 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.description)).perform(typeText(description), closeSoftKeyboard());
         onView(withId(R.id.rate)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
+        onView(withId(R.id.day)).perform(typeText(day), closeSoftKeyboard());
+        onView(withId(R.id.month)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
+        onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
         onView(withId(R.id.category)).perform(click());
@@ -174,8 +200,14 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.rate)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.day)).perform(typeText(day), closeSoftKeyboard());
+        onView(withId(R.id.month)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
+        onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.durationUnit)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
         onView(withId(R.id.postButton)).perform(click());
@@ -190,8 +222,14 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.rate)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
+        onView(withId(R.id.day)).perform(typeText(day), closeSoftKeyboard());
+        onView(withId(R.id.month)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
+        onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
+        onView(withId(R.id.durationUnit)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.postButton)).perform(click());

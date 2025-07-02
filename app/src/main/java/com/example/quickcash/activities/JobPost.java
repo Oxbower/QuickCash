@@ -180,6 +180,8 @@ public class JobPost extends RunApp {
         if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
         if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
         if (locationText.trim().isEmpty()) message += EnvironmentConstants.INVALID_LOCATION + "\n";
+        if (urgencyText.equalsIgnoreCase("select urgency level")) message += EnvironmentConstants.INVALID_URGENCY + "\n";
+        if (categoryText.equalsIgnoreCase("select job category")) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
 
         setStatusMessage(message);
         return message.isEmpty();
@@ -190,8 +192,9 @@ public class JobPost extends RunApp {
         this.validator = new PostValidation();
     }
 
-    public void dependencyInjection(PostController controller) {
+    public void dependencyInjection(PostController controller, PostValidation validator) {
         this.controller = controller;
+        this.validator = validator;
     }
 
     public void onClick() {
