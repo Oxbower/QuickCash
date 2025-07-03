@@ -149,6 +149,7 @@ public class JobPost extends RunApp {
         List<String> urgencies = new ArrayList<>();
         urgencies.add(getString(R.string.base_urgency_item));
         urgencies.add("Low");
+        urgencies.add("Medium");
         urgencies.add("High");
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencies);
