@@ -23,6 +23,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public String category;
     public String startDate;
     public String urgency;
+    public boolean deleted;
 
     public class UniqueID extends PostModel {
         @Exclude
@@ -59,6 +60,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.category = category;
         this.startDate = startDate;
         this.urgency = urgency;
+        this.deleted = false;
     }
 
     public void genID () {
