@@ -18,6 +18,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
+            android:id="@+id/appLogo"
             android:src="@drawable/qcash_logo"
             android:layout_width="145dp"
             android:layout_height="80dp" />
@@ -60,6 +61,17 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!-- Welcome Message -->
+                <TextView
+                    android:id="@+id/welcomeMessage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Welcome,"
+                    android:textSize="18sp"
+                    android:textColor="#666666"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginStart="20dp" />
+
                 <!-- Profile Header -->
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -74,7 +86,7 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/accountName"
+                            android:id="@+id/userName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Account Name"
@@ -82,6 +94,7 @@
                             android:textStyle="bold"
                             android:textColor="#000000" />
 
+                        <!-- Star Rating -->
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -105,6 +118,16 @@
                         </LinearLayout>
 
                         <TextView
+                            android:id="@+id/userEmail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="user@email.com"
+                            android:textSize="14sp"
+                            android:textColor="#666666"
+                            android:layout_marginTop="4dp" />
+
+                        <TextView
+                            android:id="@+id/totalIncome"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Total Income: $1234.56"
@@ -114,6 +137,7 @@
                             android:layout_marginTop="8dp" />
                     </LinearLayout>
 
+                    <!-- Profile Picture Section -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -121,6 +145,7 @@
                         android:gravity="center">
 
                         <ImageView
+                            android:id="@+id/userPicture"
                             android:layout_width="70dp"
                             android:layout_height="70dp"
                             android:src="@drawable/profile_active"
@@ -263,145 +288,180 @@
                         android:background="@drawable/content_section_scrollable"
                         android:padding="16dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Job Type"
-                            android:textSize="14sp"
-                            android:textColor="#666666"
-                            android:layout_marginBottom="12dp" />
-
-                        <!-- Job Tags -->
+                        <!-- Job Types Container -->
                         <LinearLayout
+                            android:id="@+id/favoriteJobTypes"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layout_marginBottom="8dp">
+                            android:orientation="vertical">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="House-sitting"
-                                android:background="@drawable/job_tag_selected"
-                                android:textColor="#FFFFFF"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="6dp"
-                                android:layout_marginEnd="6dp"
-                                android:textSize="12sp" />
+                                android:text="Job Type"
+                                android:textSize="14sp"
+                                android:textColor="#666666"
+                                android:layout_marginBottom="12dp" />
 
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Cleaning"
-                                android:background="@drawable/job_tag_unselected"
-                                android:textColor="#333333"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="6dp"
-                                android:layout_marginEnd="6dp"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Yard Work"
-                                android:background="@drawable/job_tag_unselected"
-                                android:textColor="#333333"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="6dp"
-                                android:textSize="12sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layout_marginBottom="16dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Babysitting"
-                                android:background="@drawable/job_tag_selected"
-                                android:textColor="#FFFFFF"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="6dp"
-                                android:layout_marginEnd="6dp"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Pet-sitting"
-                                android:background="@drawable/job_tag_selected"
-                                android:textColor="#FFFFFF"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="6dp"
-                                android:layout_marginEnd="6dp"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Tutoring"
-                                android:background="@drawable/job_tag_selected"
-                                android:textColor="#FFFFFF"
-                                android:paddingHorizontal="12dp"
-                                android:paddingVertical="6dp"
-                                android:textSize="12sp" />
-                        </LinearLayout>
-
-                        <!-- Employers -->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Employers"
-                            android:textSize="14sp"
-                            android:textColor="#666666"
-                            android:layout_marginBottom="8dp" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:background="@drawable/user_input_background"
-                            android:padding="12dp"
-                            android:gravity="center_vertical">
-
-                            <ImageView
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:src="@drawable/profile_active"
-                                android:layout_marginEnd="12dp" />
-
+                            <!-- Job Tags Row 1 -->
                             <LinearLayout
-                                android:layout_width="0dp"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="8dp">
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Account Name"
-                                    android:textSize="14sp"
-                                    android:textStyle="bold"
-                                    android:textColor="#000000" />
+                                    android:text="House-sitting"
+                                    android:background="@drawable/job_tag_selected"
+                                    android:textColor="#FFFFFF"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:layout_marginEnd="6dp"
+                                    android:textSize="12sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="★★★★☆ 3.54"
-                                    android:textSize="12sp"
-                                    android:textColor="#615FDF" />
+                                    android:text="Cleaning"
+                                    android:background="@drawable/job_tag_unselected"
+                                    android:textColor="#333333"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:layout_marginEnd="6dp"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Yard Work"
+                                    android:background="@drawable/job_tag_unselected"
+                                    android:textColor="#333333"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:textSize="12sp" />
                             </LinearLayout>
 
+                            <!-- Job Tags Row 2 -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:layout_marginBottom="16dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Babysitting"
+                                    android:background="@drawable/job_tag_selected"
+                                    android:textColor="#FFFFFF"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:layout_marginEnd="6dp"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Pet-sitting"
+                                    android:background="@drawable/job_tag_selected"
+                                    android:textColor="#FFFFFF"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:layout_marginEnd="6dp"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Tutoring"
+                                    android:background="@drawable/job_tag_selected"
+                                    android:textColor="#FFFFFF"
+                                    android:paddingHorizontal="12dp"
+                                    android:paddingVertical="6dp"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Employers Container -->
+                        <LinearLayout
+                            android:id="@+id/favoriteEmployers"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
                             <TextView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:text="✕"
-                                android:textSize="16sp"
-                                android:textColor="#CCCCCC"
-                                android:gravity="center" />
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Employers"
+                                android:textSize="14sp"
+                                android:textColor="#666666"
+                                android:layout_marginBottom="8dp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:background="@drawable/user_input_background"
+                                android:padding="12dp"
+                                android:gravity="center_vertical">
+
+                                <ImageView
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:src="@drawable/profile_active"
+                                    android:layout_marginEnd="12dp" />
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/accountName"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Account Name"
+                                        android:textSize="14sp"
+                                        android:textStyle="bold"
+                                        android:textColor="#000000" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="★★★★☆ 3.54"
+                                        android:textSize="12sp"
+                                        android:textColor="#615FDF" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:text="✕"
+                                    android:textSize="16sp"
+                                    android:textColor="#CCCCCC"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Employees Container (for employers) -->
+                        <LinearLayout
+                            android:id="@+id/favoriteEmployees"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginTop="16dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Favorite Employees"
+                                android:textSize="14sp"
+                                android:textColor="#666666"
+                                android:layout_marginBottom="8dp" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
