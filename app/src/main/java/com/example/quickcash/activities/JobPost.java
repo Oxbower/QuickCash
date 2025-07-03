@@ -181,8 +181,8 @@ public class JobPost extends RunApp {
         if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
         if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
         if (locationText.trim().isEmpty()) message += EnvironmentConstants.INVALID_LOCATION + "\n";
-        if (urgencyText.equals("select urgency level")) message += EnvironmentConstants.INVALID_URGENCY + "\n";
-        if (categoryText.equals("select job category")) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
+        if (urgencyText.equals(getString(R.string.base_urgency_item))) message += EnvironmentConstants.INVALID_URGENCY + "\n";
+        if (categoryText.equals(getString(R.string.base_category_item))) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
 
         setStatusMessage(message);
         return message.isEmpty();
