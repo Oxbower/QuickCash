@@ -69,7 +69,7 @@ lintDebug:
     - ./gradlew -Pci --console=plain :app:lintDebug -PbuildDir=lint
   only:
     - main
-    - master
+    - dev
 
 # Make Project
 assembleDebug:
@@ -82,7 +82,7 @@ assembleDebug:
       - app/build/outputs/
   only:
     - main
-    - master
+    - dev
 
 # Run all tests, if any fails, interrupt the pipeline(fail it)
 debugTests:
@@ -92,7 +92,7 @@ debugTests:
     - ./gradlew -Pci --console=plain :app:testDebug
   only:
     - main
-    - master
+    - dev
 
 unit_tests:
   stage: test
@@ -105,4 +105,4 @@ unit_tests:
       - app/build/reports/tests/
   only:
     - main
-    - master
+    - dev
