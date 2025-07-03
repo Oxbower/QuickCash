@@ -8,6 +8,7 @@ import android.widget.TextView;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
@@ -85,14 +86,14 @@ public class ForgotPassword extends RunApp {
     }
 
     public void onClick() {
-        FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<Object> response) {
+            public void onSuccess(Response<UserModel> response) {
                 statusMsg.setText(EnvironmentConstants.SUCCESSFUL_RESET_PASSWORD);
             }
 
             @Override
-            public void onError(Response<Object> response) {
+            public void onError(Response<UserModel> response) {
                 statusMsg.setText(EnvironmentConstants.FAILED_RESET_PASSWORD);
             }
         };

@@ -99,6 +99,7 @@ public class Dashboard extends RunApp {
 
         postingsButton.setOnClickListener(v -> {
             Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
+            if (controller.getUserRole().equalsIgnoreCase("Employer")) moveToJobPostActivity(viewContext);
         });
 
         logoutButton.setOnClickListener(v -> {
