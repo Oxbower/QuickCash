@@ -37,6 +37,7 @@ before_script:
   - export ANDROID_HOME="${PWD}/android-home"
   # Create a new directory at specified location
   - install -d $ANDROID_HOME
+  - echo "sdk.dir=${ANDROID_HOME}" > local.properties
   # Here we are installing androidSDK tools from official source,
   # (the key thing here is the url from where you are downloading these sdk tool for command line, so please do note this url pattern there and here as well)
   # after that unzipping those tools and
