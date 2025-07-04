@@ -95,6 +95,14 @@
                         android:text="@string/tmp_account_name"
                         android:textSize="28sp"
                         android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/TotalIncome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total income: "
+                        android:textColor="#000000"
+                        tools:textSize="20sp" />
                 </LinearLayout>
 
                 <ImageView
