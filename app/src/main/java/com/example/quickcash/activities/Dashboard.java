@@ -47,7 +47,7 @@ public class Dashboard extends RunApp {
     @Override
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
-        setContentView(R.layout.dashboard_assembled);
+        setContentView(R.layout.dashboard);
         setViewCompat(this);
 
         viewContext = Dashboard.this;
@@ -99,6 +99,7 @@ public class Dashboard extends RunApp {
 
         postingsButton.setOnClickListener(v -> {
             Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
+            if (controller.getUserRole().equalsIgnoreCase("Employer")) moveToJobPostActivity(viewContext);
         });
 
         logoutButton.setOnClickListener(v -> {
