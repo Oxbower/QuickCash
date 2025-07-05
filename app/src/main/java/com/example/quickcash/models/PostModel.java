@@ -24,6 +24,8 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public String startDate;
     public String urgency;
     public boolean deleted;
+    public boolean completed;
+    public boolean activated;
 
     public class UniqueID extends PostModel {
         @Exclude
@@ -61,10 +63,28 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.startDate = startDate;
         this.urgency = urgency;
         this.deleted = false;
+        this.activated = false;
+        this.completed = false;
     }
 
     public void genID () {
         this.id = new UniqueID(user.getUID(), UUIDGenerator.generateUUID());
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
+    }
+
+    public boolean isActivated() {
+        return activated;
+    }
+
+    public void setActivated(boolean activated) {
+        this.activated = activated;
     }
 
     public void writeDocument(FirebaseCallback<PostModel> callback) {
@@ -78,6 +98,35 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         nestedDoc.add(this.id.postId);
         DatabaseRaw.writeDatabase(DatabaseCollections.CATEGORY_COLLECTION, callback, nestedDoc, id);
     }
+
+    public void updateCompletionStatus(FirebaseCallback<Void> callback, String postId, boolean completed) {
+        List<String> nestedPath = new ArrayList<>();
+        nestedPath.add(this.user.getUID());
+        nestedPath.add(postId);
+
+        DatabaseRaw.updateField(
+                DatabaseCollections.POST_COLLECTION,
+                callback,
+                nestedPath,
+                "completed",
+                completed
+        );
+    }
+
+    public void updateActivationStatus(FirebaseCallback<Void> callback, String postId, boolean activated) {
+        List<String> nestedPath = new ArrayList<>();
+        nestedPath.add(this.user.getUID());
+        nestedPath.add(postId);
+
+        DatabaseRaw.updateField(
+                DatabaseCollections.POST_COLLECTION,
+                callback,
+                nestedPath,
+                "activated",
+                activated
+        );
+    }
+
 
     public void readDocument(FirebaseCallback<PostModel> callback, Class<PostModel> objectClass) {
         // logic to be implemented
