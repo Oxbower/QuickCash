@@ -10,14 +10,12 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.util.Log;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.PostingDetails;
@@ -33,104 +31,137 @@ import org.junit.Test;
 
 public class PostingDetailsEspressoTests {
     @Rule
-    public ActivityScenarioRule<PostingDetails> activity = new ActivityScenarioRule<>(PostingDetails.class);
+    public ActivityScenarioRule<PostingDetails> activity =
+            new ActivityScenarioRule<>(PostingDetails.class);
 
     private PostModel mockPost;
-    private UserModel mockUser;
+    private UserModel fakeUser;
 
     @Before
     public void setup() throws Exception {
         try {
+            // 1. 准备 mockPost 并直接为所有公共字段赋值
             mockPost = mock(PostModel.class);
-            mockUser = mock(UserModel.class);
-
             PostModel.UniqueID uid = new PostModel().new UniqueID("user001", "abc123");
-            when(mockPost.id).thenReturn(uid);
-            when(mockPost.title).thenReturn("Test Job");
-            when(mockPost.address).thenReturn("123 Test St");
-            when(mockPost.description).thenReturn("Clean kitchen");
+            mockPost.id           = uid;
+            mockPost.title        = "Test Job";
+            mockPost.address      = "123 Test St";
+            mockPost.description  = "Clean kitchen";
+            mockPost.category     = "Cleaning";
+            mockPost.startDate    = "2025-07-10";
+            mockPost.urgency      = "High";
+            mockPost.rate         = "Hourly";
+            mockPost.pay          = "50";
+            mockPost.duration     = "2";
+            mockPost.durationUnit = "Hours";
+
+            // stub 方法 isActivated() / isCompleted()
             when(mockPost.isActivated()).thenReturn(true);
             when(mockPost.isCompleted()).thenReturn(false);
-            when(mockPost.deleted).thenReturn(false);
 
+            // stub readDocument 回调立即返回 mockPost
             doAnswer(invocation -> {
-                FirebaseCallback<PostModel> callback = invocation.getArgument(0);
-                callback.onSuccess(new Response<>(true, mockPost, ResponseTypes.SUCCESS));
+                FirebaseCallback<PostModel> cb = invocation.getArgument(0);
+                cb.onSuccess(new Response<>(true, mockPost, ResponseTypes.SUCCESS));
                 return null;
             }).when(mockPost).readDocument(any(FirebaseCallback.class), eq(PostModel.class));
 
-            activity.getScenario().onActivity(activity -> {
-                activity.setMockPostModel(mockPost);
-                activity.setMockUserModel(mockUser);
+            // 2. 创建真实的 fakeUser，直接设置 role
+            fakeUser = new UserModel();
+            fakeUser.setUserModel(
+                    "email@example.com",
+                    "pass",
+                    "Test User",
+                    "1234567890",
+                    "employee"    // 设为 employee
+            );
+
+            // 3. 注入 mockPost 和 fakeUser
+            activity.getScenario().onActivity(act -> {
+                act.setMockPostModel(mockPost);
+                act.setMockUserModel(fakeUser);
             });
+
         } catch (Exception e) {
             Log.e("EspressoTest", "Setup failed", e);
-            throw new Exception("PostingDetails Espresso test setup failed.", e);
+            throw new Exception("PostingDetails Espresso setup failed.", e);
         }
     }
 
     @Test
     public void testEmployeeSeesCompleteButton() {
-        when(mockPost.isActivated()).thenReturn(true);
-        when(mockPost.isCompleted()).thenReturn(false);
-        when(mockUser.role).thenReturn("employee");
+        // 渲染 UI
+        activity.getScenario().onActivity(PostingDetails::renderUI);
 
-        activity.getScenario().onActivity(activity -> {
-            activity.renderUI(mockPost);
-        });
-
+        // 检查并点击 Complete 按钮
         onView(withId(R.id.complete_button))
-                .check(matches(isDisplayed()));
+                .check(matches(isDisplayed()))
+                .perform(click());
 
-        onView(withId(R.id.complete_button)).perform(click());
-        verify(mockPost).updateCompletionStatus(any(), eq(mockPost.id.postId), eq(true));
+        // 验证调用 updateCompletionStatus
+        verify(mockPost).updateCompletionStatus(
+                any(FirebaseCallback.class),
+                eq(mockPost.id.postId),
+                eq(true)
+        );
     }
 
     @Test
-    public void testEmployeeSeesDeleteButton() {
-        when(mockPost.isActivated()).thenReturn(true);
+    public void testEmployeeSeesDeleteButtonAfterCompleted() {
+        // 模拟已完成
         when(mockPost.isCompleted()).thenReturn(true);
-        when(mockUser.role).thenReturn("employee");
 
-        activity.getScenario().onActivity(activity -> {
-            activity.renderUI(mockPost);
-        });
+        activity.getScenario().onActivity(PostingDetails::renderUI);
 
         onView(withId(R.id.delete_button))
-                .check(matches(isDisplayed()));
-        onView(withId(R.id.delete_button)).perform(click());
-        verify(mockPost).updateCompletionStatus(any(), eq(mockPost.id.postId), eq(true));
+                .check(matches(isDisplayed()))
+                .perform(click());
+
+        // 验证调用 updateDeletedStatus
+        verify(mockPost).updateDeletedStatus(
+                any(FirebaseCallback.class),
+                eq(mockPost.id.postId),
+                eq(true)
+        );
     }
 
     @Test
-    public void testEmployerSeesDeleteButton() {
+    public void testEmployerSeesDeleteButtonForUnaccepted() {
+        // 切换角色为 employer
+        fakeUser.role = "employer";
         when(mockPost.isActivated()).thenReturn(false);
         when(mockPost.isCompleted()).thenReturn(false);
-        when(mockUser.role).thenReturn("employer");
 
-        activity.getScenario().onActivity(activity -> {
-            activity.renderUI(mockPost);
-        });
+        activity.getScenario().onActivity(PostingDetails::renderUI);
 
         onView(withId(R.id.delete_button))
-                .check(matches(isDisplayed()));
-        onView(withId(R.id.complete_button)).perform(click());
-        verify(mockPost).updateCompletionStatus(any(), eq(mockPost.id.postId), eq(true));
+                .check(matches(isDisplayed()))
+                .perform(click());
+
+        verify(mockPost).updateDeletedStatus(
+                any(FirebaseCallback.class),
+                eq(mockPost.id.postId),
+                eq(true)
+        );
     }
 
     @Test
-    public void testEmployerSeesCompleteButton() {
+    public void testEmployerSeesCompleteButtonForActiveJob() {
+        // 切换角色为 employer
+        fakeUser.role = "employer";
         when(mockPost.isActivated()).thenReturn(true);
         when(mockPost.isCompleted()).thenReturn(false);
-        when(mockUser.role).thenReturn("employer");
 
-        activity.getScenario().onActivity(activity -> {
-            activity.renderUI(mockPost);
-        });
+        activity.getScenario().onActivity(PostingDetails::renderUI);
 
         onView(withId(R.id.complete_button))
-                .check(matches(isDisplayed()));
-        onView(withId(R.id.complete_button)).perform(click());
-        verify(mockPost).updateCompletionStatus(any(), eq(mockPost.id.postId), eq(true));
+                .check(matches(isDisplayed()))
+                .perform(click());
+
+        verify(mockPost).updateCompletionStatus(
+                any(FirebaseCallback.class),
+                eq(mockPost.id.postId),
+                eq(true)
+        );
     }
 }
