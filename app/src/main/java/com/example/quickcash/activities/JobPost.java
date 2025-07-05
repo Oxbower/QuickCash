@@ -22,6 +22,7 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
+import com.example.quickcash.utils.services.LocationServices;
 import com.example.quickcash.utils.validation.PostValidation;
 
 import java.time.Month;
@@ -195,6 +196,8 @@ public class JobPost extends RunApp {
                     handler.removeCallbacks(searchRunnable);
                 }
 
+                location.setAdapter(addressAdapter);
+
                 //Allow for search debouncing so we are not spamming the API
                 searchRunnable = () -> {
                     FirebaseCallback<List<Address>> callback = new FirebaseCallback<List<Address>>() {
@@ -235,6 +238,7 @@ public class JobPost extends RunApp {
         //make sure that if an address was chosen and then modified it would not be allowed to go through
         location.setOnItemClickListener((parent, view, position, id) -> {
             String selectedItem = (String) parent.getItemAtPosition(position);
+            location.setAdapter(null);
             addressChosen = selectedItem;
         });
     }
@@ -272,10 +276,11 @@ public class JobPost extends RunApp {
         this.validator = new PostValidation();
     }
 
-    public void dependencyInjection(PostController controller, PostValidation validator) {
+    public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService) {
         //Allows mocked dependency for testing
         this.controller = controller;
         this.validator = validator;
+        this.locationService = locationService;
     }
 
     public void onClick() {
