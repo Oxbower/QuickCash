@@ -9,7 +9,7 @@ import com.example.quickcash.activities.PostingDetails;
 import org.junit.Before;
 import org.junit.Test;
 
-public class PostingDetailTest {
+public class PostingDetailsTest {
 
     private PostModel mockPost;
     private PostingDetails postingDetail;

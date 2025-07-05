@@ -27,6 +27,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public boolean completed;
     public boolean activated;
 
+
     public class UniqueID extends PostModel {
         @Exclude
         public String postId;
@@ -126,7 +127,19 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
                 activated
         );
     }
+    public void updateDeletedStatus(FirebaseCallback<Void> callback, String postId, boolean deleted) {
+        List<String> nestedPath = new ArrayList<>();
+        nestedPath.add(this.user.getUID());
+        nestedPath.add(postId);
 
+        DatabaseRaw.updateField(
+                DatabaseCollections.POST_COLLECTION,
+                callback,
+                nestedPath,
+                "deleted",
+                deleted
+        );
+    }
 
     public void readDocument(FirebaseCallback<PostModel> callback, Class<PostModel> objectClass) {
         // logic to be implemented
