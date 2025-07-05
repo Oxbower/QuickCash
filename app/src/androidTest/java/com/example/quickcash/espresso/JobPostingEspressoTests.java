@@ -34,7 +34,6 @@ import org.junit.Rule;
 import org.junit.Test;
 
 public class JobPostingEspressoTests {
-
     @Rule
     public ActivityScenarioRule<JobPost> activity = new ActivityScenarioRule<>(JobPost.class);
     private PostController mockController;
@@ -51,7 +50,6 @@ public class JobPostingEspressoTests {
     private final String durationUnit = TestConstants.JobPost.DURATION_UNIT;
     private final String category = TestConstants.JobPost.JOB_TYPE;
     private final String urgency = TestConstants.JobPost.URGENCY;
-
 
     @Before
     public void setup() throws Exception {

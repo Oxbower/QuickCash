@@ -15,6 +15,7 @@ public class PostValidation {
         return currentDate.isBefore(formattedInputDate);
     }
 
+    // Fix this method -- inverted and no idea why it exists -KP.
     public boolean validatePositiveNumber(String value) {
         return !value.isEmpty() && 0 <= parseInt(value);
     }

@@ -1,6 +1,7 @@
 package com.example.quickcash.utils.validation;
 
 public class LoginValidation {
+    // Collapse this into UserValidation -KP.
     UserValidation inputValidator = new UserValidation();
 
     public boolean isValidEmail(String email) {
