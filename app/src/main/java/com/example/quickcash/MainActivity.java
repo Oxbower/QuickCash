@@ -37,7 +37,7 @@ public class MainActivity extends RunApp {
             grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             changeActivity();
         } else {
-            Toast.makeText(this, "Location permission required", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Location permission required.", Toast.LENGTH_SHORT).show();
             finish();
         }
     }

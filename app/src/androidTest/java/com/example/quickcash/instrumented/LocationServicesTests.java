@@ -12,6 +12,7 @@ import androidx.test.core.app.ApplicationProvider;
 
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.services.LocationServices;
 
 import org.junit.Before;
@@ -24,8 +25,8 @@ public class LocationServicesTests {
     LocationManager mockManager;
     Context context;
 
-    String validAddress = "6283 Alumni Crescent, Halifax, NS B3H 4R2";
-    String invalidAddress = "asdjaldj1oij3131231djalskda";
+    String validAddress = TestConstants.LocationConstants.VALID;
+    String invalidAddress = TestConstants.LocationConstants.INVALID;
 
     @Before
     public void setup() {
@@ -36,7 +37,7 @@ public class LocationServicesTests {
 
     @Test
     public void checkValidSearchAddress() {
-        locationService.searchAddress("Location Rd,", new FirebaseCallback<List<Address>>() {
+        locationService.searchAddress(TestConstants.LocationConstants.PARTIAL, new FirebaseCallback<List<Address>>() {
             @Override
             public void onSuccess(Response<List<Address>> response) {
                 List<Address> addresses = response.data;
@@ -45,8 +46,7 @@ public class LocationServicesTests {
             }
 
             @Override
-            public void onError(Response<List<Address>> response) {
-            }
+            public void onError(Response<List<Address>> response) {}
         });
     }
 
@@ -75,9 +75,7 @@ public class LocationServicesTests {
             }
 
             @Override
-            public void onError(Response<Address> response) {
-
-            }
+            public void onError(Response<Address> response) {}
         });
     }
 
