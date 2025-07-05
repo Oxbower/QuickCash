@@ -1,5 +1,8 @@
 package com.example.quickcash.unittests;
 
+import static com.example.quickcash.utils.constants.InputConstants.DURATION_UNITS;
+import static com.example.quickcash.utils.constants.InputConstants.JOB_CATEGORIES;
+import static com.example.quickcash.utils.constants.InputConstants.URGENCY_TYPES;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
@@ -33,6 +36,7 @@ public class SearchUnitTests {
     public List<PostModel> pay200to400;
     public List<PostModel> duration1to30Days;
     public List<PostModel> highPosts;
+    public List<PostModel> searchPost4;
 
     private void mockCallback(List<PostModel> posts) {
         doAnswer(invoke -> {
@@ -109,12 +113,14 @@ public class SearchUnitTests {
 
             emptyPosts = new ArrayList<>();
             storedPosts = Arrays.asList(post1, post2, post3, post4);
+
             jobPoster1Posts = Arrays.asList(post1, post3);
             jobPoster2Posts = List.of(post2);
             babysittingPosts = Arrays.asList(post1, post2);
             pay200to400 = List.of(post3);
             duration1to30Days = Arrays.asList(post2, post3);
             highPosts = Arrays.asList(post3, post4);
+            searchPost4 = List.of(post4);
         } catch (Exception e) {
             Log.e(EnvironmentConstants.UNIT_TAG, "Failed to instantiate post mock controller. Aborting...");
             throw new Exception(String.format("Search unit tests aborted; mock failed, %s.", e));
@@ -135,43 +141,33 @@ public class SearchUnitTests {
 
     @Test
     public void ifFilteredByJobPoster1() {
-        this.mockCallback(jobPoster1Posts);
-        assertEquals(jobPoster1Posts, mockController.compilePostingsList(any(FirebaseCallback.class)));
-    }
-
-    @Test
-    public void ifFilteredByJobPoster2() {
-        this.mockCallback(jobPoster2Posts);
-        assertEquals(jobPoster2Posts, mockController.compilePostingsList(any(FirebaseCallback.class)));
+        assertEquals(jobPoster1Posts, mockController.filterByEmployer(JobPost1.POSTER_ID));
+        assertEquals(jobPoster2Posts, mockController.filterByEmployer(JobPost2.POSTER_ID));
     }
 
     @Test
     public void ifFilteredByBabysitting() {
-        this.mockCallback(babysittingPosts);
-        assertEquals(babysittingPosts, mockController.compilePostingsList(any(FirebaseCallback.class)));
-    }
-
-    @Test
-    public void ifFilteredByManualLabour() {
-        this.mockCallback(emptyPosts);
-        assertEquals(emptyPosts, mockController.compilePostingsList(any(FirebaseCallback.class)));
+        assertEquals(babysittingPosts, mockController.filterByCategory(JOB_CATEGORIES.get(1)));
+        assertEquals(emptyPosts, mockController.filterByCategory(JOB_CATEGORIES.get(3)));
     }
 
     @Test
     public void ifFilteredByPay() {
-        this.mockCallback(pay200to400);
-        assertEquals(pay200to400, mockController.compilePostingsList(any(FirebaseCallback.class)));
+        assertEquals(pay200to400, mockController.filterByPay(200, 400));
     }
 
     @Test
     public void ifFilteredByDuration() {
-        this.mockCallback(duration1to30Days);
-        assertEquals(duration1to30Days, mockController.compilePostingsList(any(FirebaseCallback.class)));
+        assertEquals(duration1to30Days, mockController.filterByDuration(1, 30, DURATION_UNITS.get(1)));
     }
 
     @Test
     public void ifFilteredByHighUrgency() {
-        this.mockCallback(highPosts);
-        assertEquals(highPosts, mockController.compilePostingsList(any(FirebaseCallback.class)));
+        assertEquals(highPosts, mockController.filterByUrgency(URGENCY_TYPES.get(3)));
+    }
+
+    @Test
+    public void ifSearchForPost4() {
+        assertEquals(searchPost4, mockController.search(JobPost4.TITLE));
     }
 }
