@@ -4,6 +4,9 @@ import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.firebase.AuthManager;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class DashboardController {
     private UserModel currentUser;
 
@@ -22,7 +25,9 @@ public class DashboardController {
     }
 
     public void getUser(FirebaseCallback<UserModel> callback) {
-        currentUser.readDocument(callback, UserModel.class);
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(currentUser.getUID());
+        currentUser.readDocument(callback, nestedDoc, UserModel.class);
     }
 
     public UserModel getCurrentUser() {

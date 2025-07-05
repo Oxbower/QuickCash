@@ -46,7 +46,7 @@ public class TestConstants {
     public static final class JobPost1 {
         public static final String POSTER_ID = "JobPoster1";
         public static final String POSTER_NAME = "Poster 1";
-        public static final String TITLE = "Test Job Post 1";
+        public static final String TITLE = "The Industrial Revolution and its Consequences 1";
         public static final String ADDRESS = "123 Street Rd";
         public static final String DURATION = "1";
         public static final String DURATION_UNIT = "Hours";
@@ -61,7 +61,7 @@ public class TestConstants {
     public static final class JobPost2 {
         public static final String POSTER_ID = "JobPoster2";
         public static final String POSTER_NAME = "Poster 2";
-        public static final String TITLE = "Test Job Post 2";
+        public static final String TITLE = "Quiz Employment Listing 2";
         public static final String ADDRESS = "234 Street Rd";
         public static final String DURATION = "2";
         public static final String DURATION_UNIT = "Days";

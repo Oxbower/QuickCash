@@ -65,7 +65,7 @@ public class JobSearchUIAutomatorTests {
                 "5",
                 "Low"
         );
-        postings.get(0).poster = "James";
+        postings.get(0).posterName = "James";
         postings.get(1).setPostModel(
                 playGuitar,
                 "Where",
@@ -78,7 +78,7 @@ public class JobSearchUIAutomatorTests {
                 "5",
                 "Low"
         );
-        postings.get(1).poster = "Kinsey";
+        postings.get(1).posterName = "Kinsey";
         favEmployers.add("Kinsey");
         favJobTypes.add("Manual Labour");
         favJobTypes.add("Yard Work");
@@ -220,4 +220,5 @@ public class JobSearchUIAutomatorTests {
         UiObject result2 = device.findObject(new UiSelector().text(playGuitar));
         assertFalse(result2.exists());
     }
+
 }

@@ -19,6 +19,7 @@ import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
@@ -130,22 +131,14 @@ public class JobPost extends RunApp {
     }
 
     public void loadDurationUnitSpinner() {
-        // Switch to PostConstants -KP.
-        List<String> units = new ArrayList<>();
-        units.add("Hours");
-        units.add("Days");
-        units.add("Weeks");
-        units.add("Months");
+        List<String> units = InputConstants.DURATION_UNITS;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, units);
         durationUnit.setAdapter(adapter);
     }
 
     public void loadRateSpinner() {
-        // Switch to PostConstants -KP.
-        List<String> rates = new ArrayList<>();
-        rates.add("Hourly");
-        rates.add("Fixed");
+        List<String> rates = InputConstants.RATE_TYPES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, rates);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -153,15 +146,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadCategorySpinner() {
-        // Switch to PostConstants -KP.
-        List<String> categories = new ArrayList<>();
-        categories.add(getString(R.string.base_category_item));
-        categories.add("Babysitting");
-        categories.add("Yard Work");
-        categories.add("Manual Labour");
-        categories.add("Technology");
-        categories.add("Tutoring");
-        categories.add("Cleaning");
+        List<String> categories = InputConstants.JOB_CATEGORIES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, categories);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -169,12 +154,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadUrgencySpinner() {
-        // Switch to PostConstants -KP.
-        List<String> urgencies = new ArrayList<>();
-        urgencies.add(getString(R.string.base_urgency_item));
-        urgencies.add("Low");
-        urgencies.add("Medium");
-        urgencies.add("High");
+        List<String> urgencies = InputConstants.URGENCY_TYPES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencies);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
