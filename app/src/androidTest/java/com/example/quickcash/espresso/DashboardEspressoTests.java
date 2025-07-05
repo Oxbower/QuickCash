@@ -82,6 +82,7 @@ public class DashboardEspressoTests {
             mockUserController = mock(UserController.class);
 
             mockAuthManager = mock(AuthManager.class);
+            // Change to TestConstants -KP.
             when(mockAuthManager.getUID()).thenReturn("123456789");
 
             fakeEmployeeUser = new UserModel();

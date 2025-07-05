@@ -129,10 +129,12 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.loginPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.loginRole)).perform(click());
+        // Change to InputConstants -KP.
         onData(allOf(is(instanceOf(String.class)), is("Employer"))).perform(click());
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.FAILED_AUTH)));
 
+        // Change to InputConstants -KP.
         verify(mockController).createNewLogin(any(FirebaseCallback.class), eq(email), eq(password), eq("Employer"));
     }
 }
