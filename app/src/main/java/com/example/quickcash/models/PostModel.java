@@ -44,12 +44,12 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
             String address,
             String duration,
             String durationUnit,
+            String rate,
             String pay,
             String description,
             String category,
             String startDate,
-            String urgency,
-            String rate
+            String urgency
     ) {
         this.title = title;
         this.address = address;

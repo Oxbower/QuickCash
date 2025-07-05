@@ -224,12 +224,12 @@ public class JobPost extends RunApp {
                 locationText,
                 durationText,
                 durationUnitText,
+                rateText,
                 amountText,
                 descriptionText,
                 categoryText,
                 dateText,
-                urgencyText,
-                rateText);
+                urgencyText);
         this.controller.createNewPost(firebaseResponse, post);
     }
 }

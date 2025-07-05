@@ -38,7 +38,7 @@ public class JobCreationTests {
     public void checkCorrectJobPostStructure() {
         PostModel post = new PostModel();
         post.setAuthManager(mockAuthManager);
-        post.setPostModel(TITLE, ADDRESS, DURATION, DURATION_UNIT, PAY, DESCRIPTION, JOB_TYPE, START_DATE, URGENCY, RATE);
+        post.setPostModel(TITLE, ADDRESS, DURATION, DURATION_UNIT, RATE, PAY, DESCRIPTION, JOB_TYPE, START_DATE, URGENCY);
 
         try(MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
             mockedStatic.when(() ->
