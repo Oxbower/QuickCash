@@ -54,6 +54,7 @@ public class SearchUnitTests {
                     JobPost1.JOB_TYPE,
                     JobPost1.START_DATE,
                     JobPost1.URGENCY);
+            post1.setEmployerID(JobPost1.POSTER_ID);
             post1.setPosterName(JobPost1.POSTER_NAME);
 
             PostModel post2 = new PostModel();
@@ -68,6 +69,7 @@ public class SearchUnitTests {
                     JobPost2.JOB_TYPE,
                     JobPost2.START_DATE,
                     JobPost2.URGENCY);
+            post2.setEmployerID(JobPost2.POSTER_ID);
             post2.setPosterName(JobPost2.POSTER_NAME);
 
             PostModel post3 = new PostModel();
@@ -82,6 +84,7 @@ public class SearchUnitTests {
                     JobPost3.JOB_TYPE,
                     JobPost3.START_DATE,
                     JobPost3.URGENCY);
+            post3.setEmployerID(JobPost3.POSTER_ID);
             post3.setPosterName(JobPost3.POSTER_NAME);
 
             PostModel post4 = new PostModel();
@@ -96,6 +99,7 @@ public class SearchUnitTests {
                     JobPost4.JOB_TYPE,
                     JobPost4.START_DATE,
                     JobPost4.URGENCY);
+            post4.setEmployerID(JobPost4.POSTER_ID);
             post4.setPosterName(JobPost4.POSTER_NAME);
 
             emptyPosts = new ArrayList<>();
@@ -118,8 +122,8 @@ public class SearchUnitTests {
         mockController.initializePostingLists();
         ArrayList<String> employers1 = new ArrayList<>();
         ArrayList<String> employers2 = new ArrayList<>();
-        employers1.add(JobPost1.POSTER_NAME);
-        employers2.add(JobPost2.POSTER_NAME);
+        employers1.add(JobPost1.POSTER_ID);
+        employers2.add(JobPost2.POSTER_ID);
         assertEquals(jobPoster1Posts, mockController.filterByEmployers(employers1));
         assertEquals(jobPoster2Posts, mockController.filterByEmployers(employers2));
     }

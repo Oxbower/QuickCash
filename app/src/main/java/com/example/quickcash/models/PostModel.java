@@ -93,6 +93,9 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     }
 
     public void setEmployerID(String employerId) {
+        if (id == null) {
+            id = new UniqueID(employerId, UUIDGenerator.generateUUID());
+        }
         this.id.employerId = employerId;
     }
 

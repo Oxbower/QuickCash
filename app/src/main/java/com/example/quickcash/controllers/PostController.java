@@ -134,10 +134,10 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByEmployers(ArrayList<String> employers) {
+    public ArrayList<PostModel> filterByEmployers(ArrayList<String> employerIDs) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : openPosts) {
-            if (employers.contains(posting.posterName)) {
+            if (employerIDs.contains(posting.id.employerId)) {
                 searchResults.add(posting);
             }
         }
@@ -200,8 +200,7 @@ public class PostController {
 
     public ArrayList<PostModel> filterByUrgency(String urgency) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel post :
-                openPosts) {
+        for (PostModel post : openPosts) {
             if (post.urgency.equals(urgency)) {
                 searchResults.add(post);
             }
