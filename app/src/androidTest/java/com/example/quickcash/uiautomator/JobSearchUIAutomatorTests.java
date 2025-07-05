@@ -220,4 +220,5 @@ public class JobSearchUIAutomatorTests {
         UiObject result2 = device.findObject(new UiSelector().text(playGuitar));
         assertFalse(result2.exists());
     }
+
 }
