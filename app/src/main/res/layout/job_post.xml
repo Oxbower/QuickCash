@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:outlineAmbientShadowColor="@color/black"
+    tools:context=".activities.JobPost">
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:background="@color/background_grey"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/appLogo"
+            android:src="@drawable/qcash_logo"
+            android:layout_width="145dp"
+            android:layout_height="80dp"
+            android:contentDescription="@string/logo_description" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toBottomOf="parent" >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="32dp" >
+
+            <EditText
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="5dp"
+                android:autofillHints="@string/title_hint"
+                android:background="@drawable/job_posting_user_input"
+                android:hint="@string/title_hint"
+                android:inputType="text"
+                android:paddingStart="15dp"
+                android:textColorHint="@color/dark_grey" />
+
+            <EditText
+                android:id="@+id/description"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="10dp"
+                android:autofillHints="@string/description_hint"
+                android:background="@drawable/job_posting_user_input"
+                android:hint="@string/description_hint"
+                android:inputType="textMultiLine"
+                android:paddingStart="15dp"
+                android:paddingTop="10dp"
+                android:gravity="top"
+                android:textColorHint="@color/dark_grey" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                >
+                <EditText
+                    android:id="@+id/amount"
+                    android:textSize="16sp"
+                    android:layout_width="0dp"
+                    android:layout_weight="2"
+                    android:layout_height="50dp"
+                    android:autofillHints="@string/amount_hint"
+                    android:background="@drawable/left_input_split"
+                    android:hint="@string/amount_hint"
+                    android:inputType="number"
+                    android:paddingStart="15dp"
+                    android:textColorHint="@color/dark_grey" />
+                <Spinner
+                    android:id="@+id/rate"
+                    android:textSize="16sp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:paddingStart="15dp"
+                    android:background="@drawable/right_input_split" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                >
+                <EditText
+                    android:id="@+id/day"
+                    android:textSize="16sp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:autofillHints="@string/day_hint"
+                    android:background="@drawable/left_input_split"
+                    android:hint="@string/day_hint"
+                    android:inputType="number"
+                    android:paddingStart="15dp"
+                    android:textColorHint="@color/dark_grey" />
+                <Spinner
+                    android:id="@+id/month"
+                    android:textSize="16sp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:paddingStart="15dp"
+                    android:background="@drawable/center_no_rounding" />
+                <EditText
+                    android:id="@+id/year"
+                    android:textSize="16sp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:autofillHints="@string/year_hint"
+                    android:background="@drawable/right_input_split"
+                    android:hint="@string/year_hint"
+                    android:inputType="date"
+                    android:paddingStart="15dp"
+                    android:textColorHint="@color/dark_grey" />
+            </LinearLayout>
+
+            <AutoCompleteTextView
+                android:id="@+id/location"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:autofillHints="@string/location_hint"
+                android:background="@drawable/job_posting_user_input"
+                android:hint="@string/location_hint"
+                android:inputType="text"
+                android:paddingStart="15dp"
+                android:textColorHint="@color/dark_grey"
+                android:completionThreshold="1" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                >
+                <EditText
+                    android:id="@+id/duration"
+                    android:textSize="16sp"
+                    android:layout_width="0dp"
+                    android:layout_weight="2"
+                    android:layout_height="50dp"
+                    android:autofillHints="@string/duration_hint"
+                    android:hint="@string/duration_hint"
+                    android:gravity="center_vertical"
+                    android:inputType="number"
+                    android:paddingStart="15dp"
+                    android:textColorHint="@color/dark_grey"
+                    android:background="@drawable/left_input_split"/>
+
+                <Spinner
+                    android:id="@+id/durationUnit"
+                    android:textSize="16sp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="50dp"
+                    android:paddingStart="15dp"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/right_input_split"/>
+            </LinearLayout>
+
+            <Spinner
+                android:id="@+id/category"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:paddingStart="15dp"
+                android:background="@drawable/job_posting_user_input" />
+
+            <Spinner
+                android:id="@+id/urgency"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:paddingStart="15dp"
+                android:background="@drawable/job_posting_user_input" />
+
+            <Button
+                android:id="@+id/postButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="25dp"
+                android:backgroundTint="@color/company_mint"
+                android:text="@string/post_job_button"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/statusLabel"
+                android:layout_width="match_parent"
+                android:layout_height="75dp"
+                android:layout_gravity="center|clip_vertical"
+                android:textAlignment="center" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

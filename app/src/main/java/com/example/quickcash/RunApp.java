@@ -2,6 +2,7 @@ package com.example.quickcash;
 
 import android.content.Context;
 import android.content.Intent;
+import android.location.LocationManager;
 import android.os.Bundle;
 import android.widget.TextView;
 
@@ -15,16 +16,25 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.activities.ForgotPassword;
+import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.services.LocationServices;
 
 public abstract class RunApp extends AppCompatActivity {
-    public AuthManager authManager;
+    protected AuthManager authManager;
+    protected LocationManager locationManager;
+    public LocationServices locationService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         authManager = new AuthManager();
+        locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+    }
+
+    protected void initLocationServices(Context context) {
+        locationService = new LocationServices(context, locationManager);
     }
 
     protected void setViewCompat(ComponentActivity activity) {
@@ -66,6 +76,13 @@ public abstract class RunApp extends AppCompatActivity {
         Intent loginIntent = new Intent(context, Login.class);
         loginIntent.putExtra("DEBUG", false);
         startActivity(loginIntent);
+        finish();
+    }
+
+    protected void moveToJobPostActivity(Context context) {
+        Intent jobPostIntent = new Intent(context, JobPost.class);
+        jobPostIntent.putExtra("DEBUG", false);
+        startActivity(jobPostIntent);
         finish();
     }
 }

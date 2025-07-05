@@ -42,12 +42,14 @@ public final class DatabaseRaw {
      * @param nestedDocument name of the documents inside the collection, this can be nested by providing more strings.
      * @param object the model to be sent to the database for storage.
      * */
-    public static <T> void writeDatabase(String collection, List<String> nestedDocument, T object) {
+    public static <T> void writeDatabase(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, T object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
         collectionReference.setValue(object).addOnSuccessListener(aVoid -> {
             Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Successful write to DB in collection %s", collection));
+            callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
         }).addOnFailureListener(e -> {
             Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed write to DB in collection %s", collection));
+            callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
         });
     }
 
