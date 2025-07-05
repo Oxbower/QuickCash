@@ -40,7 +40,6 @@ public class PostingDetailsEspressoTests {
     @Before
     public void setup() throws Exception {
         try {
-            // 1. 准备 mockPost 并直接为所有公共字段赋值
             mockPost = mock(PostModel.class);
             PostModel.UniqueID uid = new PostModel().new UniqueID("user001", "abc123");
             mockPost.id           = uid;
@@ -55,28 +54,25 @@ public class PostingDetailsEspressoTests {
             mockPost.duration     = "2";
             mockPost.durationUnit = "Hours";
 
-            // stub 方法 isActivated() / isCompleted()
             when(mockPost.isActivated()).thenReturn(true);
             when(mockPost.isCompleted()).thenReturn(false);
 
-            // stub readDocument 回调立即返回 mockPost
+
             doAnswer(invocation -> {
                 FirebaseCallback<PostModel> cb = invocation.getArgument(0);
                 cb.onSuccess(new Response<>(true, mockPost, ResponseTypes.SUCCESS));
                 return null;
             }).when(mockPost).readDocument(any(FirebaseCallback.class), eq(PostModel.class));
 
-            // 2. 创建真实的 fakeUser，直接设置 role
             fakeUser = new UserModel();
             fakeUser.setUserModel(
                     "email@example.com",
                     "pass",
                     "Test User",
                     "1234567890",
-                    "employee"    // 设为 employee
+                    "employee"
             );
 
-            // 3. 注入 mockPost 和 fakeUser
             activity.getScenario().onActivity(act -> {
                 act.setMockPostModel(mockPost);
                 act.setMockUserModel(fakeUser);
@@ -90,15 +86,13 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployeeSeesCompleteButton() {
-        // 渲染 UI
+
         activity.getScenario().onActivity(PostingDetails::renderUI);
 
-        // 检查并点击 Complete 按钮
         onView(withId(R.id.complete_button))
                 .check(matches(isDisplayed()))
                 .perform(click());
 
-        // 验证调用 updateCompletionStatus
         verify(mockPost).updateCompletionStatus(
                 any(FirebaseCallback.class),
                 eq(mockPost.id.postId),
@@ -108,7 +102,6 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployeeSeesDeleteButtonAfterCompleted() {
-        // 模拟已完成
         when(mockPost.isCompleted()).thenReturn(true);
 
         activity.getScenario().onActivity(PostingDetails::renderUI);
@@ -117,7 +110,6 @@ public class PostingDetailsEspressoTests {
                 .check(matches(isDisplayed()))
                 .perform(click());
 
-        // 验证调用 updateDeletedStatus
         verify(mockPost).updateDeletedStatus(
                 any(FirebaseCallback.class),
                 eq(mockPost.id.postId),
@@ -127,7 +119,6 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployerSeesDeleteButtonForUnaccepted() {
-        // 切换角色为 employer
         fakeUser.role = "employer";
         when(mockPost.isActivated()).thenReturn(false);
         when(mockPost.isCompleted()).thenReturn(false);
@@ -147,7 +138,6 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployerSeesCompleteButtonForActiveJob() {
-        // 切换角色为 employer
         fakeUser.role = "employer";
         when(mockPost.isActivated()).thenReturn(true);
         when(mockPost.isCompleted()).thenReturn(false);
