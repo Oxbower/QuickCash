@@ -49,7 +49,7 @@ public class JobCreationTests {
 
         PostModel post = new PostModel();
         post.setAuthManager(mockAuthManager);
-        post.setPostModel(title, address, duration, durationUnit, pay, description, jobType, startDate, urgency, rate);
+        post.setPostModel(title, address, duration, durationUnit, rate, pay, description, jobType, startDate, urgency);
 
         try(MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
             mockedStatic.when(() ->

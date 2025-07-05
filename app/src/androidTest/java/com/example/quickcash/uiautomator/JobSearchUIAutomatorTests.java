@@ -58,12 +58,12 @@ public class JobSearchUIAutomatorTests {
                 "Tortuga",
                 "5",
                 "Weeks",
+                "Fixed",
                 "500",
                 "Arrrr",
                 "Manual Labour",
                 "5",
-                "Low",
-                "Fixed"
+                "Low"
         );
         postings.get(0).poster = "James";
         postings.get(1).setPostModel(
@@ -71,12 +71,12 @@ public class JobSearchUIAutomatorTests {
                 "Where",
                 "2",
                 "Days",
+                "Fixed",
                 "100",
-                "Arrrr",
+                "FREEEEEEEEE BIRRRRRRRRRRRRRD YEAAAAAAAAAAAAAAAAAAAAAAAHHHHHHH",
                 "Babysitting",
                 "5",
-                "Low",
-                "Fixed"
+                "Low"
         );
         postings.get(1).poster = "Kinsey";
         favEmployers.add("Kinsey");
