@@ -1,4 +1,4 @@
-package com.example.quickcash.unittests;
+package com.example.quickcash.instrumented;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
@@ -12,6 +12,7 @@ import androidx.test.core.app.ApplicationProvider;
 
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.services.LocationServices;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -30,7 +31,7 @@ public class LocationServicesTests {
     public void setup() {
         context = ApplicationProvider.getApplicationContext();
         mockManager = mock(LocationManager.class);
-        locationService = new LocationService(context, mockManager);
+        locationService = new LocationServices(context, mockManager);
     }
 
     @Test
