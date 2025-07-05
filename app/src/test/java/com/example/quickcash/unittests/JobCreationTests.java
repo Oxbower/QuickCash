@@ -29,24 +29,13 @@ public class JobCreationTests {
     @Before
     public void setup() {
         mockAuthManager = mock(AuthManager.class);
+        // Change to TestConstants -KP.
         when(mockAuthManager.getUID()).thenReturn("12345678910");
         postController = new PostController(mockAuthManager);
     }
 
     @Test
     public void checkCorrectJobPostStructure() {
-        String posterId = POSTER_ID;
-        String title = TITLE;
-        String address = ADDRESS;
-        String duration = DURATION;
-        String durationUnit = DURATION_UNIT;
-        String urgency = URGENCY;
-        String rate = RATE;
-        String pay = PAY;
-        String description = DESCRIPTION;
-        String jobType = JOB_TYPE;
-        String startDate = START_DATE;
-
         PostModel post = new PostModel();
         post.setAuthManager(mockAuthManager);
         post.setPostModel(TITLE, ADDRESS, DURATION, DURATION_UNIT, RATE, PAY, DESCRIPTION, JOB_TYPE, START_DATE, URGENCY);

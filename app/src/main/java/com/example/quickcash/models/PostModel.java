@@ -28,6 +28,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public class UniqueID extends PostModel {
         @Exclude
         public String postId;
+        // Change to employerID or something -KP.
         public String posterId;
 
         public UniqueID (String posterId, String uuid) {
@@ -73,6 +74,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         nestedDoc.add(this.id.postId);
         DatabaseRaw.writeDatabase(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, this);
 
+        // nestedDoc.removeAll(); ?? -KP.
         nestedDoc.removeAll(nestedDoc);
         nestedDoc.add(this.category);
         nestedDoc.add(this.id.postId);

@@ -51,6 +51,7 @@ public class DashboardUnitTests {
 
     @Test
     public void checkForUserRole() {
+        // Change these to InputConstants -KP.
         assertEquals("Employee", validator.isUserType(employeeUser));
         assertEquals("Employer", validator.isUserType(employerUser));
         assertNotEquals("Employer", validator.isUserType(employeeUser));

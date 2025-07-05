@@ -99,6 +99,7 @@ public class Dashboard extends RunApp {
 
         postingsButton.setOnClickListener(v -> {
             Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
+            // Use InputConstant -KP.
             if (controller.getUserRole().equalsIgnoreCase("Employer")) moveToJobPostActivity(viewContext);
         });
 
@@ -139,6 +140,7 @@ public class Dashboard extends RunApp {
     }
 
     public void dashboardSwitcher(String userRole) {
+        // Use InputConstants -KP.
         boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
