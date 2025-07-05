@@ -23,21 +23,24 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public String category;
     public String startDate;
     public String urgency;
+    public String posterName;
     public boolean deleted;
 
     public class UniqueID extends PostModel {
         @Exclude
         public String postId;
         // Change to employerID or something -KP.
-        public String posterId;
+        public String employerId;
 
-        public UniqueID (String posterId, String uuid) {
-            this.posterId = posterId;
+        public UniqueID (String employerId, String uuid) {
+            this.employerId = employerId;
             this.postId = uuid;
         }
     }
 
-    public PostModel() {}
+    public PostModel() {
+        //this.id = new UniqueID("", "");
+    }
 
     public void setPostModel(
             String title,
@@ -64,13 +67,13 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.deleted = false;
     }
 
-    public void genID () {
+    public void genID (String poster) {
         this.id = new UniqueID(user.getUID(), UUIDGenerator.generateUUID());
+        this.posterName = poster;
     }
 
     public void writeDocument(FirebaseCallback<PostModel> callback) {
         List<String> nestedDoc = new ArrayList<>();
-        nestedDoc.add(this.id.posterId);
         nestedDoc.add(this.id.postId);
         DatabaseRaw.writeDatabase(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, this);
 
@@ -81,7 +84,19 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         DatabaseRaw.writeDatabase(DatabaseCollections.CATEGORY_COLLECTION, callback, nestedDoc, id);
     }
 
-    public void readDocument(FirebaseCallback<PostModel> callback, Class<PostModel> objectClass) {
-        // logic to be implemented
+    public void readDocument(FirebaseCallback<PostModel> callback, List<String> nestedDoc, Class<PostModel> objectClass) {
+        DatabaseRaw.readDatabaseStaticSingleValue(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, objectClass);
+    }
+
+    public void readListDocument(FirebaseCallback<List<PostModel>> callback, List<String> nestedDoc, Class<PostModel> objectClass) {
+        DatabaseRaw.readDatabaseStaticCollection(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, objectClass);
+    }
+
+    public void setEmployerID(String employerId) {
+        this.id.employerId = employerId;
+    }
+
+    public void setPosterName(String posterName) {
+        this.posterName = posterName;
     }
 }
