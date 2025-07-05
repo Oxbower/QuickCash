@@ -175,4 +175,30 @@ public final class DatabaseRaw {
             }
         });
     }
+
+    /**
+     * Updates a single field inside a specific document in the database. Allows for nested querying
+     * by providing the name of the documents in the nestedDocument list, i.e., Posts -> Users -> Completed.
+     * This operation only changes the specified field without overwriting the entire document.
+     *
+     * @param collection name of the top-level table or node in the database.
+     * @param callback response callback to handle success or failure of the update operation.
+     * @param nestedDocument list representing the nested path to the target document.
+     *                        Example: ["userId", "postId"] results in path /collection/userId/postId
+     * @param fieldName the specific field name within the document to update.
+     * @param newValue the new value to be assigned to the field.
+     * */
+    public static <T> void updateField(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, String fieldName, Object newValue) {
+        DatabaseReference collectionReference = parseReference(collection, nestedDocument);
+
+        collectionReference.child(fieldName).setValue(newValue)
+                .addOnSuccessListener(aVoid -> {
+                    Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Updated field %s in %s", fieldName, collection));
+                    callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+                })
+                .addOnFailureListener(e -> {
+                    Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed to update field %s in %s", fieldName, collection));
+                    callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
+                });
+    }
 }
