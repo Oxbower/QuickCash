@@ -110,6 +110,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadDurationUnitSpinner() {
+        // Switch to PostConstants -KP.
         List<String> units = new ArrayList<>();
         units.add("Hours");
         units.add("Days");
@@ -121,6 +122,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadRateSpinner() {
+        // Switch to PostConstants -KP.
         List<String> rates = new ArrayList<>();
         rates.add("Hourly");
         rates.add("Fixed");
@@ -131,6 +133,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadCategorySpinner() {
+        // Switch to PostConstants -KP.
         List<String> categories = new ArrayList<>();
         categories.add(getString(R.string.base_category_item));
         categories.add("Babysitting");
@@ -146,6 +149,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadUrgencySpinner() {
+        // Switch to PostConstants -KP.
         List<String> urgencies = new ArrayList<>();
         urgencies.add(getString(R.string.base_urgency_item));
         urgencies.add("Low");

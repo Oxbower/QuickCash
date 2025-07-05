@@ -62,6 +62,7 @@ public class Login extends RunApp {
     }
 
     private void initializeUI() {
+        // Use InputConstants -KP.
         String[] roles = {"Select your role", "Employer", "Employee"};
         roleSelect = findViewById(R.id.loginRole);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(

@@ -31,6 +31,7 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class LoginUIAutomatorTests {
+    // I think this class can be deleted, when don't need it to test Login -KP.
     @Rule
     public ActivityScenarioRule<Login> activity = new ActivityScenarioRule<>(Login.class);
 

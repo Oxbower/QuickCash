@@ -3,6 +3,7 @@ package com.example.quickcash.utils.constants.env;
 public final class EnvironmentConstants {
     public static final String FIREBASE_DATABASE_TAG = "FirebaseRTDB";
     public static final String FIREBASE_AUTH_TAG = "FirebaseAuth";
+    public static final String UNIT_TAG = "Unit";
     public static final String ESPRESSO_TAG = "Espresso";
     public static final String UIAUTOMATOR_TAG = "UI Automator";
     public static final String VALIDATOR_TAG = "Validator";
