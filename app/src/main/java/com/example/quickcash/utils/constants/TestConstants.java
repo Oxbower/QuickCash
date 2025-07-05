@@ -19,6 +19,12 @@ public class TestConstants {
         public static final String ROLE = "Select your role";
     }
 
+    public static final class LocationConstants {
+        public static final String VALID = "6283 Alumni Crescent, Halifax, NS B3H 4R2";
+        public static final String INVALID = "asdjaldj1oij3131231djalskda";
+        public static final String PARTIAL = "Location Rd,";
+    }
+
     public static final class JobPost {
         // Fix this ordering!!! -KP.
         public static final String POSTER_ID = "fake123";

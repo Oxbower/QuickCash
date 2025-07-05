@@ -1,12 +1,14 @@
 package com.example.quickcash.utils.constants.env;
 
 public final class EnvironmentConstants {
+    public static final int REQUEST_LOCATION_PERMISSION = 101;
     public static final String FIREBASE_DATABASE_TAG = "FirebaseRTDB";
     public static final String FIREBASE_AUTH_TAG = "FirebaseAuth";
     public static final String UNIT_TAG = "Unit";
     public static final String ESPRESSO_TAG = "Espresso";
     public static final String UIAUTOMATOR_TAG = "UI Automator";
     public static final String VALIDATOR_TAG = "Validator";
+    public static final String LOCATIONS_TAG = "Location";
 
     public static final String INVALID_EMAIL = "Invalid email.";
     public static final String INVALID_PASSWORD = "Invalid password, must contain at least 8 characters, 1 number, and a special character.";
@@ -19,7 +21,7 @@ public final class EnvironmentConstants {
     public static final String INVALID_DURATION = "Invalid duration.";
     public static final String INVALID_TITLE = "Invalid title.";
     public static final String INVALID_DESCRIPTION = "Invalid description.";
-    public static final String INVALID_LOCATION = "Invalid description.";
+    public static final String INVALID_LOCATION = "Invalid location.";
     public static final String INVALID_URGENCY = "Invalid urgency.";
     public static final String INVALID_CATEGORY = "Invalid category.";
 
