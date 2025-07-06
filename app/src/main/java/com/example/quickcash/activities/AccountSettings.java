@@ -45,9 +45,36 @@ public class AccountSettings extends RunApp {
         super.onCreate(savedInstance);
         setContentView(R.layout.account_settings);
         setViewCompat(this);
-        viewContext = AccountSettings.this;
+
         this.initializeUI();
         this.setupListeners();
+
+        String userRole = getIntent().getStringExtra("USER_ROLE");
+        String userName = getIntent().getStringExtra("USER_NAME");
+        String userEmail = getIntent().getStringExtra("USER_EMAIL");
+
+        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+        isTestMode = isDebug;
+
+        if (!isDebug) {
+            this.dependencyInjection();
+            this.onLoad();
+        } else {
+            if (userRole != null && userRole.toLowerCase().contains("employer")) {
+                showEmployerFavorites();
+            } else {
+                showEmployeeFavorites();
+            }
+            if (userName != null && accountName != null) {
+                accountName.setText(userName);
+            }
+            if (userName != null && nameField != null) {
+                nameField.setText(userName);
+            }
+            if (userEmail != null && emailField != null) {
+                emailField.setText(userEmail);
+            }
+        }
     }
 
     private void initializeUI() {

@@ -90,6 +90,11 @@ public class Dashboard extends RunApp {
 
         profileButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, AccountSettings.class);
+            if (controller != null && controller.getCurrentUser() != null) {
+                intent.putExtra("USER_ROLE", controller.getCurrentUser().role);
+                intent.putExtra("USER_NAME", controller.getCurrentUser().name);
+                intent.putExtra("USER_EMAIL", controller.getCurrentUser().email);
+            }
             startActivity(intent);
         });
 
