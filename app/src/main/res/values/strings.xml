@@ -50,7 +50,6 @@
     <string name="filter_urgency_title">Filter By Urgency</string>
     <string name="min">Min</string>
     <string name="max">Max</string>
-    <string name="no_posts">No job postings found</string>
 
     <!-- Look into these; maybe funny KP. -->
     <string name="base_urgency_item">Select Urgency Level</string>

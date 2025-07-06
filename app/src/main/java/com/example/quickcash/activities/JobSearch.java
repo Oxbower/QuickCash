@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -36,6 +37,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     private EditText searchBar;
     private ImageButton searchButton;
     private ImageButton filterButton;
+    private TextView statusLabel;
 
     private Button favouriteEmployersButton;
     private Button favouriteJobTypesButton;
@@ -75,6 +77,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         searchBar = findViewById(R.id.searchBar);
         searchButton = findViewById(R.id.searchButton);
         filterButton = findViewById(R.id.filterButton);
+        statusLabel = findViewById(R.id.statusLabel);
         favouriteEmployersButton = findViewById(R.id.favEmployersButton);
         favouriteJobTypesButton = findViewById(R.id.favJobTypesButton);
         jobTypeFilter = findViewById(R.id.jobTypeFilter);
@@ -156,13 +159,17 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
                 controller.initializePostingLists();
                 ArrayList<PostModel> validPosts = controller.openPosts;
 
-                for (PostModel model : validPosts) {
-                    Logger.info("POSTS", model.title);
+                if (validPosts.isEmpty()) {
+                    statusLabel.setText(EnvironmentConstants.NO_POSTS_FOUND);
+                } else {
+                    for (PostModel model : validPosts) {
+                        Logger.info("POSTS", model.title);
+                    }
+                    recycler = new JobSearchRecycler(viewContext, validPosts);
+                    LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
+                    recyclerView.setLayoutManager(layoutManager);
+                    recyclerView.setAdapter(recycler);
                 }
-                recycler = new JobSearchRecycler(viewContext, validPosts);
-                LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
-                recyclerView.setLayoutManager(layoutManager);
-                recyclerView.setAdapter(recycler);
             }
 
             @Override

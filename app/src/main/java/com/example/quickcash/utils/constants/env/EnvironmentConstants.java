@@ -31,4 +31,5 @@ public final class EnvironmentConstants {
     public static final String FAILED_POSTING_JOB = "Failed to post job.";
     public static final String SUCCESSFUL_RESET_PASSWORD = "Reset link was sent to your email.";
     public static final String UNVERIFIED = "Your email is unverified.";
+    public static final String NO_POSTS_FOUND = "No job postings found";
 }

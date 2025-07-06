@@ -175,7 +175,7 @@
                             android:layout_weight="1"
                             android:layout_gravity="center"
                             android:padding="10dp"
-                            android:background="@drawable/left_input_split"
+                            android:background="@drawable/left_input_background"
                             android:text="@string/min"
                             android:textSize="14sp"
                             android:textColor="@color/dark_grey" />
@@ -188,7 +188,7 @@
                             android:layout_weight="1"
                             android:layout_marginEnd="5dp"
                             android:padding="10dp"
-                            android:background="@drawable/right_input_split"
+                            android:background="@drawable/right_input_background"
                             android:textSize="14sp"
                             android:textColor="@color/black" />
 
@@ -199,7 +199,7 @@
                             android:layout_weight="1"
                             android:layout_gravity="center"
                             android:padding="10dp"
-                            android:background="@drawable/left_input_split"
+                            android:background="@drawable/left_input_background"
                             android:text="@string/max"
                             android:textSize="14sp"
                             android:textColor="@color/dark_grey" />
@@ -211,7 +211,7 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:padding="10dp"
-                            android:background="@drawable/right_input_split"
+                            android:background="@drawable/right_input_background"
                             android:textSize="14sp"
                             android:textColor="@color/black" />
                     </LinearLayout>
@@ -239,7 +239,7 @@
                             android:layout_weight="1"
                             android:layout_gravity="center"
                             android:padding="10dp"
-                            android:background="@drawable/left_input_split"
+                            android:background="@drawable/left_input_background"
                             android:text="@string/min"
                             android:textSize="14sp"
                             android:textColor="@color/dark_grey" />
@@ -252,7 +252,7 @@
                             android:layout_weight="1"
                             android:layout_marginEnd="5dp"
                             android:padding="10dp"
-                            android:background="@drawable/right_input_split"
+                            android:background="@drawable/right_input_background"
                             android:textSize="14sp"
                             android:textColor="@color/black" />
 
@@ -263,7 +263,7 @@
                             android:layout_weight="1"
                             android:layout_gravity="center"
                             android:padding="10dp"
-                            android:background="@drawable/left_input_split"
+                            android:background="@drawable/left_input_background"
                             android:text="@string/max"
                             android:textSize="14sp"
                             android:textColor="@color/dark_grey" />
@@ -275,7 +275,7 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:padding="10dp"
-                            android:background="@drawable/right_input_split"
+                            android:background="@drawable/right_input_background"
                             android:textSize="14sp"
                             android:textColor="@color/black" />
                     </LinearLayout>
@@ -309,38 +309,24 @@
                 </LinearLayout>
             </FrameLayout>
 
+            <!-- Content Sections -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/resultsRecyclerView"
-                android:layout_width="wrap_content"
-                android:layout_margin="6dp"
-                android:scrollbars="vertical"
-                android:paddingVertical="16dp"
-                android:layout_height="wrap_content">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:padding="15dp"
+                android:scrollbars="vertical" >
             </androidx.recyclerview.widget.RecyclerView>
 
-
-            <!-- Content Sections -->
-            <ScrollView
+            <TextView
+                android:id="@+id/statusLabel"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="15dp" >
-
-                <LinearLayout
-                    android:id="@+id/postRecyclerContent"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/noPostPlaceholder"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:text="@string/no_posts"
-                        android:textSize="16sp"
-                        android:textColor="@color/dark_grey"
-                        android:textAlignment="center" />
-                </LinearLayout>
-            </ScrollView>
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="@color/dark_grey"
+                android:textAlignment="center" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
