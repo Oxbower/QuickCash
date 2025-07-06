@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -27,16 +28,21 @@ import com.example.quickcash.utils.services.JobSearchRecycler;
 import com.example.quickcash.utils.services.LocationServices;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickListener {
     private Context viewContext;
     private PostController controller;
     private JobSearchRecycler recycler;
+    private ArrayList<PostModel> postResults;
 
     private EditText searchBar;
     private ImageButton searchButton;
-    private ImageButton filterButton;
+    private ImageButton filterMenu;
+    private FrameLayout filterPopup;
+    private Button filterButton;
+    private Button clearButton;
     private TextView statusLabel;
 
     private Button favouriteEmployersButton;
@@ -61,6 +67,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         setViewCompat(this);
 
         viewContext = JobSearch.this;
+        allValidPosts = new ArrayList<>();
+        searchResults = new ArrayList<>();
         this.initializeUI();
         this.initializeSpinners();
         this.setUpListeners();
@@ -76,7 +84,10 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     private void initializeUI() {
         searchBar = findViewById(R.id.searchBar);
         searchButton = findViewById(R.id.searchButton);
+        filterMenu = findViewById(R.id.filterMenu);
+        filterPopup = findViewById(R.id.filterPopup);
         filterButton = findViewById(R.id.filterButton);
+        clearButton = findViewById(R.id.clearFilterButton);
         statusLabel = findViewById(R.id.statusLabel);
         favouriteEmployersButton = findViewById(R.id.favEmployersButton);
         favouriteJobTypesButton = findViewById(R.id.favJobTypesButton);
@@ -116,7 +127,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
     private void loadUrgencyTypes() {
         List<String> urgencyTypes = InputConstants.URGENCY_TYPES;
-        urgencyTypes.remove(0);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencyTypes);
         urgencyFilter.setAdapter(adapter);
@@ -138,6 +148,26 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         searchButton.setOnClickListener(v -> {
             //searchOnClick();
         });
+
+        filterMenu.setOnClickListener(v -> {
+            filterPopupOnClick();
+        });
+
+        filterButton.setOnClickListener(v -> {
+            filterOnClick();
+        });
+
+        clearButton.setOnClickListener(v -> {
+            clearFilterOnClick();
+        });
+
+        favouriteEmployersButton.setOnClickListener(v -> {
+            favEmployerOnClick();
+        });
+
+        favouriteJobTypesButton.setOnClickListener(v -> {
+            favJobOnClick();
+        });
     }
 
     //public void searchOnClick() {
@@ -152,24 +182,52 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         //this.controller.
     //}
 
+    public void filterPopupOnClick() {
+        if (filterPopup.getVisibility() == View.GONE) {
+            filterPopup.setVisibility(View.VISIBLE);
+        } else {
+            filterPopup.setVisibility(View.GONE);
+        }
+    }
+
+    public void filterOnClick() {
+        String jobTypeInput = jobTypeFilter.toString().trim();
+        String minPayInput = minPay.toString().trim();
+        String maxPayInput = maxPay.toString().trim();
+        String minDurationInput = minDuration.toString().trim();
+        String maxDurationInput = maxDuration.toString().trim();
+        String durationUnitsInput = durationUnitsFilter.toString().trim();
+        String urgencyInput = urgencyFilter.toString().trim();
+
+        controller.filter(jobTypeInput, minPayInput, maxPayInput, minDurationInput, maxDurationInput, durationUnitsInput, urgencyInput);
+
+        filterPopup.setVisibility(View.GONE);
+    }
+
+    public void clearFilterOnClick() {
+        postResults.clear();
+        postResults.addAll(controller.openPosts);
+        recyclerFiller(postResults);
+        filterPopup.setVisibility(View.GONE);
+    }
+
+    public void favEmployerOnClick() {
+        // filter logic...
+        filterPopup.setVisibility(View.GONE);
+    }
+
+    public void favJobOnClick() {
+        // filter logic...
+        filterPopup.setVisibility(View.GONE);
+    }
+
     public void onLoad() {
         FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<List<PostModel>> response) {
                 controller.initializePostingLists();
-                ArrayList<PostModel> validPosts = controller.openPosts;
-
-                if (validPosts.isEmpty()) {
-                    statusLabel.setText(EnvironmentConstants.NO_POSTS_FOUND);
-                } else {
-                    for (PostModel model : validPosts) {
-                        Logger.info("POSTS", model.title);
-                    }
-                    recycler = new JobSearchRecycler(viewContext, validPosts);
-                    LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
-                    recyclerView.setLayoutManager(layoutManager);
-                    recyclerView.setAdapter(recycler);
-                }
+                postResults.addAll(controller.openPosts);
+                recyclerFiller(postResults);
             }
 
             @Override
@@ -177,6 +235,20 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         };
 
         this.controller.compilePostingsList(firebaseResponse);
+    }
+
+    private void recyclerFiller(ArrayList<PostModel> posts) {
+        if (posts.isEmpty()) {
+            statusLabel.setText(EnvironmentConstants.NO_POSTS_FOUND);
+        } else {
+            for (PostModel model : posts) {
+                Logger.info("POSTS", model.title);
+            }
+            recycler = new JobSearchRecycler(viewContext, posts);
+            LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
+            recyclerView.setLayoutManager(layoutManager);
+            recyclerView.setAdapter(recycler);
+        }
     }
 
     private void dependencyInjection() {
@@ -193,7 +265,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
     @Override
     public void onItemClick(View view, int position) {
-//        PostModel selected = recycler.getPost(position);
+        //PostModel selected = recycler.getPost(position);
         //showItemDetails(selected);
     }
 

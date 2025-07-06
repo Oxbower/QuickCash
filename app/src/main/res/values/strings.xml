@@ -24,6 +24,8 @@
     <string name="post_job_button">Post Job</string>
     <string name="fav_employers_button">Favourite Employers</string>
     <string name="fav_job_type_button">Favourite Job Types</string>
+    <string name="apply_filter_button">Apply Filters</string>
+    <string name="clear_filter_button">Clear Filters</string>
 
     <string name="logo_description">Quick Cash logo</string>
     <string name="profile_icon_description">User profile icon</string>
