@@ -245,4 +245,65 @@ public class DashboardEspressoTests {
         onView(withId(R.id.profileButton)).perform(click());
         onView(withId(R.id.favoriteEmployees)).check(matches(isDisplayed()));
     }
+
+    @Test
+    public void totalIncomeDisplayedForEmployee() {
+        this.mockCallback(fakeEmployeeUser);
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+        });
+        onView(withId(R.id.TotalIncome)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void totalIncomeShowsCorrectValue() {
+        this.mockCallback(fakeEmployeeUser);
+
+        when(mockDashboardController.getTotalIncome()).thenReturn(1234.56);
+
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+        });
+
+        onView(withId(R.id.TotalIncome)).check(matches(withText("Total income: $1234.56")));
+    }
+
+    @Test
+    public void totalIncomeNotDisplayedForEmployer() {
+        this.mockCallback(fakeEmployerUser);
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+        });
+
+        onView(withId(R.id.TotalIncome)).check(matches(withText("Total income: ")));
+    }
+
+    @Test
+    public void totalIncomeUpdatesWhenUserDataLoads() {
+
+        this.mockCallback(fakeEmployeeUser);
+
+        when(mockDashboardController.getTotalIncome()).thenReturn(999.99);
+
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+        });
+
+        onView(withId(R.id.TotalIncome)).check(matches(withText("Total income: $999.99")));
+    }
+
+    @Test
+    public void totalIncomeHandlesZeroValue() {
+
+        this.mockCallback(fakeEmployeeUser);
+
+        when(mockDashboardController.getTotalIncome()).thenReturn(0.0);
+
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+        });
+
+        onView(withId(R.id.TotalIncome)).check(matches(withText("Total income: $0.00")));
+    }
+
 }

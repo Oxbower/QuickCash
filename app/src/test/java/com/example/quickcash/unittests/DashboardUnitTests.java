@@ -56,4 +56,34 @@ public class DashboardUnitTests {
         assertNotEquals("Employer", validator.isUserType(employeeUser));
         assertNotEquals("Employee", validator.isUserType(employerUser));
     }
+
+    @Test
+    public void calculateTotalIncomeForEmployee() {
+        DashboardController controller = new DashboardController(mockAuthManager);
+
+        double totalIncome = controller.getTotalIncome();
+
+        assertTrue("Total income should be non-negative", totalIncome >= 0);
+    }
+
+    @Test
+    public void formatIncomeDisplay() {
+
+        DashboardController controller = new DashboardController(mockAuthManager);
+
+        String formatted = controller.formatIncome(1234.56);
+        assertEquals("$1,234.56", formatted);
+        assertEquals("$0.00", controller.formatIncome(0.0));
+        assertEquals("$1.50", controller.formatIncome(1.5));
+    }
+
+    @Test
+    public void employeeRoleCanViewIncome() {
+        assertTrue("Employee should be able to view income",
+                validator.canViewTotalIncome(employeeUser));
+
+        assertFalse("Employer should not view total income",
+                validator.canViewTotalIncome(employerUser));
+    }
+
 }
