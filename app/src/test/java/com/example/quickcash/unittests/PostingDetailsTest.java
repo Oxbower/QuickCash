@@ -80,9 +80,15 @@ public class PostingDetailsTest {
 
     @Test
     public void testGetJobViewForUser_completedJob() {
+        post.deleted   = false;
+        post.activated = true;
         post.completed = true;
-        assertEquals(COMPLETED_JOB, JobValidation.getJobViewForUser(post, false));
-        assertEquals(COMPLETED_JOB, JobValidation.getJobViewForUser(post, true));
+
+        assertEquals(COMPLETED_JOB,
+                JobValidation.getJobViewForUser(post,false));
+
+        assertEquals(COMPLETED_JOB,
+                JobValidation.getJobViewForUser(post,true));
     }
 
 }
