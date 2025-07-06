@@ -34,7 +34,7 @@ public class SearchUnitTests {
     public List<PostModel> posts3and4;
 
     @Before
-    public void setup() throws Exception {
+    public void setup() {
             PostModel post1 = new PostModel();
             post1.setPostModel(
                     JobPost1.TITLE,
@@ -147,7 +147,7 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(duration1to30Days, mockController.filterByDuration("1", "30", DURATION_UNITS.get(1), mockController.openPosts));
+        assertEquals(duration1to30Days, mockController.filterByDurationRange(1, 30, DURATION_UNITS.get(1), mockController.openPosts));
     }
 
     @Test
