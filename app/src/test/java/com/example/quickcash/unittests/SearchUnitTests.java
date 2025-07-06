@@ -117,8 +117,8 @@ public class SearchUnitTests {
         ArrayList<String> employers2 = new ArrayList<>();
         employers1.add(JobPost1.POSTER_ID);
         employers2.add(JobPost2.POSTER_ID);
-        assertEquals(jobPoster1Posts, mockController.filterByEmployers(employers1));
-        assertEquals(jobPoster2Posts, mockController.filterByEmployers(employers2));
+        assertEquals(jobPoster1Posts, mockController.filterByEmployers(employers1, mockController.openPosts));
+        assertEquals(jobPoster2Posts, mockController.filterByEmployers(employers2, mockController.openPosts));
     }
 
     @Test
@@ -130,8 +130,8 @@ public class SearchUnitTests {
         ArrayList<String> cat2 = new ArrayList<>();
         cat1.add(JOB_TYPES.get(1));
         cat2.add(JOB_TYPES.get(3));
-        assertEquals(babysittingPosts, mockController.filterByCategory(cat1));
-        assertEquals(emptyPosts, mockController.filterByCategory(cat2));
+        assertEquals(babysittingPosts, mockController.filterByCategory(cat1, mockController.openPosts));
+        assertEquals(emptyPosts, mockController.filterByCategory(cat2, mockController.openPosts));
     }
 
     @Test
@@ -139,7 +139,7 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(pay200to400, mockController.filterByPayRange(200, 400));
+        assertEquals(pay200to400, mockController.filterByPayRange(200, 400, mockController.openPosts));
     }
 
     @Test
@@ -147,7 +147,7 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(duration1to30Days, mockController.filterByDuration("1", "30", DURATION_UNITS.get(1)));
+        assertEquals(duration1to30Days, mockController.filterByDuration("1", "30", DURATION_UNITS.get(1), mockController.openPosts));
     }
 
     @Test
@@ -155,7 +155,7 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(highPosts, mockController.filterByUrgency(URGENCY_TYPES.get(3)));
+        assertEquals(highPosts, mockController.filterByUrgency(URGENCY_TYPES.get(3), mockController.openPosts));
     }
 
     @Test
@@ -163,7 +163,7 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(searchPost4, mockController.search(JobPost4.TITLE));
+        assertEquals(searchPost4, mockController.search(JobPost4.TITLE, mockController.openPosts));
     }
 
     @Test
@@ -171,6 +171,6 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(posts3and4, mockController.search("Test Job Post"));
+        assertEquals(posts3and4, mockController.search("Test Job Post", mockController.openPosts));
     }
 }

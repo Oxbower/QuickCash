@@ -6,6 +6,7 @@ import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
@@ -113,10 +114,10 @@ public class PostController {
         }
     }
 
-    public ArrayList<PostModel> search(String searchParams) {
+    public ArrayList<PostModel> search(String searchParams, ArrayList<PostModel> posts) {
         String[] params = searchParams.toLowerCase().split(" ");
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel posting : openPosts) {
+        for (PostModel posting : posts) {
             if (posting.title.equals(searchParams)) {
                 searchResults.add(posting);
             }
@@ -124,7 +125,7 @@ public class PostController {
         if (!searchResults.isEmpty()) {
             return searchResults;
         }
-        for (PostModel posting : openPosts) {
+        for (PostModel posting : posts) {
             String postingTitle = posting.title.toLowerCase();
             List<String> postingKeywords = Arrays.asList(postingTitle.split(" "));
             for (String keyword : params) {
@@ -137,9 +138,9 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByEmployers(ArrayList<String> employerIDs) {
+    public ArrayList<PostModel> filterByEmployers(ArrayList<String> employerIDs, ArrayList<PostModel> posts) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel posting : openPosts) {
+        for (PostModel posting : posts) {
             if (employerIDs.contains(posting.id.employerId)) {
                 searchResults.add(posting);
             }
@@ -147,9 +148,9 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByCategory(ArrayList<String> categories) {
+    public ArrayList<PostModel> filterByCategory(ArrayList<String> categories, ArrayList<PostModel> posts) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel posting : openPosts) {
+        for (PostModel posting : posts) {
             if (categories.contains(posting.category)) {
                 searchResults.add(posting);
             }
@@ -157,9 +158,9 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByPayRange(double minPay, double maxPay) {
+    public ArrayList<PostModel> filterByPayRange(double minPay, double maxPay, ArrayList<PostModel> posts) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel posting : openPosts) {
+        for (PostModel posting : posts) {
             double pay = Double.parseDouble(posting.pay);
             if (minPay <= pay && pay <= maxPay) {
                 searchResults.add(posting);
@@ -168,11 +169,11 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByDuration(String minDuration, String maxDuration, String durationUnit) {
+    public ArrayList<PostModel> filterByDuration(String minDuration, String maxDuration, String durationUnit, ArrayList<PostModel> posts) {
         int minDurationHours = getPostDurationHours(minDuration, durationUnit);
         int maxDurationHours = getPostDurationHours(maxDuration, durationUnit);
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel posting : openPosts) {
+        for (PostModel posting : posts) {
             int postDurationHours = getPostDurationHours(posting.duration, posting.durationUnit);
             if (minDurationHours <= postDurationHours && maxDurationHours >= postDurationHours) {
                 searchResults.add(posting);
@@ -201,9 +202,13 @@ public class PostController {
         return durationHours;
     }
 
-    public ArrayList<PostModel> filterByUrgency(String urgency) {
+    public ArrayList<PostModel> filterByUrgency(String urgency, ArrayList<PostModel> posts) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel post : openPosts) {
+        if (urgency.equals(InputConstants.URGENCY_TYPES.get(0))) {
+            searchResults.addAll(posts);
+            return searchResults;
+        }
+        for (PostModel post : posts) {
             if (post.urgency.equals(urgency)) {
                 searchResults.add(post);
             }
