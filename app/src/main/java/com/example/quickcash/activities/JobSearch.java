@@ -195,10 +195,10 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         HashMap<String, Object> filters = new HashMap<>();
 
         String jobTypeInput = jobTypeFilter.toString().trim();
-        String minPayInput = minPay.toString().trim();
-        String maxPayInput = maxPay.toString().trim();
-        String minDurationInput = minDuration.toString().trim();
-        String maxDurationInput = maxDuration.toString().trim();
+        String minPayInput = minPay.getText().toString().trim();
+        String maxPayInput = maxPay.getText().toString().trim();
+        String minDurationInput = minDuration.getText().toString().trim();
+        String maxDurationInput = maxDuration.getText().toString().trim();
         String durationUnitsInput = durationUnitsFilter.toString().trim();
         String urgencyInput = urgencyFilter.toString().trim();
 
@@ -223,11 +223,15 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
                 filters.put(InputConstants.HASH_MAP_KEY.get(2), minPayInt);
             }
         } else {
-            if (minPayInput.isEmpty() && !maxPayInput.isEmpty()){
+            if (!minPayInput.isEmpty()){
+                minPayInt = Integer.parseInt(minPayInput);
+            } else {
                 minPayInt = -1;
+            }
+
+            if (!maxPayInput.isEmpty()){
                 maxPayInt = Integer.parseInt(maxPayInput);
             } else {
-                minPayInt = Integer.parseInt(minPayInput);
                 maxPayInt = -1;
             }
 
@@ -250,11 +254,15 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
                 filters.put(InputConstants.HASH_MAP_KEY.get(4), minDurationInt);
             }
         } else {
-            if (minDurationInput.isEmpty() && !maxDurationInput.isEmpty()){
+            if (!minDurationInput.isEmpty()){
+                minDurationInt = Integer.parseInt(minDurationInput);
+            } else {
                 minDurationInt = -1;
+            }
+
+            if (!maxDurationInput.isEmpty()){
                 maxDurationInt = Integer.parseInt(maxDurationInput);
             } else {
-                minDurationInt = Integer.parseInt(minDurationInput);
                 maxDurationInt = -1;
             }
 
@@ -272,6 +280,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
         postResults.clear();
         postResults.addAll(controller.filter(filters));
+        recyclerFiller(postResults);
         filterPopup.setVisibility(View.GONE);
     }
 
@@ -312,6 +321,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         if (posts.isEmpty()) {
             statusLabel.setText(EnvironmentConstants.NO_POSTS_FOUND);
         } else {
+            statusLabel.setText("");
             for (PostModel model : posts) {
                 Logger.info("POSTS", model.title);
             }
