@@ -18,7 +18,6 @@ import android.util.Log;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
-import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.PostingDetails;
@@ -30,7 +29,6 @@ import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
 
 public class PostingDetailsEspressoTests {
@@ -48,8 +46,7 @@ public class PostingDetailsEspressoTests {
 
             activity = ActivityScenario.launch(intent);
             mockPost = mock(PostModel.class);
-            PostModel.UniqueID uid = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
-            mockPost.id           = uid;
+            mockPost.id           = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
             mockPost.title        = TestConstants.JobPost.TITLE;
             mockPost.address      = TestConstants.JobPost.ADDRESS;
             mockPost.description  = TestConstants.JobPost.DESCRIPTION;
