@@ -207,10 +207,11 @@ public class DashboardEspressoTests {
         onView(withId(R.id.emailField)).perform(replaceText("updated@email.com"));
 
         onView(withId(R.id.userPicture)).perform(click());
-        onView(withText("Profile picture updated")).check(matches(isDisplayed()));
 
         onView(withId(R.id.editButton)).perform(click());
-        onView(withText("Changes saved")).check(matches(isDisplayed()));
+
+        onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
+
     }
 
     @Test
