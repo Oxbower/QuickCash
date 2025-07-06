@@ -26,14 +26,16 @@ import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.services.JobSearchRecycler;
 import com.example.quickcash.utils.services.LocationServices;
+import com.example.quickcash.utils.validation.SearchValidation;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickListener {
     private Context viewContext;
     private PostController controller;
+    private SearchValidation validator;
     private JobSearchRecycler recycler;
     private ArrayList<PostModel> postResults;
 
@@ -67,8 +69,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         setViewCompat(this);
 
         viewContext = JobSearch.this;
-        allValidPosts = new ArrayList<>();
-        searchResults = new ArrayList<>();
+        validator = new SearchValidation();
+        postResults = new ArrayList<>();
         this.initializeUI();
         this.initializeSpinners();
         this.setUpListeners();
@@ -112,7 +114,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
     private void loadJobTypes() {
         List<String> jobTypes = InputConstants.JOB_TYPES;
-        jobTypes.remove(0);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, jobTypes);
         jobTypeFilter.setAdapter(adapter);
@@ -191,6 +192,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     public void filterOnClick() {
+        HashMap<String, Object> filters = new HashMap<>();
+
         String jobTypeInput = jobTypeFilter.toString().trim();
         String minPayInput = minPay.toString().trim();
         String maxPayInput = maxPay.toString().trim();
@@ -199,8 +202,45 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         String durationUnitsInput = durationUnitsFilter.toString().trim();
         String urgencyInput = urgencyFilter.toString().trim();
 
-        controller.filter(jobTypeInput, minPayInput, maxPayInput, minDurationInput, maxDurationInput, durationUnitsInput, urgencyInput);
+        filters.put(InputConstants.HASH_MAP_KEY.get(0), jobTypeInput);
 
+        int minPayInt;
+        int maxPayInt;
+
+        if (!minPayInput.isEmpty() && !maxPayInput.isEmpty()) {
+            minPayInt = Integer.parseInt(minPayInput);
+            maxPayInt = Integer.parseInt(maxPayInput);
+
+            if (validator.isMinLessThanMax(minPayInt, maxPayInt)) {
+                filters.put(InputConstants.HASH_MAP_KEY.get(1), minPayInt);
+                filters.put(InputConstants.HASH_MAP_KEY.get(2), maxPayInt);
+            } else {
+                filters.put(InputConstants.HASH_MAP_KEY.get(1), maxPayInt);
+                filters.put(InputConstants.HASH_MAP_KEY.get(2), minPayInt);
+            }
+        } else if (minPayInput.isEmpty() && !maxPayInput.isEmpty()){
+            minPayInt = -1;
+            maxPayInt = Integer.parseInt(maxPayInput);
+        } else if (!minPayInput.isEmpty() && maxPayInput.isEmpty()) {
+            minPayInt = Integer.parseInt(minPayInput);
+            maxPayInt = -1;
+        }
+
+        if (maxPayInput.isEmpty()) {
+            maxPayInt = -1;
+        } else {
+            maxPayInt = Integer.parseInt(maxPayInput);
+        }
+
+        filters.put(InputConstants.HASH_MAP_KEY.get(1), minPayInput);
+        filters.put(InputConstants.HASH_MAP_KEY.get(2), maxPayInput);
+        filters.put(InputConstants.HASH_MAP_KEY.get(3), minDurationInput);
+        filters.put(InputConstants.HASH_MAP_KEY.get(4), maxDurationInput);
+        filters.put(InputConstants.HASH_MAP_KEY.get(5), durationUnitsInput);
+        filters.put(InputConstants.HASH_MAP_KEY.get(6), urgencyInput);
+
+        postResults.clear();
+        postResults.addAll(controller.filter(filters));
         filterPopup.setVisibility(View.GONE);
     }
 
