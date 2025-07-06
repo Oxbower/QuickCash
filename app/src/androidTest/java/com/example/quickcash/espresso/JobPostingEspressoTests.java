@@ -5,6 +5,7 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -13,30 +14,43 @@ import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+
+import android.location.Address;
+import android.view.View;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.utils.services.LocationServices;
 import com.example.quickcash.utils.validation.PostValidation;
 
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 public class JobPostingEspressoTests {
     @Rule
     public ActivityScenarioRule<JobPost> activity = new ActivityScenarioRule<>(JobPost.class);
     private PostController mockController;
+    private LocationServices mockLocationService;
 
     private final String title = TestConstants.JobPost.TITLE;
     private final String description = TestConstants.JobPost.DESCRIPTION;
@@ -51,13 +65,31 @@ public class JobPostingEspressoTests {
     private final String category = TestConstants.JobPost.JOB_TYPE;
     private final String urgency = TestConstants.JobPost.URGENCY;
 
+    public void setReturnedAddress(List<Address> addresses) {
+        doAnswer(invoke -> {
+            FirebaseCallback<List<Address>> callback = invoke.getArgument(1);
+            callback.onSuccess(new Response<>(true, addresses, ResponseTypes.SUCCESS));
+            return null;
+        }).when(mockLocationService).searchAddress(anyString(), any());
+    }
+
     @Before
     public void setup() throws Exception {
         try {
             mockController = mock(PostController.class);
+            mockLocationService = mock(LocationServices.class);
+
+            List<Address> fakeAddresses = new ArrayList<>();
+
+            Address fakeAddress = new Address(Locale.getDefault());
+            fakeAddress.setAddressLine(0, location);
+
+            fakeAddresses.add(fakeAddress);
+
+            this.setReturnedAddress(fakeAddresses);
 
             activity.getScenario().onActivity(activity -> {
-               activity.dependencyInjection(mockController, new PostValidation());
+               activity.dependencyInjection(mockController, new PostValidation(), mockLocationService);
             });
         }
         catch (Exception e) {
@@ -94,6 +126,16 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+
+        final View[] decorView = new View[1];
+        activity.getScenario().onActivity(activity -> {
+            decorView[0] = activity.getWindow().getDecorView();
+        });
+
+        onData(allOf(is(instanceOf(String.class)), is(location)))
+                .inRoot(isPlatformPopup())
+                .perform(click());
+
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
@@ -115,6 +157,16 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+
+        final View[] decorView = new View[1];
+        activity.getScenario().onActivity(activity -> {
+            decorView[0] = activity.getWindow().getDecorView();
+        });
+
+        onData(allOf(is(instanceOf(String.class)), is(location)))
+                .inRoot(isPlatformPopup())
+                .perform(click());
+
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
@@ -138,6 +190,16 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+
+        final View[] decorView = new View[1];
+        activity.getScenario().onActivity(activity -> {
+            decorView[0] = activity.getWindow().getDecorView();
+        });
+
+        onData(allOf(is(instanceOf(String.class)), is(location)))
+                .inRoot(isPlatformPopup())
+                .perform(click());
+
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
@@ -158,6 +220,16 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+
+        final View[] decorView = new View[1];
+        activity.getScenario().onActivity(activity -> {
+            decorView[0] = activity.getWindow().getDecorView();
+        });
+
+        onData(allOf(is(instanceOf(String.class)), is(location)))
+                .inRoot(isPlatformPopup())
+                .perform(click());
+
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
@@ -182,6 +254,16 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+
+        final View[] decorView = new View[1];
+        activity.getScenario().onActivity(activity -> {
+            decorView[0] = activity.getWindow().getDecorView();
+        });
+
+        onData(allOf(is(instanceOf(String.class)), is(location)))
+                .inRoot(isPlatformPopup())
+                .perform(click());
+
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
@@ -203,6 +285,16 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+
+        final View[] decorView = new View[1];
+        activity.getScenario().onActivity(activity -> {
+            decorView[0] = activity.getWindow().getDecorView();
+        });
+
+        onData(allOf(is(instanceOf(String.class)), is(location)))
+                .inRoot(isPlatformPopup())
+                .perform(click());
+
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
@@ -225,6 +317,16 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+
+        final View[] decorView = new View[1];
+        activity.getScenario().onActivity(activity -> {
+            decorView[0] = activity.getWindow().getDecorView();
+        });
+
+        onData(allOf(is(instanceOf(String.class)), is(location)))
+                .inRoot(isPlatformPopup())
+                .perform(click());
+
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());

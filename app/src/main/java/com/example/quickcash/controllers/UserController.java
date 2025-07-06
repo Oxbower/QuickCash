@@ -8,6 +8,9 @@ import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.lib.Logger;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class UserController {
     private final AuthManager authManager;
 
@@ -80,7 +83,9 @@ public class UserController {
 
                 UserModel user = new UserModel();
                 user.setAuthManager(this.authManager);
-                user.readDocument(userCallback, UserModel.class);
+                List<String> nestedDoc = new ArrayList<>();
+                nestedDoc.add(user.getUID());
+                user.readDocument(userCallback, nestedDoc, UserModel.class);
             } else {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to login");
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));

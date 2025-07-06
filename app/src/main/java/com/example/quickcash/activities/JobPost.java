@@ -1,8 +1,14 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.location.Address;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
@@ -13,9 +19,11 @@ import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
+import com.example.quickcash.utils.services.LocationServices;
 import com.example.quickcash.utils.validation.PostValidation;
 
 import java.time.Month;
@@ -53,11 +61,15 @@ public class JobPost extends RunApp {
     private String urgencyText;
     private String message;
 
+    private ArrayAdapter<String> addressAdapter;
+    private String addressChosen;
+
     @Override
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.job_post);
         setViewCompat(this);
+        initLocationServices(this);
 
         viewContext = JobPost.this;
         this.message = "";
@@ -96,6 +108,16 @@ public class JobPost extends RunApp {
         this.loadMonthSpinner();
         this.loadCategorySpinner();
         this.loadUrgencySpinner();
+        this.loadLocationAutoFill();
+    }
+
+    private void loadLocationAutoFill() {
+        addressAdapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_dropdown_item_1line,
+                new ArrayList<>()
+        );
+        location.setAdapter(addressAdapter);
     }
 
     private void loadMonthSpinner() {
@@ -110,22 +132,14 @@ public class JobPost extends RunApp {
     }
 
     public void loadDurationUnitSpinner() {
-        // Switch to PostConstants -KP.
-        List<String> units = new ArrayList<>();
-        units.add("Hours");
-        units.add("Days");
-        units.add("Weeks");
-        units.add("Months");
+        List<String> units = InputConstants.DURATION_UNITS;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, units);
         durationUnit.setAdapter(adapter);
     }
 
     public void loadRateSpinner() {
-        // Switch to PostConstants -KP.
-        List<String> rates = new ArrayList<>();
-        rates.add("Hourly");
-        rates.add("Fixed");
+        List<String> rates = InputConstants.RATE_TYPES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, rates);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -133,15 +147,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadCategorySpinner() {
-        // Switch to PostConstants -KP.
-        List<String> categories = new ArrayList<>();
-        categories.add(getString(R.string.base_category_item));
-        categories.add("Babysitting");
-        categories.add("Yard Work");
-        categories.add("Manual Labour");
-        categories.add("Technology");
-        categories.add("Tutoring");
-        categories.add("Cleaning");
+        List<String> categories = InputConstants.JOB_CATEGORIES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, categories);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -149,12 +155,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadUrgencySpinner() {
-        // Switch to PostConstants -KP.
-        List<String> urgencies = new ArrayList<>();
-        urgencies.add(getString(R.string.base_urgency_item));
-        urgencies.add("Low");
-        urgencies.add("Medium");
-        urgencies.add("High");
+        List<String> urgencies = InputConstants.URGENCY_TYPES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencies);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -165,10 +166,70 @@ public class JobPost extends RunApp {
         postButton.setOnClickListener(v -> {
             if (validateInput()) onClick();
         });
+
+        location.addTextChangedListener(new TextWatcher() {
+            private Handler handler = new Handler(Looper.getMainLooper());
+            private Runnable searchRunnable;
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (searchRunnable != null) {
+                    handler.removeCallbacks(searchRunnable);
+                }
+
+                location.setAdapter(addressAdapter);
+
+                //Allow for search debouncing so we are not spamming the API
+                searchRunnable = () -> {
+                    FirebaseCallback<List<Address>> callback = new FirebaseCallback<List<Address>>() {
+                        @Override
+                        public void onSuccess(Response<List<Address>> response) {
+                            List<Address> addresses = response.data;
+                            List<String> parsedAddress = new ArrayList<>();
+                            for (Address address : addresses) {
+                                parsedAddress.add(address.getAddressLine(0));
+                            }
+
+                            //switch back to UI thread to update our AutoText whatever
+                            runOnUiThread(() -> {
+                                addressAdapter.clear();
+                                addressAdapter.addAll(parsedAddress);
+                                addressAdapter.notifyDataSetChanged();
+
+                                if (!parsedAddress.isEmpty()) {
+                                    location.showDropDown(); // force dropdown to appear
+                                }
+                            });
+                        }
+
+                        @Override
+                        public void onError(Response<List<Address>> response) {}
+                    };
+
+                    locationService.searchAddress(s.toString(), callback);
+                };
+
+                handler.postDelayed(searchRunnable, 100);
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
+
+        //make sure that if an address was chosen and then modified it would not be allowed to go through
+        location.setOnItemClickListener((parent, view, position, id) -> {
+            String selectedItem = (String) parent.getItemAtPosition(position);
+            location.setAdapter(null);
+            addressChosen = selectedItem;
+        });
     }
 
     private boolean validateInput () {
         message = "";
+
         titleText = title.getText().toString().trim();
         descriptionText = description.getText().toString().trim();
         amountText = amount.getText().toString().trim();
@@ -185,9 +246,9 @@ public class JobPost extends RunApp {
         if (!validator.validatePositiveNumber(durationText)) message += EnvironmentConstants.INVALID_DURATION + "\n";
         if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
         if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
-        if (locationText.trim().isEmpty()) message += EnvironmentConstants.INVALID_LOCATION + "\n";
         if (urgencyText.equals(getString(R.string.base_urgency_item))) message += EnvironmentConstants.INVALID_URGENCY + "\n";
         if (categoryText.equals(getString(R.string.base_category_item))) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
+        if (locationText.trim().isEmpty() || !locationText.equals(addressChosen)) message += EnvironmentConstants.INVALID_LOCATION + "\n";
 
         setStatusMessage(message);
         return message.isEmpty();
@@ -199,10 +260,11 @@ public class JobPost extends RunApp {
         this.validator = new PostValidation();
     }
 
-    public void dependencyInjection(PostController controller, PostValidation validator) {
+    public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService) {
         //Allows mocked dependency for testing
         this.controller = controller;
         this.validator = validator;
+        this.locationService = locationService;
     }
 
     public void onClick() {

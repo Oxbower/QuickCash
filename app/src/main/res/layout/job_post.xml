@@ -135,10 +135,9 @@
                     android:inputType="date"
                     android:paddingStart="15dp"
                     android:textColorHint="@color/dark_grey" />
-
             </LinearLayout>
 
-            <EditText
+            <AutoCompleteTextView
                 android:id="@+id/location"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
@@ -148,7 +147,8 @@
                 android:hint="@string/location_hint"
                 android:inputType="text"
                 android:paddingStart="15dp"
-                android:textColorHint="@color/dark_grey" />
+                android:textColorHint="@color/dark_grey"
+                android:completionThreshold="1" />
 
             <LinearLayout
                 android:layout_width="match_parent"
