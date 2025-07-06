@@ -1,23 +1,16 @@
 package com.example.quickcash.unittests;
 
 import static com.example.quickcash.utils.constants.InputConstants.DURATION_UNITS;
-import static com.example.quickcash.utils.constants.InputConstants.JOB_CATEGORIES;
+import static com.example.quickcash.utils.constants.InputConstants.JOB_TYPES;
 import static com.example.quickcash.utils.constants.InputConstants.URGENCY_TYPES;
 import static org.junit.Assert.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doAnswer;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-
-import android.util.Log;
 
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
-import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.TestConstants.*;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
-import com.example.quickcash.utils.constants.env.ResponseTypes;
+import com.example.quickcash.utils.constants.TestConstants.JobPost1;
+import com.example.quickcash.utils.constants.TestConstants.JobPost2;
+import com.example.quickcash.utils.constants.TestConstants.JobPost3;
+import com.example.quickcash.utils.constants.TestConstants.JobPost4;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -135,8 +128,8 @@ public class SearchUnitTests {
         mockController.initializePostingLists();
         ArrayList<String> cat1 = new ArrayList<>();
         ArrayList<String> cat2 = new ArrayList<>();
-        cat1.add(JOB_CATEGORIES.get(1));
-        cat2.add(JOB_CATEGORIES.get(3));
+        cat1.add(JOB_TYPES.get(1));
+        cat2.add(JOB_TYPES.get(3));
         assertEquals(babysittingPosts, mockController.filterByCategory(cat1));
         assertEquals(emptyPosts, mockController.filterByCategory(cat2));
     }

@@ -75,12 +75,14 @@ public class PostController {
 
             @Override
             public void onSuccess(Response<List<PostModel>> response) {
+                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
                 List<PostModel> postList = response.data;
                 allPosts.addAll(postList);
             }
 
             @Override
             public void onError(Response<List<PostModel>> response) {
+                // Fix this logger tagging -KP.
                 Logger.info("AAAAAAAAAAAAAAAAAAA", "oops");
             }
         };
@@ -90,6 +92,7 @@ public class PostController {
     }
 
     public void initializePostingLists() {
+        // Add logic for location stuff -KP.
         initializeOpenPostings();
         initializeDeletedPostings();
     }

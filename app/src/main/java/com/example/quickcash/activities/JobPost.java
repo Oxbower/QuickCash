@@ -41,7 +41,7 @@ public class JobPost extends RunApp {
     private EditText day;
     private Spinner month;
     private EditText year;
-    private EditText location;
+    private AutoCompleteTextView location;
     private EditText duration;
     private Spinner durationUnit;
     private Spinner rate;
@@ -147,7 +147,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadCategorySpinner() {
-        List<String> categories = InputConstants.JOB_CATEGORIES;
+        List<String> categories = InputConstants.JOB_TYPES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, categories);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -255,13 +255,13 @@ public class JobPost extends RunApp {
     }
 
     private void dependencyInjection() {
-        //Should only be used in this class
+        // Should only be used in this class.
         this.controller = new PostController(this.authManager);
         this.validator = new PostValidation();
     }
 
     public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService) {
-        //Allows mocked dependency for testing
+        // Allows mocked dependency for testing.
         this.controller = controller;
         this.validator = validator;
         this.locationService = locationService;

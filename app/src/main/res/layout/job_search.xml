@@ -118,7 +118,7 @@
                     android:elevation="10dp" >
 
                     <Button
-                        android:id="@+id/favEmployerButton"
+                        android:id="@+id/favEmployersButton"
                         android:layout_width="240dp"
                         android:layout_height="50dp"
                         android:backgroundTint="@color/company_slate"
@@ -126,7 +126,7 @@
                         android:textSize="16sp" />
 
                     <Button
-                        android:id="@+id/favJobTypeButton"
+                        android:id="@+id/favJobTypesButton"
                         android:layout_width="240dp"
                         android:layout_height="50dp"
                         android:layout_marginTop="5dp"
@@ -308,6 +308,16 @@
                         android:textAlignment="center" />
                 </LinearLayout>
             </FrameLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/resultsRecyclerView"
+                android:layout_width="wrap_content"
+                android:layout_margin="6dp"
+                android:scrollbars="vertical"
+                android:paddingVertical="16dp"
+                android:layout_height="wrap_content">
+            </androidx.recyclerview.widget.RecyclerView>
+
 
             <!-- Content Sections -->
             <ScrollView

@@ -17,6 +17,7 @@ import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -98,9 +99,8 @@ public class Dashboard extends RunApp {
         });
 
         postingsButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
-            // Use InputConstant -KP.
-            if (controller.getUserRole().equalsIgnoreCase("Employer")) moveToJobPostActivity(viewContext);
+            if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(2))) moveToJobSearchActivity(viewContext);
+            if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(1))) moveToJobPostActivity(viewContext);
         });
 
         logoutButton.setOnClickListener(v -> {

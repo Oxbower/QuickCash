@@ -1,30 +1,191 @@
 package com.example.quickcash.activities;
 
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Spinner;
 
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.PostModel;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.lib.Logger;
+import com.example.quickcash.utils.services.JobSearchRecycler;
+import com.example.quickcash.utils.services.LocationServices;
 
-public class JobSearch extends RunApp {
+import java.util.ArrayList;
+import java.util.List;
+
+public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickListener {
     private Context viewContext;
     private PostController controller;
+    private JobSearchRecycler recycler;
+
     private EditText searchBar;
     private ImageButton searchButton;
     private ImageButton filterButton;
 
-    private ImageButton favouriteEmployersButton;
-    private ImageButton favouriteJobTypesButton;
+    private Button favouriteEmployersButton;
+    private Button favouriteJobTypesButton;
     private Spinner jobTypeFilter;
     private EditText minPay;
     private EditText maxPay;
     private EditText minDuration;
     private EditText maxDuration;
-    private Spinner durationUnits;
+    private Spinner durationUnitsFilter;
     private Spinner urgencyFilter;
+    private RecyclerView recyclerView;
 
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
+
+    @Override
+    protected void onCreate(Bundle savedInstance) {
+        super.onCreate(savedInstance);
+        setContentView(R.layout.job_search);
+        setViewCompat(this);
+
+        viewContext = JobSearch.this;
+        this.initializeUI();
+        this.initializeSpinners();
+        this.setUpListeners();
+
+        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+
+        if (!isDebug) {
+            Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
+            this.dependencyInjection();
+        }
+    }
+
+    private void initializeUI() {
+        searchBar = findViewById(R.id.searchBar);
+        searchButton = findViewById(R.id.searchButton);
+        filterButton = findViewById(R.id.filterButton);
+        favouriteEmployersButton = findViewById(R.id.favEmployersButton);
+        favouriteJobTypesButton = findViewById(R.id.favJobTypesButton);
+        jobTypeFilter = findViewById(R.id.jobTypeFilter);
+        minPay = findViewById(R.id.minPay);
+        maxPay = findViewById(R.id.maxPay);
+        minDuration = findViewById(R.id.minDuration);
+        maxDuration = findViewById(R.id.maxDuration);
+        durationUnitsFilter = findViewById(R.id.durationUnits);
+        urgencyFilter = findViewById(R.id.urgencyFilter);
+        homeButton = findViewById(R.id.homeButton);
+        profileButton = findViewById(R.id.profileButton);
+        postingsButton = findViewById(R.id.postingsButton);
+        recyclerView = findViewById(R.id.resultsRecyclerView);
+    }
+
+    private void initializeSpinners() {
+        this.loadJobTypes();
+        this.loadDurationUnits();
+        this.loadUrgencyTypes();
+    }
+
+    private void loadJobTypes() {
+        List<String> jobTypes = InputConstants.JOB_TYPES;
+        jobTypes.remove(0);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, jobTypes);
+        jobTypeFilter.setAdapter(adapter);
+    }
+
+    private void loadDurationUnits() {
+        List<String> durationUnits = InputConstants.DURATION_UNITS;
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, durationUnits);
+        durationUnitsFilter.setAdapter(adapter);
+    }
+
+    private void loadUrgencyTypes() {
+        List<String> urgencyTypes = InputConstants.URGENCY_TYPES;
+        urgencyTypes.remove(0);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencyTypes);
+        urgencyFilter.setAdapter(adapter);
+    }
+
+    private void setUpListeners() {
+        homeButton.setOnClickListener(v -> {
+            moveToDashboardActivity(viewContext);
+        });
+
+        profileButton.setOnClickListener(v -> {
+            //moveToAccountSettingsActivity(viewContext);
+        });
+
+        postingsButton.setOnClickListener(v -> {
+            moveToJobSearchActivity(viewContext);
+        });
+
+        searchButton.setOnClickListener(v -> {
+            //searchOnClick();
+        });
+    }
+
+    //public void searchOnClick() {
+        //FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<PostModel>() {
+           // @Override
+            //public void onSuccess(Response<PostModel> response) {}
+
+            //@Override
+            //public void onError(Response<PostModel> response) {}
+       // };
+
+        //this.controller.
+    //}
+
+    public void onLoad() {
+        FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<PostModel>> response) {
+                controller.initializePostingLists();
+                ArrayList<PostModel> validPosts = controller.openPosts;
+                recycler = new JobSearchRecycler(viewContext, validPosts);
+                recyclerView.setAdapter(recycler);
+            }
+
+            @Override
+            public void onError(Response<List<PostModel>> response) {}
+        };
+
+        this.controller.compilePostingsList(firebaseResponse);
+    }
+
+    private void dependencyInjection() {
+        // Should only be used in this class.
+        this.controller = new PostController(this.authManager);
+        onLoad();
+    }
+
+    public void dependencyInjection(PostController controller, LocationServices locationService) {
+        // Allows mocked dependency for testing.
+        this.controller = controller;
+        this.locationService = locationService;
+    }
+
+    @Override
+    public void onItemClick(View view, int position) {
+        PostModel selected = recycler.getPost(position);
+        //showItemDetails(selected);
+    }
+
+    //protected void showItemDetails(PostModel selected) {
+        //Intent detailIntent = new Intent(getBaseContext(), PostDetailsActivity.class);
+        //detailIntent.putExtra("selectedItem", selected);
+        //startActivity(detailIntent);
+    //}
 }
