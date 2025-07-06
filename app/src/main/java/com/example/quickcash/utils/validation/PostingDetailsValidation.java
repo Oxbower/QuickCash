@@ -18,8 +18,7 @@ public class PostingDetailsValidation {
      * @return True if "Complete" button should be shown.
      */
     public static boolean shouldShowCompleteButton(PostModel post, boolean isEmployer) {
-        // Only show if job is activated and not yet completed
-        return post.activated && !post.completed && !post.deleted;
+        return post.activated && !post.completed;
     }
 
     /**
@@ -30,17 +29,10 @@ public class PostingDetailsValidation {
      * @return True if "Delete" button should be shown.
      */
     public static boolean shouldShowDeleteButton(PostModel post, boolean isEmployer) {
-        // Employer can delete only if not yet accepted
-        if (isEmployer && !post.activated && !post.deleted) {
+        if (post.completed) {
             return true;
         }
-
-        // Both can delete completed jobs
-        if (post.completed && !post.deleted) {
-            return true;
-        }
-
-        return false;
+        return isEmployer && !post.activated;
     }
 
     /**

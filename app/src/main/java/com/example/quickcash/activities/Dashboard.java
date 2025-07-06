@@ -3,6 +3,7 @@ package com.example.quickcash.activities;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -14,6 +15,8 @@ import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
@@ -22,6 +25,10 @@ import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.DashboardValidation;
+import com.example.quickcash.utils.validation.JobValidation;
+
+import java.util.Collections;
+import java.util.List;
 
 public class Dashboard extends RunApp {
     private Context viewContext;
@@ -43,6 +50,9 @@ public class Dashboard extends RunApp {
     private ImageButton profileButton;
     private ImageButton postingsButton;
     private ImageButton logoutButton;
+    private LinearLayout activePostsContent;
+    private LinearLayout activeJobsContent;
+    private LinearLayout completedJobsContent;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -57,8 +67,13 @@ public class Dashboard extends RunApp {
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
-            this.dependencyInjection();
-            this.onLoad();
+            dependencyInjection();
+            boolean testMode = getIntent().getBooleanExtra("testMode", false);
+            if (testMode) {
+                runTestMode();
+            } else {
+                onLoad();
+            }
 
             try {
                 validator.isLoggedIn(this.authManager);
@@ -68,6 +83,24 @@ public class Dashboard extends RunApp {
                 finish();
             }
         }
+    }
+    private void runTestMode() {
+        PostModel job = new PostModel();
+        job.id            = job.new UniqueID("testUser","testPost");
+        job.title         = "Travelling Companion";
+        job.address       = "Frodo Baggins";
+        job.duration      = "7";
+        job.durationUnit  = "months";
+        job.rate          = "Hourly";
+        job.pay           = "0";
+        job.description   = "Demo";
+        job.category      = "DemoCat";
+        job.startDate     = "2025-07-10";
+        job.urgency       = "High";
+        job.activated     = true;
+        job.completed     = false;
+
+        loadJobsIntoDashboard(Collections.singletonList(job), false);
     }
 
     private void initializeUI() {
@@ -86,6 +119,9 @@ public class Dashboard extends RunApp {
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
         logoutButton = findViewById(R.id.logoutButton);
+        activePostsContent    = findViewById(R.id.activePostsContent);
+        activeJobsContent     = findViewById(R.id.activeJobsContent);
+        completedJobsContent  = findViewById(R.id.completedJobsContent);
     }
 
     private void setupListeners() {
@@ -144,23 +180,97 @@ public class Dashboard extends RunApp {
     }
 
     public void onLoad() {
-        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
+        controller.getUser(new FirebaseCallback<UserModel>() {
             @Override
-            public void onSuccess(Response<UserModel> response) {
-                UserModel user = response.data;
+            public void onSuccess(Response<UserModel> userResp) {
+                UserModel user = userResp.data;
                 controller.setCurrentUser(user);
-
-                if (userName != null) userName.setText(controller.getUserName());
-
+                userName.setText(controller.getUserName());
                 dashboardSwitcher();
-            }
 
+                boolean isEmployer = "Employer".equalsIgnoreCase(controller.getUserRole());
+                controller.getPostByPoster(new FirebaseCallback<List<PostModel>>() {
+                    @Override
+                    public void onSuccess(Response<List<PostModel>> jobsResp) {
+                        loadJobsIntoDashboard(jobsResp.data, isEmployer);
+                    }
+                    @Override
+                    public void onError(Response<List<PostModel>> r) {
+                        Toast.makeText(Dashboard.this,
+                                "Failed to load jobs", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
             @Override
-            public void onError(Response<UserModel> response) {
-                Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Fatal Error: No user attached to login");
+            public void onError(Response<UserModel> r) {
+                Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG,
+                        "Fatal Error: No user attached to login");
             }
-        };
-
-        controller.getUser(firebaseResponse);
+        });
     }
+
+
+    private void loadJobsIntoDashboard(List<PostModel> jobs, boolean isEmployer) {
+
+        activePostsContent   .removeAllViews();
+        activeJobsContent    .removeAllViews();
+        completedJobsContent .removeAllViews();
+
+        LayoutInflater inflater = LayoutInflater.from(this);
+
+        for (PostModel post : jobs) {
+            JobValidation.JobStatusView viewType =
+                    JobValidation.getJobViewForUser(post, isEmployer);
+
+            if (viewType == JobValidation.JobStatusView.HIDDEN) continue;
+
+
+            View jobView = inflater.inflate(R.layout.short_posting,
+                    activeJobsContent, false);
+
+            ((TextView) jobView.findViewById(R.id.jobTitle))
+                    .setText(post.title);
+            ((TextView) jobView.findViewById(R.id.tag1))
+                    .setText(post.address);
+            ((TextView) jobView.findViewById(R.id.tag2))
+                    .setText(post.duration + " " + post.durationUnit);
+            ((TextView) jobView.findViewById(R.id.tag3))
+                    .setText((post.rate.equalsIgnoreCase("Hourly") ? "$" : "")
+                            + post.pay
+                            + (post.rate.equalsIgnoreCase("Hourly") ? "/hr" : ""));
+
+
+            jobView.setOnClickListener(v -> {
+                Intent i = new Intent(Dashboard.this, PostingDetails.class);
+                i.putExtra("posterId", post.id.posterId);
+                i.putExtra("postId",   post.id.postId);
+                startActivity(i);
+            });
+
+            switch (viewType) {
+                case ACTIVE_POSTING:
+                    activePosts.setVisibility(View.VISIBLE);
+                    activePostsContent.setVisibility(View.VISIBLE);
+                    activePostsContent.addView(jobView);
+                    break;
+                case ACTIVE_JOB:
+                    activeJobs.setVisibility(View.VISIBLE);
+                    activeJobsContent.setVisibility(View.VISIBLE);
+                    activeJobsContent.addView(jobView);
+                    break;
+                case COMPLETED_JOB:
+                    completedJobs.setVisibility(View.VISIBLE);
+                    completedJobsContent.setVisibility(View.VISIBLE);
+                    completedJobsContent.addView(jobView);
+                    break;
+            }
+        }
+        activePostsEmpty   .setVisibility(activePostsContent.getChildCount()==0
+                ? View.VISIBLE : View.GONE);
+        activeJobsEmpty    .setVisibility(activeJobsContent.getChildCount()==0
+                ? View.VISIBLE : View.GONE);
+        completedJobsEmpty .setVisibility(completedJobsContent.getChildCount()==0
+                ? View.VISIBLE : View.GONE);
+    }
+
 }

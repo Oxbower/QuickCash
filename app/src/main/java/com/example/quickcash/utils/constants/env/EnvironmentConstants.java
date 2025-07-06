@@ -26,6 +26,7 @@ public final class EnvironmentConstants {
     public static final String FAILED_AUTH = "Failed to login user.";
     public static final String FAILED_RESET_PASSWORD = "Failed to send reset link to your email.";
     public static final String FAILED_POSTING_JOB = "Failed to post job.";
+    public static final String FAILED_SHOW_POSTING = "Failed to show the posting";
     public static final String SUCCESSFUL_RESET_PASSWORD = "Reset link was sent to your email.";
     public static final String UNVERIFIED = "Your email is unverified.";
 }

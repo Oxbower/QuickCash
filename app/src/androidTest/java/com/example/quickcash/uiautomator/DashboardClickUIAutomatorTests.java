@@ -49,8 +49,8 @@ public class DashboardClickUIAutomatorTests {
 
         jobTitle.click();
 
-        device.wait(Until.hasObject(By.res(PACKAGE_NAME, "Button")), TIMEOUT);
-        UiObject2 detailsButton = device.findObject(By.res(PACKAGE_NAME, "Button"));
+        device.wait(Until.hasObject(By.res(PACKAGE_NAME, "complete_button")), TIMEOUT);
+        UiObject2 detailsButton = device.findObject(By.res(PACKAGE_NAME, "complete_button"));
         assertNotNull("Failed to navigate to PostingDetails", detailsButton);
     }
 
