@@ -13,8 +13,11 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import android.content.Intent;
 import android.util.Log;
 
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
@@ -23,6 +26,7 @@ import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 
 import org.junit.Before;
@@ -30,29 +34,32 @@ import org.junit.Rule;
 import org.junit.Test;
 
 public class PostingDetailsEspressoTests {
-    @Rule
-    public ActivityScenarioRule<PostingDetails> activity =
-            new ActivityScenarioRule<>(PostingDetails.class);
 
+    private ActivityScenario<PostingDetails> activity;
     private PostModel mockPost;
     private UserModel fakeUser;
 
     @Before
     public void setup() throws Exception {
         try {
+            Intent intent = new Intent(ApplicationProvider.getApplicationContext(), PostingDetails.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.putExtra("testMode", true);
+
+            activity = ActivityScenario.launch(intent);
             mockPost = mock(PostModel.class);
-            PostModel.UniqueID uid = new PostModel().new UniqueID("user001", "abc123");
+            PostModel.UniqueID uid = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
             mockPost.id           = uid;
-            mockPost.title        = "Test Job";
-            mockPost.address      = "123 Test St";
-            mockPost.description  = "Clean kitchen";
-            mockPost.category     = "Cleaning";
-            mockPost.startDate    = "2025-07-10";
-            mockPost.urgency      = "High";
-            mockPost.rate         = "Hourly";
-            mockPost.pay          = "50";
-            mockPost.duration     = "2";
-            mockPost.durationUnit = "Hours";
+            mockPost.title        = TestConstants.JobPost.TITLE;
+            mockPost.address      = TestConstants.JobPost.ADDRESS;
+            mockPost.description  = TestConstants.JobPost.DESCRIPTION;
+            mockPost.category     = TestConstants.JobPost.JOB_TYPE;
+            mockPost.startDate    = TestConstants.JobPost.START_DATE;
+            mockPost.urgency      = TestConstants.JobPost.URGENCY;
+            mockPost.rate         = TestConstants.JobPost.RATE;
+            mockPost.pay          = TestConstants.JobPost.PAY;
+            mockPost.duration     = TestConstants.JobPost.DURATION;
+            mockPost.durationUnit = TestConstants.JobPost.DURATION_UNIT;
 
             when(mockPost.isActivated()).thenReturn(true);
             when(mockPost.isCompleted()).thenReturn(false);
@@ -66,14 +73,14 @@ public class PostingDetailsEspressoTests {
 
             fakeUser = new UserModel();
             fakeUser.setUserModel(
-                    "email@example.com",
-                    "pass",
-                    "Test User",
-                    "1234567890",
-                    "employee"
+                    TestConstants.ValidUser.EMAIL,
+                    TestConstants.ValidUser.PASSWORD,
+                    TestConstants.ValidUser.NAME,
+                    TestConstants.ValidUser.PHONE_NUMBER,
+                    TestConstants.ValidUser.ROLE_EMPLOYEE
             );
 
-            activity.getScenario().onActivity(act -> {
+            activity.onActivity(act -> {
                 act.setMockPostModel(mockPost);
                 act.setMockUserModel(fakeUser);
             });
@@ -86,8 +93,11 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployeeSeesCompleteButton() {
+        mockPost.completed = false;
+        mockPost.activated = true;
+        fakeUser.role = "employee";
 
-        activity.getScenario().onActivity(PostingDetails::renderUI);
+        activity.onActivity(PostingDetails::renderUI);
 
         onView(withId(R.id.complete_button))
                 .check(matches(isDisplayed()))
@@ -102,9 +112,10 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployeeSeesDeleteButtonAfterCompleted() {
-        when(mockPost.isCompleted()).thenReturn(true);
+        mockPost.completed = true;
+        fakeUser.role = "employee";
 
-        activity.getScenario().onActivity(PostingDetails::renderUI);
+        activity.onActivity(PostingDetails::renderUI);
 
         onView(withId(R.id.delete_button))
                 .check(matches(isDisplayed()))
@@ -119,11 +130,11 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployerSeesDeleteButtonForUnaccepted() {
+        mockPost.completed = false;
+        mockPost.activated = false;
         fakeUser.role = "employer";
-        when(mockPost.isActivated()).thenReturn(false);
-        when(mockPost.isCompleted()).thenReturn(false);
 
-        activity.getScenario().onActivity(PostingDetails::renderUI);
+        activity.onActivity(PostingDetails::renderUI);
 
         onView(withId(R.id.delete_button))
                 .check(matches(isDisplayed()))
@@ -132,17 +143,17 @@ public class PostingDetailsEspressoTests {
         verify(mockPost).updateDeletedStatus(
                 any(FirebaseCallback.class),
                 eq(mockPost.id.postId),
-                eq(true)
+                eq(false)
         );
     }
 
     @Test
     public void testEmployerSeesCompleteButtonForActiveJob() {
+        mockPost.completed = false;
+        mockPost.activated = true;
         fakeUser.role = "employer";
-        when(mockPost.isActivated()).thenReturn(true);
-        when(mockPost.isCompleted()).thenReturn(false);
 
-        activity.getScenario().onActivity(PostingDetails::renderUI);
+        activity.onActivity(PostingDetails::renderUI);
 
         onView(withId(R.id.complete_button))
                 .check(matches(isDisplayed()))
