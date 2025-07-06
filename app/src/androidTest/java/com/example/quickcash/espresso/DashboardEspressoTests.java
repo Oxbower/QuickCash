@@ -3,6 +3,7 @@ package com.example.quickcash.espresso;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -17,6 +18,7 @@ import static org.mockito.Mockito.when;
 
 import android.util.Log;
 
+import androidx.test.espresso.action.ScrollToAction;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.platform.app.InstrumentationRegistry;
 
@@ -231,8 +233,8 @@ public class DashboardEspressoTests {
         });
 
         onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.favoriteJobTypes)).check(matches(isDisplayed()));
-        onView(withId(R.id.favoriteEmployers)).check(matches(isDisplayed()));
+        onView(withId(R.id.favoriteJobTypes)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.favoriteEmployers)).perform(scrollTo()).check(matches(isDisplayed()));
     }
 
     @Test
@@ -243,6 +245,6 @@ public class DashboardEspressoTests {
         });
 
         onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.favoriteEmployees)).check(matches(isDisplayed()));
+        onView(withId(R.id.favoriteEmployees)).perform(scrollTo()).check(matches(isDisplayed()));
     }
 }

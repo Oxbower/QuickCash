@@ -28,7 +28,6 @@ public class Dashboard extends RunApp {
     private DashboardController controller;
     private UserController userController;
     private DashboardValidation validator;
-
     private TextView welcomeMessage;
     private TextView userName;
     private ImageView userPicture;
@@ -49,22 +48,19 @@ public class Dashboard extends RunApp {
         super.onCreate(savedInstance);
         setContentView(R.layout.dashboard);
         setViewCompat(this);
-
         viewContext = Dashboard.this;
         this.initializeUI();
         this.setupListeners();
-
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
-
         if (!isDebug) {
             this.dependencyInjection();
             this.onLoad();
-
             try {
                 validator.isLoggedIn(this.authManager);
             } catch (Exception e) {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Auth Failure: This user is not logged in");
-                startActivity(new Intent(this, Login.class));
+                Intent intent = new Intent(this, Login.class);
+                startActivity(intent);
                 finish();
             }
         }
@@ -76,7 +72,6 @@ public class Dashboard extends RunApp {
         userPicture = findViewById(R.id.userPicture);
         activePosts = findViewById(R.id.activePosts);
         activeJobs = findViewById(R.id.activeJobs);
-        completedJobs = findViewById(R.id.completedJobs);
         completedJobs = findViewById(R.id.completedJobs);
         activePostsTitle = findViewById(R.id.activePostsTitle);
         activePostsEmpty = findViewById(R.id.activePostsEmpty);
@@ -94,7 +89,8 @@ public class Dashboard extends RunApp {
         });
 
         profileButton.setOnClickListener(v -> {
-            startActivity(new Intent(this, AccountSettings.class));
+            Intent intent = new Intent(this, AccountSettings.class);
+            startActivity(intent);
         });
 
         postingsButton.setOnClickListener(v -> {
@@ -103,9 +99,13 @@ public class Dashboard extends RunApp {
         });
 
         logoutButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Logout clicked", Toast.LENGTH_SHORT).show();
-            userController.logout();
-            moveToLoginActivity(viewContext);
+            if (userController != null) {
+                userController.logout();
+            }
+            Intent intent = new Intent(this, Login.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
         });
     }
 
@@ -120,20 +120,21 @@ public class Dashboard extends RunApp {
         this.controller = controller;
         this.userController = userController;
         this.validator = new DashboardValidation();
-
         onLoad();
     }
 
     public void dashboardSwitcher() {
+        if (controller == null || controller.getCurrentUser() == null) return;
+
         String userRole = controller.getUserRole();
         String validatedRole = validator.isUserType(controller.getCurrentUser());
-
         if (!validatedRole.equals(userRole)) {
             Logger.error(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
-            startActivity(new Intent(this, Login.class));
+            Intent intent = new Intent(this, Login.class);
+            startActivity(intent);
             finish();
+            return;
         }
-
         Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "current user role: " + userRole);
         dashboardSwitcher(userRole);
     }
@@ -144,15 +145,17 @@ public class Dashboard extends RunApp {
     }
 
     public void onLoad() {
+        if (controller == null) return;
+
         FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<UserModel> response) {
                 UserModel user = response.data;
-                controller.setCurrentUser(user);
-
-                if (userName != null) userName.setText(controller.getUserName());
-
-                dashboardSwitcher();
+                if (user != null) {
+                    controller.setCurrentUser(user);
+                    if (userName != null) userName.setText(controller.getUserName());
+                    dashboardSwitcher();
+                }
             }
 
             @Override
@@ -160,7 +163,6 @@ public class Dashboard extends RunApp {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Fatal Error: No user attached to login");
             }
         };
-
         controller.getUser(firebaseResponse);
     }
 }

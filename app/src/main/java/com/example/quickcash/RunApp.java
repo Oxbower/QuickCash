@@ -1,5 +1,10 @@
 package com.example.quickcash;
 
+import android.app.Activity;
+import android.view.View;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import android.content.Context;
 import android.content.Intent;
 import android.location.LocationManager;
@@ -37,13 +42,19 @@ public abstract class RunApp extends AppCompatActivity {
         locationService = new LocationServices(context, locationManager);
     }
 
-    protected void setViewCompat(ComponentActivity activity) {
-        EdgeToEdge.enable(activity);
-        ViewCompat.setOnApplyWindowInsetsListener(activity.findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+    protected void setViewCompat(Activity activity) {
+        try {
+            View mainView = activity.findViewById(android.R.id.content);
+            if (mainView != null) {
+                ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
+                    Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                    v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                    return insets;
+                });
+            }
+        } catch (Exception e) {
+            System.out.println("ViewCompat setup failed: " + e.getMessage());
+        }
     }
 
     public void setStatusMessage(String status) {
