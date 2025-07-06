@@ -75,9 +75,9 @@ public class PostController {
 
             @Override
             public void onSuccess(Response<List<PostModel>> response) {
-                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
                 List<PostModel> postList = response.data;
                 allPosts.addAll(postList);
+                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             }
 
             @Override

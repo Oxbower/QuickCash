@@ -92,6 +92,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         DatabaseRaw.readDatabaseStaticCollection(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, objectClass);
     }
 
+    @Exclude
     public void setEmployerID(String employerId) {
         if (id == null) {
             id = new UniqueID(employerId, UUIDGenerator.generateUUID());

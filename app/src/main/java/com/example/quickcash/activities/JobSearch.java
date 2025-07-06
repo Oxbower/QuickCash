@@ -9,6 +9,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Spinner;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash.R;
@@ -154,7 +155,13 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
             public void onSuccess(Response<List<PostModel>> response) {
                 controller.initializePostingLists();
                 ArrayList<PostModel> validPosts = controller.openPosts;
+
+                for (PostModel model : validPosts) {
+                    Logger.info("POSTS", model.title);
+                }
                 recycler = new JobSearchRecycler(viewContext, validPosts);
+                LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
+                recyclerView.setLayoutManager(layoutManager);
                 recyclerView.setAdapter(recycler);
             }
 
@@ -179,7 +186,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
     @Override
     public void onItemClick(View view, int position) {
-        PostModel selected = recycler.getPost(position);
+//        PostModel selected = recycler.getPost(position);
         //showItemDetails(selected);
     }
 

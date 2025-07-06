@@ -12,16 +12,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash.R;
 import com.example.quickcash.models.PostModel;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public class JobSearchRecycler extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     LayoutInflater inflater;
-    ArrayList<PostModel> posts;
-    private static final int TYPE_HEADER = 0;
-    private static final int TYPE_ITEM = 1;
+    List<PostModel> posts;
     ItemClickListener listener;
 
-    public JobSearchRecycler(Context context, ArrayList<PostModel> posts) {
+    public JobSearchRecycler(Context context, List<PostModel> posts) {
         this.inflater = LayoutInflater.from(context);
         this.posts = posts;
     }
@@ -29,17 +27,14 @@ public class JobSearchRecycler extends RecyclerView.Adapter<RecyclerView.ViewHol
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        if (viewType == TYPE_ITEM) {
-            View view = this.inflater.inflate(R.layout.job_fragment, parent, false);
-            return new PostItem(view);
-        }
-        throw new RuntimeException("Unknown item type!");
+        View view = this.inflater.inflate(R.layout.job_fragment, parent, false);
+        return new PostItem(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         if (holder instanceof PostItem row) {
-            PostModel currentPost = this.posts.get(position - 1);
+            PostModel currentPost = this.posts.get(position);
             row.postTitle.setText(currentPost.title);
             row.employerName.setText(currentPost.posterName);
             row.jobType.setText(currentPost.category);
@@ -51,19 +46,8 @@ public class JobSearchRecycler extends RecyclerView.Adapter<RecyclerView.ViewHol
     }
 
     @Override
-    public int getItemViewType(int position) {
-        if (isPositionHeader(position))
-            return TYPE_HEADER;
-        else return TYPE_ITEM;
-    }
-
-    private boolean isPositionHeader(int position) {
-        return position == 0;
-    }
-
-    @Override
     public int getItemCount() {
-        return this.posts.size() + 1;
+        return this.posts.size();
     }
 
     public PostModel getPost(int position) {
