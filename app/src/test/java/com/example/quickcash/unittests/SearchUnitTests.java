@@ -34,7 +34,7 @@ public class SearchUnitTests {
     public List<PostModel> posts3and4;
 
     @Before
-    public void setup() throws Exception {
+    public void setup() {
             PostModel post1 = new PostModel();
             post1.setPostModel(
                     JobPost1.TITLE,

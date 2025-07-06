@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 public class PostController {
     private final AuthManager authManager;
@@ -76,7 +77,7 @@ public class PostController {
     public <T> void createNewPost(FirebaseCallback<T> callback, PostModel post) {
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(currentUser.getUID());
-        FirebaseCallback<UserModel> userCallback = new FirebaseCallback<UserModel>() {
+        FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<UserModel> response) {
                 UserModel user = response.data;
@@ -211,7 +212,7 @@ public class PostController {
     }
 
     private ArrayList<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
-        if (!filters.get(InputConstants.HASH_MAP_KEY.get(0)).isEmpty()) {
+        if (!Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(0))).isEmpty()) {
             ArrayList<String> cat = new ArrayList<>();
             cat.add(filters.get(InputConstants.HASH_MAP_KEY.get(0)));
             filteredPosts = filterByCategory(cat, filteredPosts);
