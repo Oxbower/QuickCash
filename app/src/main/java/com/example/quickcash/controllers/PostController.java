@@ -212,18 +212,19 @@ public class PostController {
     }
 
     private ArrayList<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
-        if (!Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(0))).isEmpty()) {
+        String jobType = Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(0))).toString();
+        if (jobType.isEmpty()) {
             ArrayList<String> cat = new ArrayList<>();
-            cat.add(filters.get(InputConstants.HASH_MAP_KEY.get(0)));
+            cat.add(jobType);
             filteredPosts = filterByCategory(cat, filteredPosts);
         }
         return filteredPosts;
     }
 
-    public ArrayList<PostModel> filterByPayRange(double minPay, double maxPay, @NonNull ArrayList<PostModel> posts) {
+    public ArrayList<PostModel> filterByPayRange(int minPay, int maxPay, @NonNull ArrayList<PostModel> posts) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
-            double pay = Double.parseDouble(posting.pay);
+            int pay = Integer.parseInt(posting.pay);
             if (minPay <= pay && pay <= maxPay) {
                 searchResults.add(posting);
             }
@@ -232,8 +233,8 @@ public class PostController {
     }
 
     private ArrayList<PostModel> filterByPayRange(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
-        double minPay = filters.get(InputConstants.HASH_MAP_KEY.get(1));
-        double maxPay = filters.get(InputConstants.HASH_MAP_KEY.get(2));
+        int minPay = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(1)));
+        int maxPay = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(2)));
         boolean minPaySet = minPay >= 0;
         boolean maxPaySet = maxPay >= 0;
         if (minPaySet && maxPaySet) {
@@ -246,10 +247,10 @@ public class PostController {
         return filteredPosts;
     }
 
-    public ArrayList<PostModel> filterByMinPay(double minPay, @NonNull ArrayList<PostModel> posts) {
+    public ArrayList<PostModel> filterByMinPay(int minPay, @NonNull ArrayList<PostModel> posts) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
-            double pay = Double.parseDouble(posting.pay);
+            int pay = Integer.parseInt(posting.pay);
             if (minPay <= pay) {
                 searchResults.add(posting);
             }
@@ -257,10 +258,10 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByMaxPay(double maxPay, @NonNull ArrayList<PostModel> posts) {
+    public ArrayList<PostModel> filterByMaxPay(int maxPay, @NonNull ArrayList<PostModel> posts) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
-            double pay = Double.parseDouble(posting.pay);
+            int pay = Integer.parseInt(posting.pay);
             if (maxPay >= pay) {
                 searchResults.add(posting);
             }
@@ -282,8 +283,8 @@ public class PostController {
     }
 
     private ArrayList<PostModel> filterByDurationRange(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
-        int minDuration = filters.get(InputConstants.HASH_MAP_KEY.get(3));
-        int maxDuration = filters.get(InputConstants.HASH_MAP_KEY.get(4));
+        int minDuration = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(3)));
+        int maxDuration = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(4)));
         boolean minDurSet = minDuration >= 0;
         boolean maxDurSet = maxDuration >= 0;
         if (minDurSet && maxDurSet) {
