@@ -29,6 +29,8 @@ public class DashboardClickUIAutomatorTests {
 
         Intent intent = new Intent(ApplicationProvider.getApplicationContext(), Dashboard.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        intent.putExtra("DEBUG", false);
+        intent.putExtra("testMode", true);
         ApplicationProvider.getApplicationContext().startActivity(intent);
 
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TIMEOUT);
