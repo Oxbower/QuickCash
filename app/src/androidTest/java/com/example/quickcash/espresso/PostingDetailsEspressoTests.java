@@ -24,6 +24,7 @@ import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 
 import org.junit.Before;
@@ -44,16 +45,16 @@ public class PostingDetailsEspressoTests {
             mockPost = mock(PostModel.class);
             PostModel.UniqueID uid = new PostModel().new UniqueID("user001", "abc123");
             mockPost.id           = uid;
-            mockPost.title        = "Test Job";
-            mockPost.address      = "123 Test St";
-            mockPost.description  = "Clean kitchen";
-            mockPost.category     = "Cleaning";
-            mockPost.startDate    = "2025-07-10";
-            mockPost.urgency      = "High";
-            mockPost.rate         = "Hourly";
-            mockPost.pay          = "50";
-            mockPost.duration     = "2";
-            mockPost.durationUnit = "Hours";
+            mockPost.title        = TestConstants.JobPost.TITLE;
+            mockPost.address      = TestConstants.JobPost.ADDRESS;
+            mockPost.description  = TestConstants.JobPost.DESCRIPTION;
+            mockPost.category     = TestConstants.JobPost.JOB_TYPE;
+            mockPost.startDate    = TestConstants.JobPost.START_DATE;
+            mockPost.urgency      = TestConstants.JobPost.URGENCY;
+            mockPost.rate         = TestConstants.JobPost.RATE;
+            mockPost.pay          = TestConstants.JobPost.PAY;
+            mockPost.duration     = TestConstants.JobPost.DURATION;
+            mockPost.durationUnit = TestConstants.JobPost.DURATION_UNIT;
 
             when(mockPost.isActivated()).thenReturn(true);
             when(mockPost.isCompleted()).thenReturn(false);
@@ -67,10 +68,10 @@ public class PostingDetailsEspressoTests {
 
             fakeUser = new UserModel();
             fakeUser.setUserModel(
-                    "email@example.com",
-                    "pass",
-                    "Test User",
-                    "1234567890",
+                    TestConstants.ValidUser.EMAIL,
+                    TestConstants.ValidUser.PASSWORD,
+                    TestConstants.ValidUser.NAME,
+                    TestConstants.ValidUser.PHONE_NUMBER,
                     TestConstants.ValidUser.ROLE_EMPLOYEE
             );
 
@@ -80,7 +81,7 @@ public class PostingDetailsEspressoTests {
             });
 
         } catch (Exception e) {
-            Log.e("EspressoTest", "Setup failed", e);
+            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Setup failed", e);
             throw new Exception("PostingDetails Espresso setup failed.", e);
         }
     }
