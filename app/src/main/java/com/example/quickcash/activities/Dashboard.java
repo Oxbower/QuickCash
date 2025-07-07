@@ -41,7 +41,6 @@ public class Dashboard extends RunApp {
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
-    private ImageButton logoutButton;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -78,44 +77,41 @@ public class Dashboard extends RunApp {
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
-        logoutButton = findViewById(R.id.logoutButton);
     }
 
     private void setupListeners() {
         homeButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show();
+            moveToDashboardActivity(viewContext);
         });
 
         profileButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, AccountSettings.class);
+
             if (controller != null && controller.getCurrentUser() != null) {
                 intent.putExtra("USER_ROLE", controller.getCurrentUser().role);
                 intent.putExtra("USER_NAME", controller.getCurrentUser().name);
                 intent.putExtra("USER_EMAIL", controller.getCurrentUser().email);
             }
+
             startActivity(intent);
         });
 
         postingsButton.setOnClickListener(v -> {
+            // Temporary toast; waiting on US2 logic.
             Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
-            if (controller.getUserRole().equalsIgnoreCase("Employer")) moveToJobPostActivity(viewContext);
-        });
-
-        logoutButton.setOnClickListener(v -> {
-            if (userController != null) {
-                userController.logout();
-            }
-            this.moveToLoginActivity(this);
+            if (controller.getUserRole().equals("Employer")) moveToJobPostActivity(viewContext);
         });
     }
 
     private void dependencyInjection() {
+        // Used when regularly running app.
         this.controller = new DashboardController(this.authManager);
         this.userController = new UserController(this.authManager);
         this.validator = new DashboardValidation();
     }
 
     public void dependencyInjection(AuthManager authManager, DashboardController controller, UserController userController) {
+        // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = controller;
         this.userController = userController;
@@ -128,6 +124,7 @@ public class Dashboard extends RunApp {
 
         String userRole = controller.getUserRole();
         String validatedRole = validator.isUserType(controller.getCurrentUser());
+
         if (!validatedRole.equals(userRole)) {
             Logger.error(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
             Intent intent = new Intent(this, Login.class);
@@ -135,12 +132,12 @@ public class Dashboard extends RunApp {
             finish();
             return;
         }
-        Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "current user role: " + userRole);
+
         dashboardSwitcher(userRole);
     }
 
     public void dashboardSwitcher(String userRole) {
-        boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
+        boolean isEmployer = userRole != null && userRole.equals("Employer");
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
@@ -163,6 +160,7 @@ public class Dashboard extends RunApp {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Fatal Error: No user attached to login");
             }
         };
+
         controller.getUser(firebaseResponse);
     }
 }

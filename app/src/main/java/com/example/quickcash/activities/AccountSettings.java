@@ -1,7 +1,6 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,7 +9,6 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
@@ -60,20 +58,15 @@ public class AccountSettings extends RunApp {
             this.dependencyInjection();
             this.onLoad();
         } else {
-            if (userRole != null && userRole.toLowerCase().contains("employer")) {
+            if (userRole.equals("Employer")) {
                 showEmployerFavorites();
             } else {
                 showEmployeeFavorites();
             }
-            if (userName != null && accountName != null) {
-                accountName.setText(userName);
-            }
-            if (userName != null && nameField != null) {
-                nameField.setText(userName);
-            }
-            if (userEmail != null && emailField != null) {
-                emailField.setText(userEmail);
-            }
+
+            accountName.setText(userName);
+            nameField.setText(userName);
+            emailField.setText(userEmail);
         }
     }
 
@@ -93,65 +86,51 @@ public class AccountSettings extends RunApp {
     }
 
     private void setupListeners() {
-        if (editButton != null) {
-            editButton.setOnClickListener(v -> toggleEditMode());
-        }
+        editButton.setOnClickListener(v -> toggleEditMode());
 
-        if (changePasswordButton != null) {
-            changePasswordButton.setOnClickListener(v -> {
-                Toast.makeText(this, "Change Password clicked", Toast.LENGTH_SHORT).show();
-            });
-        }
+        changePasswordButton.setOnClickListener(v -> {
+            // To be implemented in iteration 3.
+        });
 
-        if (addPayPalButton != null) {
-            addPayPalButton.setOnClickListener(v -> {
-                Toast.makeText(this, "Add PayPal Account clicked", Toast.LENGTH_SHORT).show();
-            });
-        }
+        addPayPalButton.setOnClickListener(v -> {
+            // To be implemented in iteration 3.
+        });
 
-        if (logoutButton != null) {
-            logoutButton.setOnClickListener(v -> {
-                if (userController != null) {
-                    userController.logout();
-                }
-                this.moveToLoginActivity(this);
-            });
-        }
+        logoutButton.setOnClickListener(v -> {
+            userController.logout();
+            moveToLoginActivity(this);
+        });
 
-        if (homeButton != null) {
-            homeButton.setOnClickListener(v -> {
-                moveToDashboardActivity(this);
-            });
-        }
+        homeButton.setOnClickListener(v -> {
+            moveToDashboardActivity(this);
+        });
 
-        if (profileButton != null) {
-            profileButton.setOnClickListener(v -> {
-                Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show();
-            });
-        }
+        profileButton.setOnClickListener(v -> {
+            moveToAccountSettingsActivity(this);
+        });
 
-        if (postingsButton != null) {
-            postingsButton.setOnClickListener(v -> {
-                Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
-            });
-        }
+        // Refactor to handle createPostButton -KP.
+        postingsButton.setOnClickListener(v -> {
+            moveToJobPostActivity(this);
+        });
 
-        if (findViewById(R.id.userPicture) != null) {
-            findViewById(R.id.userPicture).setOnClickListener(v -> {
-                runOnUiThread(() -> {
-                    Toast.makeText(this, "Profile picture updated", Toast.LENGTH_LONG).show();
-                });
-            });
-        }
+        //postingsButton.setOnClickListener(v -> {
+            //moveToJobSearcActivity(this);
+        //});
+
+        findViewById(R.id.userPicture).setOnClickListener(v -> {
+            // To be implemented in iteration 3.
+        });
     }
 
-
     private void dependencyInjection() {
+        // Used when regularly running app.
         this.controller = new DashboardController(this.authManager);
         this.userController = new UserController(this.authManager);
     }
 
     public void dependencyInjection(AuthManager authManager, DashboardController dashboardController, UserController userController) {
+        // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = dashboardController;
         this.userController = userController;
@@ -163,19 +142,12 @@ public class AccountSettings extends RunApp {
         } else {
             showEmployeeFavorites();
         }
+
         this.onLoad();
     }
 
     private void toggleEditMode() {
-        isEditing = !isEditing;
-        if (nameField != null) nameField.setEnabled(isEditing);
-        if (emailField != null) emailField.setEnabled(isEditing);
-        if (editButton != null) editButton.setText(isEditing ? "Save" : "Edit");
-
-        if (!isEditing) {
-            String newName = nameField != null ? nameField.getText().toString() : "";
-            Toast.makeText(this, "Changes saved: " + newName, Toast.LENGTH_SHORT).show();
-        }
+        // To be implemented in iteration 3.
     }
 
     private void showEmployeeFavorites() {
@@ -188,14 +160,14 @@ public class AccountSettings extends RunApp {
             favoriteJobTypes.setLayoutParams(new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
+
         if (favoriteEmployers != null) {
             favoriteEmployers.setVisibility(View.VISIBLE);
             favoriteEmployers.setLayoutParams(new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
-        if (favoriteEmployees != null) {
-            favoriteEmployees.setVisibility(View.GONE);
-        }
+
+        if (favoriteEmployees != null) favoriteEmployees.setVisibility(View.GONE);
     }
 
     private void showEmployerFavorites() {
@@ -203,12 +175,8 @@ public class AccountSettings extends RunApp {
         LinearLayout favoriteEmployers = findViewById(R.id.favoriteEmployers);
         LinearLayout favoriteEmployees = findViewById(R.id.favoriteEmployees);
 
-        if (favoriteJobTypes != null) {
-            favoriteJobTypes.setVisibility(View.GONE);
-        }
-        if (favoriteEmployers != null) {
-            favoriteEmployers.setVisibility(View.GONE);
-        }
+        if (favoriteJobTypes != null) favoriteJobTypes.setVisibility(View.GONE);
+        if (favoriteEmployers != null) favoriteEmployers.setVisibility(View.GONE);
         if (favoriteEmployees != null) {
             favoriteEmployees.setVisibility(View.VISIBLE);
             favoriteEmployees.setLayoutParams(new LinearLayout.LayoutParams(
@@ -217,19 +185,12 @@ public class AccountSettings extends RunApp {
     }
 
     private void setupRoleBasedUI(UserModel user) {
-        if (isTestMode) {
-            showEmployeeFavorites();
-            return;
-        }
-
         if (user != null && user.role != null) {
-            if (user.role.toLowerCase().contains("employer")) {
+            if (user.role.equals("Employer")) {
                 showEmployerFavorites();
             } else {
                 showEmployeeFavorites();
             }
-        } else {
-            showEmployeeFavorites();
         }
     }
 
@@ -240,8 +201,10 @@ public class AccountSettings extends RunApp {
             @Override
             public void onSuccess(Response<UserModel> response) {
                 UserModel user = response.data;
+
                 if (user != null) {
                     controller.setCurrentUser(user);
+
                     if (accountName != null) accountName.setText(user.name);
                     if (nameField != null) nameField.setText(user.name);
                     if (emailField != null) emailField.setText(user.email);
@@ -251,10 +214,9 @@ public class AccountSettings extends RunApp {
             }
 
             @Override
-            public void onError(Response<UserModel> response) {
-                Toast.makeText(viewContext, "Error loading user data", Toast.LENGTH_SHORT).show();
-            }
+            public void onError(Response<UserModel> response) {}
         };
+
         controller.getUser(firebaseResponse);
     }
 }
