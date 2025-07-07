@@ -102,7 +102,6 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
 
     public void updateCompletionStatus(FirebaseCallback<Void> callback, String postId, boolean completed) {
         List<String> nestedPath = new ArrayList<>();
-        nestedPath.add(this.user.getUID());
         nestedPath.add(postId);
 
         DatabaseRaw.updateField(
@@ -116,7 +115,6 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
 
     public void updateActivationStatus(FirebaseCallback<Void> callback, String postId, boolean activated) {
         List<String> nestedPath = new ArrayList<>();
-        nestedPath.add(this.user.getUID());
         nestedPath.add(postId);
 
         DatabaseRaw.updateField(
@@ -129,7 +127,6 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     }
     public void updateDeletedStatus(FirebaseCallback<Void> callback, String postId, boolean deleted) {
         List<String> nestedPath = new ArrayList<>();
-        nestedPath.add(this.user.getUID());
         nestedPath.add(postId);
 
         DatabaseRaw.updateField(
