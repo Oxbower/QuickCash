@@ -204,7 +204,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
         if (validator.isValidJobType(jobTypeInput)) {
             filters.put(InputConstants.HASH_MAP_KEY.get(0), jobTypeInput);
-            Logger.info("AAAAAAAAAAAAAAAAAAAAAAAAA", jobTypeInput);
         } else {
             filters.put(InputConstants.HASH_MAP_KEY.get(0), "");
         }
