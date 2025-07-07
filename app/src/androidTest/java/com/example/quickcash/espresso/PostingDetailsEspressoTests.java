@@ -93,7 +93,7 @@ public class PostingDetailsEspressoTests {
     public void testEmployeeSeesCompleteButton() {
         mockPost.completed = false;
         mockPost.activated = true;
-        fakeUser.role = "employee";
+        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
 
         activity.onActivity(PostingDetails::renderUI);
 
@@ -111,7 +111,7 @@ public class PostingDetailsEspressoTests {
     @Test
     public void testEmployeeSeesDeleteButtonAfterCompleted() {
         mockPost.completed = true;
-        fakeUser.role = "employee";
+        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
 
         activity.onActivity(PostingDetails::renderUI);
 
