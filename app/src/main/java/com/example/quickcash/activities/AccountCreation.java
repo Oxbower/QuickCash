@@ -59,11 +59,13 @@ public class AccountCreation extends RunApp {
     }
 
     private void dependencyInjection() {
+        // Used when regularly running app.
         this.controller = new UserController(this.authManager);
         this.validator = new UserValidation();
     }
 
     public void dependencyInjection(AuthManager authManager, UserController controller) {
+        // Used when testing with mocks.
         this.authManager = authManager;
         this.validator = new UserValidation();
         this.controller = controller;
@@ -88,9 +90,7 @@ public class AccountCreation extends RunApp {
     }
 
     private void setupListeners() {
-        loginButton.setOnClickListener(v -> {
-            this.moveToLoginActivity(viewContext);
-        });
+        loginButton.setOnClickListener(v -> this.moveToLoginActivity(viewContext));
 
         createAccountButton.setOnClickListener(v -> {
             if (validateInput()) onClick();

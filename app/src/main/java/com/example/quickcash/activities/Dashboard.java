@@ -43,7 +43,6 @@ public class Dashboard extends RunApp {
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
-    private ImageButton logoutButton;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -65,8 +64,7 @@ public class Dashboard extends RunApp {
                 validator.isLoggedIn(this.authManager);
             } catch (Exception e) {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Auth Failure: This user is not logged in");
-                startActivity(new Intent(this, Login.class));
-                finish();
+                moveToLoginActivity(this);
             }
         }
     }
@@ -78,7 +76,6 @@ public class Dashboard extends RunApp {
         activePosts = findViewById(R.id.activePosts);
         activeJobs = findViewById(R.id.activeJobs);
         completedJobs = findViewById(R.id.completedJobs);
-        completedJobs = findViewById(R.id.completedJobs);
         activePostsTitle = findViewById(R.id.activePostsTitle);
         activePostsEmpty = findViewById(R.id.activePostsEmpty);
         activeJobsEmpty = findViewById(R.id.activeJobsEmpty);
@@ -86,37 +83,35 @@ public class Dashboard extends RunApp {
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
-        logoutButton = findViewById(R.id.logoutButton);
     }
 
     private void setupListeners() {
         homeButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show();
+            moveToDashboardActivity(viewContext);
         });
 
         profileButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, AccountSettings.class);
+            intent.putExtra("user_model", controller.getCurrentUser());
+            intent.putExtra("DEBUG", false);
+            startActivity(intent);
         });
 
         postingsButton.setOnClickListener(v -> {
             if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(2))) moveToJobSearchActivity(viewContext);
             if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(1))) moveToJobPostActivity(viewContext);
         });
-
-        logoutButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Logout clicked", Toast.LENGTH_SHORT).show();
-            userController.logout();
-            moveToLoginActivity(viewContext);
-        });
     }
 
     private void dependencyInjection() {
+        // Used when regularly running app.
         this.controller = new DashboardController(this.authManager);
         this.userController = new UserController(this.authManager);
         this.validator = new DashboardValidation();
     }
 
     public void dependencyInjection(AuthManager authManager, DashboardController controller, UserController userController) {
+        // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = controller;
         this.userController = userController;
@@ -131,16 +126,14 @@ public class Dashboard extends RunApp {
 
         if (!validatedRole.equals(userRole)) {
             Logger.error(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
-            startActivity(new Intent(this, Login.class));
-            finish();
+            moveToLoginActivity(this);
         }
 
-        Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "current user role: " + userRole);
         dashboardSwitcher(userRole);
     }
 
     public void dashboardSwitcher(String userRole) {
-        boolean isEmployer = userRole != null && userRole.equalsIgnoreCase(InputConstants.ROLE_TYPES.get(1));
+        boolean isEmployer = userRole != null && userRole.equals(InputConstants.ROLE_TYPES.get(1));
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
