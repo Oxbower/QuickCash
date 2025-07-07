@@ -194,16 +194,17 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     public void filterOnClick() {
         HashMap<String, Object> filters = new HashMap<>();
 
-        String jobTypeInput = jobTypeFilter.toString().trim();
+        String jobTypeInput = jobTypeFilter.getSelectedItem().toString().trim();
         String minPayInput = minPay.getText().toString().trim();
         String maxPayInput = maxPay.getText().toString().trim();
         String minDurationInput = minDuration.getText().toString().trim();
         String maxDurationInput = maxDuration.getText().toString().trim();
-        String durationUnitsInput = durationUnitsFilter.toString().trim();
-        String urgencyInput = urgencyFilter.toString().trim();
+        String durationUnitsInput = durationUnitsFilter.getSelectedItem().toString().trim();
+        String urgencyInput = urgencyFilter.getSelectedItem().toString().trim();
 
         if (validator.isValidJobType(jobTypeInput)) {
             filters.put(InputConstants.HASH_MAP_KEY.get(0), jobTypeInput);
+            Logger.info("AAAAAAAAAAAAAAAAAAAAAAAAA", jobTypeInput);
         } else {
             filters.put(InputConstants.HASH_MAP_KEY.get(0), "");
         }
@@ -279,12 +280,20 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         }
 
         postResults.clear();
-        postResults.addAll(controller.filter(filters));
+        List<PostModel> temp = controller.filter(filters);
+        postResults.addAll(temp);
         recyclerFiller(postResults);
         filterPopup.setVisibility(View.GONE);
     }
 
     public void clearFilterOnClick() {
+        jobTypeFilter.setSelection(0);
+        minPay.setText("");
+        maxPay.setText("");
+        minDuration.setText("");
+        maxDuration.setText("");
+        durationUnitsFilter.setSelection(0);
+        urgencyFilter.setSelection(0);
         postResults.clear();
         postResults.addAll(controller.openPosts);
         recyclerFiller(postResults);

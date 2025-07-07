@@ -187,7 +187,7 @@ public class PostController {
         filteredPosts = filterByCategory(filters, filteredPosts);
         filteredPosts = filterByPayRange(filters, filteredPosts);
         filteredPosts = filterByDurationRange(filters, filteredPosts);
-        filteredPosts = filterByUrgency(InputConstants.HASH_MAP_KEY.get(6), filteredPosts);
+        filteredPosts = filterByUrgency(filters, filteredPosts);
         return filteredPosts;
     }
 
@@ -213,7 +213,7 @@ public class PostController {
 
     private ArrayList<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
         String jobType = Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(0))).toString();
-        if (jobType.isEmpty()) {
+        if (!jobType.isEmpty()) {
             ArrayList<String> cat = new ArrayList<>();
             cat.add(jobType);
             filteredPosts = filterByCategory(cat, filteredPosts);
@@ -285,14 +285,15 @@ public class PostController {
     private ArrayList<PostModel> filterByDurationRange(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
         int minDuration = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(3)));
         int maxDuration = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(4)));
+        String durationUnit = (String) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(5)));
         boolean minDurSet = minDuration >= 0;
         boolean maxDurSet = maxDuration >= 0;
         if (minDurSet && maxDurSet) {
             filteredPosts = filterByDurationRange(minDuration, maxDuration, InputConstants.HASH_MAP_KEY.get(5), filteredPosts);
         } else if (maxDurSet) {
-            filteredPosts = filterByMaxDuration(maxDuration, InputConstants.HASH_MAP_KEY.get(5), filteredPosts);
+            filteredPosts = filterByMaxDuration(maxDuration, durationUnit, filteredPosts);
         } else if (minDurSet) {
-            filteredPosts = filterByMinDuration(minDuration, InputConstants.HASH_MAP_KEY.get(5), filteredPosts);
+            filteredPosts = filterByMinDuration(minDuration, durationUnit, filteredPosts);
         }
         return filteredPosts;
     }
@@ -323,7 +324,7 @@ public class PostController {
 
     public ArrayList<PostModel> filterByUrgency(@NonNull String urgency, ArrayList<PostModel> posts) {
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        if (urgency.equals(InputConstants.URGENCY_TYPES.get(0))) {
+        if (urgency.isEmpty()) {
             searchResults.addAll(posts);
             return searchResults;
         }
@@ -333,5 +334,13 @@ public class PostController {
             }
         }
         return searchResults;
+    }
+
+    public ArrayList<PostModel> filterByUrgency(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> posts) {
+        String urgency = (String) filters.get(InputConstants.HASH_MAP_KEY.get(6));
+        if (urgency == null) {
+            urgency = "";
+        }
+        return filterByUrgency(urgency, posts);
     }
 }
