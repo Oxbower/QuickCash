@@ -33,7 +33,6 @@ import org.junit.Before;
 import org.junit.Test;
 
 public class PostingDetailsEspressoTests {
-
     private ActivityScenario<PostingDetails> activity;
     private PostModel mockPost;
     private UserModel fakeUser;
@@ -61,7 +60,6 @@ public class PostingDetailsEspressoTests {
 
             when(mockPost.isActivated()).thenReturn(true);
             when(mockPost.isCompleted()).thenReturn(false);
-
 
             doAnswer(invocation -> {
                 FirebaseCallback<PostModel> cb = invocation.getArgument(0);
