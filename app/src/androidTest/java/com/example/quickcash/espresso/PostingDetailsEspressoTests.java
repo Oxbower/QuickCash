@@ -23,6 +23,7 @@ import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 
 import org.junit.Before;
@@ -70,7 +71,7 @@ public class PostingDetailsEspressoTests {
                     "pass",
                     "Test User",
                     "1234567890",
-                    "employee"
+                    TestConstants.ValidUser.ROLE_EMPLOYEE
             );
 
             activity.getScenario().onActivity(act -> {
@@ -119,7 +120,7 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployerSeesDeleteButtonForUnaccepted() {
-        fakeUser.role = "employer";
+        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYER;
         when(mockPost.isActivated()).thenReturn(false);
         when(mockPost.isCompleted()).thenReturn(false);
 
@@ -138,7 +139,7 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployerSeesCompleteButtonForActiveJob() {
-        fakeUser.role = "employer";
+        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYER;
         when(mockPost.isActivated()).thenReturn(true);
         when(mockPost.isCompleted()).thenReturn(false);
 
