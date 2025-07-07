@@ -114,17 +114,13 @@ public class AccountSettings extends RunApp {
                 if (userController != null) {
                     userController.logout();
                 }
-                Intent intent = new Intent(this, Login.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();
+                this.moveToLoginActivity(this);
             });
         }
 
         if (homeButton != null) {
             homeButton.setOnClickListener(v -> {
-                Intent intent = new Intent(this, Dashboard.class);
-                startActivity(intent);
+                moveToDashboardActivity(this);
             });
         }
 

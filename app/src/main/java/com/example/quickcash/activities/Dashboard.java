@@ -59,9 +59,7 @@ public class Dashboard extends RunApp {
                 validator.isLoggedIn(this.authManager);
             } catch (Exception e) {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Auth Failure: This user is not logged in");
-                Intent intent = new Intent(this, Login.class);
-                startActivity(intent);
-                finish();
+                moveToLoginActivity(this);
             }
         }
     }
@@ -107,10 +105,7 @@ public class Dashboard extends RunApp {
             if (userController != null) {
                 userController.logout();
             }
-            Intent intent = new Intent(this, Login.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
+            this.moveToLoginActivity(this);
         });
     }
 
