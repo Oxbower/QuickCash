@@ -242,8 +242,8 @@ public class JobPost extends RunApp {
         urgencyText = urgency.getSelectedItem().toString().trim();
 
         if (!validator.validateDate(dateText)) message += EnvironmentConstants.INVALID_DATE + "\n";
-        if (!validator.validatePositiveNumber(amountText)) message += EnvironmentConstants.INVALID_AMOUNT + "\n";
-        if (!validator.validatePositiveNumber(durationText)) message += EnvironmentConstants.INVALID_DURATION + "\n";
+        if (validator.validatePositiveNumber(amountText)) message += EnvironmentConstants.INVALID_AMOUNT + "\n";
+        if (validator.validatePositiveNumber(durationText)) message += EnvironmentConstants.INVALID_DURATION + "\n";
         if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
         if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
         if (urgencyText.equals(getString(R.string.base_urgency_item))) message += EnvironmentConstants.INVALID_URGENCY + "\n";

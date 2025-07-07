@@ -1,6 +1,7 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -297,12 +298,12 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     public void favEmployerOnClick() {
-        // filter logic...
+        // TODO: fav employer filter logic...
         filterPopup.setVisibility(View.GONE);
     }
 
     public void favJobOnClick() {
-        // filter logic...
+        // TODO: fav job types filter logic...
         filterPopup.setVisibility(View.GONE);
     }
 
@@ -351,13 +352,13 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
     @Override
     public void onItemClick(View view, int position) {
-        //PostModel selected = recycler.getPost(position);
+        PostModel selected = recycler.getPost(position);
         //showItemDetails(selected);
     }
 
-    //protected void showItemDetails(PostModel selected) {
-        //Intent detailIntent = new Intent(getBaseContext(), PostDetailsActivity.class);
-        //detailIntent.putExtra("selectedItem", selected);
-        //startActivity(detailIntent);
-    //}
+//    protected void showItemDetails(PostModel selected) {
+//        Intent detailIntent = new Intent(getBaseContext(), PostDetailsActivity.class);
+//        detailIntent.putExtra("selectedItem", selected);
+//        startActivity(detailIntent);
+//    }
 }
