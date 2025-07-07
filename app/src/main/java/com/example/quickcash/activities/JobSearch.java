@@ -147,7 +147,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         });
 
         searchButton.setOnClickListener(v -> {
-            //searchOnClick();
+            searchOnClick();
         });
 
         filterMenu.setOnClickListener(v -> {
@@ -171,17 +171,14 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         });
     }
 
-    //public void searchOnClick() {
-        //FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<PostModel>() {
-           // @Override
-            //public void onSuccess(Response<PostModel> response) {}
-
-            //@Override
-            //public void onError(Response<PostModel> response) {}
-       // };
-
-        //this.controller.
-    //}
+    public void searchOnClick() {
+        String searchInputs = searchBar.getText().toString().trim();
+        postResults.clear();
+        List<PostModel> temp = controller.search(searchInputs);
+        postResults.addAll(temp);
+        recyclerFiller(postResults);
+        searchBar.clearFocus();
+    }
 
     public void filterPopupOnClick() {
         if (filterPopup.getVisibility() == View.GONE) {

@@ -9,7 +9,6 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.lib.Logger;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,6 +36,7 @@ public class PostController {
         int hoursInDay = 24;
         int daysInWeek = 7;
         int daysInMonth = 30;
+
         switch (durationUnit) {
             case "Hours":
                 break;
@@ -50,6 +50,7 @@ public class PostController {
                 durationHours *= (hoursInDay * daysInMonth);
                 break;
         }
+
         return durationHours;
     }
 
@@ -58,6 +59,7 @@ public class PostController {
         int hoursInDay = 24;
         int daysInWeek = 7;
         int daysInMonth = 30;
+
         switch (durationUnit) {
             case "Hours":
                 break;
@@ -71,6 +73,7 @@ public class PostController {
                 durationHours *= (hoursInDay * daysInMonth);
                 break;
         }
+
         return durationHours;
     }
 
@@ -99,25 +102,23 @@ public class PostController {
             }
 
             @Override
-            public void onError(Response<UserModel> response) {
-            }
+            public void onError(Response<UserModel> response) {}
         };
-        currentUser.readDocument(userCallback, nestedDoc, UserModel.class);
 
+        currentUser.readDocument(userCallback, nestedDoc, UserModel.class);
     }
 
     public <T> void getPostByCategory(FirebaseCallback<T> callback) {
+        // To be implemented in iteration 3.
         List<String> nestedDoc = new ArrayList<>();
-
     }
 
     public <T> void getPostByPoster(FirebaseCallback<T> callback) {
-        //implement this
+        // To be implemented in iteration 3.
     }
 
     public <T> void compilePostingsList(FirebaseCallback<T> callback) {
         FirebaseCallback<List<PostModel>> postCallback = new FirebaseCallback<>() {
-
             @Override
             public void onSuccess(Response<List<PostModel>> response) {
                 List<PostModel> postList = response.data;
@@ -126,18 +127,16 @@ public class PostController {
             }
 
             @Override
-            public void onError(Response<List<PostModel>> response) {
-                // Fix this logger tagging -KP.
-                Logger.info("AAAAAAAAAAAAAAAAAAA", "oops");
-            }
+            public void onError(Response<List<PostModel>> response) {}
         };
+
         PostModel postModel = new PostModel();
         List<String> nestedDoc = new ArrayList<>();
         postModel.readListDocument(postCallback, nestedDoc, PostModel.class);
     }
 
     public void initializePostingLists() {
-        // Add logic for location stuff -KP.
+        // Location range filter logic to be implemented in iteration 3.
         initializeOpenPostings();
         initializeDeletedPostings();
     }
@@ -158,27 +157,32 @@ public class PostController {
         }
     }
 
-    public ArrayList<PostModel> search(@NonNull String searchParams, @NonNull ArrayList<PostModel> posts) {
+    public ArrayList<PostModel> search(@NonNull String searchParams) {
         String[] params = searchParams.toLowerCase().split(" ");
         ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel posting : posts) {
-            if (posting.title.equals(searchParams)) {
-                searchResults.add(posting);
+
+        if (searchParams.isEmpty()) {
+            searchResults.addAll(openPosts);
+        } else {
+            for (PostModel posting : openPosts) {
+                if (posting.title.equals(searchParams)) searchResults.add(posting);
             }
-        }
-        if (!searchResults.isEmpty()) {
-            return searchResults;
-        }
-        for (PostModel posting : posts) {
-            String postingTitle = posting.title.toLowerCase();
-            List<String> postingKeywords = Arrays.asList(postingTitle.split(" "));
-            for (String keyword : params) {
-                if (postingKeywords.contains(keyword)) {
-                    searchResults.add(posting);
-                    break;
+
+            if (!searchResults.isEmpty()) return searchResults;
+
+            for (PostModel posting : openPosts) {
+                String postingTitle = posting.title.toLowerCase();
+                List<String> postingKeywords = Arrays.asList(postingTitle.split(" "));
+
+                for (String keyword : params) {
+                    if (postingKeywords.contains(keyword)) {
+                        searchResults.add(posting);
+                        break;
+                    }
                 }
             }
         }
+
         return searchResults;
     }
 

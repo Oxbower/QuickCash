@@ -163,7 +163,7 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(searchPost4, mockController.search(JobPost4.TITLE, mockController.openPosts));
+        assertEquals(searchPost4, mockController.search(JobPost4.TITLE));
     }
 
     @Test
@@ -171,6 +171,6 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(posts3and4, mockController.search("Test Job Post", mockController.openPosts));
+        assertEquals(posts3and4, mockController.search("Test Job Post"));
     }
 }
