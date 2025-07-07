@@ -2,4 +2,8 @@ package com.example.quickcash.utils.constants;
 
 public final class DatabaseCollections {
     public static final String USER_COLLECTION = "Users";
+
+    public static final String POST_COLLECTION = "Posts";
+
+    public static final String CATEGORY_COLLECTION = "Categories";
 }
