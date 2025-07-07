@@ -42,7 +42,7 @@ public class JobSearchEspressoTests {
         onView(withId(R.id.favEmployersButton)).check(matches(isDisplayed()));
         onView(withId(R.id.favJobTypesButton)).check(matches(isDisplayed()));
         onView(withId(R.id.jobTypeFilter)).check(matches(isDisplayed()));
-        onView(withId(R.id.maxPayTitle)).check(matches(isDisplayed()));
+        onView(withId(R.id.minPayTitle)).check(matches(isDisplayed()));
         onView(withId(R.id.maxPayTitle)).check(matches(isDisplayed()));
         onView(withId(R.id.minPay)).check(matches(isDisplayed()));
         onView(withId(R.id.maxPay)).check(matches(isDisplayed()));

@@ -33,9 +33,9 @@ public class PostController {
 
     private static int getPostDurationHours(int duration, @NonNull String durationUnit) {
         int durationHours = duration;
-        int hoursInDay = 24;
-        int daysInWeek = 7;
-        int daysInMonth = 30;
+        int hoursInDay = InputConstants.HOURS_IN_DAY;
+        int daysInWeek = InputConstants.DAYS_IN_WEEK;
+        int daysInMonth = InputConstants.DAYS_IN_MONTH;
 
         switch (durationUnit) {
             case "Hours":
@@ -56,25 +56,7 @@ public class PostController {
 
     private static int getPostDurationHours(String duration, @NonNull String durationUnit) {
         int durationHours = Integer.parseInt(duration);
-        int hoursInDay = 24;
-        int daysInWeek = 7;
-        int daysInMonth = 30;
-
-        switch (durationUnit) {
-            case "Hours":
-                break;
-            case "Days":
-                durationHours *= hoursInDay;
-                break;
-            case "Weeks":
-                durationHours *= (hoursInDay * daysInWeek);
-                break;
-            case "Months":
-                durationHours *= (hoursInDay * daysInMonth);
-                break;
-        }
-
-        return durationHours;
+        return getPostDurationHours(durationHours, durationUnit);
     }
 
     public <T> void createNewPost(FirebaseCallback<T> callback, PostModel post) {
@@ -208,7 +190,7 @@ public class PostController {
     }
 
     private ArrayList<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
-        String jobType = Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(0))).toString();
+        String jobType = Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(0))).toString();
         if (!jobType.isEmpty()) {
             ArrayList<String> cat = new ArrayList<>();
             cat.add(jobType);
@@ -229,8 +211,8 @@ public class PostController {
     }
 
     private ArrayList<PostModel> filterByPayRange(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
-        int minPay = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(1)));
-        int maxPay = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(2)));
+        int minPay = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(1)));
+        int maxPay = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(2)));
         boolean minPaySet = minPay >= 0;
         boolean maxPaySet = maxPay >= 0;
         if (minPaySet && maxPaySet) {
@@ -279,13 +261,13 @@ public class PostController {
     }
 
     private ArrayList<PostModel> filterByDurationRange(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
-        int minDuration = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(3)));
-        int maxDuration = (int) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(4)));
-        String durationUnit = (String) Objects.requireNonNull(filters.get(InputConstants.HASH_MAP_KEY.get(5)));
+        int minDuration = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(3)));
+        int maxDuration = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(4)));
+        String durationUnit = (String) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(5)));
         boolean minDurSet = minDuration >= 0;
         boolean maxDurSet = maxDuration >= 0;
         if (minDurSet && maxDurSet) {
-            filteredPosts = filterByDurationRange(minDuration, maxDuration, InputConstants.HASH_MAP_KEY.get(5), filteredPosts);
+            filteredPosts = filterByDurationRange(minDuration, maxDuration, InputConstants.FILTER_KEYS.get(5), filteredPosts);
         } else if (maxDurSet) {
             filteredPosts = filterByMaxDuration(maxDuration, durationUnit, filteredPosts);
         } else if (minDurSet) {
@@ -333,7 +315,7 @@ public class PostController {
     }
 
     private ArrayList<PostModel> filterByUrgency(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> posts) {
-        String urgency = (String) filters.get(InputConstants.HASH_MAP_KEY.get(6));
+        String urgency = (String) filters.get(InputConstants.FILTER_KEYS.get(6));
         if (urgency == null) {
             urgency = "";
         }

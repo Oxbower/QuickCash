@@ -1,7 +1,6 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -201,79 +200,21 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         String urgencyInput = urgencyFilter.getSelectedItem().toString().trim();
 
         if (validator.isValidJobType(jobTypeInput)) {
-            filters.put(InputConstants.HASH_MAP_KEY.get(0), jobTypeInput);
+            filters.put(InputConstants.FILTER_KEYS.get(0), jobTypeInput);
         } else {
-            filters.put(InputConstants.HASH_MAP_KEY.get(0), "");
+            filters.put(InputConstants.FILTER_KEYS.get(0), "");
         }
 
-        int minPayInt;
-        int maxPayInt;
+        buildMinMaxFilter(minPayInput, maxPayInput, filters, 1, 2);
 
-        if (!minPayInput.isEmpty() && !maxPayInput.isEmpty()) {
-            minPayInt = Integer.parseInt(minPayInput);
-            maxPayInt = Integer.parseInt(maxPayInput);
+        buildMinMaxFilter(minDurationInput, maxDurationInput, filters, 3, 4);
 
-            if (validator.isMinLessThanMax(minPayInt, maxPayInt)) {
-                filters.put(InputConstants.HASH_MAP_KEY.get(1), minPayInt);
-                filters.put(InputConstants.HASH_MAP_KEY.get(2), maxPayInt);
-            } else {
-                filters.put(InputConstants.HASH_MAP_KEY.get(1), maxPayInt);
-                filters.put(InputConstants.HASH_MAP_KEY.get(2), minPayInt);
-            }
-        } else {
-            if (!minPayInput.isEmpty()){
-                minPayInt = Integer.parseInt(minPayInput);
-            } else {
-                minPayInt = -1;
-            }
-
-            if (!maxPayInput.isEmpty()){
-                maxPayInt = Integer.parseInt(maxPayInput);
-            } else {
-                maxPayInt = -1;
-            }
-
-            filters.put(InputConstants.HASH_MAP_KEY.get(1), minPayInt);
-            filters.put(InputConstants.HASH_MAP_KEY.get(2), maxPayInt);
-        }
-
-        int minDurationInt;
-        int maxDurationInt;
-
-        if (!minDurationInput.isEmpty() && !maxDurationInput.isEmpty()) {
-            minDurationInt = Integer.parseInt(minDurationInput);
-            maxDurationInt = Integer.parseInt(maxDurationInput);
-
-            if (validator.isMinLessThanMax(minDurationInt, maxDurationInt)) {
-                filters.put(InputConstants.HASH_MAP_KEY.get(3), minDurationInt);
-                filters.put(InputConstants.HASH_MAP_KEY.get(4), maxDurationInt);
-            } else {
-                filters.put(InputConstants.HASH_MAP_KEY.get(3), maxDurationInt);
-                filters.put(InputConstants.HASH_MAP_KEY.get(4), minDurationInt);
-            }
-        } else {
-            if (!minDurationInput.isEmpty()){
-                minDurationInt = Integer.parseInt(minDurationInput);
-            } else {
-                minDurationInt = -1;
-            }
-
-            if (!maxDurationInput.isEmpty()){
-                maxDurationInt = Integer.parseInt(maxDurationInput);
-            } else {
-                maxDurationInt = -1;
-            }
-
-            filters.put(InputConstants.HASH_MAP_KEY.get(3), minDurationInt);
-            filters.put(InputConstants.HASH_MAP_KEY.get(4), maxDurationInt);
-        }
-
-        filters.put(InputConstants.HASH_MAP_KEY.get(5), durationUnitsInput);
+        filters.put(InputConstants.FILTER_KEYS.get(5), durationUnitsInput);
 
         if (validator.isValidUrgency(urgencyInput)) {
-            filters.put(InputConstants.HASH_MAP_KEY.get(6), urgencyInput);
+            filters.put(InputConstants.FILTER_KEYS.get(6), urgencyInput);
         } else {
-            filters.put(InputConstants.HASH_MAP_KEY.get(6), "");
+            filters.put(InputConstants.FILTER_KEYS.get(6), "");
         }
 
         postResults.clear();
@@ -281,6 +222,38 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         postResults.addAll(temp);
         recyclerFiller(postResults);
         filterPopup.setVisibility(View.GONE);
+    }
+
+    private void buildMinMaxFilter(String minInput, String maxInput, HashMap<String, Object> filters, int minFilterKey, int maxFilterKey) {
+        int minInt;
+        int maxInt;
+        if (!minInput.isEmpty() && !maxInput.isEmpty()) {
+            minInt = Integer.parseInt(minInput);
+            maxInt = Integer.parseInt(maxInput);
+
+            if (validator.isMinLessThanMax(minInt, maxInt)) {
+                filters.put(InputConstants.FILTER_KEYS.get(minFilterKey), minInt);
+                filters.put(InputConstants.FILTER_KEYS.get(maxFilterKey), maxInt);
+            } else {
+                filters.put(InputConstants.FILTER_KEYS.get(minFilterKey), maxInt);
+                filters.put(InputConstants.FILTER_KEYS.get(maxFilterKey), minInt);
+            }
+        } else {
+            if (!minInput.isEmpty()){
+                minInt = Integer.parseInt(minInput);
+            } else {
+                minInt = -1;
+            }
+
+            if (!maxInput.isEmpty()){
+                maxInt = Integer.parseInt(maxInput);
+            } else {
+                maxInt = -1;
+            }
+
+            filters.put(InputConstants.FILTER_KEYS.get(minFilterKey), minInt);
+            filters.put(InputConstants.FILTER_KEYS.get(maxFilterKey), maxInt);
+        }
     }
 
     public void clearFilterOnClick() {
