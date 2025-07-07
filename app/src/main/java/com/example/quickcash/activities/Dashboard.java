@@ -8,7 +8,6 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
@@ -31,7 +30,7 @@ public class Dashboard extends RunApp {
     private DashboardValidation validator;
 
     private TextView welcomeMessage;
-    private TextView userName;
+    private TextView accountName;
     private ImageView userPicture;
     private LinearLayout activePosts;
     private LinearLayout activeJobs;
@@ -71,7 +70,7 @@ public class Dashboard extends RunApp {
 
     private void initializeUI() {
         welcomeMessage = findViewById(R.id.welcomeMessage);
-        userName = findViewById(R.id.userName);
+        accountName = findViewById(R.id.accountName);
         userPicture = findViewById(R.id.userPicture);
         activePosts = findViewById(R.id.activePosts);
         activeJobs = findViewById(R.id.activeJobs);
@@ -143,8 +142,9 @@ public class Dashboard extends RunApp {
             public void onSuccess(Response<UserModel> response) {
                 UserModel user = response.data;
                 controller.setCurrentUser(user);
+                authManager.setUserModel(user);
 
-                if (userName != null) userName.setText(controller.getUserName());
+                if (accountName != null) accountName.setText(controller.getUserName());
 
                 dashboardSwitcher();
             }
