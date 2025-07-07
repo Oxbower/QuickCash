@@ -1,24 +1,20 @@
 package com.example.quickcash;
 
 import android.app.Activity;
-import android.view.View;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import android.content.Context;
 import android.content.Intent;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
-import androidx.activity.ComponentActivity;
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quickcash.activities.AccountCreation;
+import com.example.quickcash.activities.AccountSettings;
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.JobPost;
@@ -94,6 +90,13 @@ public abstract class RunApp extends AppCompatActivity {
         Intent jobPostIntent = new Intent(context, JobPost.class);
         jobPostIntent.putExtra("DEBUG", false);
         startActivity(jobPostIntent);
+        finish();
+    }
+
+    protected void moveToAccountSettingsActivity(Context context) {
+        Intent settingsIntent = new Intent(context, AccountSettings.class);
+        settingsIntent.putExtra("DEBUG", false);
+        startActivity(settingsIntent);
         finish();
     }
 }

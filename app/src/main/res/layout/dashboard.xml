@@ -35,15 +35,6 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_weight="1" />
-
-        <ImageButton
-            android:id="@+id/logoutButton"
-            android:src="@drawable/logout_button"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/logout_button_description" />
     </LinearLayout>
 
     <!-- Main Content -->

@@ -1,24 +1,17 @@
 package com.example.quickcash.espresso;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.replaceText;
-import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-
-import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.util.Log;
 
-import androidx.test.espresso.action.ScrollToAction;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.platform.app.InstrumentationRegistry;
 
@@ -120,18 +113,13 @@ public class DashboardEspressoTests {
     }
 
     @Test
-    public void checkToolBarExists() {
+    public void checkIfDashboardUIExists() {
         onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
-        onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
         onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));
         onView(withId(R.id.homeButton)).check(matches(isDisplayed()));
         onView(withId(R.id.profileButton)).check(matches(isDisplayed()));
         onView(withId(R.id.postingsButton)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkCommonFragments() {
         onView(withId(R.id.welcomeMessage)).check(matches(isDisplayed()));
         onView(withId(R.id.userName)).check(matches(isDisplayed()));
         onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
@@ -166,86 +154,5 @@ public class DashboardEspressoTests {
         onView(withId(R.id.activePosts)).check(matches(isDisplayed()));
         onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
         onView(withId(R.id.completedJobs)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void logoutAppearsOnScreen() {
-        onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void logoutRedirectUserToLogin() {
-        onView(withId(R.id.logoutButton)).perform(click());
-        verify(mockUserController).logout();
-        onView(withId(R.id.loginEmail)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void unauthorizedAfterLogout() {
-        onView(withId(R.id.logoutButton)).perform(click());
-        verify(mockUserController).logout();
-        when(mockAuthManager.isUserLoggedIn()).thenReturn(false);
-        assertFalse(dashboardValidation.isLoggedIn(this.mockAuthManager));
-    }
-
-    @Test
-    public void accountPageInfo() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.userName)).check(matches(isDisplayed()));
-        onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void accountInfoUpdate() {
-        onView(withId(R.id.profileButton)).perform(click());
-
-        onView(withId(R.id.editButton)).perform(click());
-        onView(withId(R.id.nameField)).check(matches(isDisplayed()));
-        onView(withId(R.id.emailField)).check(matches(isDisplayed()));
-
-        onView(withId(R.id.nameField)).perform(replaceText("Updated name"));
-        onView(withId(R.id.emailField)).perform(replaceText("updated@email.com"));
-
-        onView(withId(R.id.userPicture)).perform(click());
-
-        onView(withId(R.id.editButton)).perform(click());
-
-        onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
-
-    }
-
-    @Test
-    public void logoutViaAccountPage() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void addPaypalAccount() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.addPayPalButton)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void employeeFavoritesDisplayed() {
-        this.mockCallback(fakeEmployeeUser);
-        activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
-        });
-
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.favoriteJobTypes)).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withId(R.id.favoriteEmployers)).perform(scrollTo()).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void employerFavoritesDisplayed() {
-        this.mockCallback(fakeEmployerUser);
-        activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
-        });
-
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.favoriteEmployees)).perform(scrollTo()).check(matches(isDisplayed()));
     }
 }

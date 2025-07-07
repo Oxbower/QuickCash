@@ -21,6 +21,8 @@
     <string name="reset_password_button">Reset Password</string>
     <string name="create_account_button">Create an Account</string>
     <string name="post_job_button">Post Job</string>
+    <string name="edit_photo_icon">Edit Photo</string>
+    <string name="paypal_button">Add PayPal Account</string>
 
     <string name="logo_description">Quick Cash logo</string>
     <string name="profile_icon_description">User profile icon</string>
@@ -31,6 +33,9 @@
 
     <string name="welcome_message">Welcome,</string>
     <string name="tmp_account_name">User Name!</string>
+    <string name="tmp_stars">★★★★☆</string>
+    <string name="tmp_rating">4.0</string>
+    <string name="tmp_income">$1234.56</string>
 
     <string name="active_jobs_title">Current Jobs</string>
     <string name="completed_jobs_title">Completed Jobs</string>
@@ -39,6 +44,19 @@
     <string name="no_recent_jobs">No recently completed jobs</string>
     <string name="no_active_posts">No active postings</string>
     <string name="title_activity_maps">MapsActivity</string>
+    <string name="total_income">Total Income:</string>
+    <string name="account_details_title">Account Details</string>
+    <string name="favourites_title">Favourites</string>
+    <string name="fav_job_title">Job Types</string>
+    <string name="fav_employers_title">Employers</string>
+    <string name="fav_employees_title">Employees</string>
+
+    <string name="babysitting">Babysitting</string>
+    <string name="yard_work">Yard Work</string>
+    <string name="manual_labour">Manual Labour</string>
+    <string name="technology">Technology</string>
+    <string name="tutoring">Tutoring</string>
+    <string name="cleaning">Cleaning</string>
 
     <string name="base_urgency_item">Select Urgency Level</string>
     <string name="base_category_item">Select Job Category</string>

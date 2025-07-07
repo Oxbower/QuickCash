@@ -5,16 +5,19 @@
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
+      <SelectionState runConfigName="checkJobPostRedirect()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
       <SelectionState runConfigName="DashboardEspressoTests">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="employeeFavoritesDisplayed()">
+      <SelectionState runConfigName="AccountSettingsEspressoTests">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="AccountSettings">
+      <SelectionState runConfigName="checkDashboardRedirect() (1)">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="employerFavoritesDisplayed()">
+      <SelectionState runConfigName="checkIfSettingsUIExists()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>
