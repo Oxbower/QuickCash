@@ -72,6 +72,7 @@ public class AccountCreation extends RunApp {
     }
 
     private void initializeUI() {
+        // Switch to InputConstants -KP.
         String[] roles = {"Select your role", "Employer", "Employee"};
         roleSelect = findViewById(R.id.userRole);
 

@@ -26,6 +26,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 
@@ -129,10 +130,10 @@ public class LoginEspressoTests {
         onView(withId(R.id.loginEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.loginPassword)).perform(typeText(password), closeSoftKeyboard());
         onView(withId(R.id.loginRole)).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is("Employer"))).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(InputConstants.ROLE_TYPES.get(1)))).perform(click());
         onView(withId(R.id.loginButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.FAILED_AUTH)));
 
-        verify(mockController).createNewLogin(any(FirebaseCallback.class), eq(email), eq(password), eq("Employer"));
+        verify(mockController).createNewLogin(any(FirebaseCallback.class), eq(email), eq(password), eq(InputConstants.ROLE_TYPES.get(1)));
     }
 }

@@ -78,7 +78,7 @@ public class DashboardEspressoTests {
             mockUserController = mock(UserController.class);
 
             mockAuthManager = mock(AuthManager.class);
-            when(mockAuthManager.getUID()).thenReturn("123456789");
+            when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
 
             fakeEmployeeUser = new UserModel();
             fakeEmployerUser = new UserModel();

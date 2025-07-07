@@ -56,6 +56,10 @@
             android:name=".activities.JobPost"
             android:exported="true">
         </activity>
+        <activity
+            android:name=".activities.JobSearch"
+            android:exported="true">
+        </activity>
     </application>
 
 </manifest>

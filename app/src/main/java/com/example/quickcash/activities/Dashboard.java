@@ -17,6 +17,7 @@ import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -28,6 +29,7 @@ public class Dashboard extends RunApp {
     private DashboardController controller;
     private UserController userController;
     private DashboardValidation validator;
+
     private TextView welcomeMessage;
     private TextView userName;
     private ImageView userPicture;
@@ -47,13 +49,17 @@ public class Dashboard extends RunApp {
         super.onCreate(savedInstance);
         setContentView(R.layout.dashboard);
         setViewCompat(this);
+
         viewContext = Dashboard.this;
         this.initializeUI();
         this.setupListeners();
+
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+
         if (!isDebug) {
             this.dependencyInjection();
             this.onLoad();
+
             try {
                 validator.isLoggedIn(this.authManager);
             } catch (Exception e) {
@@ -92,9 +98,8 @@ public class Dashboard extends RunApp {
         });
 
         postingsButton.setOnClickListener(v -> {
-            // Temporary toast; waiting on US2 logic.
-            Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
-            if (controller.getUserRole().equals("Employer")) moveToJobPostActivity(viewContext);
+            if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(2))) moveToJobSearchActivity(viewContext);
+            if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(1))) moveToJobPostActivity(viewContext);
         });
     }
 
@@ -111,43 +116,37 @@ public class Dashboard extends RunApp {
         this.controller = controller;
         this.userController = userController;
         this.validator = new DashboardValidation();
+
         onLoad();
     }
 
     public void dashboardSwitcher() {
-        if (controller == null || controller.getCurrentUser() == null) return;
-
         String userRole = controller.getUserRole();
         String validatedRole = validator.isUserType(controller.getCurrentUser());
 
         if (!validatedRole.equals(userRole)) {
             Logger.error(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
-            Intent intent = new Intent(this, Login.class);
-            startActivity(intent);
-            finish();
-            return;
+            moveToLoginActivity(this);
         }
 
         dashboardSwitcher(userRole);
     }
 
     public void dashboardSwitcher(String userRole) {
-        boolean isEmployer = userRole != null && userRole.equals("Employer");
+        boolean isEmployer = userRole != null && userRole.equals(InputConstants.ROLE_TYPES.get(1));
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
     public void onLoad() {
-        if (controller == null) return;
-
         FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<UserModel> response) {
                 UserModel user = response.data;
-                if (user != null) {
-                    controller.setCurrentUser(user);
-                    if (userName != null) userName.setText(controller.getUserName());
-                    dashboardSwitcher();
-                }
+                controller.setCurrentUser(user);
+
+                if (userName != null) userName.setText(controller.getUserName());
+
+                dashboardSwitcher();
             }
 
             @Override

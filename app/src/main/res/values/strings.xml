@@ -14,6 +14,7 @@
     <string name="year_hint">Year</string>
     <string name="location_hint">Location</string>
     <string name="duration_hint">Duration</string>
+    <string name="search_hint">Search</string>
 
     <string name="account_button">Create Account</string>
     <string name="login_button">Login</string>
@@ -23,6 +24,10 @@
     <string name="post_job_button">Post Job</string>
     <string name="edit_photo_icon">Edit Photo</string>
     <string name="paypal_button">Add PayPal Account</string>
+    <string name="fav_employers_button">Favourite Employers</string>
+    <string name="fav_job_type_button">Favourite Job Types</string>
+    <string name="apply_filter_button">Apply Filters</string>
+    <string name="clear_filter_button">Clear Filters</string>
 
     <string name="logo_description">Quick Cash logo</string>
     <string name="profile_icon_description">User profile icon</string>
@@ -30,6 +35,8 @@
     <string name="home_button_description">Homepage button</string>
     <string name="profile_button_description">Account profile page button</string>
     <string name="postings_button_description">Postings page button</string>
+    <string name="filter_button_description">Filter button</string>
+    <string name="search_button_description">Search button</string>
 
     <string name="welcome_message">Welcome,</string>
     <string name="tmp_account_name">User Name!</string>
@@ -57,8 +64,14 @@
     <string name="technology">Technology</string>
     <string name="tutoring">Tutoring</string>
     <string name="cleaning">Cleaning</string>
+    <string name="filter_job_type_title">Filter By Job Type</string>
+    <string name="filter_pay_title">Filter By Pay</string>
+    <string name="filter_duration_title">Filter By Duration</string>
+    <string name="filter_urgency_title">Filter By Urgency</string>
+    <string name="min">Min</string>
+    <string name="max">Max</string>
 
+    <!-- Look into these; maybe funny KP. -->
     <string name="base_urgency_item">Select Urgency Level</string>
     <string name="base_category_item">Select Job Category</string>
-
 </resources>

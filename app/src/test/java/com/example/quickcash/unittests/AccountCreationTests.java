@@ -9,6 +9,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 public class AccountCreationTests {
+    // Change all these to TestConstants -KP.
     UserValidation validation;
 
     @Before

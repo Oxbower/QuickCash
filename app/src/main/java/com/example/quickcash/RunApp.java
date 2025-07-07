@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
+import androidx.activity.ComponentActivity;
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -18,6 +20,7 @@ import com.example.quickcash.activities.AccountSettings;
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.JobPost;
+import com.example.quickcash.activities.JobSearch;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.services.LocationServices;
@@ -38,19 +41,13 @@ public abstract class RunApp extends AppCompatActivity {
         locationService = new LocationServices(context, locationManager);
     }
 
-    protected void setViewCompat(Activity activity) {
-        try {
-            View mainView = activity.findViewById(android.R.id.content);
-            if (mainView != null) {
-                ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
-                    Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                    v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                    return insets;
-                });
-            }
-        } catch (Exception e) {
-            System.out.println("ViewCompat setup failed: " + e.getMessage());
-        }
+    protected void setViewCompat(ComponentActivity activity) {
+        EdgeToEdge.enable(activity);
+        ViewCompat.setOnApplyWindowInsetsListener(activity.findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
     }
 
     public void setStatusMessage(String status) {
@@ -97,6 +94,13 @@ public abstract class RunApp extends AppCompatActivity {
         Intent settingsIntent = new Intent(context, AccountSettings.class);
         settingsIntent.putExtra("DEBUG", false);
         startActivity(settingsIntent);
+        finish();
+    }
+
+    protected void moveToJobSearchActivity(Context context) {
+        Intent jobSearchIntent = new Intent(context, JobSearch.class);
+        jobSearchIntent.putExtra("DEBUG", false);
+        startActivity(jobSearchIntent);
         finish();
     }
 }

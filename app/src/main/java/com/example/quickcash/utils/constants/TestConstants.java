@@ -8,7 +8,9 @@ public class TestConstants {
         public static final String PASSWORD = "ValidPassword123!";
         public static final String ROLE_EMPLOYEE = "Employee";
         public static final String ROLE_EMPLOYER = "Employer";
+        public static final String UID = "123456789";
     }
+
     public static final class InvalidUser {
         public static final String NAME = "Invalid User 123";
         public static final String EMAIL = "invalid@email";
@@ -24,9 +26,10 @@ public class TestConstants {
     }
 
     public static final class JobPost {
+        // Fix this ordering!!! -KP.
         public static final String POSTER_ID = "fake123";
         public static final String TITLE = "test creating job post";
-        public static final String ADDRESS = "419 Parkland Drive";
+        public static final String ADDRESS = LocationConstants.VALID;
         public static final String DURATION = "5";
         public static final String DURATION_UNIT = "Hours";
         public static final String URGENCY = "High";
@@ -34,10 +37,69 @@ public class TestConstants {
         public static final String PAY = "16";
         public static final String DESCRIPTION = "fake job description";
         public static final String JOB_TYPE = "Technology";
-        public static final String START_DATE = "25-June-2025";
+        public static final String START_DATE = "25-December-2025";
         public static final String START_DAY = "25";
-        public static final String START_MONTH = "June";
+        public static final String START_MONTH = "December";
         public static final String START_YEAR = "2025";
+    }
 
+    public static final class JobPost1 {
+        public static final String POSTER_ID = "JobPoster1";
+        public static final String POSTER_NAME = "Poster 1";
+        public static final String TITLE = "The Industrial Revolution and its Consequences 1";
+        public static final String ADDRESS = "123 Street Rd";
+        public static final String DURATION = "1";
+        public static final String DURATION_UNIT = "Hours";
+        public static final String RATE = "Fixed";
+        public static final String PAY = "11";
+        public static final String DESCRIPTION = "Test job description 1.";
+        public static final String JOB_TYPE = "Babysitting";
+        public static final String START_DATE = "1-September-2025";
+        public static final String URGENCY = "Low";
+    }
+
+    public static final class JobPost2 {
+        public static final String POSTER_ID = "JobPoster2";
+        public static final String POSTER_NAME = "Poster 2";
+        public static final String TITLE = "Quiz Employment Listing 2";
+        public static final String ADDRESS = "234 Street Rd";
+        public static final String DURATION = "2";
+        public static final String DURATION_UNIT = "Days";
+        public static final String RATE = "Fixed";
+        public static final String PAY = "22";
+        public static final String DESCRIPTION = "Test job description 2.";
+        public static final String JOB_TYPE = "Babysitting";
+        public static final String START_DATE = "1-September-2025";
+        public static final String URGENCY = "Medium";
+    }
+
+    public static final class JobPost3 {
+        public static final String POSTER_ID = JobPost1.POSTER_ID;
+        public static final String POSTER_NAME = JobPost1.POSTER_NAME;
+        public static final String TITLE = "Test Job Post 3";
+        public static final String ADDRESS = "345 Street Rd";
+        public static final String DURATION = "3";
+        public static final String DURATION_UNIT = "Weeks";
+        public static final String RATE = "Fixed";
+        public static final String PAY = "333";
+        public static final String DESCRIPTION = "Test job description 3.";
+        public static final String JOB_TYPE = "Yard Work";
+        public static final String START_DATE = "15-September-2025";
+        public static final String URGENCY = "High";
+    }
+
+    public static final class JobPost4 {
+        public static final String POSTER_ID = "JobPoster4";
+        public static final String POSTER_NAME = "Poster 4";
+        public static final String TITLE = "Test Job Post 4";
+        public static final String ADDRESS = "456 Street Rd";
+        public static final String DURATION = "4";
+        public static final String DURATION_UNIT = "Months";
+        public static final String RATE = "Fixed";
+        public static final String PAY = "4444";
+        public static final String DESCRIPTION = "Test job description 4.";
+        public static final String JOB_TYPE = "Technology";
+        public static final String START_DATE = "15-October-2025";
+        public static final String URGENCY = "High";
     }
 }
