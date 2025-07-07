@@ -6,21 +6,16 @@ import static org.mockito.Mockito.*;
 import android.widget.LinearLayout;
 
 import com.example.quickcash.models.PostModel;
-import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.JobValidation;
 import com.example.quickcash.utils.validation.JobValidation.JobStatusView;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.mockito.MockedStatic;
-import org.mockito.Mockito;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class DashboardJobsLoadTest {
-
     private LinearLayout activeJobs;
     private LinearLayout completedJobs;
     private LinearLayout activePostings;
@@ -38,17 +33,17 @@ public class DashboardJobsLoadTest {
         // Mock posts with different states
         PostModel post1 = new PostModel(); // Unaccepted post
         post1.deleted = false;
-        post1.activated = false;
+        post1.accepted = false;
         post1.completed = false;
 
         PostModel post2 = new PostModel(); // Accepted, not completed
         post2.deleted = false;
-        post2.activated = true;
+        post2.accepted = true;
         post2.completed = false;
 
         PostModel post3 = new PostModel(); // Accepted and completed
         post3.deleted = false;
-        post3.activated = true;
+        post3.accepted = true;
         post3.completed = true;
 
         PostModel post4 = new PostModel(); // Deleted post

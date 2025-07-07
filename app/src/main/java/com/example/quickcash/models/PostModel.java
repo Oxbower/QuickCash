@@ -25,7 +25,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public String urgency;
     public boolean deleted;
     public boolean completed;
-    public boolean activated;
+    public boolean accepted;
 
 
     public class UniqueID extends PostModel {
@@ -64,7 +64,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.startDate = startDate;
         this.urgency = urgency;
         this.deleted = false;
-        this.activated = false;
+        this.accepted = false;
         this.completed = false;
     }
 
@@ -80,17 +80,24 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.completed = completed;
     }
 
-    public boolean isActivated() {
-        return activated;
+    public boolean isAccepted() {
+        return this.accepted;
     }
 
-    public void setActivated(boolean activated) {
-        this.activated = activated;
+    public void setAccepted(boolean accepted) {
+        this.accepted = accepted;
+    }
+
+    public boolean isDeleted() {
+        return this.deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 
     public void writeDocument(FirebaseCallback<PostModel> callback) {
         List<String> nestedDoc = new ArrayList<>();
-        nestedDoc.add(this.id.posterId);
         nestedDoc.add(this.id.postId);
         DatabaseRaw.writeDatabase(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, this);
 
@@ -100,9 +107,24 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         DatabaseRaw.writeDatabase(DatabaseCollections.CATEGORY_COLLECTION, callback, nestedDoc, id);
     }
 
-    public void updateCompletionStatus(FirebaseCallback<Void> callback, String postId, boolean completed) {
+    public void updateCompletionStatus(FirebaseCallback<PostModel> callback, String postId, boolean accepted) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
+        setAccepted(true);
+
+        DatabaseRaw.updateField(
+                DatabaseCollections.POST_COLLECTION,
+                callback,
+                nestedPath,
+                "accepted",
+                accepted
+        );
+    }
+
+    public void updateCompletedStatus(FirebaseCallback<Void> callback, String postId, boolean completed) {
+        List<String> nestedPath = new ArrayList<>();
+        nestedPath.add(postId);
+        setCompleted(true);
 
         DatabaseRaw.updateField(
                 DatabaseCollections.POST_COLLECTION,
@@ -112,22 +134,10 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
                 completed
         );
     }
-
-    public void updateActivationStatus(FirebaseCallback<Void> callback, String postId, boolean activated) {
+    public void updateDeletedStatus(FirebaseCallback<PostModel> callback, String postId, boolean deleted) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
-
-        DatabaseRaw.updateField(
-                DatabaseCollections.POST_COLLECTION,
-                callback,
-                nestedPath,
-                "activated",
-                activated
-        );
-    }
-    public void updateDeletedStatus(FirebaseCallback<Void> callback, String postId, boolean deleted) {
-        List<String> nestedPath = new ArrayList<>();
-        nestedPath.add(postId);
+        setDeleted(true);
 
         DatabaseRaw.updateField(
                 DatabaseCollections.POST_COLLECTION,

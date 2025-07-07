@@ -1,6 +1,6 @@
 package com.example.quickcash.activities;
 
-import android.content.Intent;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -10,20 +10,21 @@ import android.widget.Toast;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.models.PostModel;
-import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 
-import com.example.quickcash.utils.validation.PostValidation;
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.PostingDetailsValidation;
 
 /**
  * Activity to display details of a PostModel and allow completing or deleting based on role and status.
  */
 public class PostingDetails extends RunApp {
+    private Context viewContext;
     private PostModel post;
-    private PostValidation validator;
+    private PostingDetailsValidation validator;
     private boolean isEmployer;
 
     // UI components
@@ -37,7 +38,7 @@ public class PostingDetails extends RunApp {
     private TextView rateValue;
     private TextView startDateValue;
     private TextView durationValue;
-    private Button completeButton;
+    private Button acceptButton;
     private Button deleteButton;
 
     @Override
@@ -46,6 +47,50 @@ public class PostingDetails extends RunApp {
         setContentView(R.layout.posting_details);
         setViewCompat(this);
 
+        this.viewContext = PostingDetails.this;
+
+        this.initializeUI();
+        this.setupListeners();
+
+        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+
+        if (!isDebug) {
+            Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
+            this.dependencyInjection();
+        }
+    }
+
+    private PostModel getSelectedPost() {
+        return this.getIntent().getSerializableExtra("post", PostModel.class);
+    }
+
+    private boolean getUserRole() {
+        return this.getIntent().getBooleanExtra("isEmployer", false);
+    }
+
+    private void dependencyInjection () {
+        this.validator = new PostingDetailsValidation();
+
+        if (getIntent() != null && getIntent().hasExtra("post")) {
+            this.post = getSelectedPost();
+            this.isEmployer = getUserRole();
+            this.displayPostDetails();
+        }
+    }
+
+    public void dependencyInjection (PostModel post, boolean isEmployer) {
+        this.validator = new PostingDetailsValidation();
+        this.post = post;
+        this.isEmployer = isEmployer;
+        this.displayPostDetails();
+    }
+
+    private void setupListeners() {
+        acceptButton.setOnClickListener(v -> onClickAccept());
+        deleteButton.setOnClickListener(v -> onClickDelete());
+    }
+
+    public void initializeUI() {
         // bind UI
         jobTitle = findViewById(R.id.jobTitle);
         description = findViewById(R.id.description);
@@ -53,54 +98,15 @@ public class PostingDetails extends RunApp {
         expireTag = findViewById(R.id.expireTag);
         priorityTag = findViewById(R.id.priorityTag);
         postedByValue = findViewById(R.id.postedByValue);
-        locationValue = findViewById(R.id.LocationValue);
+        locationValue = findViewById(R.id.locationValue);
         rateValue = findViewById(R.id.rateValue);
-        startDateValue = findViewById(R.id.StartDateValue);
+        startDateValue = findViewById(R.id.startDateValue);
         durationValue = findViewById(R.id.durationValue);
-        completeButton = findViewById(R.id.complete_button);
-        deleteButton = findViewById(R.id.delete_button);
-
-        // default validation
-        validator = new PostValidation();
-
-        // inject test or real data
-        Intent intent = getIntent();
-        isEmployer = intent.getBooleanExtra("isEmployer", false);
-        String posterId = intent.getStringExtra("posterId");
-        String postId   = intent.getStringExtra("postId");
-        boolean testMode = intent.getBooleanExtra("testMode", false);
-
-
-        if (!testMode) {
-            post = new PostModel();
-            post.setAuthManager(authManager);
-            post.id = post.new UniqueID(posterId, postId);
-
-            post.readDocument(new FirebaseCallback<PostModel>() {
-                @Override
-                public void onSuccess(Response<PostModel> response) {
-                    post = response.data;
-                    renderUI();
-                }
-
-                @Override
-                public void onError(Response<PostModel> response) {
-                    Toast.makeText(PostingDetails.this,
-                            EnvironmentConstants.FAILED_SHOW_POSTING,
-                            Toast.LENGTH_SHORT).show();
-                    finish();
-                }
-            }, PostModel.class);
-        }
-        // set button listeners
-        completeButton.setOnClickListener(v -> handleCompletePressed());
-        deleteButton  .setOnClickListener(v -> handleDeletePressed());
+        acceptButton = findViewById(R.id.completeButton);
+        deleteButton = findViewById(R.id.deleteButton);
     }
 
-    /**
-     * Render UI elements and button visibility based on post state and role.
-     */
-    public void renderUI() {
+    public void displayPostDetails() {
         // fill in fields
         jobTitle.setText(post.title);
         description.setText(post.description);
@@ -116,73 +122,42 @@ public class PostingDetails extends RunApp {
         startDateValue.setText(post.startDate);
         durationValue.setText(post.duration + " " + post.durationUnit);
 
+        boolean deleteButtonVisible = validator.showDeleteButton(post, isEmployer);
+        boolean acceptButtonVisible = validator.showAcceptButton(post, isEmployer);
         // determine button visibility
-        boolean showComplete = PostingDetailsValidation.shouldShowCompleteButton(post, isEmployer);
-        boolean showDelete   = PostingDetailsValidation.shouldShowDeleteButton(post, isEmployer);
-
-        completeButton.setVisibility(showComplete ? View.VISIBLE : View.GONE);
-        deleteButton  .setVisibility(showDelete   ? View.VISIBLE : View.GONE);
+        acceptButton.setVisibility(acceptButtonVisible ? View.VISIBLE : View.GONE);
+        deleteButton.setVisibility(deleteButtonVisible ? View.VISIBLE : View.GONE);
     }
 
-    /**
-     * Handle Complete button click
-     */
-    public void handleCompletePressed() {
-        post.updateCompletionStatus(new FirebaseCallback<Void>() {
-            @Override public void onSuccess(Response<Void> resp) {
+    public void onClickAccept() {
+        FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override public void onSuccess(Response<PostModel> resp) {
                 Toast.makeText(PostingDetails.this,
-                        "Job marked completed", Toast.LENGTH_SHORT).show();
-                navigateBack();
+                        "Job marked accepted", Toast.LENGTH_SHORT).show();
+                moveToDashboardActivity(viewContext);
             }
-            @Override public void onError(Response<Void> resp) {
+            @Override public void onError(Response<PostModel> resp) {
                 Toast.makeText(PostingDetails.this,
-                        "Failed to complete job", Toast.LENGTH_SHORT).show();
+                        "Failed accepting job", Toast.LENGTH_SHORT).show();
             }
-        }, post.id.postId, true);
+        };
+
+        post.updateCompletionStatus(firebaseResponse, post.id.postId, true);
     }
 
-    /**
-     * Handle Delete button click
-     */
-    public void handleDeletePressed() {
-        post.updateDeletedStatus(new FirebaseCallback<Void>() {
-            @Override public void onSuccess(Response<Void> resp) {
+    public void onClickDelete() {
+        FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override public void onSuccess(Response<PostModel> resp) {
                 Toast.makeText(PostingDetails.this,
                         "Job deleted", Toast.LENGTH_SHORT).show();
-                navigateBack();
+                moveToDashboardActivity(viewContext);
             }
-            @Override public void onError(Response<Void> resp) {
+            @Override public void onError(Response<PostModel> resp) {
                 Toast.makeText(PostingDetails.this,
-                        "Failed to delete job", Toast.LENGTH_SHORT).show();
+                        "Failed deleting job", Toast.LENGTH_SHORT).show();
             }
-        }, post.id.postId, true);
-    }
+        };
 
-    /**
-     * Injectable for testing
-     */
-    public void setMockPostModel(PostModel mockPost) {
-        this.post = mockPost;
-        renderUI();
+        post.updateDeletedStatus(firebaseResponse, post.id.postId, true);
     }
-
-    /**
-     * Injectable for testing
-     */
-    public void setMockUserModel(UserModel mockUser) {
-        this.isEmployer = mockUser.role != null &&
-                mockUser.role.equalsIgnoreCase("employer");
-        renderUI();
-    }
-
-    /**
-     * Navigate back to Dashboard
-     */
-    private void navigateBack() {
-        Intent i = new Intent(this, Dashboard.class);
-        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        startActivity(i);
-        finish();
-    }
-
 }
