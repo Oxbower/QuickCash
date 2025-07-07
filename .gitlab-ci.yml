@@ -37,6 +37,7 @@ before_script:
   - export ANDROID_HOME="${PWD}/android-home"
   # Create a new directory at specified location
   - install -d $ANDROID_HOME
+  - echo "sdk.dir=${ANDROID_HOME}" > local.properties
   # Here we are installing androidSDK tools from official source,
   # (the key thing here is the url from where you are downloading these sdk tool for command line, so please do note this url pattern there and here as well)
   # after that unzipping those tools and
@@ -69,7 +70,7 @@ lintDebug:
     - ./gradlew -Pci --console=plain :app:lintDebug -PbuildDir=lint
   only:
     - main
-    - master
+    - dev
 
 # Make Project
 assembleDebug:
@@ -82,7 +83,7 @@ assembleDebug:
       - app/build/outputs/
   only:
     - main
-    - master
+    - dev
 
 # Run all tests, if any fails, interrupt the pipeline(fail it)
 debugTests:
@@ -92,7 +93,7 @@ debugTests:
     - ./gradlew -Pci --console=plain :app:testDebug
   only:
     - main
-    - master
+    - dev
 
 unit_tests:
   stage: test
@@ -105,4 +106,4 @@ unit_tests:
       - app/build/reports/tests/
   only:
     - main
-    - master
+    - dev

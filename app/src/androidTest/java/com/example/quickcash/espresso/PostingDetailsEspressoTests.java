@@ -26,6 +26,7 @@ import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 
 import org.junit.Before;
@@ -83,7 +84,7 @@ public class PostingDetailsEspressoTests {
             });
 
         } catch (Exception e) {
-            Log.e("EspressoTest", "Setup failed", e);
+            Log.e(EnvironmentConstants.ESPRESSO_TAG, "Setup failed", e);
             throw new Exception("PostingDetails Espresso setup failed.", e);
         }
     }
@@ -127,9 +128,9 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployerSeesDeleteButtonForUnaccepted() {
-        mockPost.completed = false;
-        mockPost.activated = false;
-        fakeUser.role = "employer";
+        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYER;
+        when(mockPost.isActivated()).thenReturn(false);
+        when(mockPost.isCompleted()).thenReturn(false);
 
         activity.onActivity(PostingDetails::renderUI);
 
@@ -146,9 +147,9 @@ public class PostingDetailsEspressoTests {
 
     @Test
     public void testEmployerSeesCompleteButtonForActiveJob() {
-        mockPost.completed = false;
-        mockPost.activated = true;
-        fakeUser.role = "employer";
+        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYER;
+        when(mockPost.isActivated()).thenReturn(true);
+        when(mockPost.isCompleted()).thenReturn(false);
 
         activity.onActivity(PostingDetails::renderUI);
 
