@@ -86,7 +86,7 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/userName"
+                            android:id="@+id/accountName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/tmp_account_name"
@@ -250,7 +250,7 @@
                             android:layout_height="45dp"
                             android:layout_gravity="center"
                             android:backgroundTint="@color/company_slate"
-                            android:text="@string/reset_password_button"
+                            android:text="@string/paypal_button"
                             android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold"/>
@@ -406,10 +406,9 @@
                                     android:orientation="vertical">
 
                                     <TextView
-                                        android:id="@+id/accountName"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Account Name"
+                                        android:text="@string/tmp_account_name"
                                         android:textSize="14sp"
                                         android:textStyle="bold"
                                         android:textColor="#000000" />

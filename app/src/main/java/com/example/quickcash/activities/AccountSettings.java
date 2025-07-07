@@ -1,6 +1,5 @@
 package com.example.quickcash.activities;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,31 +11,25 @@ import android.widget.TextView;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
-import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 
 public class AccountSettings extends RunApp {
-    private Context viewContext;
-    private DashboardController controller;
     private UserController userController;
+    private UserModel userModel;
+
     private TextView accountName;
     private EditText nameField;
     private EditText emailField;
     private Button editButton;
-    private Button changePasswordButton;
+    private Button resetPasswordButton;
     private Button addPayPalButton;
     private ImageButton logoutButton;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
-
-    private boolean isEditing = false;
-    private boolean isTestMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -45,28 +38,23 @@ public class AccountSettings extends RunApp {
         setViewCompat(this);
 
         this.initializeUI();
-        this.setupListeners();
-
-        String userRole = getIntent().getStringExtra("USER_ROLE");
-        String userName = getIntent().getStringExtra("USER_NAME");
-        String userEmail = getIntent().getStringExtra("USER_EMAIL");
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
-        isTestMode = isDebug;
 
         if (!isDebug) {
+            userModel = getIntent().getSerializableExtra("user_model", UserModel.class);
+            this.setupListeners();
             this.dependencyInjection();
-            this.onLoad();
-        } else {
-            if (userRole.equals("Employer")) {
+
+            if (userModel.role.equals("Employer")) {
                 showEmployerFavorites();
             } else {
                 showEmployeeFavorites();
             }
 
-            accountName.setText(userName);
-            nameField.setText(userName);
-            emailField.setText(userEmail);
+            accountName.setText(userModel.name);
+            nameField.setText(userModel.name);
+            emailField.setText(userModel.email);
         }
     }
 
@@ -76,7 +64,7 @@ public class AccountSettings extends RunApp {
         emailField = findViewById(R.id.emailField);
 
         editButton = findViewById(R.id.editButton);
-        changePasswordButton = findViewById(R.id.changePasswordButton);
+        resetPasswordButton = findViewById(R.id.resetPasswordButton);
         addPayPalButton = findViewById(R.id.addPayPalButton);
 
         logoutButton = findViewById(R.id.logoutButton);
@@ -88,7 +76,7 @@ public class AccountSettings extends RunApp {
     private void setupListeners() {
         editButton.setOnClickListener(v -> toggleEditMode());
 
-        changePasswordButton.setOnClickListener(v -> {
+        resetPasswordButton.setOnClickListener(v -> {
             // To be implemented in iteration 3.
         });
 
@@ -101,22 +89,14 @@ public class AccountSettings extends RunApp {
             moveToLoginActivity(this);
         });
 
-        homeButton.setOnClickListener(v -> {
-            moveToDashboardActivity(this);
-        });
+        homeButton.setOnClickListener(v -> moveToDashboardActivity(this));
 
-        profileButton.setOnClickListener(v -> {
-            moveToAccountSettingsActivity(this);
-        });
+        profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(this));
 
-        // Refactor to handle createPostButton -KP.
         postingsButton.setOnClickListener(v -> {
-            moveToJobPostActivity(this);
+            if (userModel.role.equals("Employer")) moveToJobPostActivity(this);
+            //if (userRole.equals("Employee")) moveToJobSearchActivity(this);
         });
-
-        //postingsButton.setOnClickListener(v -> {
-            //moveToJobSearcActivity(this);
-        //});
 
         findViewById(R.id.userPicture).setOnClickListener(v -> {
             // To be implemented in iteration 3.
@@ -125,25 +105,21 @@ public class AccountSettings extends RunApp {
 
     private void dependencyInjection() {
         // Used when regularly running app.
-        this.controller = new DashboardController(this.authManager);
         this.userController = new UserController(this.authManager);
+        setupRoleBasedUI(this.userModel);
     }
 
-    public void dependencyInjection(AuthManager authManager, DashboardController dashboardController, UserController userController) {
+    public void dependencyInjection(AuthManager authManager, UserController controller, UserModel user) {
         // Used when testing with mocks.
+        this.userController = controller;
         this.authManager = authManager;
-        this.controller = dashboardController;
-        this.userController = userController;
-        this.isTestMode = true;
+        this.userModel = user;
 
-        if (controller != null && controller.getCurrentUser() != null) {
-            UserModel user = controller.getCurrentUser();
-            setupRoleBasedUI(user);
-        } else {
-            showEmployeeFavorites();
-        }
-
-        this.onLoad();
+        setupRoleBasedUI(this.userModel);
+        setupListeners();
+        accountName.setText(userModel.name);
+        nameField.setText(userModel.name);
+        emailField.setText(userModel.email);
     }
 
     private void toggleEditMode() {
@@ -192,31 +168,5 @@ public class AccountSettings extends RunApp {
                 showEmployeeFavorites();
             }
         }
-    }
-
-    public void onLoad() {
-        if (controller == null) return;
-
-        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
-            @Override
-            public void onSuccess(Response<UserModel> response) {
-                UserModel user = response.data;
-
-                if (user != null) {
-                    controller.setCurrentUser(user);
-
-                    if (accountName != null) accountName.setText(user.name);
-                    if (nameField != null) nameField.setText(user.name);
-                    if (emailField != null) emailField.setText(user.email);
-
-                    setupRoleBasedUI(user);
-                }
-            }
-
-            @Override
-            public void onError(Response<UserModel> response) {}
-        };
-
-        controller.getUser(firebaseResponse);
     }
 }

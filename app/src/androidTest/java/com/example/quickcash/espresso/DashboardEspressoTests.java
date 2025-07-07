@@ -1,17 +1,13 @@
 package com.example.quickcash.espresso;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import android.util.Log;
@@ -158,83 +154,5 @@ public class DashboardEspressoTests {
         onView(withId(R.id.activePosts)).check(matches(isDisplayed()));
         onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
         onView(withId(R.id.completedJobs)).check(matches(isDisplayed()));
-    }
-
-    // Account Settings Page Espresso Tests
-    @Test
-    public void checkIfSettingsUIExists() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.topBar)).check(matches(isDisplayed()));
-        onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
-        onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));
-        onView(withId(R.id.homeButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.profileButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.postingsButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.editButton)).perform(click());
-        onView(withId(R.id.nameField)).check(matches(isDisplayed()));
-        onView(withId(R.id.emailField)).check(matches(isDisplayed()));
-        onView(withId(R.id.userPicture)).perform(click());
-        onView(withId(R.id.addPayPalButton)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkIfEmployeeFavsExists() {
-        this.mockCallback(fakeEmployeeUser);
-        activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
-        });
-
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.favoriteJobTypes)).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withId(R.id.favoriteEmployers)).perform(scrollTo()).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkIfEmployerFavsExists() {
-        this.mockCallback(fakeEmployerUser);
-        activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
-        });
-
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.favoriteEmployees)).perform(scrollTo()).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkLogoutRedirect() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.logoutButton)).perform(click());
-        verify(mockUserController).logout();
-        onView(withId(R.id.loginEmail)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkUnauthorizedAccess() {
-        onView(withId(R.id.logoutButton)).perform(click());
-        verify(mockUserController).logout();
-        when(mockAuthManager.isUserLoggedIn()).thenReturn(false);
-        assertFalse(dashboardValidation.isLoggedIn(this.mockAuthManager));
-    }
-
-    @Test
-    public void checkDashboardRedirect() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.homeButton)).perform(click());
-        onView(withId(R.id.welcomeMessage)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkJobPostRedirect() {
-        // Refactor to deal with createPostButton -KP.
-        onView(withId(R.id.postingsButton)).perform(click());
-        onView(withId(R.id.title)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkJobSearchRedirect() {
-        // Refactor to deal with postingsButton -KP.
-        //onView(withId(R.id.postingsButton)).perform(click());
-        //onView(withId(R.id.filterMenu)).check(matches(isDisplayed()));
     }
 }

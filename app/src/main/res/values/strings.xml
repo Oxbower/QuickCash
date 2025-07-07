@@ -22,6 +22,7 @@
     <string name="create_account_button">Create an Account</string>
     <string name="post_job_button">Post Job</string>
     <string name="edit_photo_icon">Edit Photo</string>
+    <string name="paypal_button">Add PayPal Account</string>
 
     <string name="logo_description">Quick Cash logo</string>
     <string name="profile_icon_description">User profile icon</string>
