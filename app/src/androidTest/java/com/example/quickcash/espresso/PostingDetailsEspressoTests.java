@@ -81,7 +81,7 @@ public class PostingDetailsEspressoTests {
             activity.dependencyInjection(mockPost, false);
         });
 
-        onView(withId(R.id.completeButton)).check(matches(isDisplayed())).perform(click());
+        onView(withId(R.id.acceptButton)).check(matches(isDisplayed())).perform(click());
         onView(withId(R.id.deleteButton)).check(matches(not(isDisplayed())));
 
         verify(mockPost).updateCompletionStatus(
@@ -97,7 +97,7 @@ public class PostingDetailsEspressoTests {
             activity.dependencyInjection(mockPost, true);
         });
 
-        onView(withId(R.id.completeButton)).check(matches(not(isDisplayed())));
+        onView(withId(R.id.acceptButton)).check(matches(not(isDisplayed())));
         onView(withId(R.id.deleteButton)).check(matches(isDisplayed())).perform(click());
 
         verify(mockPost).updateDeletedStatus(
@@ -130,7 +130,7 @@ public class PostingDetailsEspressoTests {
             activity.dependencyInjection(mockPost, false);
         });
 
-        onView(withId(R.id.completeButton))
+        onView(withId(R.id.acceptButton))
                 .check(matches(isDisplayed()))
                 .perform(click());
 

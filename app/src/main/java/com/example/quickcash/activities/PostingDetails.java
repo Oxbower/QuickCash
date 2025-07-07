@@ -102,7 +102,7 @@ public class PostingDetails extends RunApp {
         rateValue = findViewById(R.id.rateValue);
         startDateValue = findViewById(R.id.startDateValue);
         durationValue = findViewById(R.id.durationValue);
-        acceptButton = findViewById(R.id.completeButton);
+        acceptButton = findViewById(R.id.acceptButton);
         deleteButton = findViewById(R.id.deleteButton);
     }
 
