@@ -3,7 +3,10 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:layout_margin="12dp"
-    android:elevation="2dp">
+    android:elevation="2dp"
+    android:clickable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:focusable="true">
 
 
     <TextView

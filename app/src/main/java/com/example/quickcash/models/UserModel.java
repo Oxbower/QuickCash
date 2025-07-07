@@ -39,4 +39,8 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         nestedDoc.add(user.getUID());
         DatabaseRaw.readDatabaseStaticSingleValue(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, objectClass);
     }
+
+    public String getUID() {
+        return user.getUID();
+    }
 }

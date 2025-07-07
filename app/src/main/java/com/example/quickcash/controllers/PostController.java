@@ -38,4 +38,6 @@ public class PostController {
     public <T> void getPostByPoster(FirebaseCallback<T> callback) {
         //implement this
     }
+
+
 }
