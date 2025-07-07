@@ -19,6 +19,7 @@ import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
@@ -131,20 +132,14 @@ public class JobPost extends RunApp {
     }
 
     public void loadDurationUnitSpinner() {
-        List<String> units = new ArrayList<>();
-        units.add("Hours");
-        units.add("Days");
-        units.add("Weeks");
-        units.add("Months");
+        List<String> units = InputConstants.DURATION_UNITS;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, units);
         durationUnit.setAdapter(adapter);
     }
 
     public void loadRateSpinner() {
-        List<String> rates = new ArrayList<>();
-        rates.add("Hourly");
-        rates.add("Fixed");
+        List<String> rates = InputConstants.RATE_TYPES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, rates);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -152,14 +147,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadCategorySpinner() {
-        List<String> categories = new ArrayList<>();
-        categories.add(getString(R.string.base_category_item));
-        categories.add("Babysitting");
-        categories.add("Yard Work");
-        categories.add("Manual Labour");
-        categories.add("Technology");
-        categories.add("Tutoring");
-        categories.add("Cleaning");
+        List<String> categories = InputConstants.JOB_TYPES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, categories);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -167,11 +155,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadUrgencySpinner() {
-        List<String> urgencies = new ArrayList<>();
-        urgencies.add(getString(R.string.base_urgency_item));
-        urgencies.add("Low");
-        urgencies.add("Medium");
-        urgencies.add("High");
+        List<String> urgencies = InputConstants.URGENCY_TYPES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencies);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -258,8 +242,8 @@ public class JobPost extends RunApp {
         urgencyText = urgency.getSelectedItem().toString().trim();
 
         if (!validator.validateDate(dateText)) message += EnvironmentConstants.INVALID_DATE + "\n";
-        if (!validator.validatePositiveNumber(amountText)) message += EnvironmentConstants.INVALID_AMOUNT + "\n";
-        if (!validator.validatePositiveNumber(durationText)) message += EnvironmentConstants.INVALID_DURATION + "\n";
+        if (validator.validatePositiveNumber(amountText)) message += EnvironmentConstants.INVALID_AMOUNT + "\n";
+        if (validator.validatePositiveNumber(durationText)) message += EnvironmentConstants.INVALID_DURATION + "\n";
         if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
         if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
         if (urgencyText.equals(getString(R.string.base_urgency_item))) message += EnvironmentConstants.INVALID_URGENCY + "\n";
@@ -271,13 +255,13 @@ public class JobPost extends RunApp {
     }
 
     private void dependencyInjection() {
-        //Should only be used in this class
+        // Should only be used in this class.
         this.controller = new PostController(this.authManager);
         this.validator = new PostValidation();
     }
 
     public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService) {
-        //Allows mocked dependency for testing
+        // Allows mocked dependency for testing.
         this.controller = controller;
         this.validator = validator;
         this.locationService = locationService;
@@ -302,12 +286,12 @@ public class JobPost extends RunApp {
                 locationText,
                 durationText,
                 durationUnitText,
+                rateText,
                 amountText,
                 descriptionText,
                 categoryText,
                 dateText,
-                urgencyText,
-                rateText);
-        controller.createNewPost(firebaseResponse, post);
+                urgencyText);
+        this.controller.createNewPost(firebaseResponse, post);
     }
 }
