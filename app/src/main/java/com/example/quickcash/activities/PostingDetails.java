@@ -47,18 +47,18 @@ public class PostingDetails extends RunApp {
         setViewCompat(this);
 
         // bind UI
-        jobTitle       = findViewById(R.id.jobTitle);
-        description    = findViewById(R.id.description);
-        categoryTag    = findViewById(R.id.categoryTag);
-        expireTag      = findViewById(R.id.expireTag);
-        priorityTag    = findViewById(R.id.priorityTag);
-        postedByValue  = findViewById(R.id.postedByValue);
-        locationValue  = findViewById(R.id.LocationValue);
-        rateValue      = findViewById(R.id.rateValue);
+        jobTitle = findViewById(R.id.jobTitle);
+        description = findViewById(R.id.description);
+        categoryTag = findViewById(R.id.categoryTag);
+        expireTag = findViewById(R.id.expireTag);
+        priorityTag = findViewById(R.id.priorityTag);
+        postedByValue = findViewById(R.id.postedByValue);
+        locationValue = findViewById(R.id.LocationValue);
+        rateValue = findViewById(R.id.rateValue);
         startDateValue = findViewById(R.id.StartDateValue);
-        durationValue  = findViewById(R.id.durationValue);
+        durationValue = findViewById(R.id.durationValue);
         completeButton = findViewById(R.id.complete_button);
-        deleteButton   = findViewById(R.id.delete_button);
+        deleteButton = findViewById(R.id.delete_button);
 
         // default validation
         validator = new PostValidation();

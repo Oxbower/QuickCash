@@ -68,12 +68,12 @@ public class Dashboard extends RunApp {
 
         if (!isDebug) {
             dependencyInjection();
-            boolean testMode = getIntent().getBooleanExtra("testMode", false);
-            if (testMode) {
-                runTestMode();
-            } else {
-                onLoad();
-            }
+//            boolean testMode = getIntent().getBooleanExtra("testMode", false);
+//            if (testMode) {
+//                runTestMode();
+//            } else {
+            onLoad();
+//            }
 
             try {
                 validator.isLoggedIn(this.authManager);
@@ -84,24 +84,24 @@ public class Dashboard extends RunApp {
             }
         }
     }
-    private void runTestMode() {
-        PostModel job = new PostModel();
-        job.id            = job.new UniqueID("testUser","testPost");
-        job.title         = "Travelling Companion";
-        job.address       = "Frodo Baggins";
-        job.duration      = "7";
-        job.durationUnit  = "months";
-        job.rate          = "Hourly";
-        job.pay           = "0";
-        job.description   = "Demo";
-        job.category      = "DemoCat";
-        job.startDate     = "2025-07-10";
-        job.urgency       = "High";
-        job.activated     = true;
-        job.completed     = false;
-
-        loadJobsIntoDashboard(Collections.singletonList(job), false);
-    }
+//    private void runTestMode() {
+//        PostModel job = new PostModel();
+//        job.id            = job.new UniqueID("testUser","testPost");
+//        job.title         = "Travelling Companion";
+//        job.address       = "Frodo Baggins";
+//        job.duration      = "7";
+//        job.durationUnit  = "months";
+//        job.rate          = "Hourly";
+//        job.pay           = "0";
+//        job.description   = "Demo";
+//        job.category      = "DemoCat";
+//        job.startDate     = "2025-07-10";
+//        job.urgency       = "High";
+//        job.activated     = true;
+//        job.completed     = false;
+//
+//        loadJobsIntoDashboard(Collections.singletonList(job), false);
+//    }
 
     private void initializeUI() {
         welcomeMessage = findViewById(R.id.welcomeMessage);
@@ -185,21 +185,24 @@ public class Dashboard extends RunApp {
             public void onSuccess(Response<UserModel> userResp) {
                 UserModel user = userResp.data;
                 controller.setCurrentUser(user);
-                userName.setText(controller.getUserName());
+
+                if (userName != null) userName.setText(controller.getUserName());
+
                 dashboardSwitcher();
 
-                boolean isEmployer = "Employer".equalsIgnoreCase(controller.getUserRole());
-                controller.getPostByPoster(new FirebaseCallback<List<PostModel>>() {
-                    @Override
-                    public void onSuccess(Response<List<PostModel>> jobsResp) {
-                        loadJobsIntoDashboard(jobsResp.data, isEmployer);
-                    }
-                    @Override
-                    public void onError(Response<List<PostModel>> r) {
-                        Toast.makeText(Dashboard.this,
-                                "Failed to load jobs", Toast.LENGTH_SHORT).show();
-                    }
-                });
+//                boolean isEmployer = "Employer".equalsIgnoreCase(controller.getUserRole());
+//
+//                controller.getPostByPoster(new FirebaseCallback<List<PostModel>>() {
+//                    @Override
+//                    public void onSuccess(Response<List<PostModel>> jobsResp) {
+//                        loadJobsIntoDashboard(jobsResp.data, isEmployer);
+//                    }
+//                    @Override
+//                    public void onError(Response<List<PostModel>> r) {
+//                        Toast.makeText(Dashboard.this,
+//                                "Failed to load jobs", Toast.LENGTH_SHORT).show();
+//                    }
+//                });
             }
             @Override
             public void onError(Response<UserModel> r) {
@@ -210,67 +213,67 @@ public class Dashboard extends RunApp {
     }
 
 
-    private void loadJobsIntoDashboard(List<PostModel> jobs, boolean isEmployer) {
-
-        activePostsContent   .removeAllViews();
-        activeJobsContent    .removeAllViews();
-        completedJobsContent .removeAllViews();
-
-        LayoutInflater inflater = LayoutInflater.from(this);
-
-        for (PostModel post : jobs) {
-            JobValidation.JobStatusView viewType =
-                    JobValidation.getJobViewForUser(post, isEmployer);
-
-            if (viewType == JobValidation.JobStatusView.HIDDEN) continue;
-
-
-            View jobView = inflater.inflate(R.layout.short_posting,
-                    activeJobsContent, false);
-
-            ((TextView) jobView.findViewById(R.id.jobTitle))
-                    .setText(post.title);
-            ((TextView) jobView.findViewById(R.id.tag1))
-                    .setText(post.address);
-            ((TextView) jobView.findViewById(R.id.tag2))
-                    .setText(post.duration + " " + post.durationUnit);
-            ((TextView) jobView.findViewById(R.id.tag3))
-                    .setText((post.rate.equalsIgnoreCase("Hourly") ? "$" : "")
-                            + post.pay
-                            + (post.rate.equalsIgnoreCase("Hourly") ? "/hr" : ""));
-
-
-            jobView.setOnClickListener(v -> {
-                Intent i = new Intent(Dashboard.this, PostingDetails.class);
-                i.putExtra("posterId", post.id.posterId);
-                i.putExtra("postId",   post.id.postId);
-                startActivity(i);
-            });
-
-            switch (viewType) {
-                case ACTIVE_POSTING:
-                    activePosts.setVisibility(View.VISIBLE);
-                    activePostsContent.setVisibility(View.VISIBLE);
-                    activePostsContent.addView(jobView);
-                    break;
-                case ACTIVE_JOB:
-                    activeJobs.setVisibility(View.VISIBLE);
-                    activeJobsContent.setVisibility(View.VISIBLE);
-                    activeJobsContent.addView(jobView);
-                    break;
-                case COMPLETED_JOB:
-                    completedJobs.setVisibility(View.VISIBLE);
-                    completedJobsContent.setVisibility(View.VISIBLE);
-                    completedJobsContent.addView(jobView);
-                    break;
-            }
-        }
-        activePostsEmpty   .setVisibility(activePostsContent.getChildCount()==0
-                ? View.VISIBLE : View.GONE);
-        activeJobsEmpty    .setVisibility(activeJobsContent.getChildCount()==0
-                ? View.VISIBLE : View.GONE);
-        completedJobsEmpty .setVisibility(completedJobsContent.getChildCount()==0
-                ? View.VISIBLE : View.GONE);
-    }
+//    private void loadJobsIntoDashboard(List<PostModel> jobs, boolean isEmployer) {
+//
+//        activePostsContent   .removeAllViews();
+//        activeJobsContent    .removeAllViews();
+//        completedJobsContent .removeAllViews();
+//
+//        LayoutInflater inflater = LayoutInflater.from(this);
+//
+//        for (PostModel post : jobs) {
+//            JobValidation.JobStatusView viewType =
+//                    JobValidation.getJobViewForUser(post, isEmployer);
+//
+//            if (viewType == JobValidation.JobStatusView.HIDDEN) continue;
+//
+//
+//            View jobView = inflater.inflate(R.layout.short_posting,
+//                    activeJobsContent, false);
+//
+//            ((TextView) jobView.findViewById(R.id.jobTitle))
+//                    .setText(post.title);
+//            ((TextView) jobView.findViewById(R.id.tag1))
+//                    .setText(post.address);
+//            ((TextView) jobView.findViewById(R.id.tag2))
+//                    .setText(post.duration + " " + post.durationUnit);
+//            ((TextView) jobView.findViewById(R.id.tag3))
+//                    .setText((post.rate.equalsIgnoreCase("Hourly") ? "$" : "")
+//                            + post.pay
+//                            + (post.rate.equalsIgnoreCase("Hourly") ? "/hr" : ""));
+//
+//
+//            jobView.setOnClickListener(v -> {
+//                Intent i = new Intent(Dashboard.this, PostingDetails.class);
+//                i.putExtra("posterId", post.id.posterId);
+//                i.putExtra("postId",   post.id.postId);
+//                startActivity(i);
+//            });
+//
+//            switch (viewType) {
+//                case ACTIVE_POSTING:
+//                    activePosts.setVisibility(View.VISIBLE);
+//                    activePostsContent.setVisibility(View.VISIBLE);
+//                    activePostsContent.addView(jobView);
+//                    break;
+//                case ACTIVE_JOB:
+//                    activeJobs.setVisibility(View.VISIBLE);
+//                    activeJobsContent.setVisibility(View.VISIBLE);
+//                    activeJobsContent.addView(jobView);
+//                    break;
+//                case COMPLETED_JOB:
+//                    completedJobs.setVisibility(View.VISIBLE);
+//                    completedJobsContent.setVisibility(View.VISIBLE);
+//                    completedJobsContent.addView(jobView);
+//                    break;
+//            }
+//        }
+//        activePostsEmpty   .setVisibility(activePostsContent.getChildCount()==0
+//                ? View.VISIBLE : View.GONE);
+//        activeJobsEmpty    .setVisibility(activeJobsContent.getChildCount()==0
+//                ? View.VISIBLE : View.GONE);
+//        completedJobsEmpty .setVisibility(completedJobsContent.getChildCount()==0
+//                ? View.VISIBLE : View.GONE);
+//    }
 
 }

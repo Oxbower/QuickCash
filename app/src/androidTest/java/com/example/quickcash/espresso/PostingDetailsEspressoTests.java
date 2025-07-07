@@ -46,16 +46,16 @@ public class PostingDetailsEspressoTests {
 
             activity = ActivityScenario.launch(intent);
             mockPost = mock(PostModel.class);
-            mockPost.id           = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
-            mockPost.title        = TestConstants.JobPost.TITLE;
-            mockPost.address      = TestConstants.JobPost.ADDRESS;
-            mockPost.description  = TestConstants.JobPost.DESCRIPTION;
-            mockPost.category     = TestConstants.JobPost.JOB_TYPE;
-            mockPost.startDate    = TestConstants.JobPost.START_DATE;
-            mockPost.urgency      = TestConstants.JobPost.URGENCY;
-            mockPost.rate         = TestConstants.JobPost.RATE;
-            mockPost.pay          = TestConstants.JobPost.PAY;
-            mockPost.duration     = TestConstants.JobPost.DURATION;
+            mockPost.id = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
+            mockPost.title = TestConstants.JobPost.TITLE;
+            mockPost.address = TestConstants.JobPost.ADDRESS;
+            mockPost.description = TestConstants.JobPost.DESCRIPTION;
+            mockPost.category = TestConstants.JobPost.JOB_TYPE;
+            mockPost.startDate = TestConstants.JobPost.START_DATE;
+            mockPost.urgency = TestConstants.JobPost.URGENCY;
+            mockPost.rate = TestConstants.JobPost.RATE;
+            mockPost.pay = TestConstants.JobPost.PAY;
+            mockPost.duration = TestConstants.JobPost.DURATION;
             mockPost.durationUnit = TestConstants.JobPost.DURATION_UNIT;
 
             when(mockPost.isActivated()).thenReturn(true);
