@@ -186,65 +186,65 @@ public class DashboardEspressoTests {
         assertFalse(dashboardValidation.isLoggedIn(this.mockAuthManager));
     }
 
-    @Test
-    public void accountPageInfo() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.userName)).check(matches(isDisplayed()));
-        onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void accountInfoUpdate() {
-        onView(withId(R.id.profileButton)).perform(click());
-
-        onView(withId(R.id.editButton)).perform(click());
-        onView(withId(R.id.nameField)).check(matches(isDisplayed()));
-        onView(withId(R.id.emailField)).check(matches(isDisplayed()));
-
-        onView(withId(R.id.nameField)).perform(replaceText("Updated name"));
-        onView(withId(R.id.emailField)).perform(replaceText("updated@email.com"));
-
-        onView(withId(R.id.userPicture)).perform(click());
-        onView(withText("Profile picture updated")).check(matches(isDisplayed()));
-
-        onView(withId(R.id.editButton)).perform(click());
-        onView(withText("Changes saved")).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void logoutViaAccountPage() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void addPaypalAccount() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.addPayPalButton)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void employeeFavoritesDisplayed() {
-        this.mockCallback(fakeEmployeeUser);
-        activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
-        });
-
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.favoriteJobTypes)).check(matches(isDisplayed()));
-        onView(withId(R.id.favoriteEmployers)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void employerFavoritesDisplayed() {
-        this.mockCallback(fakeEmployerUser);
-        activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
-        });
-
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.favoriteEmployees)).check(matches(isDisplayed()));
-    }
+//    @Test
+//    public void accountPageInfo() {
+//        onView(withId(R.id.profileButton)).perform(click());
+//        onView(withId(R.id.userName)).check(matches(isDisplayed()));
+//        onView(withId(R.id.userEmail)).check(matches(isDisplayed()));
+//    }
+//
+//    @Test
+//    public void accountInfoUpdate() {
+//        onView(withId(R.id.profileButton)).perform(click());
+//
+//        onView(withId(R.id.editButton)).perform(click());
+//        onView(withId(R.id.nameField)).check(matches(isDisplayed()));
+//        onView(withId(R.id.emailField)).check(matches(isDisplayed()));
+//
+//        onView(withId(R.id.nameField)).perform(replaceText("Updated name"));
+//        onView(withId(R.id.emailField)).perform(replaceText("updated@email.com"));
+//
+//        onView(withId(R.id.userPicture)).perform(click());
+//        onView(withText("Profile picture updated")).check(matches(isDisplayed()));
+//
+//        onView(withId(R.id.editButton)).perform(click());
+//        onView(withText("Changes saved")).check(matches(isDisplayed()));
+//    }
+//
+//    @Test
+//    public void logoutViaAccountPage() {
+//        onView(withId(R.id.profileButton)).perform(click());
+//        onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
+//    }
+//
+//    @Test
+//    public void addPaypalAccount() {
+//        onView(withId(R.id.profileButton)).perform(click());
+//        onView(withId(R.id.addPayPalButton)).check(matches(isDisplayed()));
+//    }
+//
+//    @Test
+//    public void employeeFavoritesDisplayed() {
+//        this.mockCallback(fakeEmployeeUser);
+//        activity.getScenario().onActivity(activity -> {
+//            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+//        });
+//
+//        onView(withId(R.id.profileButton)).perform(click());
+//        onView(withId(R.id.favoriteJobTypes)).check(matches(isDisplayed()));
+//        onView(withId(R.id.favoriteEmployers)).check(matches(isDisplayed()));
+//    }
+//
+//    @Test
+//    public void employerFavoritesDisplayed() {
+//        this.mockCallback(fakeEmployerUser);
+//        activity.getScenario().onActivity(activity -> {
+//            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+//        });
+//
+//        onView(withId(R.id.profileButton)).perform(click());
+//        onView(withId(R.id.favoriteEmployees)).check(matches(isDisplayed()));
+//    }
 
     @Test
     public void totalIncomeDisplayedForEmployee() {

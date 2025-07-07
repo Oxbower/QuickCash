@@ -11,4 +11,8 @@ public class DashboardValidation {
     public String isUserType(UserModel user) {
         return user.role;
     }
+
+    public boolean canViewTotalIncome(UserModel user) {
+        return isUserType(user).equals("Employee");
+    }
 }

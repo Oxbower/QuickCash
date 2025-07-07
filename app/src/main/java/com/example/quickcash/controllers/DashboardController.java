@@ -3,13 +3,18 @@ package com.example.quickcash.controllers;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.validation.DashboardValidation;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 public class DashboardController {
     private UserModel currentUser;
+    private final DashboardValidation validator;
 
     public DashboardController(AuthManager authManager) {
         currentUser = new UserModel();
         currentUser.setAuthManager(authManager);
+        validator = new DashboardValidation();
     }
 
     public void setCurrentUser(UserModel user) {
@@ -45,5 +50,16 @@ public class DashboardController {
         return currentUser.phoneNumber;
     }
 
+    public boolean canViewTotalIncome() {
+        return validator.canViewTotalIncome(currentUser);
+    }
 
+    public double getTotalIncome() {
+        return 0.0;
+    }
+
+    public String formatIncome(double income) {
+        NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.US);
+        return formatter.format(income);
+    }
 }
