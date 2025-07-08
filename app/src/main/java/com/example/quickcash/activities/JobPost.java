@@ -11,6 +11,7 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Spinner;
 
 import com.example.quickcash.R;
@@ -48,6 +49,9 @@ public class JobPost extends RunApp {
     private Spinner category;
     private Spinner urgency;
     private Button postButton;
+    private ImageButton homeButton;
+    private ImageButton profileButton;
+    private ImageButton postingsButton;
 
     private String titleText;
     private String descriptionText;
@@ -100,6 +104,9 @@ public class JobPost extends RunApp {
         category = findViewById(R.id.category);
         urgency = findViewById(R.id.urgency);
         postButton = findViewById(R.id.postButton);
+        homeButton = findViewById(R.id.homeButton);
+        profileButton = findViewById(R.id.profileButton);
+        postingsButton = findViewById(R.id.postingsButton);
     }
 
     private void loadSpinners() {
@@ -225,6 +232,12 @@ public class JobPost extends RunApp {
             location.setAdapter(null);
             addressChosen = selectedItem;
         });
+
+        homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
+
+        profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
+
+        postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
     }
 
     private boolean validateInput () {

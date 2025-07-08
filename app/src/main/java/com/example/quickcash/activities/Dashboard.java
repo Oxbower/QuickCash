@@ -90,10 +90,7 @@ public class Dashboard extends RunApp {
         });
 
         profileButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, AccountSettings.class);
-            intent.putExtra("user_model", controller.getCurrentUser());
-            intent.putExtra("DEBUG", false);
-            startActivity(intent);
+            moveToAccountSettingsActivity(viewContext);
         });
 
         postingsButton.setOnClickListener(v -> {

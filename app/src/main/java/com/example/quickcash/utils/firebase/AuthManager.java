@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class AuthManager {
     // This class handles all account related functions.
-    private UserModel user;
+    private static UserModel user;
     private final FirebaseAuth authManager;
     private FirebaseUser currentUser;
 
