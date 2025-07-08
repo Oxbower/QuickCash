@@ -16,6 +16,6 @@ public class PostValidation {
     }
 
     public boolean validatePositiveNumber(String value) {
-        return !value.isEmpty() && 0 <= parseInt(value);
+        return value.isEmpty() || 0 > parseInt(value);
     }
 }

@@ -9,7 +9,6 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
@@ -20,6 +19,7 @@ import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -34,10 +34,11 @@ public class Dashboard extends RunApp {
     private Context viewContext;
     private DashboardController controller;
     private UserController userController;
+    private PostingDetails postController;
     private DashboardValidation validator;
 
     private TextView welcomeMessage;
-    private TextView userName;
+    private TextView accountName;
     private ImageView userPicture;
     private LinearLayout activePosts;
     private LinearLayout activeJobs;
@@ -49,7 +50,6 @@ public class Dashboard extends RunApp {
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
-    private ImageButton logoutButton;
     private LinearLayout activePostsContent;
     private LinearLayout activeJobsContent;
     private LinearLayout completedJobsContent;
@@ -68,48 +68,23 @@ public class Dashboard extends RunApp {
 
         if (!isDebug) {
             dependencyInjection();
-//            boolean testMode = getIntent().getBooleanExtra("testMode", false);
-//            if (testMode) {
-//                runTestMode();
-//            } else {
             onLoad();
-//            }
 
             try {
                 validator.isLoggedIn(this.authManager);
             } catch (Exception e) {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Auth Failure: This user is not logged in");
-                startActivity(new Intent(this, Login.class));
-                finish();
+                moveToLoginActivity(this);
             }
         }
     }
-//    private void runTestMode() {
-//        PostModel job = new PostModel();
-//        job.id            = job.new UniqueID("testUser","testPost");
-//        job.title         = "Travelling Companion";
-//        job.address       = "Frodo Baggins";
-//        job.duration      = "7";
-//        job.durationUnit  = "months";
-//        job.rate          = "Hourly";
-//        job.pay           = "0";
-//        job.description   = "Demo";
-//        job.category      = "DemoCat";
-//        job.startDate     = "2025-07-10";
-//        job.urgency       = "High";
-//        job.activated     = true;
-//        job.completed     = false;
-//
-//        loadJobsIntoDashboard(Collections.singletonList(job), false);
-//    }
 
     private void initializeUI() {
         welcomeMessage = findViewById(R.id.welcomeMessage);
-        userName = findViewById(R.id.userName);
+        accountName = findViewById(R.id.accountName);
         userPicture = findViewById(R.id.userPicture);
         activePosts = findViewById(R.id.activePosts);
         activeJobs = findViewById(R.id.activeJobs);
-        completedJobs = findViewById(R.id.completedJobs);
         completedJobs = findViewById(R.id.completedJobs);
         activePostsTitle = findViewById(R.id.activePostsTitle);
         activePostsEmpty = findViewById(R.id.activePostsEmpty);
@@ -118,7 +93,6 @@ public class Dashboard extends RunApp {
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
-        logoutButton = findViewById(R.id.logoutButton);
         activePostsContent    = findViewById(R.id.activePostsContent);
         activeJobsContent     = findViewById(R.id.activeJobsContent);
         completedJobsContent  = findViewById(R.id.completedJobsContent);
@@ -126,32 +100,28 @@ public class Dashboard extends RunApp {
 
     private void setupListeners() {
         homeButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show();
+            moveToDashboardActivity(viewContext);
         });
 
         profileButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show();
+            moveToAccountSettingsActivity(viewContext);
         });
 
         postingsButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
-            if (controller.getUserRole().equalsIgnoreCase("Employer")) moveToJobPostActivity(viewContext);
-        });
-
-        logoutButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Logout clicked", Toast.LENGTH_SHORT).show();
-            userController.logout();
-            moveToLoginActivity(viewContext);
+            if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(2))) moveToJobSearchActivity(viewContext);
+            if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(1))) moveToJobPostActivity(viewContext);
         });
     }
 
     private void dependencyInjection() {
+        // Used when regularly running app.
         this.controller = new DashboardController(this.authManager);
         this.userController = new UserController(this.authManager);
         this.validator = new DashboardValidation();
     }
 
     public void dependencyInjection(AuthManager authManager, DashboardController controller, UserController userController) {
+        // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = controller;
         this.userController = userController;
@@ -166,58 +136,46 @@ public class Dashboard extends RunApp {
 
         if (!validatedRole.equals(userRole)) {
             Logger.error(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
-            startActivity(new Intent(this, Login.class));
-            finish();
+            moveToLoginActivity(this);
         }
 
-        Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "current user role: " + userRole);
         dashboardSwitcher(userRole);
     }
 
     public void dashboardSwitcher(String userRole) {
-        boolean isEmployer = userRole != null && userRole.equalsIgnoreCase("Employer");
+        boolean isEmployer = userRole != null && userRole.equals(InputConstants.ROLE_TYPES.get(1));
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
     public void onLoad() {
-        controller.getUser(new FirebaseCallback<UserModel>() {
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<UserModel> userResp) {
-                UserModel user = userResp.data;
+            public void onSuccess(Response<UserModel> response) {
+                UserModel user = response.data;
                 controller.setCurrentUser(user);
+                authManager.setUserModel(user);
 
-                if (userName != null) userName.setText(controller.getUserName());
+                if (accountName != null) accountName.setText(controller.getUserName());
 
                 dashboardSwitcher();
 
-//                boolean isEmployer = "Employer".equalsIgnoreCase(controller.getUserRole());
-//
-//                controller.getPostByPoster(new FirebaseCallback<List<PostModel>>() {
-//                    @Override
-//                    public void onSuccess(Response<List<PostModel>> jobsResp) {
-//                        loadJobsIntoDashboard(jobsResp.data, isEmployer);
-//                    }
-//                    @Override
-//                    public void onError(Response<List<PostModel>> r) {
-//                        Toast.makeText(Dashboard.this,
-//                                "Failed to load jobs", Toast.LENGTH_SHORT).show();
-//                    }
-//                });
+                boolean isEmployer = user.role.equals(InputConstants.ROLE_TYPES.get(1));
             }
+
             @Override
-            public void onError(Response<UserModel> r) {
-                Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG,
-                        "Fatal Error: No user attached to login");
+            public void onError(Response<UserModel> response) {
+                Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Fatal Error: No user attached to login");
             }
-        });
+        };
+
+        controller.getUser(firebaseResponse);
     }
 
 
 //    private void loadJobsIntoDashboard(List<PostModel> jobs, boolean isEmployer) {
-//
-//        activePostsContent   .removeAllViews();
-//        activeJobsContent    .removeAllViews();
-//        completedJobsContent .removeAllViews();
+//        activePostsContent.removeAllViews();
+//        activeJobsContent.removeAllViews();
+//        completedJobsContent.removeAllViews();
 //
 //        LayoutInflater inflater = LayoutInflater.from(this);
 //
@@ -275,5 +233,4 @@ public class Dashboard extends RunApp {
 //        completedJobsEmpty .setVisibility(completedJobsContent.getChildCount()==0
 //                ? View.VISIBLE : View.GONE);
 //    }
-
 }

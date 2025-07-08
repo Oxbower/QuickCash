@@ -23,6 +23,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public String category;
     public String startDate;
     public String urgency;
+    public String posterName;
     public boolean deleted;
     public boolean completed;
     public boolean accepted;
@@ -31,10 +32,10 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public class UniqueID extends PostModel {
         @Exclude
         public String postId;
-        public String posterId;
+        public String employerId;
 
-        public UniqueID (String posterId, String uuid) {
-            this.posterId = posterId;
+        public UniqueID (String employerId, String uuid) {
+            this.employerId = employerId;
             this.postId = uuid;
         }
     }
@@ -46,12 +47,12 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
             String address,
             String duration,
             String durationUnit,
+            String rate,
             String pay,
             String description,
             String category,
             String startDate,
-            String urgency,
-            String rate
+            String urgency
     ) {
         this.title = title;
         this.address = address;
@@ -68,8 +69,9 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.completed = false;
     }
 
-    public void genID () {
+    public void genID (String poster) {
         this.id = new UniqueID(user.getUID(), UUIDGenerator.generateUUID());
+        this.posterName = poster;
     }
 
     public boolean isCompleted() {
@@ -101,10 +103,31 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         nestedDoc.add(this.id.postId);
         DatabaseRaw.writeDatabase(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, this);
 
-        nestedDoc.removeAll(nestedDoc);
+        // nestedDoc.removeAll(); ?? -KP.
+        nestedDoc.clear();
         nestedDoc.add(this.category);
         nestedDoc.add(this.id.postId);
         DatabaseRaw.writeDatabase(DatabaseCollections.CATEGORY_COLLECTION, callback, nestedDoc, id);
+    }
+
+    public void readDocument(FirebaseCallback<PostModel> callback, List<String> nestedDoc, Class<PostModel> objectClass) {
+        DatabaseRaw.readDatabaseStaticSingleValue(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, objectClass);
+    }
+
+    public void readListDocument(FirebaseCallback<List<PostModel>> callback, List<String> nestedDoc, Class<PostModel> objectClass) {
+        DatabaseRaw.readDatabaseStaticCollection(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, objectClass);
+    }
+
+    @Exclude
+    public void setEmployerID(String employerId) {
+        if (id == null) {
+            id = new UniqueID(employerId, UUIDGenerator.generateUUID());
+        }
+        this.id.employerId = employerId;
+    }
+
+    public void setPosterName(String posterName) {
+        this.posterName = posterName;
     }
 
     public void updateCompletionStatus(FirebaseCallback<PostModel> callback, String postId, boolean accepted) {
@@ -134,6 +157,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
                 completed
         );
     }
+
     public void updateDeletedStatus(FirebaseCallback<PostModel> callback, String postId, boolean deleted) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
@@ -146,9 +170,5 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
                 "deleted",
                 deleted
         );
-    }
-
-    public void readDocument(FirebaseCallback<PostModel> callback, Class<PostModel> objectClass) {
-        // logic to be implemented
     }
 }

@@ -31,6 +31,8 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
+import java.util.List;
+
 public class PostingDetailsEspressoTests {
     @Rule
     public ActivityScenarioRule<PostingDetails> activity = new ActivityScenarioRule<>(PostingDetails.class);
@@ -41,7 +43,7 @@ public class PostingDetailsEspressoTests {
             FirebaseCallback<PostModel> callback = invocation.getArgument(0);
             callback.onSuccess(new Response<>(true, post, ResponseTypes.SUCCESS));
             return null;
-        }).when(mockPost).readDocument(any(FirebaseCallback.class), eq(PostModel.class));
+        }).when(mockPost).readDocument(any(FirebaseCallback.class), any(List.class), eq(PostModel.class));
     }
 
     @Before

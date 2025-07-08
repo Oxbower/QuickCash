@@ -10,6 +10,9 @@ import com.example.quickcash.utils.firebase.DatabaseRaw;
 import java.util.ArrayList;
 import java.util.List;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class DashboardController {
     private UserModel currentUser;
 
@@ -28,7 +31,9 @@ public class DashboardController {
     }
 
     public void getUser(FirebaseCallback<UserModel> callback) {
-        currentUser.readDocument(callback, UserModel.class);
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(currentUser.getUID());
+        currentUser.readDocument(callback, nestedDoc, UserModel.class);
     }
 
     public UserModel getCurrentUser() {
@@ -49,18 +54,5 @@ public class DashboardController {
 
     public String getUserPhoneNumber() {
         return currentUser.phoneNumber;
-    }
-
-
-    public void getPostByPoster(FirebaseCallback<List<PostModel>> failedToLoadJobs) {
-        List<String> nestedPath = new ArrayList<>();
-        nestedPath.add(currentUser.getUID());
-
-        DatabaseRaw.readDatabaseActiveCollection(
-                DatabaseCollections.POST_COLLECTION,
-                failedToLoadJobs,
-                nestedPath,
-                PostModel.class
-        );
     }
 }

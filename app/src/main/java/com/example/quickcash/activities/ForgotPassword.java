@@ -14,11 +14,11 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.validation.LoginValidation;
+import com.example.quickcash.utils.validation.UserValidation;
 
 public class ForgotPassword extends RunApp {
     private UserController controller;
-    private LoginValidation validator;
+    private UserValidation validator;
 
     private TextView statusMsg;
     private EditText emailField;
@@ -47,12 +47,12 @@ public class ForgotPassword extends RunApp {
     }
 
     public void dependencyInjection() {
-        this.validator = new LoginValidation();
+        this.validator = new UserValidation();
         this.controller = new UserController(authManager);
     }
 
     public void dependencyInjection(UserController controller) {
-        validator = new LoginValidation();
+        validator = new UserValidation();
         this.controller = controller;
     }
 
@@ -77,7 +77,7 @@ public class ForgotPassword extends RunApp {
         email = emailField.getText().toString().trim();
         boolean validationSuccess = true;
 
-        if (!validator.isValidEmail(email)) {
+        if (!validator.validateEmail(email)) {
             setStatusMessage(EnvironmentConstants.INVALID_EMAIL);
             validationSuccess = false;
         }
