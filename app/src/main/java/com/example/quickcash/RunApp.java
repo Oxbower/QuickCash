@@ -14,9 +14,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.quickcash.activities.AccountCreation;
+import com.example.quickcash.activities.AccountSettings;
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.JobPost;
+import com.example.quickcash.activities.JobSearch;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.activities.PostingDetails;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -84,6 +86,20 @@ public abstract class RunApp extends AppCompatActivity {
         Intent jobPostIntent = new Intent(context, JobPost.class);
         jobPostIntent.putExtra("DEBUG", false);
         startActivity(jobPostIntent);
+        finish();
+    }
+
+    protected void moveToAccountSettingsActivity(Context context) {
+        Intent settingsIntent = new Intent(context, AccountSettings.class);
+        settingsIntent.putExtra("DEBUG", false);
+        startActivity(settingsIntent);
+        finish();
+    }
+
+    protected void moveToJobSearchActivity(Context context) {
+        Intent jobSearchIntent = new Intent(context, JobSearch.class);
+        jobSearchIntent.putExtra("DEBUG", false);
+        startActivity(jobSearchIntent);
         finish();
     }
 
