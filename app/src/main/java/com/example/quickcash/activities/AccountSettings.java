@@ -95,7 +95,7 @@ public class AccountSettings extends RunApp {
 
         postingsButton.setOnClickListener(v -> {
             if (userModel.role.equals("Employer")) moveToJobPostActivity(this);
-            //if (userRole.equals("Employee")) moveToJobSearchActivity(this);
+            else moveToJobSearchActivity(this);
         });
 
         findViewById(R.id.userPicture).setOnClickListener(v -> {

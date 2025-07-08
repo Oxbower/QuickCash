@@ -2,6 +2,7 @@ package com.example.quickcash.utils.firebase;
 
 import androidx.annotation.NonNull;
 
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.lib.Logger;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -14,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class AuthManager {
     // This class handles all account related functions.
+    private UserModel user;
     private final FirebaseAuth authManager;
     private FirebaseUser currentUser;
 
@@ -37,6 +39,14 @@ public class AuthManager {
 
     public FirebaseUser getCurrentAccount() {
         return this.currentUser;
+    }
+
+    public void setUserModel(UserModel user) {
+        this.user = user;
+    }
+
+    public UserModel getUserModel() {
+        return this.user;
     }
 
     public String getUID() {

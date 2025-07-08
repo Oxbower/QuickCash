@@ -1,6 +1,7 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -139,7 +140,11 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         });
 
         profileButton.setOnClickListener(v -> {
-            //moveToAccountSettingsActivity(viewContext);
+            Intent intent = new Intent(this, AccountSettings.class);
+            intent.putExtra("user_model", authManager.getUserModel());
+            intent.putExtra("DEBUG", false);
+            startActivity(intent);
+            finish();
         });
 
         postingsButton.setOnClickListener(v -> {

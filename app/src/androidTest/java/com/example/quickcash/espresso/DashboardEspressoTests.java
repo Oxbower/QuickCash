@@ -121,14 +121,14 @@ public class DashboardEspressoTests {
         onView(withId(R.id.profileButton)).check(matches(isDisplayed()));
         onView(withId(R.id.postingsButton)).check(matches(isDisplayed()));
         onView(withId(R.id.welcomeMessage)).check(matches(isDisplayed()));
-        onView(withId(R.id.userName)).check(matches(isDisplayed()));
+        onView(withId(R.id.accountName)).check(matches(isDisplayed()));
         onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
     }
 
     @Test
     public void checkWelcomeMessage() {
         onView(withId(R.id.welcomeMessage)).check(matches(withText(welcomeMessage)));
-        onView(withId(R.id.userName)).check(matches(withText(TestConstants.ValidUser.NAME)));
+        onView(withId(R.id.accountName)).check(matches(withText(fakeEmployeeUser.name)));
     }
 
     @Test
