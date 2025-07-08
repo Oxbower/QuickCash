@@ -67,12 +67,7 @@ public class Dashboard extends RunApp {
 
         if (!isDebug) {
             dependencyInjection();
-//            boolean testMode = getIntent().getBooleanExtra("testMode", false);
-//            if (testMode) {
-//                runTestMode();
-//            } else {
             onLoad();
-//            }
 
             try {
                 validator.isLoggedIn(this.authManager);
@@ -82,24 +77,6 @@ public class Dashboard extends RunApp {
             }
         }
     }
-//    private void runTestMode() {
-//        PostModel job = new PostModel();
-//        job.id            = job.new UniqueID("testUser","testPost");
-//        job.title         = "Travelling Companion";
-//        job.address       = "Frodo Baggins";
-//        job.duration      = "7";
-//        job.durationUnit  = "months";
-//        job.rate          = "Hourly";
-//        job.pay           = "0";
-//        job.description   = "Demo";
-//        job.category      = "DemoCat";
-//        job.startDate     = "2025-07-10";
-//        job.urgency       = "High";
-//        job.activated     = true;
-//        job.completed     = false;
-//
-//        loadJobsIntoDashboard(Collections.singletonList(job), false);
-//    }
 
     private void initializeUI() {
         welcomeMessage = findViewById(R.id.welcomeMessage);
