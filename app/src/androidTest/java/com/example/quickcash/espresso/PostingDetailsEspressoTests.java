@@ -6,6 +6,7 @@ import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
+import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
@@ -13,16 +14,13 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import android.content.Intent;
 import android.util.Log;
 
-import androidx.test.core.app.ActivityScenario;
-import androidx.test.core.app.ApplicationProvider;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.PostingDetails;
 import com.example.quickcash.models.PostModel;
-import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
@@ -30,22 +28,28 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 
 public class PostingDetailsEspressoTests {
-    private ActivityScenario<PostingDetails> activity;
+    @Rule
+    public ActivityScenarioRule<PostingDetails> activity = new ActivityScenarioRule<>(PostingDetails.class);
     private PostModel mockPost;
-    private UserModel fakeUser;
+
+    public void mockCallback(PostModel post) {
+        doAnswer(invocation -> {
+            FirebaseCallback<PostModel> callback = invocation.getArgument(0);
+            callback.onSuccess(new Response<>(true, post, ResponseTypes.SUCCESS));
+            return null;
+        }).when(mockPost).readDocument(any(FirebaseCallback.class), eq(PostModel.class));
+    }
 
     @Before
     public void setup() throws Exception {
         try {
-            Intent intent = new Intent(ApplicationProvider.getApplicationContext(), PostingDetails.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            intent.putExtra("testMode", true);
-
-            activity = ActivityScenario.launch(intent);
             mockPost = mock(PostModel.class);
+
+            //instantiate mock post
             mockPost.id = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
             mockPost.title = TestConstants.JobPost.TITLE;
             mockPost.address = TestConstants.JobPost.ADDRESS;
@@ -57,30 +61,14 @@ public class PostingDetailsEspressoTests {
             mockPost.pay = TestConstants.JobPost.PAY;
             mockPost.duration = TestConstants.JobPost.DURATION;
             mockPost.durationUnit = TestConstants.JobPost.DURATION_UNIT;
+            mockPost.deleted = false;
+            mockPost.accepted = false;
+            mockPost.completed = false;
 
-            when(mockPost.isActivated()).thenReturn(true);
+            when(mockPost.isAccepted()).thenReturn(true);
             when(mockPost.isCompleted()).thenReturn(false);
 
-            doAnswer(invocation -> {
-                FirebaseCallback<PostModel> cb = invocation.getArgument(0);
-                cb.onSuccess(new Response<>(true, mockPost, ResponseTypes.SUCCESS));
-                return null;
-            }).when(mockPost).readDocument(any(FirebaseCallback.class), eq(PostModel.class));
-
-            fakeUser = new UserModel();
-            fakeUser.setUserModel(
-                    TestConstants.ValidUser.EMAIL,
-                    TestConstants.ValidUser.PASSWORD,
-                    TestConstants.ValidUser.NAME,
-                    TestConstants.ValidUser.PHONE_NUMBER,
-                    TestConstants.ValidUser.ROLE_EMPLOYEE
-            );
-
-            activity.onActivity(act -> {
-                act.setMockPostModel(mockPost);
-                act.setMockUserModel(fakeUser);
-            });
-
+            mockCallback(mockPost);
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Setup failed", e);
             throw new Exception("PostingDetails Espresso setup failed.", e);
@@ -88,16 +76,13 @@ public class PostingDetailsEspressoTests {
     }
 
     @Test
-    public void testEmployeeSeesCompleteButton() {
-        mockPost.completed = false;
-        mockPost.activated = true;
-        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
+    public void testEmployeeSeesAcceptButton() {
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockPost, false);
+        });
 
-        activity.onActivity(PostingDetails::renderUI);
-
-        onView(withId(R.id.complete_button))
-                .check(matches(isDisplayed()))
-                .perform(click());
+        onView(withId(R.id.acceptButton)).check(matches(isDisplayed())).perform(click());
+        onView(withId(R.id.deleteButton)).check(matches(not(isDisplayed())));
 
         verify(mockPost).updateCompletionStatus(
                 any(FirebaseCallback.class),
@@ -107,13 +92,28 @@ public class PostingDetailsEspressoTests {
     }
 
     @Test
-    public void testEmployeeSeesDeleteButtonAfterCompleted() {
-        mockPost.completed = true;
-        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
+    public void testEmployerSeesDeleteButton() {
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockPost, true);
+        });
 
-        activity.onActivity(PostingDetails::renderUI);
+        onView(withId(R.id.acceptButton)).check(matches(not(isDisplayed())));
+        onView(withId(R.id.deleteButton)).check(matches(isDisplayed())).perform(click());
 
-        onView(withId(R.id.delete_button))
+        verify(mockPost).updateDeletedStatus(
+                any(FirebaseCallback.class),
+                eq(mockPost.id.postId),
+                eq(true)
+        );
+    }
+
+    @Test
+    public void testEmployerDeletePost() {
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockPost, true);
+        });
+
+        onView(withId(R.id.deleteButton))
                 .check(matches(isDisplayed()))
                 .perform(click());
 
@@ -125,33 +125,12 @@ public class PostingDetailsEspressoTests {
     }
 
     @Test
-    public void testEmployerSeesDeleteButtonForUnaccepted() {
-        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYER;
-        when(mockPost.isActivated()).thenReturn(false);
-        when(mockPost.isCompleted()).thenReturn(false);
-
-        activity.onActivity(PostingDetails::renderUI);
-
-        onView(withId(R.id.delete_button))
-                .check(matches(isDisplayed()))
-                .perform(click());
-
-        verify(mockPost).updateDeletedStatus(
-                any(FirebaseCallback.class),
-                eq(mockPost.id.postId),
-                eq(false)
-        );
-    }
-
-    @Test
     public void testEmployerSeesCompleteButtonForActiveJob() {
-        fakeUser.role = TestConstants.ValidUser.ROLE_EMPLOYER;
-        when(mockPost.isActivated()).thenReturn(true);
-        when(mockPost.isCompleted()).thenReturn(false);
+        activity.getScenario().onActivity(activity -> {
+            activity.dependencyInjection(mockPost, false);
+        });
 
-        activity.onActivity(PostingDetails::renderUI);
-
-        onView(withId(R.id.complete_button))
+        onView(withId(R.id.acceptButton))
                 .check(matches(isDisplayed()))
                 .perform(click());
 

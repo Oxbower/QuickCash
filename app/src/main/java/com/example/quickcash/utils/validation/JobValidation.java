@@ -27,11 +27,11 @@ public class JobValidation {
             return JobStatusView.HIDDEN;
         }
 
-        if (!post.activated) {
+        if (!post.accepted) {
             return isEmployer ? JobStatusView.ACTIVE_POSTING : JobStatusView.HIDDEN;
         }
 
-        if (post.activated && !post.completed) {
+        if (post.accepted && !post.completed) {
             return JobStatusView.ACTIVE_JOB;
         }
 

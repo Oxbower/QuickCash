@@ -192,13 +192,13 @@ public final class DatabaseRaw {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
 
         collectionReference.child(fieldName).setValue(newValue)
-                .addOnSuccessListener(aVoid -> {
-                    Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Updated field %s in %s", fieldName, collection));
-                    callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
-                })
-                .addOnFailureListener(e -> {
-                    Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed to update field %s in %s", fieldName, collection));
-                    callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
-                });
+            .addOnSuccessListener(aVoid -> {
+                Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Updated field %s in %s", fieldName, collection));
+                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+            })
+            .addOnFailureListener(e -> {
+                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed to update field %s in %s", fieldName, collection));
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
+            });
     }
 }
