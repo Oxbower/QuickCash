@@ -140,11 +140,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         });
 
         profileButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, AccountSettings.class);
-            intent.putExtra("user_model", authManager.getUserModel());
-            intent.putExtra("DEBUG", false);
-            startActivity(intent);
-            finish();
+            moveToAccountSettingsActivity(viewContext);
         });
 
         postingsButton.setOnClickListener(v -> {

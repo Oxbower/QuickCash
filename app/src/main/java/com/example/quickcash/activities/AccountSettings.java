@@ -42,7 +42,7 @@ public class AccountSettings extends RunApp {
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
-            userModel = getIntent().getSerializableExtra("user_model", UserModel.class);
+            userModel = this.authManager.getUserModel();
             this.setupListeners();
             this.dependencyInjection();
 
