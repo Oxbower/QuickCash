@@ -113,7 +113,7 @@ public class PostingDetails extends RunApp {
         categoryTag.setText(post.category);
         expireTag.setText("Expires in " + post.startDate);
         priorityTag.setText(post.urgency + " Priority");
-        postedByValue.setText(post.id.posterId);
+        postedByValue.setText(post.id.employerId);
         locationValue.setText(post.address);
         rateValue.setText(
                 post.rate.equalsIgnoreCase("Hourly") ?
