@@ -55,17 +55,4 @@ public class DashboardController {
     public String getUserPhoneNumber() {
         return currentUser.phoneNumber;
     }
-
-
-    public void getPostByPoster(FirebaseCallback<List<PostModel>> failedToLoadJobs) {
-        List<String> nestedPath = new ArrayList<>();
-        nestedPath.add(currentUser.getUID());
-
-        DatabaseRaw.readDatabaseActiveCollection(
-                DatabaseCollections.POST_COLLECTION,
-                failedToLoadJobs,
-                nestedPath,
-                PostModel.class
-        );
-    }
 }

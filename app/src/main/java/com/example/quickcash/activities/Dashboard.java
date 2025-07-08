@@ -34,6 +34,7 @@ public class Dashboard extends RunApp {
     private Context viewContext;
     private DashboardController controller;
     private UserController userController;
+    private PostingDetails postController;
     private DashboardValidation validator;
 
     private TextView welcomeMessage;
@@ -158,20 +159,9 @@ public class Dashboard extends RunApp {
 
                 dashboardSwitcher();
 
-//                boolean isEmployer = "Employer".equalsIgnoreCase(controller.getUserRole());
-//
-//                controller.getPostByPoster(new FirebaseCallback<List<PostModel>>() {
-//                    @Override
-//                    public void onSuccess(Response<List<PostModel>> jobsResp) {
-//                        loadJobsIntoDashboard(jobsResp.data, isEmployer);
-//                    }
-//                    @Override
-//                    public void onError(Response<List<PostModel>> r) {
-//                        Toast.makeText(Dashboard.this,
-//                                "Failed to load jobs", Toast.LENGTH_SHORT).show();
-//                    }
-//                });
+                boolean isEmployer = user.role.equals(InputConstants.ROLE_TYPES.get(1));
             }
+
             @Override
             public void onError(Response<UserModel> response) {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Fatal Error: No user attached to login");
@@ -183,10 +173,9 @@ public class Dashboard extends RunApp {
 
 
 //    private void loadJobsIntoDashboard(List<PostModel> jobs, boolean isEmployer) {
-//
-//        activePostsContent   .removeAllViews();
-//        activeJobsContent    .removeAllViews();
-//        completedJobsContent .removeAllViews();
+//        activePostsContent.removeAllViews();
+//        activeJobsContent.removeAllViews();
+//        completedJobsContent.removeAllViews();
 //
 //        LayoutInflater inflater = LayoutInflater.from(this);
 //
@@ -244,5 +233,4 @@ public class Dashboard extends RunApp {
 //        completedJobsEmpty .setVisibility(completedJobsContent.getChildCount()==0
 //                ? View.VISIBLE : View.GONE);
 //    }
-
 }
