@@ -34,6 +34,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class DashboardEspressoTests {
@@ -49,6 +50,7 @@ public class DashboardEspressoTests {
     public UserModel fakeEmployerUser;
     public DashboardValidation dashboardValidation;
     public String welcomeMessage;
+    public List<PostModel> storedPosts;
 
     private void mockCallback(UserModel user) {
         doAnswer(invoke -> {
