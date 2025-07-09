@@ -9,6 +9,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
@@ -26,12 +27,16 @@ public class JobCreationTests {
     private AuthManager mockAuthManager;
 
     private PostController postController;
+    private UserModel mockUser;
 
     @Before
     public void setup() {
         mockAuthManager = mock(AuthManager.class);
         when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
         postController = new PostController(mockAuthManager);
+
+        mockUser = new UserModel();
+        mockUser.name = TestConstants.ValidUser.NAME;
     }
 
     @Test
@@ -46,6 +51,14 @@ public class JobCreationTests {
             ).thenAnswer(i -> {
                 FirebaseCallback<?> callback = i.getArgument(1);
                 callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+                return null;
+            });
+
+            mockedStatic.when(() ->
+                DatabaseRaw.readDatabaseStaticSingleValue(anyString(), any(), any(), any())
+            ).thenAnswer(i -> {
+                FirebaseCallback<UserModel> callback = i.getArgument(1);
+                callback.onSuccess(new Response<>(true, mockUser, ResponseTypes.SUCCESS));
                 return null;
             });
 

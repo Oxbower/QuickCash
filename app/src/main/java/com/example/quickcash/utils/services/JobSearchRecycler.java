@@ -18,6 +18,7 @@ public class JobSearchRecycler extends RecyclerView.Adapter<RecyclerView.ViewHol
     LayoutInflater inflater;
     List<PostModel> posts;
     ItemClickListener listener;
+    JobSearchRecycler recycler;
 
     public JobSearchRecycler(Context context, List<PostModel> posts) {
         this.inflater = LayoutInflater.from(context);
@@ -36,7 +37,7 @@ public class JobSearchRecycler extends RecyclerView.Adapter<RecyclerView.ViewHol
         if (holder instanceof PostItem row) {
             PostModel currentPost = this.posts.get(position);
             row.postTitle.setText(currentPost.title);
-            row.employerName.setText(currentPost.posterName);
+            row.employerName.setText(currentPost.employerName);
             row.jobType.setText(currentPost.category);
             row.startDate.setText(currentPost.startDate);
             row.pay.setText(currentPost.pay);
@@ -51,7 +52,7 @@ public class JobSearchRecycler extends RecyclerView.Adapter<RecyclerView.ViewHol
     }
 
     public PostModel getPost(int position) {
-        return this.posts.get(position - 1);
+        return this.posts.get(position);
     }
 
     class PostItem extends RecyclerView.ViewHolder {
@@ -72,15 +73,16 @@ public class JobSearchRecycler extends RecyclerView.Adapter<RecyclerView.ViewHol
             pay = itemView.findViewById(R.id.pay);
             duration = itemView.findViewById(R.id.duration);
             urgency = itemView.findViewById(R.id.urgency);
-            itemView.setOnClickListener(view -> listener.onItemClick(view, getAdapterPosition()));
+            itemView.setOnClickListener(view -> listener.onItemClick(recycler, view, getAdapterPosition()));
         }
     }
 
-    public void setItemClickListener(ItemClickListener listener){
-        this.listener=listener;
+    public void setItemClickListener(JobSearchRecycler recycler, ItemClickListener listener){
+        this.listener = listener;
+        this.recycler = recycler;
     }
 
     public interface ItemClickListener {
-        public void onItemClick(View view, int position);
+        public void onItemClick(JobSearchRecycler recycler, View view, int position);
     }
 }

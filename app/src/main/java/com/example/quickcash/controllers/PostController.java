@@ -9,23 +9,27 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.ObjectFilter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 public class PostController {
     private final AuthManager authManager;
     private final UserModel currentUser = new UserModel();
-    public ArrayList<PostModel> allPosts;
-    public ArrayList<PostModel> openPosts;
-    public ArrayList<PostModel> deletedPosts;
+    private final ObjectFilter<PostModel> objectFilter;
+    public List<PostModel> allPosts;
+    public List<PostModel> openPosts;
+    public List<PostModel> deletedPosts;
 
     public PostController(AuthManager authManager) {
         this.authManager = authManager;
         currentUser.setAuthManager(this.authManager);
+        this.objectFilter = new ObjectFilter<>();
         allPosts = new ArrayList<>();
         openPosts = new ArrayList<>();
         deletedPosts = new ArrayList<>();
@@ -117,23 +121,28 @@ public class PostController {
         postModel.readListDocument(postCallback, nestedDoc, PostModel.class);
     }
 
+
+    /**
+     * This is a reminder to get your filters checked, get it
+     * */
+    public List<PostModel> dynamicFiltering(Map<String, Object> filters, List<PostModel> posts) {
+        return objectFilter.dynamicFilter(filters, posts);
+    }
+
     public void initializePostingLists() {
         // Location range filter logic to be implemented in iteration 3.
-        fillPostingsList(openPosts, false);
-        fillPostingsList(deletedPosts, true);
+        Map<String, Object> filters = new HashMap<>();
+        filters.put("deleted", false);
+        filters.put("accepted", false);
+        openPosts = dynamicFiltering(filters, allPosts);
+
+        filters.put("deleted", true);
+        deletedPosts = dynamicFiltering(filters, allPosts);
     }
 
-    private void fillPostingsList(ArrayList<PostModel> postingsList, boolean deleted) {
-        for (PostModel posting : allPosts) {
-            if (posting.deleted == deleted) {
-                postingsList.add(posting);
-            }
-        }
-    }
-
-    public ArrayList<PostModel> search(@NonNull String searchParams) {
+    public List<PostModel> search(@NonNull String searchParams) {
         String[] params = searchParams.toLowerCase().split(" ");
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+        List<PostModel> searchResults = new ArrayList<>();
 
         if (searchParams.isEmpty()) {
             searchResults.addAll(openPosts);
@@ -160,8 +169,8 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filter(@NonNull HashMap<String, Object> filters) {
-        ArrayList<PostModel> filteredPosts = new ArrayList<>(openPosts);
+    public List<PostModel> filter(@NonNull HashMap<String, Object> filters) {
+        List<PostModel> filteredPosts = new ArrayList<>(openPosts);
         filteredPosts = filterByCategory(filters, filteredPosts);
         filteredPosts = filterByPayRange(filters, filteredPosts);
         filteredPosts = filterByDurationRange(filters, filteredPosts);
@@ -169,8 +178,8 @@ public class PostController {
         return filteredPosts;
     }
 
-    public ArrayList<PostModel> filterByEmployers(ArrayList<String> employerIDs, @NonNull ArrayList<PostModel> posts) {
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+    public List<PostModel> filterByEmployers(List<String> employerIDs, @NonNull List<PostModel> posts) {
+        List<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
             if (employerIDs.contains(posting.id.employerId)) {
                 searchResults.add(posting);
@@ -179,28 +188,22 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByCategory(ArrayList<String> categories, @NonNull ArrayList<PostModel> posts) {
-        ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel posting : posts) {
-            if (categories.contains(posting.category)) {
-                searchResults.add(posting);
-            }
-        }
-        return searchResults;
+    public List<PostModel> filterByCategory(List<String> categories, @NonNull List<PostModel> posts) {
+        return objectFilter.multiSelectFilter("category", new ArrayList<>(categories), posts);
     }
 
-    private ArrayList<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
+    private List<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
         String jobType = Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(0))).toString();
         if (!jobType.isEmpty()) {
-            ArrayList<String> cat = new ArrayList<>();
+            List<String> cat = new ArrayList<>();
             cat.add(jobType);
             filteredPosts = filterByCategory(cat, filteredPosts);
         }
         return filteredPosts;
     }
 
-    public ArrayList<PostModel> filterByPayRange(int minPay, int maxPay, @NonNull ArrayList<PostModel> posts) {
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+    public List<PostModel> filterByPayRange(int minPay, int maxPay, @NonNull List<PostModel> posts) {
+        List<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
             int pay = Integer.parseInt(posting.pay);
             if (minPay <= pay && pay <= maxPay) {
@@ -210,7 +213,7 @@ public class PostController {
         return searchResults;
     }
 
-    private ArrayList<PostModel> filterByPayRange(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
+    private List<PostModel> filterByPayRange(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
         int minPay = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(1)));
         int maxPay = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(2)));
         boolean minPaySet = minPay >= 0;
@@ -225,8 +228,8 @@ public class PostController {
         return filteredPosts;
     }
 
-    private ArrayList<PostModel> filterByMinPay(int minPay, @NonNull ArrayList<PostModel> posts) {
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+    private List<PostModel> filterByMinPay(int minPay, @NonNull List<PostModel> posts) {
+        List<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
             int pay = Integer.parseInt(posting.pay);
             if (minPay <= pay) {
@@ -236,8 +239,8 @@ public class PostController {
         return searchResults;
     }
 
-    private ArrayList<PostModel> filterByMaxPay(int maxPay, @NonNull ArrayList<PostModel> posts) {
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+    private List<PostModel> filterByMaxPay(int maxPay, @NonNull List<PostModel> posts) {
+        List<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
             int pay = Integer.parseInt(posting.pay);
             if (maxPay >= pay) {
@@ -247,10 +250,10 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByDurationRange(int minDuration, int maxDuration, String durationUnit, @NonNull ArrayList<PostModel> posts) {
+    public List<PostModel> filterByDurationRange(int minDuration, int maxDuration, String durationUnit, @NonNull List<PostModel> posts) {
         int minDurationHours = getPostDurationHours(minDuration, durationUnit);
         int maxDurationHours = getPostDurationHours(maxDuration, durationUnit);
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+        List<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
             int postDurationHours = getPostDurationHours(posting.duration, posting.durationUnit);
             if (minDurationHours <= postDurationHours && maxDurationHours >= postDurationHours) {
@@ -260,7 +263,7 @@ public class PostController {
         return searchResults;
     }
 
-    private ArrayList<PostModel> filterByDurationRange(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> filteredPosts) {
+    private List<PostModel> filterByDurationRange(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
         int minDuration = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(3)));
         int maxDuration = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(4)));
         String durationUnit = (String) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(5)));
@@ -276,9 +279,9 @@ public class PostController {
         return filteredPosts;
     }
 
-    private ArrayList<PostModel> filterByMinDuration(int minDuration, String durationUnit, @NonNull ArrayList<PostModel> posts) {
+    private List<PostModel> filterByMinDuration(int minDuration, String durationUnit, @NonNull List<PostModel> posts) {
         int minDurationHours = getPostDurationHours(minDuration, durationUnit);
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+        List<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
             int postDurationHours = getPostDurationHours(posting.duration, posting.durationUnit);
             if (minDurationHours <= postDurationHours) {
@@ -288,9 +291,9 @@ public class PostController {
         return searchResults;
     }
 
-    private ArrayList<PostModel> filterByMaxDuration(int maxDuration, String durationUnit, @NonNull ArrayList<PostModel> posts) {
+    private List<PostModel> filterByMaxDuration(int maxDuration, String durationUnit, @NonNull List<PostModel> posts) {
         int maxDurationHours = getPostDurationHours(maxDuration, durationUnit);
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+        List<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
             int postDurationHours = getPostDurationHours(posting.duration, posting.durationUnit);
             if (maxDurationHours >= postDurationHours) {
@@ -300,8 +303,8 @@ public class PostController {
         return searchResults;
     }
 
-    public ArrayList<PostModel> filterByUrgency(@NonNull String urgency, ArrayList<PostModel> posts) {
-        ArrayList<PostModel> searchResults = new ArrayList<>();
+    public List<PostModel> filterByUrgency(@NonNull String urgency, List<PostModel> posts) {
+        List<PostModel> searchResults = new ArrayList<>();
         if (urgency.isEmpty()) {
             searchResults.addAll(posts);
             return searchResults;
@@ -314,7 +317,7 @@ public class PostController {
         return searchResults;
     }
 
-    private ArrayList<PostModel> filterByUrgency(@NonNull HashMap<String, Object> filters, ArrayList<PostModel> posts) {
+    private List<PostModel> filterByUrgency(@NonNull HashMap<String, Object> filters, List<PostModel> posts) {
         String urgency = (String) filters.get(InputConstants.FILTER_KEYS.get(6));
         if (urgency == null) {
             urgency = "";

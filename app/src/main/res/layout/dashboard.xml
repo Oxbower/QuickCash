@@ -30,7 +30,7 @@
             android:layout_height="80dp"
             android:contentDescription="@string/logo_description" />
 
-        <!-- Used to space logo from logout button; temporary -->
+        <!-- Used to space logo from end -->
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -139,7 +139,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Profile Picture Section -->
+                <!-- Profile Picture -->
                 <ImageView
                     android:id="@+id/userPicture"
                     android:src="@android:drawable/ic_menu_gallery"
@@ -150,7 +150,7 @@
                     android:contentDescription="@string/profile_icon_description" />
             </LinearLayout>
 
-            <!-- Content Sections -->
+            <!-- Main Content -->
             <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
@@ -162,7 +162,7 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Active Job Postings Section (Employer only) -->
+                    <!-- Active Job Postings (Employer only) -->
                     <LinearLayout
                         android:id="@+id/activePosts"
                         android:layout_width="match_parent"
@@ -181,7 +181,19 @@
                             android:text="@string/active_postings_title"
                             android:textColor="@color/white"
                             android:textSize="18sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"/>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/activePostsRecyclerView"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:maxHeight="20dp"
+                            android:padding="15dp"
+                            android:background="@drawable/content_section_scrollable"
+                            android:scrollbars="vertical"
+                            android:visibility="gone">
+                        </androidx.recyclerview.widget.RecyclerView>
 
                         <TextView
                             android:id="@+id/activePostsEmpty"
@@ -191,21 +203,10 @@
                             android:background="@drawable/content_section_scrollable"
                             android:text="@string/no_active_posts"
                             android:textSize="16sp"
-                            android:textAlignment="center" />
-
-                        <LinearLayout
-                            android:id="@+id/activePostsContent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:minHeight="60dp"
-                            android:orientation="vertical"
-                            android:padding="16dp"
-                            android:background="@color/company_periwinkle"
-                            android:visibility="gone" />
-
+                            android:textAlignment="center"/>
                     </LinearLayout>
 
-                    <!-- Current Jobs/Postings Section -->
+                    <!-- Current Jobs -->
                     <LinearLayout
                         android:id="@+id/activeJobs"
                         android:layout_width="match_parent"
@@ -223,7 +224,19 @@
                             android:text="@string/active_jobs_title"
                             android:textColor="@color/white"
                             android:textSize="18sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"/>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/activeJobsRecyclerView"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:maxHeight="20dp"
+                            android:padding="15dp"
+                            android:background="@drawable/content_section_scrollable"
+                            android:scrollbars="vertical"
+                            android:visibility="gone">
+                        </androidx.recyclerview.widget.RecyclerView>
 
                         <TextView
                             android:id="@+id/activeJobsEmpty"
@@ -233,21 +246,10 @@
                             android:background="@drawable/content_section_scrollable"
                             android:text="@string/no_active_jobs"
                             android:textSize="16sp"
-                            android:textAlignment="center" />
-
-                        <LinearLayout
-                            android:id="@+id/activeJobsContent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:minHeight="60dp"
-                            android:orientation="vertical"
-                            android:padding="16dp"
-                            android:background="@color/company_periwinkle"
-                            android:visibility="gone" />
-
+                            android:textAlignment="center"/>
                     </LinearLayout>
 
-                    <!-- Completed Jobs Section -->
+                    <!-- Completed Jobs -->
                     <LinearLayout
                         android:id="@+id/completedJobs"
                         android:layout_width="match_parent"
@@ -264,7 +266,19 @@
                             android:text="@string/completed_jobs_title"
                             android:textColor="@color/white"
                             android:textSize="18sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"/>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/completedJobsRecyclerView"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:maxHeight="20dp"
+                            android:padding="15dp"
+                            android:background="@drawable/content_section_scrollable"
+                            android:scrollbars="vertical"
+                            android:visibility="gone">
+                        </androidx.recyclerview.widget.RecyclerView>
 
                         <TextView
                             android:id="@+id/completedJobsEmpty"
@@ -274,18 +288,7 @@
                             android:background="@drawable/content_section_scrollable"
                             android:text="@string/no_recent_jobs"
                             android:textSize="16sp"
-                            android:textAlignment="center" />
-
-                        <LinearLayout
-                            android:id="@+id/completedJobsContent"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:minHeight="60dp"
-                            android:orientation="vertical"
-                            android:padding="16dp"
-                            android:background="@color/company_periwinkle"
-                            android:visibility="gone" />
-
+                            android:textAlignment="center"/>
                     </LinearLayout>
                 </LinearLayout>
             </ScrollView>
@@ -313,7 +316,7 @@
             android:layout_weight="1"
             android:scaleType="fitCenter"
             android:background="@null"
-            android:contentDescription="@string/home_button_description" />
+            android:contentDescription="@string/home_button_description"/>
 
         <ImageButton
             android:id="@+id/profileButton"
@@ -325,7 +328,7 @@
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
             android:background="@null"
-            android:contentDescription="@string/profile_button_description" />
+            android:contentDescription="@string/profile_button_description"/>
 
         <ImageButton
             android:id="@+id/postingsButton"
@@ -335,6 +338,6 @@
             android:layout_weight="1"
             android:scaleType="fitCenter"
             android:background="@null"
-            android:contentDescription="@string/postings_button_description" />
+            android:contentDescription="@string/postings_button_description"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
