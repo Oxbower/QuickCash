@@ -20,7 +20,7 @@ public class TestConstants {
     }
 
     public static final class LocationConstants {
-        public static final String VALID = "6283 Alumni Crescent, Halifax, NS B3H 4R2";
+        public static final String VALID = "6283 Alumni Crescent, Halifax, NS B3H 4R2, Canada";
         public static final String INVALID = "asdjaldj1oij3131231djalskda";
         public static final String PARTIAL = "Location Rd,";
     }

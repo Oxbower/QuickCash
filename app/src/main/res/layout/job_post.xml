@@ -164,7 +164,8 @@
                 android:hint="@string/location_hint"
                 android:inputType="text"
                 android:paddingStart="15dp"
-                android:textColorHint="@color/dark_grey" />
+                android:textColorHint="@color/dark_grey"
+                android:completionThreshold="1"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
