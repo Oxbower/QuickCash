@@ -142,7 +142,6 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     }
 
     public void updateAcceptedTag(FirebaseCallback<PostModel> callback, AuthManager auth) {
-        Logger.info("Update Post", "Updating post!");
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setAccepted(true);

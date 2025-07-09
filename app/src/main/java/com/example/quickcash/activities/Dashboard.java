@@ -124,11 +124,12 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         this.validator = new DashboardValidation();
     }
 
-    public void dependencyInjection(AuthManager authManager, DashboardController controller, UserController userController) {
+    public void dependencyInjection(AuthManager authManager, PostController postController, DashboardController controller, UserController userController) {
         // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = controller;
         this.userController = userController;
+        this.postController = postController;
         this.validator = new DashboardValidation();
 
         onLoad();

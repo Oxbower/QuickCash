@@ -17,6 +17,7 @@ import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.PostingDetailsValidation;
 
@@ -100,7 +101,7 @@ public class PostingDetails extends RunApp {
 
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
 
-        if (this.authManager.getUserModel().role.equals(InputConstants.ROLE_TYPES.get(2)))
+        if (isEmployer)
             postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
         else
             postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));

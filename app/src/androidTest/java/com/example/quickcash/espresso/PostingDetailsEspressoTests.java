@@ -21,11 +21,13 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import com.example.quickcash.R;
 import com.example.quickcash.activities.PostingDetails;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
+import com.example.quickcash.utils.firebase.AuthManager;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -37,6 +39,7 @@ public class PostingDetailsEspressoTests {
     @Rule
     public ActivityScenarioRule<PostingDetails> activity = new ActivityScenarioRule<>(PostingDetails.class);
     private PostModel mockPost;
+    private AuthManager mockAuth;
 
     public void mockCallback(PostModel post) {
         doAnswer(invocation -> {
@@ -50,6 +53,7 @@ public class PostingDetailsEspressoTests {
     public void setup() throws Exception {
         try {
             mockPost = mock(PostModel.class);
+            mockAuth = mock(AuthManager.class);
 
             //instantiate mock post
             mockPost.id = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
@@ -86,10 +90,9 @@ public class PostingDetailsEspressoTests {
         onView(withId(R.id.acceptButton)).check(matches(isDisplayed())).perform(click());
         onView(withId(R.id.deleteButton)).check(matches(not(isDisplayed())));
 
-        verify(mockPost).updateCompletionStatus(
+        verify(mockPost).updateAcceptedTag(
                 any(FirebaseCallback.class),
-                eq(mockPost.id.postId),
-                eq(true)
+                any(AuthManager.class)
         );
     }
 
@@ -102,10 +105,9 @@ public class PostingDetailsEspressoTests {
         onView(withId(R.id.acceptButton)).check(matches(not(isDisplayed())));
         onView(withId(R.id.deleteButton)).check(matches(isDisplayed())).perform(click());
 
-        verify(mockPost).updateDeletedStatus(
+        verify(mockPost).updateDeletedTag(
                 any(FirebaseCallback.class),
-                eq(mockPost.id.postId),
-                eq(true)
+                any(AuthManager.class)
         );
     }
 
@@ -119,15 +121,14 @@ public class PostingDetailsEspressoTests {
                 .check(matches(isDisplayed()))
                 .perform(click());
 
-        verify(mockPost).updateDeletedStatus(
+        verify(mockPost).updateDeletedTag(
                 any(FirebaseCallback.class),
-                eq(mockPost.id.postId),
-                eq(true)
+                any(AuthManager.class)
         );
     }
 
     @Test
-    public void testEmployerSeesCompleteButtonForActiveJob() {
+    public void testEmployeeAcceptPost() {
         activity.getScenario().onActivity(activity -> {
             activity.dependencyInjection(mockPost, false);
         });
@@ -136,10 +137,9 @@ public class PostingDetailsEspressoTests {
                 .check(matches(isDisplayed()))
                 .perform(click());
 
-        verify(mockPost).updateCompletionStatus(
+        verify(mockPost).updateAcceptedTag(
                 any(FirebaseCallback.class),
-                eq(mockPost.id.postId),
-                eq(true)
+                any(AuthManager.class)
         );
     }
 }

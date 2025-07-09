@@ -36,4 +36,24 @@ public class ObjectFilter<T> {
 
         return filteredObject;
     }
+
+    public List<T> multiSelectFilter(String attribute, List<Object> filters, List<T> objects) {
+        List<T> filteredObject = new ArrayList<>();
+
+        for (T object : objects) {
+            try {
+                Field field = object.getClass().getDeclaredField(attribute);
+
+                Object value = field.get(object);
+
+                if (filters.contains(value)) {
+                    filteredObject.add(object);
+                }
+            } catch (NoSuchFieldException | IllegalAccessException e) {
+                return filteredObject;
+            }
+        }
+
+        return filteredObject;
+    }
 }

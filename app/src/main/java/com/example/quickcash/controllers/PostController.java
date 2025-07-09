@@ -189,13 +189,7 @@ public class PostController {
     }
 
     public List<PostModel> filterByCategory(List<String> categories, @NonNull List<PostModel> posts) {
-        ArrayList<PostModel> searchResults = new ArrayList<>();
-        for (PostModel posting : posts) {
-            if (categories.contains(posting.category)) {
-                searchResults.add(posting);
-            }
-        }
-        return searchResults;
+        return objectFilter.multiSelectFilter("category", new ArrayList<>(categories), posts);
     }
 
     private List<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {

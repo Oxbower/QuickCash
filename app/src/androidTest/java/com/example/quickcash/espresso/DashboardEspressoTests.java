@@ -18,7 +18,9 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import com.example.quickcash.R;
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.controllers.DashboardController;
+import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
@@ -32,6 +34,8 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
+import java.util.List;
+
 public class DashboardEspressoTests {
     @Rule
     public ActivityScenarioRule<Dashboard> activity = new ActivityScenarioRule<>(Dashboard.class);
@@ -39,6 +43,7 @@ public class DashboardEspressoTests {
     private DashboardController mockDashboardController;
     private UserController mockUserController;
     private AuthManager mockAuthManager;
+    private PostController mockPostController;
 
     public UserModel fakeEmployeeUser;
     public UserModel fakeEmployerUser;
@@ -51,6 +56,12 @@ public class DashboardEspressoTests {
             callback.onSuccess(new Response<>(true, user, ResponseTypes.SUCCESS));
             return null;
         }).when(mockDashboardController).getUser(any(FirebaseCallback.class));
+
+        doAnswer(invoke -> {
+            FirebaseCallback<List<PostModel>> callback = invoke.getArgument(0);
+            callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+            return null;
+        }).when(mockPostController).compilePostingsList(any(FirebaseCallback.class));
     }
 
     private void setCurrentUser(UserModel[] storedUser) {
@@ -76,6 +87,7 @@ public class DashboardEspressoTests {
 
             mockDashboardController = mock(DashboardController.class);
             mockUserController = mock(UserController.class);
+            mockPostController = mock(PostController.class);
 
             mockAuthManager = mock(AuthManager.class);
             when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
@@ -104,7 +116,7 @@ public class DashboardEspressoTests {
             this.mockCallback(fakeEmployeeUser);
 
             activity.getScenario().onActivity(activity -> {
-                activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+                activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockUserController);
             });
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate dashboard mock controller. Aborting...");
@@ -136,7 +148,7 @@ public class DashboardEspressoTests {
         this.mockCallback(fakeEmployeeUser);
 
         activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+            activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockUserController);
         });
 
         onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
@@ -148,7 +160,7 @@ public class DashboardEspressoTests {
         this.mockCallback(fakeEmployerUser);
 
         activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+            activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockUserController);
         });
 
         onView(withId(R.id.activePosts)).check(matches(isDisplayed()));
