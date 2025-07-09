@@ -88,7 +88,7 @@ public class DashboardClickUIAutomatorTests {
     }
 
     @After
-    public void logout() throws Exception {
+    public void logout() {
         UiObject2 postingsButton = device.wait(
                 Until.findObject(By.res(PACKAGE_NAME + ":id/profileButton")), 3000
         );
