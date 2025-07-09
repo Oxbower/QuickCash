@@ -21,6 +21,7 @@ import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.activities.JobSearch;
 import com.example.quickcash.activities.Login;
 import com.example.quickcash.activities.PostingDetails;
+import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.services.LocationServices;
 
@@ -103,10 +104,10 @@ public abstract class RunApp extends AppCompatActivity {
         finish();
     }
 
-    protected void moveToJobDetailsActivity(Context context) {
-        Intent jobDetailsIntent = new Intent(context, PostingDetails.class);
-        jobDetailsIntent.putExtra("DEBUG", false);
-        startActivity(jobDetailsIntent);
-        finish();
+    protected void showItemDetails(Context context, PostModel selected) {
+        Intent detailIntent = new Intent(context, PostingDetails.class);
+        detailIntent.putExtra("post", selected);
+        detailIntent.putExtra("DEBUG", false);
+        startActivity(detailIntent);
     }
 }

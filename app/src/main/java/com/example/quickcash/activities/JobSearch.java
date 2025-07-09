@@ -308,6 +308,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
             recycler = new JobSearchRecycler(viewContext, posts);
             LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
             recyclerView.setLayoutManager(layoutManager);
+            recycler.setItemClickListener(recycler, this::onItemClick);
             recyclerView.setAdapter(recycler);
         }
     }
@@ -325,14 +326,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     @Override
-    public void onItemClick(View view, int position) {
+    public void onItemClick(JobSearchRecycler recycler, View view, int position) {
         PostModel selected = recycler.getPost(position);
-        //showItemDetails(selected);
+        showItemDetails(viewContext, selected);
     }
-
-//    protected void showItemDetails(PostModel selected) {
-//        Intent detailIntent = new Intent(getBaseContext(), PostDetailsActivity.class);
-//        detailIntent.putExtra("selectedItem", selected);
-//        startActivity(detailIntent);
-//    }
 }

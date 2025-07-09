@@ -46,7 +46,7 @@ public class AuthManager {
     }
 
     public UserModel getUserModel() {
-        return this.user;
+        return user;
     }
 
     public String getUID() {

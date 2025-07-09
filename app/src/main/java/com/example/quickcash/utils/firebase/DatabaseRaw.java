@@ -18,6 +18,7 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public final class DatabaseRaw {
     private static final String FIREBASE_DB_URL = EnvironmentSettings.FIREBASE_DB_URL;
@@ -185,19 +186,18 @@ public final class DatabaseRaw {
      * @param callback response callback to handle success or failure of the update operation.
      * @param nestedDocument list representing the nested path to the target document.
      *                        Example: ["userId", "postId"] results in path /collection/userId/postId
-     * @param fieldName the specific field name within the document to update.
-     * @param newValue the new value to be assigned to the field.
+     * @param update change according to key value pair provided.
      * */
-    public static <T> void updateField(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, String fieldName, Object newValue) {
+    public static <T> void updateField(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, Map<String, Object> update) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
 
-        collectionReference.child(fieldName).setValue(newValue)
+        collectionReference.updateChildren(update)
             .addOnSuccessListener(aVoid -> {
-                Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Updated field %s in %s", fieldName, collection));
+                Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Updated fields in %s", collection));
                 callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             })
             .addOnFailureListener(e -> {
-                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed to update field %s in %s", fieldName, collection));
+                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed to update fields in %s", collection));
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             });
     }

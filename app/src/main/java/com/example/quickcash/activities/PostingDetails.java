@@ -4,6 +4,7 @@ import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -12,6 +13,7 @@ import com.example.quickcash.RunApp;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
@@ -40,6 +42,9 @@ public class PostingDetails extends RunApp {
     private TextView durationValue;
     private Button acceptButton;
     private Button deleteButton;
+    private ImageButton homeButton;
+    private ImageButton profileButton;
+    private ImageButton postingsButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,13 +55,13 @@ public class PostingDetails extends RunApp {
         this.viewContext = PostingDetails.this;
 
         this.initializeUI();
-        this.setupListeners();
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
             Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
             this.dependencyInjection();
+            this.setupListeners();
         }
     }
 
@@ -65,7 +70,7 @@ public class PostingDetails extends RunApp {
     }
 
     private boolean getUserRole() {
-        return this.getIntent().getBooleanExtra("isEmployer", false);
+        return this.authManager.getUserModel().role.equals(InputConstants.ROLE_TYPES.get(1));
     }
 
     private void dependencyInjection () {
@@ -82,12 +87,23 @@ public class PostingDetails extends RunApp {
         this.validator = new PostingDetailsValidation();
         this.post = post;
         this.isEmployer = isEmployer;
+        this.setupListeners();
         this.displayPostDetails();
     }
 
     private void setupListeners() {
         acceptButton.setOnClickListener(v -> onClickAccept());
+
         deleteButton.setOnClickListener(v -> onClickDelete());
+
+        homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
+
+        profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
+
+        if (this.authManager.getUserModel().role.equals(InputConstants.ROLE_TYPES.get(2)))
+            postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
+        else
+            postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
     }
 
     public void initializeUI() {
@@ -104,6 +120,9 @@ public class PostingDetails extends RunApp {
         durationValue = findViewById(R.id.durationValue);
         acceptButton = findViewById(R.id.acceptButton);
         deleteButton = findViewById(R.id.deleteButton);
+        homeButton = findViewById(R.id.homeButton);
+        profileButton = findViewById(R.id.profileButton);
+        postingsButton = findViewById(R.id.postingsButton);
     }
 
     public void displayPostDetails() {
@@ -113,7 +132,7 @@ public class PostingDetails extends RunApp {
         categoryTag.setText(post.category);
         expireTag.setText("Expires in " + post.startDate);
         priorityTag.setText(post.urgency + " Priority");
-        postedByValue.setText(post.id.employerId);
+        postedByValue.setText(post.employerName);
         locationValue.setText(post.address);
         rateValue.setText(
                 post.rate.equalsIgnoreCase("Hourly") ?
@@ -131,33 +150,29 @@ public class PostingDetails extends RunApp {
 
     public void onClickAccept() {
         FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
-            @Override public void onSuccess(Response<PostModel> resp) {
-                Toast.makeText(PostingDetails.this,
-                        "Job marked accepted", Toast.LENGTH_SHORT).show();
+            @Override
+            public void onSuccess(Response<PostModel> resp) {
                 moveToDashboardActivity(viewContext);
             }
-            @Override public void onError(Response<PostModel> resp) {
-                Toast.makeText(PostingDetails.this,
-                        "Failed accepting job", Toast.LENGTH_SHORT).show();
-            }
+
+            @Override
+            public void onError(Response<PostModel> resp) {}
         };
 
-        post.updateCompletionStatus(firebaseResponse, post.id.postId, true);
+        post.updateAcceptedTag(firebaseResponse, authManager);
     }
 
     public void onClickDelete() {
         FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
-            @Override public void onSuccess(Response<PostModel> resp) {
-                Toast.makeText(PostingDetails.this,
-                        "Job deleted", Toast.LENGTH_SHORT).show();
+            @Override
+            public void onSuccess(Response<PostModel> resp) {
                 moveToDashboardActivity(viewContext);
             }
-            @Override public void onError(Response<PostModel> resp) {
-                Toast.makeText(PostingDetails.this,
-                        "Failed deleting job", Toast.LENGTH_SHORT).show();
-            }
+
+            @Override
+            public void onError(Response<PostModel> resp) {}
         };
 
-        post.updateDeletedStatus(firebaseResponse, post.id.postId, true);
+        post.updateDeletedTag(firebaseResponse, authManager);
     }
 }

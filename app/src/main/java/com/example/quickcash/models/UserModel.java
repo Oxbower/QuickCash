@@ -3,7 +3,6 @@ package com.example.quickcash.models;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
-import com.example.quickcash.utils.firebase.AuthManager;
 import com.google.firebase.database.Exclude;
 
 import java.io.Serializable;
@@ -30,7 +29,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
 
     public void writeDocument(FirebaseCallback<UserModel> callback) {
         List<String> nestedDoc = new ArrayList<>();
-        nestedDoc.add(user.getUID());
+        nestedDoc.add(authManager.getUID());
         DatabaseRaw.writeDatabase(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, this);
     }
 
@@ -39,6 +38,6 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     }
 
     public String getUID() {
-        return user.getUID();
+        return authManager.getUID();
     }
 }

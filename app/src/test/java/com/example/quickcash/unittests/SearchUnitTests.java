@@ -48,7 +48,7 @@ public class SearchUnitTests {
                     JobPost1.START_DATE,
                     JobPost1.URGENCY);
             post1.setEmployerID(JobPost1.POSTER_ID);
-            post1.setPosterName(JobPost1.POSTER_NAME);
+            post1.setEmployerName(JobPost1.POSTER_NAME);
 
             PostModel post2 = new PostModel();
             post2.setPostModel(
@@ -63,7 +63,7 @@ public class SearchUnitTests {
                     JobPost2.START_DATE,
                     JobPost2.URGENCY);
             post2.setEmployerID(JobPost2.POSTER_ID);
-            post2.setPosterName(JobPost2.POSTER_NAME);
+            post2.setEmployerName(JobPost2.POSTER_NAME);
 
             PostModel post3 = new PostModel();
             post3.setPostModel(
@@ -78,7 +78,7 @@ public class SearchUnitTests {
                     JobPost3.START_DATE,
                     JobPost3.URGENCY);
             post3.setEmployerID(JobPost3.POSTER_ID);
-            post3.setPosterName(JobPost3.POSTER_NAME);
+            post3.setEmployerName(JobPost3.POSTER_NAME);
 
             PostModel post4 = new PostModel();
             post4.setPostModel(
@@ -93,7 +93,7 @@ public class SearchUnitTests {
                     JobPost4.START_DATE,
                     JobPost4.URGENCY);
             post4.setEmployerID(JobPost4.POSTER_ID);
-            post4.setPosterName(JobPost4.POSTER_NAME);
+            post4.setEmployerName(JobPost4.POSTER_NAME);
 
             emptyPosts = new ArrayList<>();
             storedPosts = Arrays.asList(post1, post2, post3, post4);

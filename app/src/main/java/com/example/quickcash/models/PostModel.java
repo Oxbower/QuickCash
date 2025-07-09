@@ -2,17 +2,22 @@ package com.example.quickcash.models;
 
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
+import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.lib.UUIDGenerator;
 import com.google.firebase.database.Exclude;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PostModel extends BaseModel<PostModel> implements Serializable {
     @Exclude
     public UniqueID id;
+    public String postId;
     public String title;
     public String address;
     public String duration;
@@ -23,7 +28,10 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public String category;
     public String startDate;
     public String urgency;
-    public String posterName;
+    public String employerName;
+    public String employerId;
+    public String employeeName;
+    public String employeeId;
     public boolean deleted;
     public boolean completed;
     public boolean accepted;
@@ -64,14 +72,18 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.category = category;
         this.startDate = startDate;
         this.urgency = urgency;
+        this.employeeId = "";
+        this.employeeName = "";
         this.deleted = false;
         this.accepted = false;
         this.completed = false;
     }
 
     public void genID (String poster) {
-        this.id = new UniqueID(user.getUID(), UUIDGenerator.generateUUID());
-        this.posterName = poster;
+        this.postId = UUIDGenerator.generateUUID();
+        this.id = new UniqueID(authManager.getUID(), this.postId);
+        this.employerId = authManager.getUID();
+        this.employerName = poster;
     }
 
     public boolean isCompleted() {
@@ -103,7 +115,6 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         nestedDoc.add(this.id.postId);
         DatabaseRaw.writeDatabase(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, this);
 
-        // nestedDoc.removeAll(); ?? -KP.
         nestedDoc.clear();
         nestedDoc.add(this.category);
         nestedDoc.add(this.id.postId);
@@ -126,49 +137,58 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.id.employerId = employerId;
     }
 
-    public void setPosterName(String posterName) {
-        this.posterName = posterName;
+    public void setEmployerName(String employerName) {
+        this.employerName = employerName;
     }
 
-    public void updateCompletionStatus(FirebaseCallback<PostModel> callback, String postId, boolean accepted) {
+    public void updateAcceptedTag(FirebaseCallback<PostModel> callback, AuthManager auth) {
+        Logger.info("Update Post", "Updating post!");
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setAccepted(true);
 
+        Map<String, Object> fieldsToUpdate = new HashMap<>();
+        fieldsToUpdate.put("accepted", true);
+        fieldsToUpdate.put("employeeId", auth.getUID());
+        fieldsToUpdate.put("employeeName", auth.getUserModel().name);
+
         DatabaseRaw.updateField(
                 DatabaseCollections.POST_COLLECTION,
                 callback,
                 nestedPath,
-                "accepted",
-                accepted
+                fieldsToUpdate
         );
     }
 
-    public void updateCompletedStatus(FirebaseCallback<Void> callback, String postId, boolean completed) {
+    public void updateCompletedTage(FirebaseCallback<Void> callback, AuthManager auth) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setCompleted(true);
 
+        Map<String, Object> fieldsToUpdate = new HashMap<>();
+        fieldsToUpdate.put("completed", true);
+
         DatabaseRaw.updateField(
                 DatabaseCollections.POST_COLLECTION,
                 callback,
                 nestedPath,
-                "completed",
-                completed
+                fieldsToUpdate
         );
     }
 
-    public void updateDeletedStatus(FirebaseCallback<PostModel> callback, String postId, boolean deleted) {
+    public void updateDeletedTag(FirebaseCallback<PostModel> callback, AuthManager auth) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setDeleted(true);
 
+        Map<String, Object> fieldsToUpdate = new HashMap<>();
+        fieldsToUpdate.put("deleted", true);
+
         DatabaseRaw.updateField(
                 DatabaseCollections.POST_COLLECTION,
                 callback,
                 nestedPath,
-                "deleted",
-                deleted
+                fieldsToUpdate
         );
     }
 }
