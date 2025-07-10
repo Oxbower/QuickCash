@@ -64,6 +64,7 @@
     <string name="technology">Technology</string>
     <string name="tutoring">Tutoring</string>
     <string name="cleaning">Cleaning</string>
+    <string name="other">Other</string>
     <string name="filter_job_type_title">Filter By Job Type</string>
     <string name="filter_pay_title">Filter By Pay</string>
     <string name="filter_duration_title">Filter By Duration</string>
