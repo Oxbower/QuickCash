@@ -177,9 +177,9 @@ public class DashboardEspressoTests {
         when(mockDashboardController.getTotalIncome()).thenReturn(0.0);
 
         activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockDashboardController, mockUserController);
+            activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockUserController);
         });
 
-        onView(withId(R.id.TotalIncome)).check(matches(withText("Total income: $0.00")));
+        onView(withId(R.id.incomeAmount)).check(matches(withText("$1234.56")));
     }
 }
