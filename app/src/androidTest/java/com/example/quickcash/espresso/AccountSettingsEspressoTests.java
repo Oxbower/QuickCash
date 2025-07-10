@@ -19,7 +19,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.activities.AccountSettings;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -92,13 +92,13 @@ public class AccountSettingsEspressoTests {
     public void checkIfEmployeeFavsExists() {
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));
         onView(withId(R.id.favoriteJobTypes)).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withId(R.id.favouriteUsersTitle)).check(matches(withText(InputConstants.ROLE_TYPES.get(1))));
+        onView(withId(R.id.favouriteUsersTitle)).check(matches(withText(FieldConstants.ROLE_TYPES.EMPLOYER)));
     }
 
     @Test
     public void checkIfEmployerFavsExists() {
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployerUser));
-        onView(withId(R.id.favouriteUsersTitle)).check(matches(withText(InputConstants.ROLE_TYPES.get(2))));
+        onView(withId(R.id.favouriteUsersTitle)).check(matches(withText(FieldConstants.ROLE_TYPES.EMPLOYEE)));
     }
 
     @Test

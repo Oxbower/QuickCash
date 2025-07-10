@@ -2,7 +2,7 @@ package com.example.quickcash.models;
 
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
 import com.example.quickcash.utils.lib.UUIDGenerator;
@@ -145,9 +145,9 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         setAccepted(true);
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
-        fieldsToUpdate.put(InputConstants.PostModelAttributes.ACCEPTED, true);
-        fieldsToUpdate.put(InputConstants.PostModelAttributes.EMPLOYEE_ID, auth.getUID());
-        fieldsToUpdate.put(InputConstants.PostModelAttributes.EMPLOYEE_NAME, auth.getUserModel().name);
+        fieldsToUpdate.put(FieldConstants.PostModelAttributes.ACCEPTED, true);
+        fieldsToUpdate.put(FieldConstants.PostModelAttributes.EMPLOYEE_ID, auth.getUID());
+        fieldsToUpdate.put(FieldConstants.PostModelAttributes.EMPLOYEE_NAME, auth.getUserModel().name);
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
@@ -157,7 +157,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         setCompleted(true);
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
-        fieldsToUpdate.put(InputConstants.PostModelAttributes.COMPLETED, true);
+        fieldsToUpdate.put(FieldConstants.PostModelAttributes.COMPLETED, true);
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
@@ -167,7 +167,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         setDeleted(true);
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
-        fieldsToUpdate.put(InputConstants.PostModelAttributes.DELETED, true);
+        fieldsToUpdate.put(FieldConstants.PostModelAttributes.DELETED, true);
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 }

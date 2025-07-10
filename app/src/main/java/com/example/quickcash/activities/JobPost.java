@@ -20,7 +20,7 @@ import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
@@ -158,14 +158,14 @@ public class JobPost extends RunApp {
     }
 
     public void loadDurationUnitSpinner() {
-        List<String> units = InputConstants.DURATION_UNITS;
+        List<String> units = FieldConstants.DURATION_UNITS.DURATION_UNITS_LIST;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, units);
         durationUnit.setAdapter(adapter);
     }
 
     public void loadRateSpinner() {
-        List<String> rates = InputConstants.RATE_TYPES;
+        List<String> rates = FieldConstants.RATE_TYPES.RATE_TYPES_LIST;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, rates);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -173,7 +173,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadCategorySpinner() {
-        List<String> categories = InputConstants.JOB_CATEGORIES;
+        List<String> categories = FieldConstants.JOB_CATEGORIES.JOB_CATEGORIES_LIST;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, categories);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -181,7 +181,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadUrgencySpinner() {
-        List<String> urgencies = InputConstants.URGENCY_TYPES;
+        List<String> urgencies = FieldConstants.URGENCY_TYPES.URGENCY_TYPES_LIST;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencies);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);

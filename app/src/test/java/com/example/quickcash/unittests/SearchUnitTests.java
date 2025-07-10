@@ -1,12 +1,11 @@
 package com.example.quickcash.unittests;
 
-import static com.example.quickcash.utils.constants.InputConstants.DURATION_UNITS;
-import static com.example.quickcash.utils.constants.InputConstants.JOB_CATEGORIES;
-import static com.example.quickcash.utils.constants.InputConstants.URGENCY_TYPES;
+import static com.example.quickcash.utils.constants.FieldConstants.DURATION_UNITS;
 import static org.junit.Assert.assertEquals;
 
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants.JobPost1;
 import com.example.quickcash.utils.constants.TestConstants.JobPost2;
 import com.example.quickcash.utils.constants.TestConstants.JobPost3;
@@ -128,8 +127,8 @@ public class SearchUnitTests {
         mockController.initializePostingLists();
         ArrayList<String> cat1 = new ArrayList<>();
         ArrayList<String> cat2 = new ArrayList<>();
-        cat1.add(JOB_CATEGORIES.get(1));
-        cat2.add(JOB_CATEGORIES.get(3));
+        cat1.add(FieldConstants.JOB_CATEGORIES.BABYSITTING);
+        cat2.add(FieldConstants.JOB_CATEGORIES.MANUAL_LABOUR);
         assertEquals(babysittingPosts, mockController.filterByCategory(cat1, mockController.openPosts));
         assertEquals(emptyPosts, mockController.filterByCategory(cat2, mockController.openPosts));
     }
@@ -147,7 +146,7 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(duration1to30Days, mockController.filterByDurationRange(1, 30, DURATION_UNITS.get(1), mockController.openPosts));
+        assertEquals(duration1to30Days, mockController.filterByDurationRange(1, 30, DURATION_UNITS.DAYS, mockController.openPosts));
     }
 
     @Test
@@ -155,7 +154,7 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(highPosts, mockController.filterByUrgency(URGENCY_TYPES.get(3), mockController.openPosts));
+        assertEquals(highPosts, mockController.filterByUrgency(FieldConstants.URGENCY_TYPES.HIGH, mockController.openPosts));
     }
 
     @Test

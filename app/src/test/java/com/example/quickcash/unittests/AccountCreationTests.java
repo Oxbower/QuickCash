@@ -3,7 +3,7 @@ package com.example.quickcash.unittests;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.validation.UserValidation;
 
@@ -72,12 +72,12 @@ public class AccountCreationTests {
 
     @Test
     public void ifRoleValid() {
-        assertTrue(validation.validateRole(InputConstants.ROLE_TYPES.get(1)));
-        assertTrue(validation.validateRole(InputConstants.ROLE_TYPES.get(2)));
+        assertTrue(validation.validateRole(FieldConstants.ROLE_TYPES.EMPLOYER));
+        assertTrue(validation.validateRole(FieldConstants.ROLE_TYPES.EMPLOYEE));
     }
 
     @Test
     public void ifRoleNotValid() {
-        assertFalse(validation.validateRole(InputConstants.ROLE_TYPES.get(0)));
+        assertFalse(validation.validateRole(FieldConstants.ROLE_TYPES.SELECT));
     }
 }

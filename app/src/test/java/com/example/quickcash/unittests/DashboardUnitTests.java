@@ -8,7 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
@@ -52,9 +52,9 @@ public class DashboardUnitTests {
 
     @Test
     public void checkForUserRole() {
-        assertEquals(InputConstants.ROLE_TYPES.get(2), validator.isUserType(employeeUser));
-        assertEquals(InputConstants.ROLE_TYPES.get(1), validator.isUserType(employerUser));
-        assertNotEquals(InputConstants.ROLE_TYPES.get(1), validator.isUserType(employeeUser));
-        assertNotEquals(InputConstants.ROLE_TYPES.get(2), validator.isUserType(employerUser));
+        assertEquals(FieldConstants.ROLE_TYPES.EMPLOYEE, validator.isUserType(employeeUser));
+        assertEquals(FieldConstants.ROLE_TYPES.EMPLOYER, validator.isUserType(employerUser));
+        assertNotEquals(FieldConstants.ROLE_TYPES.EMPLOYER, validator.isUserType(employeeUser));
+        assertNotEquals(FieldConstants.ROLE_TYPES.EMPLOYEE, validator.isUserType(employerUser));
     }
 }
