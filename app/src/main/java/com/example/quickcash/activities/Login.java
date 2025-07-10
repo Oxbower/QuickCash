@@ -13,15 +13,16 @@ import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
-import com.example.quickcash.utils.validation.LoginValidation;
+import com.example.quickcash.utils.validation.UserValidation;
 
 public class Login extends RunApp {
     private Context viewContext;
     private UserController controller;
-    private LoginValidation validator;
+    private UserValidation validator;
 
     private Spinner roleSelect;
     private EditText emailText;
@@ -30,7 +31,6 @@ public class Login extends RunApp {
     private Button createAccountButton;
     private Button forgotPasswordButton;
 
-    private String message;
     private String email;
     private String password;
     private String role;
@@ -44,28 +44,27 @@ public class Login extends RunApp {
         viewContext = Login.this;
         this.initializeUI();
         this.setupListeners();
-        this.message = "";
 
-        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
-
+        boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
         if (!isDebug) this.dependencyInjection();
     }
 
     public void dependencyInjection() {
+        // Used when regularly running app.
         this.controller = new UserController(authManager);
-        this.validator = new LoginValidation();
+        this.validator = new UserValidation();
     }
 
     public void dependencyInjection(UserController controller) {
-        this.validator = new LoginValidation();
+        // Used when testing with mocks.
+        this.validator = new UserValidation();
         this.controller = controller;
     }
 
     private void initializeUI() {
-        String[] roles = {"Select your role", "Employer", "Employee"};
         roleSelect = findViewById(R.id.loginRole);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_item, roles);
+                this, android.R.layout.simple_spinner_item, FieldConstants.ROLE_TYPES.ROLE_TYPES_LIST);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         roleSelect.setAdapter(adapter);
         roleSelect.setSelection(0);
@@ -78,17 +77,9 @@ public class Login extends RunApp {
     }
 
     private void setupListeners() {
-        loginButton.setOnClickListener(v -> {
-            if (validateInput()) onClick();
-        });
-
-        forgotPasswordButton.setOnClickListener(v -> {
-            moveToForgotPassword(viewContext);
-        });
-
-        createAccountButton.setOnClickListener(v -> {
-            moveToAccountCreation(viewContext);
-        });
+        loginButton.setOnClickListener(v -> {if (validateInput()) onClick();});
+        forgotPasswordButton.setOnClickListener(v -> moveToForgotPassword(viewContext));
+        createAccountButton.setOnClickListener(v -> moveToAccountCreation(viewContext));
     }
 
     private boolean validateInput() {
@@ -97,7 +88,7 @@ public class Login extends RunApp {
         role = roleSelect.getSelectedItem().toString().trim();
         boolean validationSuccess = true;
 
-        if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
+        if (!validator.validateEmail(email) || !validator.validatePassword(password) || !validator.validateRole(role)) {
             setStatusMessage(EnvironmentConstants.INVALID_LOGIN);
             validationSuccess = false;
         }
@@ -114,11 +105,8 @@ public class Login extends RunApp {
 
             @Override
             public void onError(Response<UserModel> response) {
-                if (response.message.equals(ResponseTypes.FORBIDDEN)) {
-                    setStatusMessage(EnvironmentConstants.UNVERIFIED);
-                } else {
-                    setStatusMessage(EnvironmentConstants.FAILED_AUTH);
-                }
+                if (response.message.equals(ResponseTypes.FORBIDDEN)) setStatusMessage(EnvironmentConstants.UNVERIFIED);
+                else setStatusMessage(EnvironmentConstants.FAILED_AUTH);
             }
         };
 

@@ -8,6 +8,9 @@ import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.lib.Logger;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class UserController {
     private final AuthManager authManager;
 
@@ -15,17 +18,28 @@ public class UserController {
         this.authManager = authManager;
     }
 
-    public <T> void createNewUser(FirebaseCallback<T> callback, UserModel user) {
+    public void createNewUser(FirebaseCallback<UserModel> callback, UserModel user) {
         this.authManager.createAccount(user.email, user.password, task -> {
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
 
-                user.setAuthManager(this.authManager);
-                user.writeDocument();
+                FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
+                    @Override
+                    public void onSuccess(Response<UserModel> response) {
+                        authManager.sendVerificationEmail();
+                        Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Account successfully created");
+                        callback.onSuccess(response);
+                    }
 
-                this.authManager.sendVerificationEmail();
-                Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Account successfully created");
-                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+                    @Override
+                    public void onError(Response<UserModel> response) {
+                        Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to create user account");
+                        callback.onError(response);
+                    }
+                };
+
+                user.setAuthManager(this.authManager);
+                user.writeDocument(userCallback);
             } else {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to create user account");
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
@@ -33,7 +47,7 @@ public class UserController {
         });
     }
 
-    public <T> void createNewLogin(FirebaseCallback<T> callback, String email, String password, String role) {
+    public void createNewLogin(FirebaseCallback<UserModel> callback, String email, String password, String role) {
         this.authManager.loginAccount(email, password, task -> {
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
@@ -69,7 +83,9 @@ public class UserController {
 
                 UserModel user = new UserModel();
                 user.setAuthManager(this.authManager);
-                user.readDocument(userCallback, UserModel.class);
+                List<String> nestedDoc = new ArrayList<>();
+                nestedDoc.add(user.getUID());
+                user.readDocument(userCallback, nestedDoc, UserModel.class);
             } else {
                 Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to login");
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
@@ -81,7 +97,7 @@ public class UserController {
         this.authManager.logoutAccount();
     }
 
-    public <T> void createNewPasswordReset(FirebaseCallback<T> callback, String email) {
+    public void createNewPasswordReset(FirebaseCallback<UserModel> callback, String email) {
         this.authManager.resetPassword(email, task -> {
             if (task.isSuccessful()) {
                 Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, EnvironmentConstants.SUCCESSFUL_RESET_PASSWORD);

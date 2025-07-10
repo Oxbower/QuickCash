@@ -8,23 +8,22 @@ import android.widget.TextView;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.validation.LoginValidation;
+import com.example.quickcash.utils.validation.UserValidation;
 
 public class ForgotPassword extends RunApp {
     private UserController controller;
-    private LoginValidation validator;
+    private UserValidation validator;
 
     private TextView statusMsg;
     private EditText emailField;
     private Button resetButton;
     private Button loginButton;
-
-    private String message;
     private String email;
 
     @Override
@@ -35,7 +34,6 @@ public class ForgotPassword extends RunApp {
 
         this.initializeUI();
         this.setupListeners();
-        this.message = "";
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
@@ -46,12 +44,14 @@ public class ForgotPassword extends RunApp {
     }
 
     public void dependencyInjection() {
-        this.validator = new LoginValidation();
+        // Used when regularly running app.
+        this.validator = new UserValidation();
         this.controller = new UserController(authManager);
     }
 
     public void dependencyInjection(UserController controller) {
-        validator = new LoginValidation();
+        // Used when testing with mocks.
+        validator = new UserValidation();
         this.controller = controller;
     }
 
@@ -63,20 +63,15 @@ public class ForgotPassword extends RunApp {
     }
 
     private void setupListeners() {
-        resetButton.setOnClickListener(v -> {
-            if (validateInput()) onClick();
-        });
-
-        loginButton.setOnClickListener(v -> {
-            moveToLoginActivity(this);
-        });
+        resetButton.setOnClickListener(v -> {if (validateInput()) onClick();});
+        loginButton.setOnClickListener(v -> moveToLoginActivity(this));
     }
 
     private boolean validateInput() {
         email = emailField.getText().toString().trim();
         boolean validationSuccess = true;
 
-        if (!validator.isValidEmail(email)) {
+        if (!validator.validateEmail(email)) {
             setStatusMessage(EnvironmentConstants.INVALID_EMAIL);
             validationSuccess = false;
         }
@@ -85,14 +80,14 @@ public class ForgotPassword extends RunApp {
     }
 
     public void onClick() {
-        FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<Object> response) {
+            public void onSuccess(Response<UserModel> response) {
                 statusMsg.setText(EnvironmentConstants.SUCCESSFUL_RESET_PASSWORD);
             }
 
             @Override
-            public void onError(Response<Object> response) {
+            public void onError(Response<UserModel> response) {
                 statusMsg.setText(EnvironmentConstants.FAILED_RESET_PASSWORD);
             }
         };

@@ -3,14 +3,13 @@ package com.example.quickcash.models;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
-import com.example.quickcash.utils.firebase.AuthManager;
 import com.google.firebase.database.Exclude;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserModel extends BaseModel implements Serializable {
+public class UserModel extends BaseModel<UserModel> implements Serializable {
     @Exclude
     public String password; // This does not get saved to the database; only here to lessen args.
     public String email;
@@ -28,19 +27,17 @@ public class UserModel extends BaseModel implements Serializable {
         this.role = role;
     }
 
-    public void setAuthManager(AuthManager user) {
-        this.user = user;
+    public void writeDocument(FirebaseCallback<UserModel> callback) {
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(authManager.getUID());
+        DatabaseRaw.writeDatabase(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, this);
     }
 
-    public void writeDocument() {
-        List<String> nestedDoc = new ArrayList<>();
-        nestedDoc.add(user.getUID());
-        DatabaseRaw.writeDatabase(DatabaseCollections.USER_COLLECTION, nestedDoc,this);
-    }
-
-    public <T> void readDocument(FirebaseCallback<T> callback, Class<T> objectClass) {
-        List<String> nestedDoc = new ArrayList<>();
-        nestedDoc.add(user.getUID());
+    public void readDocument(FirebaseCallback<UserModel> callback, List<String> nestedDoc, Class<UserModel> objectClass) {
         DatabaseRaw.readDatabaseStaticSingleValue(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, objectClass);
+    }
+
+    public String getUID() {
+        return authManager.getUID();
     }
 }

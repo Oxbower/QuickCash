@@ -1,6 +1,12 @@
 package com.example.quickcash;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
 
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.lib.Logger;
@@ -11,11 +17,34 @@ public class MainActivity extends RunApp {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        if (isLoggedIn()) {
-            moveToDashboardActivity(this);
+        // Location permission request.
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                    EnvironmentConstants.REQUEST_LOCATION_PERMISSION);
         } else {
-            moveToLoginActivity(this);
+            changeActivity();
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == EnvironmentConstants.REQUEST_LOCATION_PERMISSION &&
+            grantResults.length > 0 &&
+            grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            changeActivity();
+        } else {
+            Toast.makeText(this, "Location permission required.", Toast.LENGTH_SHORT).show();
+            finish();
+        }
+    }
+
+    protected void changeActivity() {
+        initLocationServices(this);
+
+        if (isLoggedIn()) moveToDashboardActivity(this);
+        else moveToLoginActivity(this);
 
         finish();
     }
@@ -24,7 +53,7 @@ public class MainActivity extends RunApp {
         try {
             return authManager.isUserLoggedIn();
         } catch (Exception e) {
-            Logger.info(EnvironmentConstants.FIREBASE_AUTH_TAG, "No login session detected");
+            Logger.info(EnvironmentConstants.FIREBASE_AUTH_TAG, "No login session detected.");
             return false;
         }
     }

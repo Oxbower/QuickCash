@@ -18,6 +18,7 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public final class DatabaseRaw {
     private static final String FIREBASE_DB_URL = EnvironmentSettings.FIREBASE_DB_URL;
@@ -42,12 +43,14 @@ public final class DatabaseRaw {
      * @param nestedDocument name of the documents inside the collection, this can be nested by providing more strings.
      * @param object the model to be sent to the database for storage.
      * */
-    public static <T> void writeDatabase(String collection, List<String> nestedDocument, T object) {
+    public static <T> void writeDatabase(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, T object) {
         DatabaseReference collectionReference = parseReference(collection, nestedDocument);
         collectionReference.setValue(object).addOnSuccessListener(aVoid -> {
             Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Successful write to DB in collection %s", collection));
+            callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
         }).addOnFailureListener(e -> {
             Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed write to DB in collection %s", collection));
+            callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
         });
     }
 
@@ -172,5 +175,30 @@ public final class DatabaseRaw {
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
             }
         });
+    }
+
+    /**
+     * Updates a single field inside a specific document in the database. Allows for nested querying
+     * by providing the name of the documents in the nestedDocument list, i.e., Posts -> Users -> Completed.
+     * This operation only changes the specified field without overwriting the entire document.
+     *
+     * @param collection name of the top-level table or node in the database.
+     * @param callback response callback to handle success or failure of the update operation.
+     * @param nestedDocument list representing the nested path to the target document.
+     *                        Example: ["userId", "postId"] results in path /collection/userId/postId
+     * @param update change according to key value pair provided.
+     * */
+    public static <T> void updateField(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, Map<String, Object> update) {
+        DatabaseReference collectionReference = parseReference(collection, nestedDocument);
+
+        collectionReference.updateChildren(update)
+            .addOnSuccessListener(aVoid -> {
+                Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Updated fields in %s", collection));
+                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+            })
+            .addOnFailureListener(e -> {
+                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, String.format("Failed to update fields in %s", collection));
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
+            });
     }
 }

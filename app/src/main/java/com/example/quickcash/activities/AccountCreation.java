@@ -12,12 +12,15 @@ import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.FieldConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.UserValidation;
+
+import java.util.List;
 
 public class AccountCreation extends RunApp {
     private Context viewContext;
@@ -50,7 +53,7 @@ public class AccountCreation extends RunApp {
         this.setupListeners();
         this.message = "";
 
-        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+        boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
             Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
@@ -59,23 +62,25 @@ public class AccountCreation extends RunApp {
     }
 
     private void dependencyInjection() {
+        // Used when regularly running app.
         this.controller = new UserController(this.authManager);
         this.validator = new UserValidation();
     }
 
     public void dependencyInjection(AuthManager authManager, UserController controller) {
+        // Used when testing with mocks.
         this.authManager = authManager;
         this.validator = new UserValidation();
         this.controller = controller;
     }
 
     private void initializeUI() {
-        String[] roles = {"Select your role", "Employer", "Employee"};
-        roleSelect = findViewById(R.id.userRole);
-
+        List<String> roles = FieldConstants.ROLE_TYPES.ROLE_TYPES_LIST;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, roles);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+        roleSelect = findViewById(R.id.userRole);
         roleSelect.setAdapter(adapter);
         roleSelect.setSelection(0);
         createAccountButton = findViewById(R.id.submitButton);
@@ -87,16 +92,12 @@ public class AccountCreation extends RunApp {
     }
 
     private void setupListeners() {
-        loginButton.setOnClickListener(v -> {
-            this.moveToLoginActivity(viewContext);
-        });
-
-        createAccountButton.setOnClickListener(v -> {
-            if (validateInput()) onClick();
-        });
+        loginButton.setOnClickListener(v -> this.moveToLoginActivity(viewContext));
+        createAccountButton.setOnClickListener(v -> {if (validateInput()) onClick();});
     }
 
     private boolean validateInput() {
+        message = "";
         email = emailText.getText().toString().trim();
         password = passwordText.getText().toString().trim();
         phone = phoneText.getText().toString().trim();
@@ -114,14 +115,14 @@ public class AccountCreation extends RunApp {
     }
 
     public void onClick() {
-        FirebaseCallback<Object> firebaseResponse = new FirebaseCallback<>() {
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<Object> response) {
+            public void onSuccess(Response<UserModel> response) {
                 moveToLoginActivity(viewContext);
             }
 
             @Override
-            public void onError(Response<Object> response) {
+            public void onError(Response<UserModel> response) {
                 setStatusMessage(EnvironmentConstants.FAILED_ACCOUNT_CREATION);
             }
         };

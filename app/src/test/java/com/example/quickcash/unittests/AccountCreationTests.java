@@ -3,6 +3,8 @@ package com.example.quickcash.unittests;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import com.example.quickcash.utils.constants.FieldConstants;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.validation.UserValidation;
 
 import org.junit.Before;
@@ -22,59 +24,60 @@ public class AccountCreationTests {
 
     @Test
     public void ifNameValid() {
-        assertTrue(validation.validateName("Cloud Strife"));
+        assertTrue(validation.validateName(TestConstants.ValidUser.NAME));
     }
 
     @Test
     public void ifNameNotValid() {
+        assertFalse(validation.validateName(TestConstants.InvalidUser.NAME));
         assertFalse(validation.validateName(""));
     }
 
     @Test
     public void ifPasswordValid() {
-        assertTrue(validation.validatePassword("H-{sd8=+sda9("));
+        assertTrue(validation.validatePassword(TestConstants.ValidUser.PASSWORD));
     }
 
     @Test
     public void ifPasswordNotValid() {
-        assertFalse(validation.validatePassword("0123456789"));
+        assertFalse(validation.validatePassword(TestConstants.InvalidUser.PASSWORD));
         assertFalse(validation.validatePassword("abcdefghijk"));
         assertFalse(validation.validatePassword("asbdahsjda0129312"));
     }
 
     @Test
     public void ifEmailValid() {
-        assertTrue(validation.validateEmail("goku@cloud.city.com"));
+        assertTrue(validation.validateEmail(TestConstants.ValidUser.EMAIL));
         assertTrue(validation.validateEmail("noctis@insomnia.com"));
     }
 
     @Test
     public void ifEmailNotValid() {
-        assertFalse(validation.validateEmail("goku @cloud.city.com"));
+        assertFalse(validation.validateEmail(TestConstants.InvalidUser.EMAIL));
         assertFalse(validation.validateEmail("barretmidgar.com"));
         assertFalse(validation.validateEmail("@.c"));
     }
 
     @Test
     public void ifPhoneNumberValid() {
-        assertTrue(validation.validatePhoneNumber("1234567890"));
+        assertTrue(validation.validatePhoneNumber(TestConstants.ValidUser.PHONE_NUMBER));
     }
 
     @Test
     public void ifPhoneNumberNotValid() {
-        assertFalse(validation.validatePhoneNumber("1 23 5654"));
+        assertFalse(validation.validatePhoneNumber(TestConstants.InvalidUser.PHONE_NUMBER));
         assertFalse(validation.validatePhoneNumber("1"));
         assertFalse(validation.validatePhoneNumber("123456789"));
     }
 
     @Test
     public void ifRoleValid() {
-        assertTrue(validation.validateRole("Employer"));
-        assertTrue(validation.validateRole("Employee"));
+        assertTrue(validation.validateRole(FieldConstants.ROLE_TYPES.EMPLOYER));
+        assertTrue(validation.validateRole(FieldConstants.ROLE_TYPES.EMPLOYEE));
     }
 
     @Test
     public void ifRoleNotValid() {
-        assertFalse(validation.validateRole("Select your role"));
+        assertFalse(validation.validateRole(FieldConstants.ROLE_TYPES.SELECT));
     }
 }

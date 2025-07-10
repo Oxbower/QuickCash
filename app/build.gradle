@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
+    alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
 android {
@@ -9,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId "com.example.quickcash"
-        minSdk 30
+        minSdk 33
         targetSdk 35
         versionCode 1
         versionName "1.0"
@@ -27,10 +28,12 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    buildFeatures {
+        viewBinding true
+    }
 }
 
 dependencies {
-
     implementation libs.appcompat
     implementation libs.material
     implementation libs.activity
@@ -39,6 +42,9 @@ dependencies {
     implementation libs.firebase.auth
     implementation libs.ext.junit
     implementation libs.uiautomator
+    implementation libs.play.services.maps
+    implementation libs.gms.play.services.maps
+    implementation 'com.google.android.flexbox:flexbox:3.0.0'
     testImplementation libs.junit
     testImplementation libs.mockito.core
     androidTestImplementation libs.mockito.android

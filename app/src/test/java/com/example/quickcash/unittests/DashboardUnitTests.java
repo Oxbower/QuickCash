@@ -8,6 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.example.quickcash.models.UserModel;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.DashboardValidation;
@@ -21,12 +22,12 @@ public class DashboardUnitTests {
     private UserModel employeeUser;
     private UserModel employerUser;
 
-    private String email = TestConstants.ValidUser.EMAIL;
-    private String password = TestConstants.ValidUser.PASSWORD;
-    private String name = TestConstants.ValidUser.NAME;
-    private String phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
-    private String employee = TestConstants.ValidUser.ROLE_EMPLOYEE;
-    private String employer = TestConstants.ValidUser.ROLE_EMPLOYER;
+    private static final String email = TestConstants.ValidUser.EMAIL;
+    private static final String password = TestConstants.ValidUser.PASSWORD;
+    private static final String name = TestConstants.ValidUser.NAME;
+    private static final String phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
+    private static final String employee = TestConstants.ValidUser.ROLE_EMPLOYEE;
+    private static final String employer = TestConstants.ValidUser.ROLE_EMPLOYER;
 
     @Before
     public void setup () {
@@ -51,9 +52,9 @@ public class DashboardUnitTests {
 
     @Test
     public void checkForUserRole() {
-        assertEquals("Employee", validator.isUserType(employeeUser));
-        assertEquals("Employer", validator.isUserType(employerUser));
-        assertNotEquals("Employer", validator.isUserType(employeeUser));
-        assertNotEquals("Employee", validator.isUserType(employerUser));
+        assertEquals(FieldConstants.ROLE_TYPES.EMPLOYEE, validator.isUserType(employeeUser));
+        assertEquals(FieldConstants.ROLE_TYPES.EMPLOYER, validator.isUserType(employerUser));
+        assertNotEquals(FieldConstants.ROLE_TYPES.EMPLOYER, validator.isUserType(employeeUser));
+        assertNotEquals(FieldConstants.ROLE_TYPES.EMPLOYEE, validator.isUserType(employerUser));
     }
 }
