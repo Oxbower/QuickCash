@@ -182,8 +182,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         String durationUnitsInput = durationUnitsFilter.getSelectedItem().toString().trim();
         String urgencyInput = urgencyFilter.getSelectedItem().toString().trim();
 
-        if (validator.isValidJobType(jobTypeInput)) filters.put(FieldConstants.FILTER_KEYS.JOB_TYPE, jobTypeInput);
-        else filters.put(FieldConstants.FILTER_KEYS.JOB_TYPE, "");
+        if (validator.isValidJobType(jobTypeInput)) filters.put(FieldConstants.FILTER_KEYS.JOB_CATEGORY, jobTypeInput);
+        else filters.put(FieldConstants.FILTER_KEYS.JOB_CATEGORY, "");
 
         buildMinMaxFilter(minPayInput, maxPayInput, filters, 1, 2);
         buildMinMaxFilter(minDurationInput, maxDurationInput, filters, 3, 4);

@@ -188,7 +188,7 @@ public class PostController {
     }
 
     private List<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
-        String jobCategory = Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.JOB_TYPE)).toString();
+        String jobCategory = Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.JOB_CATEGORY)).toString();
 
         if (!jobCategory.isEmpty()) {
             List<String> cat = new ArrayList<>();

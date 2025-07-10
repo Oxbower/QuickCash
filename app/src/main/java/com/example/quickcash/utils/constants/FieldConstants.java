@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class FieldConstants {
-
     public static final class ROLE_TYPES {
         public static final String SELECT = "Select your role";
         public static final String EMPLOYER = "Employer";
@@ -34,7 +33,8 @@ public class FieldConstants {
         public static final String TECHNOLOGY = "Technology";
         public static final String TUTORING = "Tutoring";
         public static final String CLEANING = "Cleaning";
-        public static final List<String> JOB_CATEGORIES_LIST = Arrays.asList("Select Job Category", "Babysitting", "Yard Work", "Manual Labour", "Technology", "Tutoring", "Cleaning");
+        public static final String OTHER = "Other";
+        public static final List<String> JOB_CATEGORIES_LIST = Arrays.asList("Select Job Category", "Babysitting", "Yard Work", "Manual Labour", "Technology", "Tutoring", "Cleaning", "Other");
     }
 
     public static final class URGENCY_TYPES {
@@ -46,14 +46,14 @@ public class FieldConstants {
     }
 
     public static final class FILTER_KEYS {
-        public static final String JOB_TYPE = "Job Type";
+        public static final String JOB_CATEGORY = "Job Category";
         public static final String MIN_PAY = "Min Pay";
         public static final String MAX_PAY = "Max Pay";
         public static final String MIN_DURATION = "Min Duration";
         public static final String MAX_DURATION = "Max Duration";
         public static final String DURATION_UNITS = "Duration Units";
         public static final String URGENCY = "Urgency";
-        public static List<String> FILTER_KEYS_LIST = Arrays.asList("Job Type", "Min Pay", "Max Pay", "Min Duration", "Max Duration", "Duration Units", "Urgency");
+        public static List<String> FILTER_KEYS_LIST = Arrays.asList("Job Categories", "Min Pay", "Max Pay", "Min Duration", "Max Duration", "Duration Units", "Urgency");
     }
 
     public static final class TIME_UNITS {
