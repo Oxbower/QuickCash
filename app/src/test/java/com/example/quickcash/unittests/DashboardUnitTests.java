@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.TestConstants;

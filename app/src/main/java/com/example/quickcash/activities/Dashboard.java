@@ -46,6 +46,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     private LinearLayout activePosts;
     private LinearLayout activeJobs;
     private LinearLayout completedJobs;
+    private LinearLayout totalIncomeLayout;
     private TextView activePostsTitle;
     private TextView activePostsEmpty;
     private TextView activeJobsEmpty;
@@ -92,6 +93,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         activePostsTitle = findViewById(R.id.activePostsTitle);
         activePostsEmpty = findViewById(R.id.activePostsEmpty);
         activeJobsEmpty = findViewById(R.id.activeJobsEmpty);
+        totalIncomeLayout = findViewById(R.id.totalIncomeContainer);
         completedJobsEmpty = findViewById(R.id.completedJobsEmpty);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
@@ -150,6 +152,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     public void dashboardSwitcher(String userRole) {
         boolean isEmployer = userRole != null && userRole.equals(InputConstants.ROLE_TYPES.get(1));
         postingsButton.setImageResource(isEmployer ? R.drawable.create_post_button : R.drawable.postings_button);
+        totalIncomeLayout.setVisibility(isEmployer ? View.GONE : View.VISIBLE);
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
