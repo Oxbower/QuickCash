@@ -31,7 +31,6 @@ public class Login extends RunApp {
     private Button createAccountButton;
     private Button forgotPasswordButton;
 
-    private String message;
     private String email;
     private String password;
     private String role;
@@ -45,19 +44,19 @@ public class Login extends RunApp {
         viewContext = Login.this;
         this.initializeUI();
         this.setupListeners();
-        this.message = "";
 
-        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
-
+        boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
         if (!isDebug) this.dependencyInjection();
     }
 
     public void dependencyInjection() {
+        // Used when regularly running app.
         this.controller = new UserController(authManager);
         this.validator = new UserValidation();
     }
 
     public void dependencyInjection(UserController controller) {
+        // Used when testing with mocks.
         this.validator = new UserValidation();
         this.controller = controller;
     }
@@ -78,17 +77,9 @@ public class Login extends RunApp {
     }
 
     private void setupListeners() {
-        loginButton.setOnClickListener(v -> {
-            if (validateInput()) onClick();
-        });
-
-        forgotPasswordButton.setOnClickListener(v -> {
-            moveToForgotPassword(viewContext);
-        });
-
-        createAccountButton.setOnClickListener(v -> {
-            moveToAccountCreation(viewContext);
-        });
+        loginButton.setOnClickListener(v -> {if (validateInput()) onClick();});
+        forgotPasswordButton.setOnClickListener(v -> moveToForgotPassword(viewContext));
+        createAccountButton.setOnClickListener(v -> moveToAccountCreation(viewContext));
     }
 
     private boolean validateInput() {
@@ -114,11 +105,8 @@ public class Login extends RunApp {
 
             @Override
             public void onError(Response<UserModel> response) {
-                if (response.message.equals(ResponseTypes.FORBIDDEN)) {
-                    setStatusMessage(EnvironmentConstants.UNVERIFIED);
-                } else {
-                    setStatusMessage(EnvironmentConstants.FAILED_AUTH);
-                }
+                if (response.message.equals(ResponseTypes.FORBIDDEN)) setStatusMessage(EnvironmentConstants.UNVERIFIED);
+                else setStatusMessage(EnvironmentConstants.FAILED_AUTH);
             }
         };
 

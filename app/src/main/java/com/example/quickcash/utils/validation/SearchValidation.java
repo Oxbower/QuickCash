@@ -8,7 +8,7 @@ public class SearchValidation {
     }
 
     public boolean isValidJobType(String jobType) {
-        return !jobType.equals(InputConstants.JOB_TYPES.get(0));
+        return !jobType.equals(InputConstants.JOB_CATEGORIES.get(0));
     }
 
     public boolean isValidUrgency(String urgency) {

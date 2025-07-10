@@ -8,7 +8,7 @@
     android:layout_height="match_parent"
     android:background="@color/background_grey"
     android:outlineAmbientShadowColor="@color/black"
-    tools:context=".activities.PostingDetails">
+    tools:context=".activities.PostDetails">
 
     <!-- Top Toolbar -->
     <LinearLayout

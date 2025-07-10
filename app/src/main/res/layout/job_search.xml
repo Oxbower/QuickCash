@@ -59,6 +59,7 @@
 
             <!-- Search Bar & Filter -->
             <LinearLayout
+                android:id="@+id/searchFilterContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -103,255 +104,6 @@
                     android:contentDescription="@string/filter_button_description" />
             </LinearLayout>
 
-            <FrameLayout
-                android:id="@+id/filterPopup"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:visibility="gone" >
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp"
-                    android:background="@drawable/filter_background"
-                    android:elevation="10dp" >
-
-                    <!-- Job type filter -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/filter_job_type_title"
-                        android:textSize="16sp"
-                        android:textColor="@color/black" />
-
-                    <Spinner
-                        android:id="@+id/jobTypeFilter"
-                        android:layout_width="240dp"
-                        android:layout_height="35dp"
-                        android:layout_marginTop="5dp"
-                        android:background="@drawable/user_input_background"
-                        android:textAlignment="center"
-                        android:textSize="12sp"
-                        android:textColor="@color/black" />
-
-                    <!-- Pay filter -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:text="@string/filter_pay_title"
-                        android:textSize="16sp"
-                        android:textColor="@color/black" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingTop="5dp"
-                        android:paddingBottom="5dp" >
-
-                        <TextView
-                            android:id="@+id/minPayTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="35dp"
-                            android:layout_weight="1"
-                            android:layout_gravity="center_vertical"
-                            android:padding="10dp"
-                            android:background="@drawable/left_input_background"
-                            android:text="@string/min"
-                            android:textSize="12sp"
-                            android:textColor="@color/dark_grey" />
-
-                        <EditText
-                            android:id="@+id/minPay"
-                            android:inputType="number"
-                            android:layout_width="60dp"
-                            android:layout_height="35dp"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="3dp"
-                            android:padding="10dp"
-                            android:background="@drawable/right_input_background"
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
-
-                        <TextView
-                            android:id="@+id/maxPayTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="35dp"
-                            android:layout_weight="1"
-                            android:layout_marginStart="3dp"
-                            android:layout_gravity="center_vertical"
-                            android:padding="10dp"
-                            android:background="@drawable/left_input_background"
-                            android:text="@string/max"
-                            android:textSize="12sp"
-                            android:textColor="@color/dark_grey" />
-
-                        <EditText
-                            android:id="@+id/maxPay"
-                            android:inputType="number"
-                            android:layout_width="60dp"
-                            android:layout_height="35dp"
-                            android:layout_weight="1"
-                            android:padding="10dp"
-                            android:background="@drawable/right_input_background"
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
-                    </LinearLayout>
-
-                    <!-- Duration filter -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:text="@string/filter_duration_title"
-                        android:textSize="16sp"
-                        android:textColor="@color/black" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingTop="5dp"
-                        android:paddingBottom="5dp" >
-
-                        <TextView
-                            android:id="@+id/minDurationTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="35dp"
-                            android:layout_weight="1"
-                            android:layout_gravity="center_vertical"
-                            android:padding="10dp"
-                            android:background="@drawable/left_input_background"
-                            android:text="@string/min"
-                            android:textSize="12sp"
-                            android:textColor="@color/dark_grey" />
-
-                        <EditText
-                            android:id="@+id/minDuration"
-                            android:inputType="number"
-                            android:layout_width="60dp"
-                            android:layout_height="35dp"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="3dp"
-                            android:padding="10dp"
-                            android:background="@drawable/right_input_background"
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
-
-                        <TextView
-                            android:id="@+id/maxDurationTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="35dp"
-                            android:layout_weight="1"
-                            android:layout_marginStart="3dp"
-                            android:layout_gravity="center_vertical"
-                            android:padding="10dp"
-                            android:background="@drawable/left_input_background"
-                            android:text="@string/max"
-                            android:textSize="12sp"
-                            android:textColor="@color/dark_grey" />
-
-                        <EditText
-                            android:id="@+id/maxDuration"
-                            android:inputType="number"
-                            android:layout_width="60dp"
-                            android:layout_height="35dp"
-                            android:layout_weight="1"
-                            android:padding="10dp"
-                            android:background="@drawable/right_input_background"
-                            android:textSize="14sp"
-                            android:textColor="@color/black" />
-                    </LinearLayout>
-
-                    <Spinner
-                        android:id="@+id/durationUnits"
-                        android:layout_width="240dp"
-                        android:layout_height="35dp"
-                        android:layout_marginTop="5dp"
-                        android:background="@drawable/user_input_background"
-                        android:textAlignment="center"
-                        android:textSize="12sp"
-                        android:textColor="@color/black" />
-
-                    <!-- Urgency filter -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:text="@string/filter_urgency_title"
-                        android:textSize="16sp"
-                        android:textColor="@color/black" />
-
-                    <Spinner
-                        android:id="@+id/urgencyFilter"
-                        android:layout_width="240dp"
-                        android:layout_height="35dp"
-                        android:layout_marginTop="5dp"
-                        android:background="@drawable/user_input_background"
-                        android:textAlignment="center"
-                        android:textSize="12sp"
-                        android:textColor="@color/black" />
-
-                    <!-- Apply filter button -->
-                    <Button
-                        android:id="@+id/filterButton"
-                        android:layout_width="240dp"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="25dp"
-                        android:backgroundTint="@color/company_slate"
-                        android:text="@string/apply_filter_button"
-                        android:textSize="16sp" />
-
-                    <Button
-                        android:id="@+id/clearFilterButton"
-                        android:layout_width="240dp"
-                        android:layout_height="40dp"
-                        android:layout_marginTop="5dp"
-                        android:backgroundTint="@color/company_slate"
-                        android:text="@string/clear_filter_button"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:text="Your Favourites"
-                        android:textSize="16sp"
-                        android:textColor="@color/black" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal" >
-
-                        <Button
-                            android:id="@+id/favEmployersButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="45dp"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="3dp"
-                            android:backgroundTint="@color/company_slate"
-                            android:text="Employers"
-                            android:textSize="14sp" />
-
-                        <Button
-                            android:id="@+id/favJobTypesButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="45dp"
-                            android:layout_weight="1"
-                            android:layout_marginStart="3dp"
-                            android:backgroundTint="@color/company_slate"
-                            android:text="Job Types"
-                            android:textSize="14sp" />
-                    </LinearLayout>
-
-
-                </LinearLayout>
-            </FrameLayout>
-
             <!-- Content Sections -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/resultsRecyclerView"
@@ -367,8 +119,257 @@
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
                 android:textColor="@color/dark_grey"
-                android:textAlignment="center" />
+                android:textAlignment="center"
+                android:visibility="gone"/>
         </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/filterPopup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="80dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp"
+                android:background="@drawable/filter_background"
+                android:elevation="10dp" >
+
+                <!-- Job type filter -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_job_type_title"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
+
+                <Spinner
+                    android:id="@+id/jobCategoryFilter"
+                    android:layout_width="240dp"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/user_input_background"
+                    android:textAlignment="center"
+                    android:textSize="12sp"
+                    android:textColor="@color/black" />
+
+                <!-- Pay filter -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:text="@string/filter_pay_title"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp" >
+
+                    <TextView
+                        android:id="@+id/minPayTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_gravity="center_vertical"
+                        android:padding="10dp"
+                        android:background="@drawable/left_input_background"
+                        android:text="@string/min"
+                        android:textSize="12sp"
+                        android:textColor="@color/dark_grey" />
+
+                    <EditText
+                        android:id="@+id/minPay"
+                        android:inputType="number"
+                        android:layout_width="60dp"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="3dp"
+                        android:padding="10dp"
+                        android:background="@drawable/right_input_background"
+                        android:textSize="14sp"
+                        android:textColor="@color/black" />
+
+                    <TextView
+                        android:id="@+id/maxPayTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="3dp"
+                        android:layout_gravity="center_vertical"
+                        android:padding="10dp"
+                        android:background="@drawable/left_input_background"
+                        android:text="@string/max"
+                        android:textSize="12sp"
+                        android:textColor="@color/dark_grey" />
+
+                    <EditText
+                        android:id="@+id/maxPay"
+                        android:inputType="number"
+                        android:layout_width="60dp"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:background="@drawable/right_input_background"
+                        android:textSize="14sp"
+                        android:textColor="@color/black" />
+                </LinearLayout>
+
+                <!-- Duration filter -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:text="@string/filter_duration_title"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp" >
+
+                    <TextView
+                        android:id="@+id/minDurationTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_gravity="center_vertical"
+                        android:padding="10dp"
+                        android:background="@drawable/left_input_background"
+                        android:text="@string/min"
+                        android:textSize="12sp"
+                        android:textColor="@color/dark_grey" />
+
+                    <EditText
+                        android:id="@+id/minDuration"
+                        android:inputType="number"
+                        android:layout_width="60dp"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="3dp"
+                        android:padding="10dp"
+                        android:background="@drawable/right_input_background"
+                        android:textSize="14sp"
+                        android:textColor="@color/black" />
+
+                    <TextView
+                        android:id="@+id/maxDurationTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="3dp"
+                        android:layout_gravity="center_vertical"
+                        android:padding="10dp"
+                        android:background="@drawable/left_input_background"
+                        android:text="@string/max"
+                        android:textSize="12sp"
+                        android:textColor="@color/dark_grey" />
+
+                    <EditText
+                        android:id="@+id/maxDuration"
+                        android:inputType="number"
+                        android:layout_width="60dp"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:padding="10dp"
+                        android:background="@drawable/right_input_background"
+                        android:textSize="14sp"
+                        android:textColor="@color/black" />
+                </LinearLayout>
+
+                <Spinner
+                    android:id="@+id/durationUnits"
+                    android:layout_width="240dp"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/user_input_background"
+                    android:textAlignment="center"
+                    android:textSize="12sp"
+                    android:textColor="@color/black" />
+
+                <!-- Urgency filter -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:text="@string/filter_urgency_title"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
+
+                <Spinner
+                    android:id="@+id/urgencyFilter"
+                    android:layout_width="240dp"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/user_input_background"
+                    android:textAlignment="center"
+                    android:textSize="12sp"
+                    android:textColor="@color/black" />
+
+                <!-- Apply filter button -->
+                <Button
+                    android:id="@+id/filterButton"
+                    android:layout_width="240dp"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="25dp"
+                    android:backgroundTint="@color/company_slate"
+                    android:text="@string/apply_filter_button"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/clearFilterButton"
+                    android:layout_width="240dp"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="5dp"
+                    android:backgroundTint="@color/company_slate"
+                    android:text="@string/clear_filter_button"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:text="Your Favourites"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" >
+
+                    <Button
+                        android:id="@+id/favEmployersButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="45dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="3dp"
+                        android:backgroundTint="@color/company_slate"
+                        android:text="Employers"
+                        android:textSize="14sp" />
+
+                    <Button
+                        android:id="@+id/favJobCategoriesButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="45dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="3dp"
+                        android:backgroundTint="@color/company_slate"
+                        android:text="Job Types"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
     </androidx.cardview.widget.CardView>
 
     <!-- Bottom Navigation Bar -->

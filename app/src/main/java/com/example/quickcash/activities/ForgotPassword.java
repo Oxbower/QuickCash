@@ -24,8 +24,6 @@ public class ForgotPassword extends RunApp {
     private EditText emailField;
     private Button resetButton;
     private Button loginButton;
-
-    private String message;
     private String email;
 
     @Override
@@ -36,7 +34,6 @@ public class ForgotPassword extends RunApp {
 
         this.initializeUI();
         this.setupListeners();
-        this.message = "";
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
@@ -47,11 +44,13 @@ public class ForgotPassword extends RunApp {
     }
 
     public void dependencyInjection() {
+        // Used when regularly running app.
         this.validator = new UserValidation();
         this.controller = new UserController(authManager);
     }
 
     public void dependencyInjection(UserController controller) {
+        // Used when testing with mocks.
         validator = new UserValidation();
         this.controller = controller;
     }
@@ -64,13 +63,8 @@ public class ForgotPassword extends RunApp {
     }
 
     private void setupListeners() {
-        resetButton.setOnClickListener(v -> {
-            if (validateInput()) onClick();
-        });
-
-        loginButton.setOnClickListener(v -> {
-            moveToLoginActivity(this);
-        });
+        resetButton.setOnClickListener(v -> {if (validateInput()) onClick();});
+        loginButton.setOnClickListener(v -> moveToLoginActivity(this));
     }
 
     private boolean validateInput() {

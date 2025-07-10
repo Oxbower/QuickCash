@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
@@ -15,22 +14,16 @@ import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
-
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
-import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.PostingDetailsValidation;
 
-/**
- * Activity to display details of a PostModel and allow completing or deleting based on role and status.
- */
-public class PostingDetails extends RunApp {
+public class PostDetails extends RunApp {
     private Context viewContext;
     private PostModel post;
     private PostingDetailsValidation validator;
     private boolean isEmployer;
 
-    // UI components
     private TextView jobTitle;
     private TextView description;
     private TextView categoryTag;
@@ -53,11 +46,10 @@ public class PostingDetails extends RunApp {
         setContentView(R.layout.posting_details);
         setViewCompat(this);
 
-        this.viewContext = PostingDetails.this;
-
+        this.viewContext = PostDetails.this;
         this.initializeUI();
 
-        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+        boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
             Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
@@ -66,15 +58,8 @@ public class PostingDetails extends RunApp {
         }
     }
 
-    private PostModel getSelectedPost() {
-        return this.getIntent().getSerializableExtra("post", PostModel.class);
-    }
-
-    private boolean getUserRole() {
-        return this.authManager.getUserModel().role.equals(InputConstants.ROLE_TYPES.get(1));
-    }
-
     private void dependencyInjection () {
+        // Used when regularly running app.
         this.validator = new PostingDetailsValidation();
 
         if (getIntent() != null && getIntent().hasExtra("post")) {
@@ -85,6 +70,7 @@ public class PostingDetails extends RunApp {
     }
 
     public void dependencyInjection (PostModel post, boolean isEmployer) {
+        // Used when testing with mocks.
         this.validator = new PostingDetailsValidation();
         this.post = post;
         this.isEmployer = isEmployer;
@@ -92,23 +78,7 @@ public class PostingDetails extends RunApp {
         this.displayPostDetails();
     }
 
-    private void setupListeners() {
-        acceptButton.setOnClickListener(v -> onClickAccept());
-
-        deleteButton.setOnClickListener(v -> onClickDelete());
-
-        homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
-
-        profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
-
-        if (isEmployer)
-            postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
-        else
-            postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
-    }
-
     public void initializeUI() {
-        // bind UI
         jobTitle = findViewById(R.id.jobTitle);
         description = findViewById(R.id.description);
         categoryTag = findViewById(R.id.categoryTag);
@@ -126,8 +96,25 @@ public class PostingDetails extends RunApp {
         postingsButton = findViewById(R.id.postingsButton);
     }
 
+    private void setupListeners() {
+        acceptButton.setOnClickListener(v -> onClickAccept());
+        deleteButton.setOnClickListener(v -> onClickDelete());
+        homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
+        profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
+        if (isEmployer) postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
+        else postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
+    }
+
+    private PostModel getSelectedPost() {
+        return this.getIntent().getSerializableExtra("post", PostModel.class);
+    }
+
+    private boolean getUserRole() {
+        return this.authManager.getUserModel().role.equals(InputConstants.ROLE_TYPES.get(1));
+    }
+
     public void displayPostDetails() {
-        // fill in fields
+        postingsButton.setImageResource(isEmployer ? R.drawable.create_post_button : R.drawable.postings_button);
         jobTitle.setText(post.title);
         description.setText(post.description);
         categoryTag.setText(post.category);
@@ -144,7 +131,7 @@ public class PostingDetails extends RunApp {
 
         boolean deleteButtonVisible = validator.showDeleteButton(post, isEmployer);
         boolean acceptButtonVisible = validator.showAcceptButton(post, isEmployer);
-        // determine button visibility
+
         acceptButton.setVisibility(acceptButtonVisible ? View.VISIBLE : View.GONE);
         deleteButton.setVisibility(deleteButtonVisible ? View.VISIBLE : View.GONE);
     }
@@ -174,6 +161,6 @@ public class PostingDetails extends RunApp {
             public void onError(Response<PostModel> resp) {}
         };
 
-        post.updateDeletedTag(firebaseResponse, authManager);
+        post.updateDeletedTag(firebaseResponse);
     }
 }

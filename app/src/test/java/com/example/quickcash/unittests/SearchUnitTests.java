@@ -1,7 +1,7 @@
 package com.example.quickcash.unittests;
 
 import static com.example.quickcash.utils.constants.InputConstants.DURATION_UNITS;
-import static com.example.quickcash.utils.constants.InputConstants.JOB_TYPES;
+import static com.example.quickcash.utils.constants.InputConstants.JOB_CATEGORIES;
 import static com.example.quickcash.utils.constants.InputConstants.URGENCY_TYPES;
 import static org.junit.Assert.assertEquals;
 
@@ -128,8 +128,8 @@ public class SearchUnitTests {
         mockController.initializePostingLists();
         ArrayList<String> cat1 = new ArrayList<>();
         ArrayList<String> cat2 = new ArrayList<>();
-        cat1.add(JOB_TYPES.get(1));
-        cat2.add(JOB_TYPES.get(3));
+        cat1.add(JOB_CATEGORIES.get(1));
+        cat2.add(JOB_CATEGORIES.get(3));
         assertEquals(babysittingPosts, mockController.filterByCategory(cat1, mockController.openPosts));
         assertEquals(emptyPosts, mockController.filterByCategory(cat2, mockController.openPosts));
     }

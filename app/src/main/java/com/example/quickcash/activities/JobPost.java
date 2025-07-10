@@ -81,13 +81,30 @@ public class JobPost extends RunApp {
         this.initializeUI();
         this.loadSpinners();
 
-        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+        boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
             Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
             this.dependencyInjection();
             this.setupListeners();
         }
+    }
+
+    private void dependencyInjection() {
+        // Used when regularly running app.
+        this.controller = new PostController(this.authManager);
+        this.validator = new PostValidation();
+    }
+
+    public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService, String locationTest) {
+        // Used when testing with mocks.
+        this.controller = controller;
+        this.validator = validator;
+        this.locationService = locationService;
+        this.addressChosen = locationTest;
+        this.location.setAdapter(null);
+
+        this.setupListeners();
     }
 
     private void initializeUI() {
@@ -129,10 +146,12 @@ public class JobPost extends RunApp {
 
     private void loadMonthSpinner() {
         List<String> months = new ArrayList<>();
+
         for (Month month: Month.values()) {
             String monthName = month.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault());
             months.add(monthName);
         }
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, months);
         month.setAdapter(adapter);
@@ -154,7 +173,7 @@ public class JobPost extends RunApp {
     }
 
     public void loadCategorySpinner() {
-        List<String> categories = InputConstants.JOB_TYPES;
+        List<String> categories = InputConstants.JOB_CATEGORIES;
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, categories);
         spinnerAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
@@ -175,7 +194,7 @@ public class JobPost extends RunApp {
         });
 
         location.addTextChangedListener(new TextWatcher() {
-            private Handler handler = new Handler(Looper.getMainLooper());
+            private final Handler handler = new Handler(Looper.getMainLooper());
             private Runnable searchRunnable;
 
             @Override
@@ -189,26 +208,25 @@ public class JobPost extends RunApp {
 
                 location.setAdapter(addressAdapter);
 
-                //Allow for search debouncing so we are not spamming the API
+                // Allows for search debouncing so we are not spamming the API.
                 searchRunnable = () -> {
                     FirebaseCallback<List<Address>> callback = new FirebaseCallback<List<Address>>() {
                         @Override
                         public void onSuccess(Response<List<Address>> response) {
                             List<Address> addresses = response.data;
                             List<String> parsedAddress = new ArrayList<>();
+
                             for (Address address : addresses) {
                                 parsedAddress.add(address.getAddressLine(0));
                             }
 
-                            //switch back to UI thread to update our AutoText whatever
+                            // Switches back to UI thread to update our AutoText.
                             runOnUiThread(() -> {
                                 addressAdapter.clear();
                                 addressAdapter.addAll(parsedAddress);
                                 addressAdapter.notifyDataSetChanged();
 
-                                if (!parsedAddress.isEmpty()) {
-                                    location.showDropDown(); // force dropdown to appear
-                                }
+                                if (!parsedAddress.isEmpty()) location.showDropDown(); // Force dropdown to appear.
                             });
                         }
 
@@ -234,9 +252,7 @@ public class JobPost extends RunApp {
         });
 
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
-
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
-
         postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
     }
 
@@ -265,23 +281,6 @@ public class JobPost extends RunApp {
 
         setStatusMessage(message);
         return message.isEmpty();
-    }
-
-    private void dependencyInjection() {
-        // Should only be used in this class.
-        this.controller = new PostController(this.authManager);
-        this.validator = new PostValidation();
-    }
-
-    public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService, String locationTest) {
-        // Allows mocked dependency for testing.
-        this.controller = controller;
-        this.validator = validator;
-        this.locationService = locationService;
-        this.addressChosen = locationTest;
-        this.location.setAdapter(null);
-
-        this.setupListeners();
     }
 
     public void onClick() {

@@ -17,17 +17,15 @@ import org.junit.Before;
 import org.junit.Test;
 
 public class DashboardClickUIAutomatorTests {
-
     private static final int TIMEOUT = 5000;
     private static final String PACKAGE_NAME = "com.example.quickcash";
-
     private UiDevice device;
 
     @Before
     public void setUp() {
         device = UiDevice.getInstance(getInstrumentation());
-
         device.pressHome();
+
         Context context = ApplicationProvider.getApplicationContext();
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME);
 
@@ -37,18 +35,12 @@ public class DashboardClickUIAutomatorTests {
         }
 
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TIMEOUT);
-
         login();
     }
 
     public void login() {
-        UiObject2 allowLocationServiceButton = device.wait(
-                Until.findObject(By.text("Only this time")),
-                5000
-        );
-        if (allowLocationServiceButton != null) {
-            allowLocationServiceButton.click();
-        }
+        UiObject2 allowLocationServiceButton = device.wait(Until.findObject(By.text("Only this time")), 5000);
+        if (allowLocationServiceButton != null) allowLocationServiceButton.click();
 
         UiObject2 emailField = device.wait(Until.findObject(By.text("Email")), 3000);
         if (emailField != null) emailField.setText("mark.s@dal.ca");
@@ -80,23 +72,17 @@ public class DashboardClickUIAutomatorTests {
 
     @Test
     public void clickOnCreatePostFlow() {
-        UiObject2 postingsButton = device.wait(
-                Until.findObject(By.res(PACKAGE_NAME + ":id/postingsButton")), 3000
-        );
+        UiObject2 postingsButton = device.wait(Until.findObject(By.res(PACKAGE_NAME + ":id/postingsButton")), 3000);
         if (postingsButton != null) postingsButton.click();
         else fail();
     }
 
     @After
     public void logout() {
-        UiObject2 postingsButton = device.wait(
-                Until.findObject(By.res(PACKAGE_NAME + ":id/profileButton")), 3000
-        );
+        UiObject2 postingsButton = device.wait(Until.findObject(By.res(PACKAGE_NAME + ":id/profileButton")), 3000);
         if (postingsButton != null) postingsButton.click();
 
-        UiObject2 logoutButton = device.wait(
-                Until.findObject(By.res(PACKAGE_NAME + ":id/logoutButton")), 3000
-        );
+        UiObject2 logoutButton = device.wait(Until.findObject(By.res(PACKAGE_NAME + ":id/logoutButton")), 3000);
         if (logoutButton != null) logoutButton.click();
     }
 }

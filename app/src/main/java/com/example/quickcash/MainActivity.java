@@ -2,7 +2,6 @@ package com.example.quickcash;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
-import android.location.LocationManager;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -11,7 +10,6 @@ import androidx.core.app.ActivityCompat;
 
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.services.LocationServices;
 
 public class MainActivity extends RunApp {
     @Override
@@ -19,7 +17,7 @@ public class MainActivity extends RunApp {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        //location permission request
+        // Location permission request.
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this,
                     new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
@@ -45,11 +43,8 @@ public class MainActivity extends RunApp {
     protected void changeActivity() {
         initLocationServices(this);
 
-        if (isLoggedIn()) {
-            moveToDashboardActivity(this);
-        } else {
-            moveToLoginActivity(this);
-        }
+        if (isLoggedIn()) moveToDashboardActivity(this);
+        else moveToLoginActivity(this);
 
         finish();
     }
@@ -58,7 +53,7 @@ public class MainActivity extends RunApp {
         try {
             return authManager.isUserLoggedIn();
         } catch (Exception e) {
-            Logger.info(EnvironmentConstants.FIREBASE_AUTH_TAG, "No login session detected");
+            Logger.info(EnvironmentConstants.FIREBASE_AUTH_TAG, "No login session detected.");
             return false;
         }
     }

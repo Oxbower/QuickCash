@@ -6,6 +6,7 @@ import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -18,6 +19,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.activities.AccountSettings;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -40,7 +42,7 @@ public class AccountSettingsEspressoTests {
     public void setup() throws Exception {
         try {
             mockAuthManager = mock(AuthManager.class);
-            when(mockAuthManager.getUID()).thenReturn("123456789");
+            when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
             mockController = mock(UserController.class);
 
             fakeEmployeeUser = new UserModel();
@@ -62,9 +64,7 @@ public class AccountSettingsEspressoTests {
             fakeEmployerUser.setAuthManager(mockAuthManager);
             fakeEmployeeUser.setAuthManager(mockAuthManager);
 
-            activity.getScenario().onActivity(activity -> {
-                activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser);
-            });
+            activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate mock controller. Aborting...");
             throw new Exception(String.format("Account settings espresso tests aborted; mock failed, %s.", e));
@@ -90,21 +90,15 @@ public class AccountSettingsEspressoTests {
 
     @Test
     public void checkIfEmployeeFavsExists() {
-        activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser);
-        });
-
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));
         onView(withId(R.id.favoriteJobTypes)).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withId(R.id.favoriteEmployers)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.favouriteUsersTitle)).check(matches(withText(InputConstants.ROLE_TYPES.get(1))));
     }
 
     @Test
     public void checkIfEmployerFavsExists() {
-        activity.getScenario().onActivity(activity -> {
-            activity.dependencyInjection(mockAuthManager, mockController, fakeEmployerUser);
-        });
-
-        onView(withId(R.id.favoriteEmployees)).perform(scrollTo()).check(matches(isDisplayed()));
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployerUser));
+        onView(withId(R.id.favouriteUsersTitle)).check(matches(withText(InputConstants.ROLE_TYPES.get(2))));
     }
 
     @Test
