@@ -6,7 +6,7 @@ import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.ObjectFilter;
@@ -37,18 +37,18 @@ public class PostController {
 
     private static int getPostDurationHours(int duration, @NonNull String durationUnit) {
         int durationHours = duration;
-        int hoursInDay = InputConstants.HOURS_IN_DAY;
-        int daysInWeek = InputConstants.DAYS_IN_WEEK;
-        int daysInMonth = InputConstants.DAYS_IN_MONTH;
+        int hoursInDay = FieldConstants.TIME_UNITS.HOURS_IN_DAY;
+        int daysInWeek = FieldConstants.TIME_UNITS.DAYS_IN_WEEK;
+        int daysInMonth = FieldConstants.TIME_UNITS.DAYS_IN_MONTH;
 
         switch (durationUnit) {
-            case "Days":
+            case FieldConstants.DURATION_UNITS.DAYS:
                 durationHours *= hoursInDay;
                 break;
-            case "Weeks":
+            case FieldConstants.DURATION_UNITS.WEEKS:
                 durationHours *= (hoursInDay * daysInWeek);
                 break;
-            case "Months":
+            case FieldConstants.DURATION_UNITS.MONTHS:
                 durationHours *= (hoursInDay * daysInMonth);
                 break;
             default:
@@ -128,11 +128,11 @@ public class PostController {
     public void initializePostingLists() {
         // Location range filter logic to be implemented in iteration 3.
         Map<String, Object> filters = new HashMap<>();
-        filters.put(InputConstants.PostModelAttributes.DELETED, false);
-        filters.put(InputConstants.PostModelAttributes.ACCEPTED, false);
+        filters.put(FieldConstants.PostModelAttributes.DELETED, false);
+        filters.put(FieldConstants.PostModelAttributes.ACCEPTED, false);
         openPosts = dynamicFiltering(filters, allPosts);
 
-        filters.put(InputConstants.PostModelAttributes.DELETED, true);
+        filters.put(FieldConstants.PostModelAttributes.DELETED, true);
         deletedPosts = dynamicFiltering(filters, allPosts);
     }
 
@@ -184,11 +184,11 @@ public class PostController {
     }
 
     public List<PostModel> filterByCategory(List<String> categories, @NonNull List<PostModel> posts) {
-        return objectFilter.multiSelectFilter(InputConstants.PostModelAttributes.CATEGORY, new ArrayList<>(categories), posts);
+        return objectFilter.multiSelectFilter(FieldConstants.PostModelAttributes.CATEGORY, new ArrayList<>(categories), posts);
     }
 
     private List<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
-        String jobCategory = Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(0))).toString();
+        String jobCategory = Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.JOB_TYPE)).toString();
 
         if (!jobCategory.isEmpty()) {
             List<String> cat = new ArrayList<>();
@@ -211,8 +211,8 @@ public class PostController {
     }
 
     private List<PostModel> filterByPayRange(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
-        int minPay = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(1)));
-        int maxPay = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(2)));
+        int minPay = (int) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.MIN_PAY));
+        int maxPay = (int) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.MAX_PAY));
         boolean minPaySet = minPay >= 0;
         boolean maxPaySet = maxPay >= 0;
 
@@ -259,13 +259,13 @@ public class PostController {
     }
 
     private List<PostModel> filterByDurationRange(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
-        int minDuration = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(3)));
-        int maxDuration = (int) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(4)));
-        String durationUnit = (String) Objects.requireNonNull(filters.get(InputConstants.FILTER_KEYS.get(5)));
+        int minDuration = (int) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.MIN_DURATION));
+        int maxDuration = (int) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.MAX_DURATION));
+        String durationUnit = (String) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.DURATION_UNITS));
         boolean minDurSet = minDuration >= 0;
         boolean maxDurSet = maxDuration >= 0;
 
-        if (minDurSet && maxDurSet) filteredPosts = filterByDurationRange(minDuration, maxDuration, InputConstants.FILTER_KEYS.get(5), filteredPosts);
+        if (minDurSet && maxDurSet) filteredPosts = filterByDurationRange(minDuration, maxDuration, FieldConstants.FILTER_KEYS.DURATION_UNITS, filteredPosts);
         else if (maxDurSet) filteredPosts = filterByMaxDuration(maxDuration, durationUnit, filteredPosts);
         else if (minDurSet) filteredPosts = filterByMinDuration(minDuration, durationUnit, filteredPosts);
 
@@ -312,7 +312,7 @@ public class PostController {
     }
 
     private List<PostModel> filterByUrgency(@NonNull HashMap<String, Object> filters, List<PostModel> posts) {
-        String urgency = (String) filters.get(InputConstants.FILTER_KEYS.get(6));
+        String urgency = (String) filters.get(FieldConstants.FILTER_KEYS.URGENCY);
         if (urgency == null) urgency = "";
 
         return filterByUrgency(urgency, posts);

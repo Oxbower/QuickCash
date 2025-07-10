@@ -14,7 +14,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -118,7 +118,7 @@ public class AccountSettings extends RunApp {
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(this));
 
         postingsButton.setOnClickListener(v -> {
-            if (userModel.role.equals(InputConstants.ROLE_TYPES.get(1))) moveToJobPostActivity(this);
+            if (userModel.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(this);
             else moveToJobSearchActivity(this);
         });
 
@@ -130,11 +130,11 @@ public class AccountSettings extends RunApp {
     private void viewRecyclerPopulator(UserModel user) {
         // To be implemented in iteration 3.
         userRecycler.setVisibility(View.GONE);
-        if (user.role.equals(InputConstants.ROLE_TYPES.get(1))) {
-            favUsersTitle.setText(InputConstants.ROLE_TYPES.get(2));
+        if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
+            favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYEE);
             statusLabel.setText("No favourite employees");
         } else {
-            favUsersTitle.setText(InputConstants.ROLE_TYPES.get(1));
+            favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYER);
             statusLabel.setText("No favourite employers");
         }
 
@@ -156,7 +156,7 @@ public class AccountSettings extends RunApp {
     }
 
     private void setupRoleBasedUI(UserModel user) {
-        if (user.role.equals(InputConstants.ROLE_TYPES.get(1))) {
+        if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
             postingsButton.setImageResource(R.drawable.create_post_button);
             showEmployerFavorites(user);
         } else showEmployeeFavorites(user);

@@ -18,7 +18,7 @@ import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -111,8 +111,8 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
 
         postingsButton.setOnClickListener(v -> {
-            if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(2))) moveToJobSearchActivity(viewContext);
-            if (controller.getUserRole().equals(InputConstants.ROLE_TYPES.get(1))) moveToJobPostActivity(viewContext);
+            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
+            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
         });
     }
 
@@ -129,7 +129,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     public void dashboardSwitcher(String userRole) {
-        boolean isEmployer = userRole != null && userRole.equals(InputConstants.ROLE_TYPES.get(1));
+        boolean isEmployer = userRole != null && userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
         postingsButton.setImageResource(isEmployer ? R.drawable.create_post_button : R.drawable.postings_button);
         totalIncomeLayout.setVisibility(isEmployer ? View.GONE : View.VISIBLE);
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
@@ -155,18 +155,18 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         List<PostModel> posts = postController.allPosts;
         Map<String, Object> filters = new HashMap<>();
 
-        filters.put(InputConstants.PostModelAttributes.EMPLOYER_ID, this.authManager.getUID());
-        filters.put(InputConstants.PostModelAttributes.ACCEPTED, false);
-        filters.put(InputConstants.PostModelAttributes.COMPLETED, false);
-        filters.put(InputConstants.PostModelAttributes.DELETED, false);
+        filters.put(FieldConstants.PostModelAttributes.EMPLOYER_ID, this.authManager.getUID());
+        filters.put(FieldConstants.PostModelAttributes.ACCEPTED, false);
+        filters.put(FieldConstants.PostModelAttributes.COMPLETED, false);
+        filters.put(FieldConstants.PostModelAttributes.DELETED, false);
         List<PostModel> activePostsList = postController.dynamicFiltering(filters, posts);
 
-        filters.put(InputConstants.PostModelAttributes.ACCEPTED, true);
-        filters.put(InputConstants.PostModelAttributes.COMPLETED, false);
-        filters.put(InputConstants.PostModelAttributes.DELETED, false);
+        filters.put(FieldConstants.PostModelAttributes.ACCEPTED, true);
+        filters.put(FieldConstants.PostModelAttributes.COMPLETED, false);
+        filters.put(FieldConstants.PostModelAttributes.DELETED, false);
         List<PostModel> currentlyRunningJobsList = postController.dynamicFiltering(filters, posts);
 
-        filters.put(InputConstants.PostModelAttributes.COMPLETED, true);
+        filters.put(FieldConstants.PostModelAttributes.COMPLETED, true);
         List<PostModel> completedJobsList = postController.dynamicFiltering(filters, posts);
 
         if (!activePostsList.isEmpty()) viewRecyclerPopulator(activePostsContent, activePostsEmpty, activePostsList);
@@ -178,13 +178,13 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         List<PostModel> posts = postController.allPosts;
         Map<String, Object> filters = new HashMap<>();
 
-        filters.put(InputConstants.PostModelAttributes.EMPLOYEE_ID, this.authManager.getUID());
-        filters.put(InputConstants.PostModelAttributes.ACCEPTED, true);
-        filters.put(InputConstants.PostModelAttributes.COMPLETED, false);
-        filters.put(InputConstants.PostModelAttributes.DELETED, false);
+        filters.put(FieldConstants.PostModelAttributes.EMPLOYEE_ID, this.authManager.getUID());
+        filters.put(FieldConstants.PostModelAttributes.ACCEPTED, true);
+        filters.put(FieldConstants.PostModelAttributes.COMPLETED, false);
+        filters.put(FieldConstants.PostModelAttributes.DELETED, false);
         List<PostModel> currentlyRunningJobsList = postController.dynamicFiltering(filters, posts);
 
-        filters.put(InputConstants.PostModelAttributes.COMPLETED, true);
+        filters.put(FieldConstants.PostModelAttributes.COMPLETED, true);
         List<PostModel> completedJobsList = postController.dynamicFiltering(filters, posts);
 
         if (!currentlyRunningJobsList.isEmpty()) viewRecyclerPopulator(activeJobsContent, activeJobsEmpty, currentlyRunningJobsList);
@@ -206,7 +206,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
                 FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<List<PostModel>> response) {
-                        boolean isEmployer = user.role.equals(InputConstants.ROLE_TYPES.get(1));
+                        boolean isEmployer = user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
 
                         if (isEmployer) loadEmployerPosts();
                         else loadEmployeePosts();

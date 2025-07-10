@@ -1,6 +1,6 @@
 package com.example.quickcash.utils.validation;
 
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 
 public class SearchValidation {
     public boolean isMinLessThanMax(int min, int max) {
@@ -8,10 +8,10 @@ public class SearchValidation {
     }
 
     public boolean isValidJobType(String jobType) {
-        return !jobType.equals(InputConstants.JOB_CATEGORIES.get(0));
+        return !jobType.equals(FieldConstants.JOB_CATEGORIES.SELECT);
     }
 
     public boolean isValidUrgency(String urgency) {
-        return !urgency.equals(InputConstants.URGENCY_TYPES.get(0));
+        return !urgency.equals(FieldConstants.URGENCY_TYPES.SELECT);
     }
 }

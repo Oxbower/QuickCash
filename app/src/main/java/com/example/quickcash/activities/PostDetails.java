@@ -12,7 +12,7 @@ import com.example.quickcash.RunApp;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
@@ -110,7 +110,7 @@ public class PostDetails extends RunApp {
     }
 
     private boolean getUserRole() {
-        return this.authManager.getUserModel().role.equals(InputConstants.ROLE_TYPES.get(1));
+        return this.authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
     }
 
     public void displayPostDetails() {

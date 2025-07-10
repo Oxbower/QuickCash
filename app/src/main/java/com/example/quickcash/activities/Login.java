@@ -13,7 +13,7 @@ import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
@@ -64,7 +64,7 @@ public class Login extends RunApp {
     private void initializeUI() {
         roleSelect = findViewById(R.id.loginRole);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_item, InputConstants.ROLE_TYPES);
+                this, android.R.layout.simple_spinner_item, FieldConstants.ROLE_TYPES.ROLE_TYPES_LIST);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         roleSelect.setAdapter(adapter);
         roleSelect.setSelection(0);

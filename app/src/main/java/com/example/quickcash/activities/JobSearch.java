@@ -20,7 +20,7 @@ import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
@@ -125,21 +125,21 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     private void loadJobTypes() {
-        List<String> jobTypes = InputConstants.JOB_CATEGORIES;
+        List<String> jobTypes = FieldConstants.JOB_CATEGORIES.JOB_CATEGORIES_LIST;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, jobTypes);
         jobCategoryFilter.setAdapter(adapter);
     }
 
     private void loadDurationUnits() {
-        List<String> durationUnits = InputConstants.DURATION_UNITS;
+        List<String> durationUnits = FieldConstants.DURATION_UNITS.DURATION_UNITS_LIST;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, durationUnits);
         durationUnitsFilter.setAdapter(adapter);
     }
 
     private void loadUrgencyTypes() {
-        List<String> urgencyTypes = InputConstants.URGENCY_TYPES;
+        List<String> urgencyTypes = FieldConstants.URGENCY_TYPES.URGENCY_TYPES_LIST;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencyTypes);
         urgencyFilter.setAdapter(adapter);
@@ -182,15 +182,15 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         String durationUnitsInput = durationUnitsFilter.getSelectedItem().toString().trim();
         String urgencyInput = urgencyFilter.getSelectedItem().toString().trim();
 
-        if (validator.isValidJobType(jobTypeInput)) filters.put(InputConstants.FILTER_KEYS.get(0), jobTypeInput);
-        else filters.put(InputConstants.FILTER_KEYS.get(0), "");
+        if (validator.isValidJobType(jobTypeInput)) filters.put(FieldConstants.FILTER_KEYS.JOB_TYPE, jobTypeInput);
+        else filters.put(FieldConstants.FILTER_KEYS.JOB_TYPE, "");
 
         buildMinMaxFilter(minPayInput, maxPayInput, filters, 1, 2);
         buildMinMaxFilter(minDurationInput, maxDurationInput, filters, 3, 4);
-        filters.put(InputConstants.FILTER_KEYS.get(5), durationUnitsInput);
+        filters.put(FieldConstants.FILTER_KEYS.DURATION_UNITS, durationUnitsInput);
 
-        if (validator.isValidUrgency(urgencyInput)) filters.put(InputConstants.FILTER_KEYS.get(6), urgencyInput);
-        else filters.put(InputConstants.FILTER_KEYS.get(6), "");
+        if (validator.isValidUrgency(urgencyInput)) filters.put(FieldConstants.FILTER_KEYS.URGENCY, urgencyInput);
+        else filters.put(FieldConstants.FILTER_KEYS.URGENCY, "");
 
         postResults.clear();
         List<PostModel> temp = controller.filter(filters);
@@ -208,11 +208,11 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
             maxInt = Integer.parseInt(maxInput);
 
             if (validator.isMinLessThanMax(minInt, maxInt)) {
-                filters.put(InputConstants.FILTER_KEYS.get(minFilterKey), minInt);
-                filters.put(InputConstants.FILTER_KEYS.get(maxFilterKey), maxInt);
+                filters.put(FieldConstants.FILTER_KEYS.FILTER_KEYS_LIST.get(minFilterKey), minInt);
+                filters.put(FieldConstants.FILTER_KEYS.FILTER_KEYS_LIST.get(maxFilterKey), maxInt);
             } else {
-                filters.put(InputConstants.FILTER_KEYS.get(minFilterKey), maxInt);
-                filters.put(InputConstants.FILTER_KEYS.get(maxFilterKey), minInt);
+                filters.put(FieldConstants.FILTER_KEYS.FILTER_KEYS_LIST.get(minFilterKey), maxInt);
+                filters.put(FieldConstants.FILTER_KEYS.FILTER_KEYS_LIST.get(maxFilterKey), minInt);
             }
         } else {
             if (!minInput.isEmpty())minInt = Integer.parseInt(minInput);
@@ -221,8 +221,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
             if (!maxInput.isEmpty())maxInt = Integer.parseInt(maxInput);
             else maxInt = -1;
 
-            filters.put(InputConstants.FILTER_KEYS.get(minFilterKey), minInt);
-            filters.put(InputConstants.FILTER_KEYS.get(maxFilterKey), maxInt);
+            filters.put(FieldConstants.FILTER_KEYS.FILTER_KEYS_LIST.get(minFilterKey), minInt);
+            filters.put(FieldConstants.FILTER_KEYS.FILTER_KEYS_LIST.get(maxFilterKey), maxInt);
         }
     }
 
