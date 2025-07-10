@@ -58,9 +58,4 @@ public class DashboardController {
     public String getUserPhoneNumber() {
         return currentUser.phoneNumber;
     }
-
-    public String formatIncome(double income) {
-        NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.US);
-        return formatter.format(income);
-    }
 }
