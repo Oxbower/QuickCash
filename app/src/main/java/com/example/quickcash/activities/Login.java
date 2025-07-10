@@ -13,15 +13,16 @@ import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
-import com.example.quickcash.utils.validation.LoginValidation;
+import com.example.quickcash.utils.validation.UserValidation;
 
 public class Login extends RunApp {
     private Context viewContext;
     private UserController controller;
-    private LoginValidation validator;
+    private UserValidation validator;
 
     private Spinner roleSelect;
     private EditText emailText;
@@ -53,19 +54,18 @@ public class Login extends RunApp {
 
     public void dependencyInjection() {
         this.controller = new UserController(authManager);
-        this.validator = new LoginValidation();
+        this.validator = new UserValidation();
     }
 
     public void dependencyInjection(UserController controller) {
-        this.validator = new LoginValidation();
+        this.validator = new UserValidation();
         this.controller = controller;
     }
 
     private void initializeUI() {
-        String[] roles = {"Select your role", "Employer", "Employee"};
         roleSelect = findViewById(R.id.loginRole);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_item, roles);
+                this, android.R.layout.simple_spinner_item, InputConstants.ROLE_TYPES);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         roleSelect.setAdapter(adapter);
         roleSelect.setSelection(0);
@@ -97,7 +97,7 @@ public class Login extends RunApp {
         role = roleSelect.getSelectedItem().toString().trim();
         boolean validationSuccess = true;
 
-        if (!validator.isValidEmail(email) || !validator.isValidPassword(password) || !validator.isValidRole(role)) {
+        if (!validator.validateEmail(email) || !validator.validatePassword(password) || !validator.validateRole(role)) {
             setStatusMessage(EnvironmentConstants.INVALID_LOGIN);
             validationSuccess = false;
         }

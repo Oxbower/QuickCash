@@ -1,38 +1,35 @@
 package com.example.quickcash.activities;
 
-import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
-import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
-import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.firebase.AuthManager;
 
 public class AccountSettings extends RunApp {
-    private Context viewContext;
-    private DashboardController controller;
     private UserController userController;
+    private UserModel userModel;
 
     private TextView accountName;
     private EditText nameField;
     private EditText emailField;
     private Button editButton;
-    private Button changePasswordButton;
+    private Button resetPasswordButton;
     private Button addPayPalButton;
+    private ImageButton logoutButton;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
-
-    private boolean isEditing = false;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -40,20 +37,37 @@ public class AccountSettings extends RunApp {
         setContentView(R.layout.account_settings);
         setViewCompat(this);
 
-        viewContext = AccountSettings.this;
         this.initializeUI();
-        this.setupListeners();
-        this.dependencyInjection();
-        this.onLoad();
+
+        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+
+        if (!isDebug) {
+            userModel = this.authManager.getUserModel();
+            this.setupListeners();
+            this.dependencyInjection();
+
+            if (userModel.role.equals("Employer")) {
+                showEmployerFavorites();
+            } else {
+                showEmployeeFavorites();
+            }
+
+            accountName.setText(userModel.name);
+            nameField.setText(userModel.name);
+            emailField.setText(userModel.email);
+        }
     }
 
     private void initializeUI() {
         accountName = findViewById(R.id.accountName);
         nameField = findViewById(R.id.nameField);
         emailField = findViewById(R.id.emailField);
+
         editButton = findViewById(R.id.editButton);
-        changePasswordButton = findViewById(R.id.changePasswordButton);
+        resetPasswordButton = findViewById(R.id.resetPasswordButton);
         addPayPalButton = findViewById(R.id.addPayPalButton);
+
+        logoutButton = findViewById(R.id.logoutButton);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
@@ -62,61 +76,97 @@ public class AccountSettings extends RunApp {
     private void setupListeners() {
         editButton.setOnClickListener(v -> toggleEditMode());
 
-        changePasswordButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Change Password clicked", Toast.LENGTH_SHORT).show();
+        resetPasswordButton.setOnClickListener(v -> {
+            // To be implemented in iteration 3.
         });
 
         addPayPalButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Add PayPal Account clicked", Toast.LENGTH_SHORT).show();
+            // To be implemented in iteration 3.
         });
 
-        homeButton.setOnClickListener(v -> {
-            moveToDashboardActivity(viewContext);
+        logoutButton.setOnClickListener(v -> {
+            userController.logout();
+            moveToLoginActivity(this);
         });
 
-        profileButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show();
-        });
+        homeButton.setOnClickListener(v -> moveToDashboardActivity(this));
+
+        profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(this));
 
         postingsButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Postings clicked", Toast.LENGTH_SHORT).show();
+            if (userModel.role.equals("Employer")) moveToJobPostActivity(this);
+            else moveToJobSearchActivity(this);
+        });
+
+        findViewById(R.id.userPicture).setOnClickListener(v -> {
+            // To be implemented in iteration 3.
         });
     }
 
     private void dependencyInjection() {
-        this.controller = new DashboardController(this.authManager);
+        // Used when regularly running app.
         this.userController = new UserController(this.authManager);
+        setupRoleBasedUI(this.userModel);
+    }
+
+    public void dependencyInjection(AuthManager authManager, UserController controller, UserModel user) {
+        // Used when testing with mocks.
+        this.userController = controller;
+        this.authManager = authManager;
+        this.userModel = user;
+
+        setupRoleBasedUI(this.userModel);
+        setupListeners();
+        accountName.setText(userModel.name);
+        nameField.setText(userModel.name);
+        emailField.setText(userModel.email);
     }
 
     private void toggleEditMode() {
-        isEditing = !isEditing;
-        nameField.setEnabled(isEditing);
-        emailField.setEnabled(isEditing);
-        editButton.setText(isEditing ? "Save" : "Edit");
+        // To be implemented in iteration 3.
+    }
 
-        if (!isEditing) {
-            Toast.makeText(this, "Changes saved", Toast.LENGTH_SHORT).show();
+    private void showEmployeeFavorites() {
+        LinearLayout favoriteJobTypes = findViewById(R.id.favoriteJobTypes);
+        LinearLayout favoriteEmployers = findViewById(R.id.favoriteEmployers);
+        LinearLayout favoriteEmployees = findViewById(R.id.favoriteEmployees);
+
+        if (favoriteJobTypes != null) {
+            favoriteJobTypes.setVisibility(View.VISIBLE);
+            favoriteJobTypes.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
+        if (favoriteEmployers != null) {
+            favoriteEmployers.setVisibility(View.VISIBLE);
+            favoriteEmployers.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
+        if (favoriteEmployees != null) favoriteEmployees.setVisibility(View.GONE);
+    }
+
+    private void showEmployerFavorites() {
+        LinearLayout favoriteJobTypes = findViewById(R.id.favoriteJobTypes);
+        LinearLayout favoriteEmployers = findViewById(R.id.favoriteEmployers);
+        LinearLayout favoriteEmployees = findViewById(R.id.favoriteEmployees);
+
+        if (favoriteJobTypes != null) favoriteJobTypes.setVisibility(View.GONE);
+        if (favoriteEmployers != null) favoriteEmployers.setVisibility(View.GONE);
+        if (favoriteEmployees != null) {
+            favoriteEmployees.setVisibility(View.VISIBLE);
+            favoriteEmployees.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
     }
 
-    public void onLoad() {
-        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
-            @Override
-            public void onSuccess(Response<UserModel> response) {
-                UserModel user = response.data;
-                controller.setCurrentUser(user);
-
-                if (accountName != null) accountName.setText(user.name);
-                if (nameField != null) nameField.setText(user.name);
-                if (emailField != null) emailField.setText(user.email);
+    private void setupRoleBasedUI(UserModel user) {
+        if (user != null && user.role != null) {
+            if (user.role.equals("Employer")) {
+                showEmployerFavorites();
+            } else {
+                showEmployeeFavorites();
             }
-
-            @Override
-            public void onError(Response<UserModel> response) {
-                Toast.makeText(viewContext, "Error loading user data", Toast.LENGTH_SHORT).show();
-            }
-        };
-
-        controller.getUser(firebaseResponse);
+        }
     }
 }

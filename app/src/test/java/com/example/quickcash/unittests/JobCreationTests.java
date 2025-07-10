@@ -9,8 +9,10 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
@@ -25,31 +27,23 @@ public class JobCreationTests {
     private AuthManager mockAuthManager;
 
     private PostController postController;
+    private UserModel mockUser;
 
     @Before
     public void setup() {
         mockAuthManager = mock(AuthManager.class);
-        when(mockAuthManager.getUID()).thenReturn("12345678910");
+        when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
         postController = new PostController(mockAuthManager);
+
+        mockUser = new UserModel();
+        mockUser.name = TestConstants.ValidUser.NAME;
     }
 
     @Test
     public void checkCorrectJobPostStructure() {
-        String posterId = POSTER_ID;
-        String title = TITLE;
-        String address = ADDRESS;
-        String duration = DURATION;
-        String durationUnit = DURATION_UNIT;
-        String urgency = URGENCY;
-        String rate = RATE;
-        String pay = PAY;
-        String description = DESCRIPTION;
-        String jobType = JOB_TYPE;
-        String startDate = START_DATE;
-
         PostModel post = new PostModel();
         post.setAuthManager(mockAuthManager);
-        post.setPostModel(title, address, duration, durationUnit, pay, description, jobType, startDate, urgency, rate);
+        post.setPostModel(TITLE, ADDRESS, DURATION, DURATION_UNIT, RATE, PAY, DESCRIPTION, JOB_TYPE, START_DATE, URGENCY);
 
         try(MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
             mockedStatic.when(() ->
@@ -57,6 +51,14 @@ public class JobCreationTests {
             ).thenAnswer(i -> {
                 FirebaseCallback<?> callback = i.getArgument(1);
                 callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+                return null;
+            });
+
+            mockedStatic.when(() ->
+                DatabaseRaw.readDatabaseStaticSingleValue(anyString(), any(), any(), any())
+            ).thenAnswer(i -> {
+                FirebaseCallback<UserModel> callback = i.getArgument(1);
+                callback.onSuccess(new Response<>(true, mockUser, ResponseTypes.SUCCESS));
                 return null;
             });
 
