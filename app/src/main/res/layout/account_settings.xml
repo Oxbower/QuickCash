@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:flexbox="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -74,87 +75,94 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    android:orientation="vertical"
                     android:paddingStart="26dp"
                     android:paddingEnd="26dp"
                     android:padding="16dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_gravity="center_vertical"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/accountName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tmp_account_name"
+                                android:textSize="28sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/black" />
+
+                            <!-- Star Rating -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/tmp_stars"
+                                    android:textSize="16sp"
+                                    android:textColor="@color/company_slate"
+                                    android:layout_marginEnd="8dp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/tmp_rating"
+                                    android:textSize="14sp"
+                                    android:textColor="@color/black" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Profile Picture Section -->
+                        <ImageView
+                            android:id="@+id/userPicture"
+                            android:src="@drawable/profile_active"
+                            android:layout_width="75dp"
+                            android:layout_height="75dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@null"
+                            android:contentDescription="@string/profile_icon_description" />
+                    </LinearLayout>
+
+                    <!-- Total Income -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/accountName"
+                            android:id="@+id/totalIncome"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/tmp_account_name"
-                            android:textSize="28sp"
+                            android:layout_marginEnd="10dp"
+                            android:text="@string/total_income"
+                            android:textSize="18sp"
                             android:textStyle="bold"
                             android:textColor="@color/black" />
 
-                        <!-- Star Rating -->
-                        <LinearLayout
+                        <TextView
+                            android:id="@+id/incomeAmount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/tmp_stars"
-                                android:textSize="16sp"
-                                android:textColor="@color/company_slate"
-                                android:layout_marginEnd="8dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/tmp_rating"
-                                android:textSize="14sp"
-                                android:textColor="@color/black" />
-                        </LinearLayout>
-
-                        <!-- Total Income -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/totalIncome"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:layout_marginEnd="10dp"
-                                android:text="@string/total_income"
-                                android:textSize="18sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/black" />
-
-                            <TextView
-                                android:id="@+id/incomeAmount"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:text="@string/tmp_income"
-                                android:textSize="22sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/black" />
-                        </LinearLayout>
+                            android:text="@string/tmp_income"
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/black" />
                     </LinearLayout>
-
-                    <!-- Profile Picture Section -->
-                    <ImageView
-                        android:id="@+id/userPicture"
-                        android:src="@android:drawable/ic_menu_gallery"
-                        android:layout_width="75dp"
-                        android:layout_height="75dp"
-                        android:layout_gravity="center_vertical"
-                        android:background="@color/company_slate"
-                        android:contentDescription="@string/profile_icon_description" />
                 </LinearLayout>
+
+
 
                 <!-- Account Details Section -->
                 <LinearLayout
@@ -258,6 +266,7 @@
                 </LinearLayout>
 
                 <!-- Favourites Section -->
+                <!-- Favourites Section -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -268,8 +277,9 @@
                         android:id="@+id/activeJobsTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
                         android:paddingStart="16dp"
-                        android:padding="8dp"
+                        android:padding="10dp"
                         android:background="@drawable/content_section_banner"
                         android:text="@string/favourites_title"
                         android:textColor="@color/white"
@@ -293,22 +303,28 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/fav_job_title"
                                 android:textSize="14sp"
                                 android:textColor="@color/black" />
 
                             <!-- Job Tags Row 1 -->
-                            <LinearLayout
+                            <com.google.android.flexbox.FlexboxLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:layout_marginBottom="8dp">
+                                android:layout_marginBottom="15dp"
+                                android:padding="10dp"
+                                flexbox:flexWrap="wrap"
+                                flexbox:flexDirection="row"
+                                flexbox:justifyContent="flex_start"
+                                android:background="@drawable/user_input_background" >
 
                                 <Button
                                     android:id="@+id/babysittingButton"
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
+                                    android:layout_marginEnd="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/babysitting"
                                     android:textColor="@color/white"
@@ -318,6 +334,7 @@
                                     android:id="@+id/yardWorkButton"
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
+                                    android:layout_marginEnd="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/yard_work"
                                     android:textColor="@color/white"
@@ -327,23 +344,17 @@
                                     android:id="@+id/manualLabourButton"
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
+                                    android:layout_marginEnd="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/manual_labour"
                                     android:textColor="@color/white"
                                     android:textSize="12sp"/>
-                            </LinearLayout>
-
-                            <!-- Job Tags Row 2 -->
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:layout_marginBottom="16dp">
 
                                 <Button
                                     android:id="@+id/technologyButton"
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
+                                    android:layout_marginEnd="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/technology"
                                     android:textColor="@color/white"
@@ -353,6 +364,7 @@
                                     android:id="@+id/tutoringButton"
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
+                                    android:layout_marginEnd="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/tutoring"
                                     android:textColor="@color/white"
@@ -362,91 +374,48 @@
                                     android:id="@+id/cleaningButton"
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
+                                    android:layout_marginEnd="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/cleaning"
                                     android:textColor="@color/white"
                                     android:textSize="12sp"/>
-                            </LinearLayout>
+                            </com.google.android.flexbox.FlexboxLayout>
                         </LinearLayout>
 
-                        <!-- Employers Container -->
+                        <!-- Favourite Users Container -->
                         <LinearLayout
-                            android:id="@+id/favoriteEmployers"
+                            android:id="@+id/favoriteUsers"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="vertical">
 
                             <TextView
+                                android:id="@+id/favouriteUsersTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/fav_employers_title"
                                 android:textSize="14sp"
                                 android:textColor="@color/black" />
 
-                            <!-- Will change this into a fragment during refactor -->
-                            <LinearLayout
+                            <!-- Favourite Users -->
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/usersRecyclerView"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:background="@drawable/user_input_background"
-                                android:padding="12dp"
-                                android:gravity="center_vertical">
-
-                                <ImageView
-                                    android:layout_width="40dp"
-                                    android:layout_height="40dp"
-                                    android:src="@drawable/profile_active"
-                                    android:layout_marginEnd="12dp" />
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="@string/tmp_account_name"
-                                        android:textSize="14sp"
-                                        android:textStyle="bold"
-                                        android:textColor="#000000" />
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="★★★★☆ 3.54"
-                                        android:textSize="12sp"
-                                        android:textColor="#615FDF" />
-                                </LinearLayout>
-
-                                <TextView
-                                    android:layout_width="24dp"
-                                    android:layout_height="24dp"
-                                    android:text="✕"
-                                    android:textSize="16sp"
-                                    android:textColor="#CCCCCC"
-                                    android:gravity="center" />
-                            </LinearLayout>
-                        </LinearLayout>
-
-                        <!-- Employees Container (for employers) -->
-                        <LinearLayout
-                            android:id="@+id/favoriteEmployees"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_marginTop="16dp"
-                            android:visibility="gone">
+                                android:padding="15dp"
+                                android:scrollbars="vertical" >
+                            </androidx.recyclerview.widget.RecyclerView>
 
                             <TextView
-                                android:layout_width="wrap_content"
+                                android:id="@+id/statusLabel"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="5dp"
-                                android:text="@string/fav_employees_title"
-                                android:textSize="14sp"
-                                android:textColor="@color/black" />
+                                android:textSize="16sp"
+                                android:textColor="@color/dark_grey"
+                                android:textAlignment="center"
+                                android:visibility="gone"/>
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>

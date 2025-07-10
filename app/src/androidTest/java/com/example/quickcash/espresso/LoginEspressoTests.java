@@ -48,10 +48,7 @@ public class LoginEspressoTests {
     public void setup() throws Exception {
         try {
             mockController = mock(UserController.class);
-
-            activity.getScenario().onActivity(activity -> {
-                activity.dependencyInjection(mockController);
-            });
+            activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockController));
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate login mock controller. Aborting...");
             throw new Exception(String.format("Login espresso test aborted; mock failed, %s.", e));
@@ -123,9 +120,7 @@ public class LoginEspressoTests {
 
     @Test
     public void checkInvalidLoginRole() {
-        activity.getScenario().onActivity(activity -> {
-            activity.setStatusMessage(EnvironmentConstants.FAILED_AUTH);
-        });
+        activity.getScenario().onActivity(activity -> activity.setStatusMessage(EnvironmentConstants.FAILED_AUTH));
 
         onView(withId(R.id.loginEmail)).perform(typeText(email), closeSoftKeyboard());
         onView(withId(R.id.loginPassword)).perform(typeText(password), closeSoftKeyboard());

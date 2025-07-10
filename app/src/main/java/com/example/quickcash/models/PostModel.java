@@ -2,9 +2,9 @@ package com.example.quickcash.models;
 
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
+import com.example.quickcash.utils.constants.InputConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
-import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.lib.UUIDGenerator;
 import com.google.firebase.database.Exclude;
 
@@ -131,9 +131,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
 
     @Exclude
     public void setEmployerID(String employerId) {
-        if (id == null) {
-            id = new UniqueID(employerId, UUIDGenerator.generateUUID());
-        }
+        if (id == null) id = new UniqueID(employerId, UUIDGenerator.generateUUID());
         this.id.employerId = employerId;
     }
 
@@ -147,47 +145,29 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         setAccepted(true);
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
-        fieldsToUpdate.put("accepted", true);
-        fieldsToUpdate.put("employeeId", auth.getUID());
-        fieldsToUpdate.put("employeeName", auth.getUserModel().name);
-
-        DatabaseRaw.updateField(
-                DatabaseCollections.POST_COLLECTION,
-                callback,
-                nestedPath,
-                fieldsToUpdate
-        );
+        fieldsToUpdate.put(InputConstants.PostModelAttributes.ACCEPTED, true);
+        fieldsToUpdate.put(InputConstants.PostModelAttributes.EMPLOYEE_ID, auth.getUID());
+        fieldsToUpdate.put(InputConstants.PostModelAttributes.EMPLOYEE_NAME, auth.getUserModel().name);
+        DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
-    public void updateCompletedTage(FirebaseCallback<Void> callback, AuthManager auth) {
+    public void updateCompletedTage(FirebaseCallback<Void> callback) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setCompleted(true);
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
-        fieldsToUpdate.put("completed", true);
-
-        DatabaseRaw.updateField(
-                DatabaseCollections.POST_COLLECTION,
-                callback,
-                nestedPath,
-                fieldsToUpdate
-        );
+        fieldsToUpdate.put(InputConstants.PostModelAttributes.COMPLETED, true);
+        DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
-    public void updateDeletedTag(FirebaseCallback<PostModel> callback, AuthManager auth) {
+    public void updateDeletedTag(FirebaseCallback<PostModel> callback) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setDeleted(true);
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
-        fieldsToUpdate.put("deleted", true);
-
-        DatabaseRaw.updateField(
-                DatabaseCollections.POST_COLLECTION,
-                callback,
-                nestedPath,
-                fieldsToUpdate
-        );
+        fieldsToUpdate.put(InputConstants.PostModelAttributes.DELETED, true);
+        DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 }

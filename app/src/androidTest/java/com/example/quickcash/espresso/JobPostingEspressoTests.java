@@ -5,11 +5,9 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.typeText;
-import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
@@ -22,20 +20,19 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
 import android.location.Address;
-import android.view.View;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
+import com.example.quickcash.activities.JobPost;
+import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.controllers.PostController;
-import com.example.quickcash.activities.JobPost;
-import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.services.LocationServices;
 import com.example.quickcash.utils.validation.PostValidation;
 
@@ -81,12 +78,9 @@ public class JobPostingEspressoTests {
             mockLocationService = mock(LocationServices.class);
 
             List<Address> fakeAddresses = new ArrayList<>();
-
             Address fakeAddress = new Address(Locale.getDefault());
             fakeAddress.setAddressLine(0, location);
-
             fakeAddresses.add(fakeAddress);
-
             this.setReturnedAddress(fakeAddresses);
 
             activity.getScenario().onActivity(activity -> {

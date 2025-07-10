@@ -25,7 +25,6 @@ import org.mockito.Mockito;
 
 public class JobCreationTests {
     private AuthManager mockAuthManager;
-
     private PostController postController;
     private UserModel mockUser;
 
@@ -64,16 +63,13 @@ public class JobCreationTests {
 
             FirebaseCallback<PostModel> callback = new FirebaseCallback<PostModel>() {
                 @Override
-                public void onSuccess(Response<PostModel> response) {
-                }
+                public void onSuccess(Response<PostModel> response) {}
 
                 @Override
-                public void onError(Response<PostModel> response) {
-                }
+                public void onError(Response<PostModel> response) {}
             };
 
             postController.createNewPost(callback, post);
-
             mockedStatic.verify(() -> DatabaseRaw.writeDatabase(anyString(), any(), anyList(), any()), times(2));
         }
     }

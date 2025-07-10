@@ -1,20 +1,11 @@
 package com.example.quickcash.controllers;
 
-import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.DatabaseCollections;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.firebase.DatabaseRaw;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import java.util.ArrayList;
-import java.util.List;
-import com.example.quickcash.utils.validation.DashboardValidation;
-import java.text.NumberFormat;
-import java.util.Locale;
 
 public class DashboardController {
     private UserModel currentUser;

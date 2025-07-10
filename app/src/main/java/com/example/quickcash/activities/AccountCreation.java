@@ -12,12 +12,15 @@ import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.Response;
+import com.example.quickcash.utils.constants.InputConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.UserValidation;
+
+import java.util.List;
 
 public class AccountCreation extends RunApp {
     private Context viewContext;
@@ -50,7 +53,7 @@ public class AccountCreation extends RunApp {
         this.setupListeners();
         this.message = "";
 
-        boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
+        boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
             Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
@@ -72,13 +75,12 @@ public class AccountCreation extends RunApp {
     }
 
     private void initializeUI() {
-        // Switch to InputConstants -KP.
-        String[] roles = {"Select your role", "Employer", "Employee"};
-        roleSelect = findViewById(R.id.userRole);
-
+        List<String> roles = InputConstants.ROLE_TYPES;
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, roles);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+        roleSelect = findViewById(R.id.userRole);
         roleSelect.setAdapter(adapter);
         roleSelect.setSelection(0);
         createAccountButton = findViewById(R.id.submitButton);
@@ -91,10 +93,7 @@ public class AccountCreation extends RunApp {
 
     private void setupListeners() {
         loginButton.setOnClickListener(v -> this.moveToLoginActivity(viewContext));
-
-        createAccountButton.setOnClickListener(v -> {
-            if (validateInput()) onClick();
-        });
+        createAccountButton.setOnClickListener(v -> {if (validateInput()) onClick();});
     }
 
     private boolean validateInput() {

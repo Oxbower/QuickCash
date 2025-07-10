@@ -20,8 +20,9 @@ import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.activities.JobSearch;
 import com.example.quickcash.activities.Login;
-import com.example.quickcash.activities.PostingDetails;
+import com.example.quickcash.activities.PostDetails;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.services.LocationServices;
 
@@ -57,57 +58,57 @@ public abstract class RunApp extends AppCompatActivity {
 
     protected void moveToAccountCreation(Context context) {
         Intent accountCreationIntent = new Intent(context, AccountCreation.class);
-        accountCreationIntent.putExtra("DEBUG", false);
+        accountCreationIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(accountCreationIntent);
         finish();
     }
 
     protected void moveToForgotPassword(Context context) {
         Intent forgotPasswordIntent = new Intent(context, ForgotPassword.class);
-        forgotPasswordIntent.putExtra("DEBUG", false);
+        forgotPasswordIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(forgotPasswordIntent);
         finish();
     }
 
     protected void moveToDashboardActivity(Context context) {
         Intent dashboardIntent = new Intent(context, Dashboard.class);
-        dashboardIntent.putExtra("DEBUG", false);
+        dashboardIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(dashboardIntent);
         finish();
     }
 
     protected void moveToLoginActivity(Context context) {
         Intent loginIntent = new Intent(context, Login.class);
-        loginIntent.putExtra("DEBUG", false);
+        loginIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(loginIntent);
         finish();
     }
 
     protected void moveToJobPostActivity(Context context) {
         Intent jobPostIntent = new Intent(context, JobPost.class);
-        jobPostIntent.putExtra("DEBUG", false);
+        jobPostIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(jobPostIntent);
         finish();
     }
 
     protected void moveToAccountSettingsActivity(Context context) {
         Intent settingsIntent = new Intent(context, AccountSettings.class);
-        settingsIntent.putExtra("DEBUG", false);
+        settingsIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(settingsIntent);
         finish();
     }
 
     protected void moveToJobSearchActivity(Context context) {
         Intent jobSearchIntent = new Intent(context, JobSearch.class);
-        jobSearchIntent.putExtra("DEBUG", false);
+        jobSearchIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(jobSearchIntent);
         finish();
     }
 
     protected void showItemDetails(Context context, PostModel selected) {
-        Intent detailIntent = new Intent(context, PostingDetails.class);
+        Intent detailIntent = new Intent(context, PostDetails.class);
         detailIntent.putExtra("post", selected);
-        detailIntent.putExtra("DEBUG", false);
+        detailIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(detailIntent);
     }
 }

@@ -2,9 +2,6 @@ package com.example.quickcash.espresso;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
-import static androidx.test.espresso.action.ViewActions.pressKey;
-import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -13,7 +10,6 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.JobSearch;
-import com.example.quickcash.activities.Login;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -40,8 +36,8 @@ public class JobSearchEspressoTests {
     public void checkIfHamburgerUIExists() {
         onView(withId(R.id.filterMenu)).perform(click());
         onView(withId(R.id.favEmployersButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.favJobTypesButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.jobTypeFilter)).check(matches(isDisplayed()));
+        onView(withId(R.id.favJobCategoriesButton)).check(matches(isDisplayed()));
+        onView(withId(R.id.jobCategoryFilter)).check(matches(isDisplayed()));
         onView(withId(R.id.minPayTitle)).check(matches(isDisplayed()));
         onView(withId(R.id.maxPayTitle)).check(matches(isDisplayed()));
         onView(withId(R.id.minPay)).check(matches(isDisplayed()));
@@ -50,5 +46,4 @@ public class JobSearchEspressoTests {
         onView(withId(R.id.minDuration)).check(matches(isDisplayed()));
         onView(withId(R.id.maxDuration)).check(matches(isDisplayed()));
     }
-
 }

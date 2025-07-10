@@ -9,7 +9,7 @@ import com.example.quickcash.utils.validation.PostingDetailsValidation;
 import org.junit.Before;
 import org.junit.Test;
 
-public class PostingDetailsTest {
+public class PostDetailsTest {
     private PostModel post;
     private PostingDetailsValidation validator;
 
@@ -27,14 +27,12 @@ public class PostingDetailsTest {
 
     @Test
     public void testShouldShowDeleteButton() {
-        // always if completed
         post.completed = false; post.accepted = false;
         assertTrue(validator.showDeleteButton(post, true));
     }
 
     @Test
     public void testShouldNotShowDeleteButton() {
-        // always if completed
         post.completed = false; post.accepted = false;
         assertFalse(validator.showDeleteButton(post, false));
 
@@ -47,7 +45,6 @@ public class PostingDetailsTest {
 
     @Test
     public void testShouldNotShowAcceptButton() {
-        // always if completed
         post.completed = false; post.accepted = false;
         assertFalse(validator.showAcceptButton(post, true));
 

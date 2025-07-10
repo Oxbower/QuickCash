@@ -60,7 +60,7 @@
             android:name=".activities.JobSearch"
             android:exported="true">
         </activity>
-        <activity android:name=".activities.PostingDetails"
+        <activity android:name=".activities.PostDetails"
             android:exported="true"/>
     </application>
 
