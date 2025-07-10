@@ -379,6 +379,16 @@
                                     android:text="@string/cleaning"
                                     android:textColor="@color/white"
                                     android:textSize="12sp"/>
+
+                                <Button
+                                    android:id="@+id/otherButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="40dp"
+                                    android:layout_marginEnd="10dp"
+                                    android:backgroundTint="@color/company_slate"
+                                    android:text="@string/other"
+                                    android:textColor="@color/white"
+                                    android:textSize="12sp"/>
                             </com.google.android.flexbox.FlexboxLayout>
                         </LinearLayout>
 
