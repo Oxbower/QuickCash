@@ -202,9 +202,7 @@ public class JobPost extends RunApp {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (searchRunnable != null) {
-                    handler.removeCallbacks(searchRunnable);
-                }
+                if (searchRunnable != null) handler.removeCallbacks(searchRunnable);
 
                 location.setAdapter(addressAdapter);
 
