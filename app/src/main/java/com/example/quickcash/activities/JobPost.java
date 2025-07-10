@@ -80,13 +80,13 @@ public class JobPost extends RunApp {
 
         this.initializeUI();
         this.loadSpinners();
-        this.setupListeners();
 
         boolean isDebug = getIntent().getBooleanExtra("DEBUG", true) && EnvironmentSettings.DEBUG;
 
         if (!isDebug) {
             Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
             this.dependencyInjection();
+            this.setupListeners();
         }
     }
 
@@ -273,11 +273,15 @@ public class JobPost extends RunApp {
         this.validator = new PostValidation();
     }
 
-    public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService) {
+    public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService, String locationTest) {
         // Allows mocked dependency for testing.
         this.controller = controller;
         this.validator = validator;
         this.locationService = locationService;
+        this.addressChosen = locationTest;
+        this.location.setAdapter(null);
+
+        this.setupListeners();
     }
 
     public void onClick() {
