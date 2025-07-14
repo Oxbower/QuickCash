@@ -96,6 +96,7 @@ public class JobCreationTests {
 
     @Test
     public void testPostJobButtonAvailable{
+
         assertTrue(validator.notSetPaypal(noPayPalEmail));
         assertFalse(validator.notSetPaypal(havePaypalEmail));
     }

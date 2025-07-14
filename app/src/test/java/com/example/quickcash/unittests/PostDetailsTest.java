@@ -83,6 +83,8 @@ public class PostDetailsTest {
 
     @Test
     public void testAcceptButtonAvailable{
+        /*Create a new variable in Usermodel called paypalEmail, and in UserValidation it will
+   check whether the paypalEmaill exist or not, if exist return false, if not exist return true.*/
         assertTrue(userValidator.notSetPaypal(noPayPalEmail));
         assertFalse(userValidator.notSetPaypal(havePaypalEmail));
     }
