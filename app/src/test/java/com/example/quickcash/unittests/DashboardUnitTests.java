@@ -32,7 +32,7 @@ public class DashboardUnitTests {
     private static final String downRatings = TestConstants.ValidUser.DOWN_RATINGS;
 
     @Before
-    public void setup () {
+    public void setup() {
         validator = new DashboardValidation();
         mockAuthManager = mock(AuthManager.class);
 
