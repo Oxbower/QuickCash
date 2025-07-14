@@ -28,6 +28,8 @@ public class DashboardUnitTests {
     private static final String phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
     private static final String employee = TestConstants.ValidUser.ROLE_EMPLOYEE;
     private static final String employer = TestConstants.ValidUser.ROLE_EMPLOYER;
+    private static final String upRatings = TestConstants.ValidUser.UP_RATINGS;
+    private static final String downRatings = TestConstants.ValidUser.DOWN_RATINGS;
 
     @Before
     public void setup () {
@@ -37,8 +39,8 @@ public class DashboardUnitTests {
         employeeUser = new UserModel();
         employerUser = new UserModel();
 
-        employeeUser.setUserModel(email, password, name, phoneNumber, employee);
-        employerUser.setUserModel(email, password, name, phoneNumber, employer);
+        employeeUser.setUserModel(email, password, name, phoneNumber, employee, upRatings, downRatings);
+        employerUser.setUserModel(email, password, name, phoneNumber, employer, upRatings, downRatings);
     }
 
     @Test

@@ -53,13 +53,17 @@ public class AccountSettingsEspressoTests {
                     TestConstants.ValidUser.PASSWORD,
                     TestConstants.ValidUser.NAME,
                     TestConstants.ValidUser.PHONE_NUMBER,
-                    TestConstants.ValidUser.ROLE_EMPLOYEE);
+                    TestConstants.ValidUser.ROLE_EMPLOYEE,
+                    TestConstants.ValidUser.UP_RATINGS,
+                    TestConstants.ValidUser.DOWN_RATINGS);
             fakeEmployerUser.setUserModel(
                     TestConstants.ValidUser.EMAIL,
                     TestConstants.ValidUser.PASSWORD,
                     TestConstants.ValidUser.NAME,
                     TestConstants.ValidUser.PHONE_NUMBER,
-                    TestConstants.ValidUser.ROLE_EMPLOYER);
+                    TestConstants.ValidUser.ROLE_EMPLOYER,
+                    TestConstants.ValidUser.UP_RATINGS,
+                    TestConstants.ValidUser.DOWN_RATINGS);
 
             fakeEmployerUser.setAuthManager(mockAuthManager);
             fakeEmployeeUser.setAuthManager(mockAuthManager);
