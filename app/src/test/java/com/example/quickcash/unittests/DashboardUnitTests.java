@@ -28,8 +28,8 @@ public class DashboardUnitTests {
     private static final String phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
     private static final String employee = TestConstants.ValidUser.ROLE_EMPLOYEE;
     private static final String employer = TestConstants.ValidUser.ROLE_EMPLOYER;
-    private static final String upRatings = TestConstants.ValidUser.UP_RATINGS;
-    private static final String downRatings = TestConstants.ValidUser.DOWN_RATINGS;
+    private static final int upRatings = TestConstants.ValidUser.UP_RATINGS;
+    private static final int downRatings = TestConstants.ValidUser.DOWN_RATINGS;
 
     @Before
     public void setup() {

@@ -128,8 +128,8 @@ public class AccountCreation extends RunApp {
         };
 
         UserModel user = new UserModel();
-        String upRatings = "0";
-        String downRatings = "0";
+        int upRatings = 0;
+        int downRatings = 0;
         user.setUserModel(email, password, name, phone, role, upRatings, downRatings);
         this.controller.createNewUser(firebaseResponse, user);
     }

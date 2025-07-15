@@ -9,8 +9,8 @@ public class TestConstants {
         public static final String ROLE_EMPLOYEE = "Employee";
         public static final String ROLE_EMPLOYER = "Employer";
         public static final String UID = "123456789";
-        public static final String UP_RATINGS = "500";
-        public static final String DOWN_RATINGS = "500";
+        public static final int UP_RATINGS = 500;
+        public static final int DOWN_RATINGS = 500;
     }
 
     public static final class InvalidUser {

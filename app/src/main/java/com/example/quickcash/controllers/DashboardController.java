@@ -50,11 +50,11 @@ public class DashboardController {
         return currentUser.phoneNumber;
     }
 
-    public String getUserUpRatings() {
+    public int getUserUpRatings() {
         return currentUser.upRatings;
     }
 
-    public String getUserDownRatings() {
+    public int getUserDownRatings() {
         return currentUser.downRatings;
     }
 
