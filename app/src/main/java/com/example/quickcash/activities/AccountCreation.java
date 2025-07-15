@@ -128,7 +128,9 @@ public class AccountCreation extends RunApp {
         };
 
         UserModel user = new UserModel();
-        user.setUserModel(email, password, name, phone, role);
+        int upRatings = 0;
+        int downRatings = 0;
+        user.setUserModel(email, password, name, phone, role, upRatings, downRatings);
         this.controller.createNewUser(firebaseResponse, user);
     }
 }

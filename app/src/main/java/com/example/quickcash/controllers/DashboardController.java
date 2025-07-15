@@ -49,4 +49,16 @@ public class DashboardController {
     public String getUserPhoneNumber() {
         return currentUser.phoneNumber;
     }
+
+    public int getUserUpRatings() {
+        return currentUser.upRatings;
+    }
+
+    public int getUserDownRatings() {
+        return currentUser.downRatings;
+    }
+
+    public String getPercentPositive() {
+        return UserController.getPercentPositive(getUserUpRatings(), getUserDownRatings());
+    }
 }

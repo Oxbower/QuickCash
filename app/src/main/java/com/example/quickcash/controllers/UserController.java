@@ -108,4 +108,12 @@ public class UserController {
             }
         });
     }
+
+    public static String getPercentPositive(int upRatings, int downRatings) {
+        if ((double) upRatings + (double) downRatings == 0) {
+            return "Unrated";
+        }
+        long percent = Math.round((double) upRatings / ((double) upRatings + (double) downRatings) * 100);
+        return percent + "%";
+    }
 }
