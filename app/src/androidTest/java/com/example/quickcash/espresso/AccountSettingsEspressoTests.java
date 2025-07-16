@@ -5,8 +5,10 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.not;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -84,8 +86,23 @@ public class AccountSettingsEspressoTests {
         onView(withId(R.id.accountName)).check(matches(isDisplayed()));
         onView(withId(R.id.nameField)).check(matches(isDisplayed()));
         onView(withId(R.id.emailField)).check(matches(isDisplayed()));
+        onView(withId(R.id.phoneField)).check(matches(isDisplayed()));
         onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
         onView(withId(R.id.addPayPalButton)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void checkIfEditNotAllowed () {
+        onView(withId(R.id.saveButton)).check(matches(not(isEnabled())));
+    }
+
+    @Test
+    public void checkIfEditAllowed () {
+        onView(withId(R.id.editButton)).perform(click());
+        onView(withId(R.id.saveButton)).check(matches(isEnabled()));
+        onView(withId(R.id.saveButton)).perform(click());
+
+        verify(mockController).updateAccountInformation();
     }
 
     @Test
