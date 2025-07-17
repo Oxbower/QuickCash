@@ -16,6 +16,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     public String phoneNumber;
     public String name;
     public String role;
+    public String paypalEmail;
 
     public UserModel() {}
 
@@ -25,6 +26,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         this.name = name;
         this.phoneNumber = phoneNumber;
         this.role = role;
+        this.paypalEmail = null;
     }
 
     public void writeDocument(FirebaseCallback<UserModel> callback) {
@@ -39,5 +41,9 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
 
     public String getUID() {
         return authManager.getUID();
+    }
+
+    public void setPaypalEmail(String paypalEmail) {
+        this.paypalEmail = paypalEmail;
     }
 }
