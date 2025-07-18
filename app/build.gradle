@@ -4,9 +4,16 @@ plugins {
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
 }
 
+def credentialsPropertiesFile = rootProject.file("local.properties")
+def credentialProperties = new Properties()
+credentialProperties.load(new FileInputStream(credentialsPropertiesFile))
+
 android {
     namespace 'com.example.quickcash'
     compileSdk 35
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
         applicationId "com.example.quickcash"
@@ -16,6 +23,7 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField "String", "PAYPAL_CLIENT_ID", ("\"".concat(credentialProperties["PAYPAL_CLIENT_ID"]).concat("\""))
     }
 
     buildTypes {

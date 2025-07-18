@@ -43,10 +43,17 @@ public abstract class RunApp extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         authManager = new AuthManager();
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+        configurePayPal();
     }
 
     protected void initLocationServices(Context context) {
         locationService = new LocationServices(context, locationManager);
+    }
+
+    protected void configurePayPal() {
+        payPalConfiguration = new PayPalConfiguration()
+                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
+                .clientId(BuildConfig.PAYPAL_CLIENT_ID);
     }
 
     protected void setViewCompat(ComponentActivity activity) {
