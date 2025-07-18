@@ -26,10 +26,17 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.services.LocationServices;
 
+import com.paypal.android.sdk.payments.PayPalConfiguration;
+import com.paypal.android.sdk.payments.PayPalPayment;
+import com.paypal.android.sdk.payments.PayPalService;
+import com.paypal.android.sdk.payments.PaymentActivity;
+import com.paypal.android.sdk.payments.PaymentConfirmation;
+
 public abstract class RunApp extends AppCompatActivity {
     protected AuthManager authManager;
     protected LocationManager locationManager;
     public LocationServices locationService;
+    private PayPalConfiguration payPalConfiguration;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

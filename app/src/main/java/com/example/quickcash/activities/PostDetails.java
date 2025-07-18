@@ -18,14 +18,6 @@ import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.PostingDetailsValidation;
 
-import com.example.paypalintegrationdemo.BuildConfig;
-import com.example.paypalintegrationdemo.R;
-import com.paypal.android.sdk.payments.PayPalConfiguration;
-import com.paypal.android.sdk.payments.PayPalPayment;
-import com.paypal.android.sdk.payments.PayPalService;
-import com.paypal.android.sdk.payments.PaymentActivity;
-import com.paypal.android.sdk.payments.PaymentConfirmation;
-
 
 public class PostDetails extends RunApp {
     private Context viewContext;
@@ -143,10 +135,6 @@ public class PostDetails extends RunApp {
 
         acceptButton.setVisibility(acceptButtonVisible ? View.VISIBLE : View.GONE);
         deleteButton.setVisibility(deleteButtonVisible ? View.VISIBLE : View.GONE);
-    }
-
-    private void configPaypal() {
-        payPal
     }
 
     public void onClickAccept() {
