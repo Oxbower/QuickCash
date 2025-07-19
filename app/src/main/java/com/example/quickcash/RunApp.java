@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.activity.ComponentActivity;
@@ -12,6 +13,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+
 
 import com.example.quickcash.activities.AccountCreation;
 import com.example.quickcash.activities.AccountSettings;
@@ -32,11 +37,13 @@ import com.paypal.android.sdk.payments.PayPalService;
 import com.paypal.android.sdk.payments.PaymentActivity;
 import com.paypal.android.sdk.payments.PaymentConfirmation;
 
+import java.math.BigDecimal;
+
 public abstract class RunApp extends AppCompatActivity {
     protected AuthManager authManager;
     protected LocationManager locationManager;
     public LocationServices locationService;
-    private PayPalConfiguration payPalConfiguration;
+    protected PayPalConfiguration payPalConfiguration;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +62,7 @@ public abstract class RunApp extends AppCompatActivity {
                 .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
                 .clientId(BuildConfig.PAYPAL_CLIENT_ID);
     }
+
 
     protected void setViewCompat(ComponentActivity activity) {
         EdgeToEdge.enable(activity);

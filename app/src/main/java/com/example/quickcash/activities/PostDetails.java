@@ -1,9 +1,11 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -17,6 +19,11 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.PostingDetailsValidation;
+import com.paypal.android.sdk.payments.PayPalPayment;
+import com.paypal.android.sdk.payments.PayPalService;
+import com.paypal.android.sdk.payments.PaymentActivity;
+
+import java.math.BigDecimal;
 
 
 public class PostDetails extends RunApp {
@@ -40,6 +47,8 @@ public class PostDetails extends RunApp {
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
+    private EditText enterAmount;
+    private TextView paymentStatus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -163,5 +172,15 @@ public class PostDetails extends RunApp {
         };
 
         post.updateDeletedTag(firebaseResponse);
+    }
+
+    protected void processPayment() {
+        final String amount = enterAmount.getText().toString();
+        final PayPalPayment payment = new PayPalPayment(new BigDecimal(
+                amount), "CAD", "Purchased Goods", PayPalPayment.PAYMENT_INTENT_SALE);
+        final Intent intent = new Intent(this, PaymentActivity.class);
+        intent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, payPalConfiguration);
+        intent.putExtra(PaymentActivity.EXTRA_PAYMENT, payment);
+        startActivity(intent);
     }
 }
