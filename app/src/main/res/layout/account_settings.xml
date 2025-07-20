@@ -241,6 +241,34 @@
                             android:paddingStart="15dp"
                             android:background="@drawable/user_input_background" />
 
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="5dp"
+                            android:text="Phone Number"
+                            android:textSize="14sp"
+                            android:textColor="@color/black" />
+                        <EditText
+                            android:id="@+id/phoneField"
+                            android:inputType="phone"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="15dp"
+                            android:paddingStart="15dp"
+                            android:background="@drawable/user_input_background" />
+
+                        <Button
+                            android:id="@+id/saveButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="45dp"
+                            android:layout_gravity="center"
+                            android:backgroundTint="@color/company_slate"
+                            android:text="Save Changes"
+                            android:textColor="@color/white"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="15dp" />
+
                         <Button
                             android:id="@+id/resetPasswordButton"
                             android:layout_width="match_parent"

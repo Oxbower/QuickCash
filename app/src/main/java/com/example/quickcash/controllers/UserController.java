@@ -7,7 +7,6 @@ import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.lib.Logger;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +21,6 @@ public class UserController {
         this.authManager.createAccount(user.email, user.password, task -> {
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
-
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
@@ -30,14 +28,12 @@ public class UserController {
                         Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Account successfully created");
                         callback.onSuccess(response);
                     }
-
                     @Override
                     public void onError(Response<UserModel> response) {
                         Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to create user account");
                         callback.onError(response);
                     }
                 };
-
                 user.setAuthManager(this.authManager);
                 user.writeDocument(userCallback);
             } else {
@@ -51,20 +47,17 @@ public class UserController {
         this.authManager.loginAccount(email, password, task -> {
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
-
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
                         UserModel user = response.data;
                         String userRole = user.role;
-
                         if (!authManager.isVerifiedByEmail()) {
                             authManager.logoutAccount();
                             Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "User not verified");
                             callback.onError(new Response<>(false, null, ResponseTypes.FORBIDDEN));
                             return;
                         }
-
                         if (!userRole.equals(role)) {
                             authManager.logoutAccount();
                             Logger.warning(EnvironmentConstants.FIREBASE_AUTH_TAG, "User role did not match expected role");
@@ -74,13 +67,11 @@ public class UserController {
                             callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
                         }
                     }
-
                     @Override
                     public void onError(Response<UserModel> response) {
                         callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
                     }
                 };
-
                 UserModel user = new UserModel();
                 user.setAuthManager(this.authManager);
                 List<String> nestedDoc = new ArrayList<>();
@@ -105,6 +96,26 @@ public class UserController {
             } else {
                 Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, EnvironmentConstants.FAILED_RESET_PASSWORD);
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
+            }
+        });
+    }
+
+    public void updateAccountInformation() {
+        UserModel currentUserModel = authManager.getUserModel();
+        if (currentUserModel == null) {
+            Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, "Current UserModel is null, cannot update account information.");
+            return;
+        }
+
+        currentUserModel.writeDocument(new FirebaseCallback<UserModel>() {
+            @Override
+            public void onSuccess(Response<UserModel> response) {
+                Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, "User account information updated successfully.");
+            }
+
+            @Override
+            public void onError(Response<UserModel> response) {
+                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, "Failed to update user account information: " + response.message);
             }
         });
     }
