@@ -10,6 +10,7 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.ObjectFilter;
+import com.example.quickcash.utils.lib.DistanceCalculator;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -317,4 +318,22 @@ public class PostController {
 
         return filterByUrgency(urgency, posts);
     }
+
+   public List<PostModel> filterByRadius(double userLat, double userLon, double radius, @NonNull List<PostModel> posts){
+       List<PostModel> searchResult = new ArrayList<>();
+
+       for (PostModel post : posts) {
+           double postLat = post.latitude;
+           double postLon = post.longitude;
+
+           double distanceKm = DistanceCalculator.calculateDistance(userLat, userLon, postLat, postLon);
+
+           if (distanceKm <= radius) {
+               searchResult.add(post);
+           }
+       }
+
+       return searchResult;
+
+   }
 }

@@ -35,6 +35,8 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public boolean deleted;
     public boolean completed;
     public boolean accepted;
+    public double latitude;
+    public double longitude;
 
 
     public class UniqueID extends PostModel {
@@ -77,6 +79,8 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.deleted = false;
         this.accepted = false;
         this.completed = false;
+        this.latitude = 0;
+        this.longitude = 0;
     }
 
     public void genID (String poster) {
@@ -170,4 +174,6 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         fieldsToUpdate.put(FieldConstants.PostModelAttributes.DELETED, true);
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
+    public void setLatitude(double lat){this.latitude=lat;}
+    public void setLongitude(double lon){this.longitude=lon;}
 }

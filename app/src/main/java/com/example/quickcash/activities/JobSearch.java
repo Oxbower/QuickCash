@@ -67,6 +67,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         super.onCreate(savedInstance);
         setContentView(R.layout.job_search);
         setViewCompat(this);
+        initLocationServices(this);
 
         viewContext = JobSearch.this;
         validator = new SearchValidation();

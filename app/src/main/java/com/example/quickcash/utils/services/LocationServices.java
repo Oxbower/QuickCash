@@ -46,6 +46,9 @@ public class LocationServices {
         this.userLatitude = userLatitude;
         this.userLongitude = userLongitude;
     }
+    public double getUserLatitude(){return userLatitude;}
+
+    public double getUserLongitude() {return userLongitude;}
 
     public void getCurrentUserLocation(FirebaseCallback<Address> callback) {
         //HEY! when calling this function always make sure to add the following at the end of the call
@@ -121,4 +124,5 @@ public class LocationServices {
             }
         });
     }
+
 }

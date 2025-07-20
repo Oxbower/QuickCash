@@ -31,6 +31,9 @@ public class SearchUnitTests {
     public List<PostModel> highPosts;
     public List<PostModel> searchPost4;
     public List<PostModel> posts3and4;
+    public List<PostModel> postNearToUser;
+    double userLat;
+    double userLon;
 
     @Before
     public void setup() {
@@ -48,6 +51,8 @@ public class SearchUnitTests {
                     JobPost1.URGENCY);
             post1.setEmployerID(JobPost1.POSTER_ID);
             post1.setEmployerName(JobPost1.POSTER_NAME);
+            post1.setLatitude(44.651070);
+            post1.setLongitude(-63.582687);
 
             PostModel post2 = new PostModel();
             post2.setPostModel(
@@ -63,6 +68,8 @@ public class SearchUnitTests {
                     JobPost2.URGENCY);
             post2.setEmployerID(JobPost2.POSTER_ID);
             post2.setEmployerName(JobPost2.POSTER_NAME);
+            post2.setLatitude(44.4933);
+            post2.setLongitude(-63.915096);
 
             PostModel post3 = new PostModel();
             post3.setPostModel(
@@ -78,6 +85,8 @@ public class SearchUnitTests {
                     JobPost3.URGENCY);
             post3.setEmployerID(JobPost3.POSTER_ID);
             post3.setEmployerName(JobPost3.POSTER_NAME);
+            post3.setLatitude(45.36685);
+            post3.setLongitude(-63.26538);
 
             PostModel post4 = new PostModel();
             post4.setPostModel(
@@ -93,6 +102,8 @@ public class SearchUnitTests {
                     JobPost4.URGENCY);
             post4.setEmployerID(JobPost4.POSTER_ID);
             post4.setEmployerName(JobPost4.POSTER_NAME);
+            post4.setLatitude(44.6487635);
+            post4.setLongitude(-63.5752387);
 
             emptyPosts = new ArrayList<>();
             storedPosts = Arrays.asList(post1, post2, post3, post4);
@@ -105,6 +116,9 @@ public class SearchUnitTests {
             highPosts = Arrays.asList(post3, post4);
             searchPost4 = List.of(post4);
             posts3and4 = Arrays.asList(post3, post4);
+            userLat=44.6375234;
+            userLon =-63.5872235;
+            postNearToUser = Arrays.asList(post1,post4);
     }
 
     @Test
@@ -171,5 +185,13 @@ public class SearchUnitTests {
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         assertEquals(posts3and4, mockController.search("Test Job Post"));
+    }
+
+    @Test
+    public void ifSearchByRadius(){
+        mockController =new PostController(null);
+        mockController.allPosts.addAll(storedPosts);
+        mockController.initializePostingLists();
+        assertEquals(postNearToUser,mockController.filterByRadius(userLat,userLon,10,mockController.openPosts));
     }
 }
