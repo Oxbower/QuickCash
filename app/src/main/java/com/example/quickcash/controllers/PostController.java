@@ -171,6 +171,7 @@ public class PostController {
         filteredPosts = filterByPayRange(filters, filteredPosts);
         filteredPosts = filterByDurationRange(filters, filteredPosts);
         filteredPosts = filterByUrgency(filters, filteredPosts);
+        filteredPosts = filterByRadius(filters,filteredPosts);
         return filteredPosts;
     }
 
@@ -317,6 +318,22 @@ public class PostController {
         if (urgency == null) urgency = "";
 
         return filterByUrgency(urgency, posts);
+    }
+    private List<PostModel> filterByRadius(@NonNull HashMap<String, Object> filters, List<PostModel> posts){
+        List<PostModel> searchResults = new ArrayList<>();
+        Number radiusNum = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.RADIUS));
+        Number lat = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.UserLat));
+        Number lon = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.UserLon));
+        double radiusKm = radiusNum.doubleValue();
+        double userLat = lat.doubleValue();
+        double userLon = lon.doubleValue();
+        boolean radiusSet = radiusKm > 0;
+
+        if (!radiusSet){
+            searchResults.addAll(posts);
+            return searchResults;
+        }
+        return filterByRadius(userLat, userLon, radiusKm, posts);
     }
 
    public List<PostModel> filterByRadius(double userLat, double userLon, double radius, @NonNull List<PostModel> posts){

@@ -67,6 +67,9 @@ public class LocationServices {
             }
         });
     }
+    public void stopLocationUpdates() {
+        locationManager.removeUpdates(locationListener);
+    }
 
     public void searchAddress(String address, FirebaseCallback<List<Address>> callback) {
         geocoder.getFromLocationName(address, 10, new Geocoder.GeocodeListener() {

@@ -316,6 +316,27 @@
                     android:textSize="12sp"
                     android:textColor="@color/black" />
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:text="@string/filter_radius_title"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
+
+                <!-- radius filter -->
+                 <EditText
+                    android:id="@+id/filterRadius"
+                    android:layout_width="240dp"
+                    android:layout_height="35dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/user_input_background"
+                    android:inputType="numberDecimal"
+                    android:hint="@string/radius_hint"
+                    android:textAlignment="center"
+                    android:textSize="12sp"
+                    android:textColor="@color/black"/>
+
                 <!-- Apply filter button -->
                 <Button
                     android:id="@+id/filterButton"
