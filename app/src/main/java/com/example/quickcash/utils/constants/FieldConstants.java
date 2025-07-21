@@ -54,8 +54,8 @@ public class FieldConstants {
         public static final String DURATION_UNITS = "Duration Units";
         public static final String URGENCY = "Urgency";
         public static final String RADIUS = "Radius";
-        public static final String UserLat = "UserLatitude";
-        public static final String UserLon = "UserLongitude";
+        public static final String USER_LATITUDE = "UserLatitude";
+        public static final String USER_LONGITUDE = "UserLongitude";
         public static List<String> FILTER_KEYS_LIST = Arrays.asList("Job Categories", "Min Pay", "Max Pay", "Min Duration", "Max Duration", "Duration Units", "Urgency");
     }
 

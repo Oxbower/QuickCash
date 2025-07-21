@@ -124,7 +124,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         maxPay = findViewById(R.id.maxPay);
         minDuration = findViewById(R.id.minDuration);
         maxDuration = findViewById(R.id.maxDuration);
-        radius=findViewById(R.id.filterRadius);
+        radius = findViewById(R.id.filterRadius);
         durationUnitsFilter = findViewById(R.id.durationUnits);
         urgencyFilter = findViewById(R.id.urgencyFilter);
         homeButton = findViewById(R.id.homeButton);
@@ -207,17 +207,17 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
         if (validator.isValidUrgency(urgencyInput)) filters.put(FieldConstants.FILTER_KEYS.URGENCY, urgencyInput);
         else filters.put(FieldConstants.FILTER_KEYS.URGENCY, "");
+
         if (!radiusStr.isEmpty()) {
             try {
                 double radius = Double.parseDouble(radiusStr);
                 double userLat = locationService.getUserLatitude();
                 double userLon = locationService.getUserLongitude();
-                filters.put(FieldConstants.FILTER_KEYS.UserLon,userLon);
-                filters.put(FieldConstants.FILTER_KEYS.UserLat,userLat);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE,userLon);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE,userLat);
                 filters.put(FieldConstants.FILTER_KEYS.RADIUS, radius);
             } catch (NumberFormatException e) {return;}
         }
-
 
         postResults.clear();
         List<PostModel> temp = controller.filter(filters);

@@ -322,8 +322,8 @@ public class PostController {
     private List<PostModel> filterByRadius(@NonNull HashMap<String, Object> filters, List<PostModel> posts){
         List<PostModel> searchResults = new ArrayList<>();
         Number radiusNum = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.RADIUS));
-        Number lat = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.UserLat));
-        Number lon = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.UserLon));
+        Number lat = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LATITUDE));
+        Number lon = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LONGITUDE));
         double radiusKm = radiusNum.doubleValue();
         double userLat = lat.doubleValue();
         double userLon = lon.doubleValue();
