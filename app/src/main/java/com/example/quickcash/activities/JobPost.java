@@ -94,6 +94,16 @@ public class JobPost extends RunApp {
         // Used when regularly running app.
         this.controller = new PostController(this.authManager);
         this.validator = new PostValidation();
+        locationService.getCurrentUserLocation(new FirebaseCallback<Address>() {
+            @Override
+            public void onSuccess(Response<Address> resp) {
+                locationService.stopLocationUpdates();
+            }
+            @Override
+            public void onError(Response<Address> resp) {
+                locationService.stopLocationUpdates();
+            }
+        });
     }
 
     public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService, String locationTest) {

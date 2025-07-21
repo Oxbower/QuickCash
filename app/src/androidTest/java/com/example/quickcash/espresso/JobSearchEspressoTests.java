@@ -45,5 +45,6 @@ public class JobSearchEspressoTests {
         onView(withId(R.id.durationUnits)).check(matches(isDisplayed()));
         onView(withId(R.id.minDuration)).check(matches(isDisplayed()));
         onView(withId(R.id.maxDuration)).check(matches(isDisplayed()));
+        onView(withId(R.id.filterRadius)).check(matches(isDisplayed()));
     }
 }

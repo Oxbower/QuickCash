@@ -1,6 +1,7 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.location.Address;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -54,6 +55,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     private EditText maxPay;
     private EditText minDuration;
     private EditText maxDuration;
+    private EditText radius;
     private Spinner durationUnitsFilter;
     private Spinner urgencyFilter;
     private RecyclerView recyclerView;
@@ -87,6 +89,17 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     private void dependencyInjection() {
         // Used when regularly running app.
         this.controller = new PostController(this.authManager);
+        locationService.getCurrentUserLocation(new FirebaseCallback<Address>() {
+            @Override
+            public void onSuccess(Response<Address> resp) {
+                locationService.stopLocationUpdates();
+            }
+            @Override
+            public void onError(Response<Address> resp) {
+                locationService.stopLocationUpdates();
+            }
+        });
+
         onLoad();
     }
 
@@ -111,6 +124,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         maxPay = findViewById(R.id.maxPay);
         minDuration = findViewById(R.id.minDuration);
         maxDuration = findViewById(R.id.maxDuration);
+        radius = findViewById(R.id.filterRadius);
         durationUnitsFilter = findViewById(R.id.durationUnits);
         urgencyFilter = findViewById(R.id.urgencyFilter);
         homeButton = findViewById(R.id.homeButton);
@@ -181,6 +195,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         String minDurationInput = minDuration.getText().toString().trim();
         String maxDurationInput = maxDuration.getText().toString().trim();
         String durationUnitsInput = durationUnitsFilter.getSelectedItem().toString().trim();
+        String radiusStr = radius.getText().toString().trim();
         String urgencyInput = urgencyFilter.getSelectedItem().toString().trim();
 
         if (validator.isValidJobType(jobTypeInput)) filters.put(FieldConstants.FILTER_KEYS.JOB_CATEGORY, jobTypeInput);
@@ -192,6 +207,17 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
         if (validator.isValidUrgency(urgencyInput)) filters.put(FieldConstants.FILTER_KEYS.URGENCY, urgencyInput);
         else filters.put(FieldConstants.FILTER_KEYS.URGENCY, "");
+
+        if (!radiusStr.isEmpty()) {
+            try {
+                double radius = Double.parseDouble(radiusStr);
+                double userLat = locationService.getUserLatitude();
+                double userLon = locationService.getUserLongitude();
+                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE,userLon);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE,userLat);
+                filters.put(FieldConstants.FILTER_KEYS.RADIUS, radius);
+            } catch (NumberFormatException e) {return;}
+        }
 
         postResults.clear();
         List<PostModel> temp = controller.filter(filters);
@@ -235,6 +261,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         maxDuration.setText("");
         durationUnitsFilter.setSelection(0);
         urgencyFilter.setSelection(0);
+        radius.setText("");
         postResults.clear();
         postResults.addAll(controller.openPosts);
         recyclerFiller(postResults);
