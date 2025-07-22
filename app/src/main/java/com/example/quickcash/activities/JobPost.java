@@ -96,14 +96,11 @@ public class JobPost extends RunApp {
         this.validator = new PostValidation();
         locationService.getCurrentUserLocation(new FirebaseCallback<Address>() {
             @Override
-            public void onSuccess(Response<Address> resp) {
-                locationService.stopLocationUpdates();
-            }
+            public void onSuccess(Response<Address> resp) {}
             @Override
-            public void onError(Response<Address> resp) {
-                locationService.stopLocationUpdates();
-            }
+            public void onError(Response<Address> resp) {}
         });
+
     }
 
     public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService, String locationTest) {

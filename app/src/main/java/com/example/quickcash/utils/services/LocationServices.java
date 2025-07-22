@@ -38,6 +38,7 @@ public class LocationServices {
                 double latitude = location.getLatitude();
                 double longitude = location.getLongitude();
                 updateLatLong(latitude, longitude);
+                locationManager.removeUpdates(this);
             }
         };
     }

@@ -91,13 +91,9 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         this.controller = new PostController(this.authManager);
         locationService.getCurrentUserLocation(new FirebaseCallback<Address>() {
             @Override
-            public void onSuccess(Response<Address> resp) {
-                locationService.stopLocationUpdates();
-            }
+            public void onSuccess(Response<Address> resp) {}
             @Override
-            public void onError(Response<Address> resp) {
-                locationService.stopLocationUpdates();
-            }
+            public void onError(Response<Address> resp) {}
         });
 
         onLoad();
