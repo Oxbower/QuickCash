@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.example.quickcash.R;
@@ -39,6 +40,12 @@ public class PostDetails extends RunApp {
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
+    private LinearLayout ratingFragment;
+    private TextView ratingHeading;
+    private Button positiveButton;
+    private Button negativeButton;
+    private Button positiveRating;
+    private Button negativeRating;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,14 +98,25 @@ public class PostDetails extends RunApp {
         durationValue = findViewById(R.id.durationValue);
         acceptButton = findViewById(R.id.acceptButton);
         deleteButton = findViewById(R.id.deleteButton);
+        ratingFragment = findViewById(R.id.ratingFragment);
+        ratingHeading = findViewById(R.id.ratingHeading);
+        positiveButton = findViewById(R.id.positiveButton);
+        negativeButton = findViewById(R.id.negativeButton);
+        positiveRating = findViewById(R.id.positiveRating);
+        negativeRating = findViewById(R.id.negativeRating);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
     }
 
     private void setupListeners() {
-        acceptButton.setOnClickListener(v -> onClickAccept());
-        deleteButton.setOnClickListener(v -> onClickDelete());
+        if (post.completed) {
+            positiveButton.setOnClickListener(v -> onClickPositiveRating());
+            negativeButton.setOnClickListener(v -> onClickNegativeRating());
+        } else {
+            acceptButton.setOnClickListener(v -> onClickAccept());
+            deleteButton.setOnClickListener(v -> onClickDelete());
+        }
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
         if (isEmployer) postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
@@ -129,11 +147,11 @@ public class PostDetails extends RunApp {
         startDateValue.setText(post.startDate);
         durationValue.setText(post.duration + " " + post.durationUnit);
 
-        boolean deleteButtonVisible = validator.showDeleteButton(post, isEmployer);
-        boolean acceptButtonVisible = validator.showAcceptButton(post, isEmployer);
-
-        acceptButton.setVisibility(acceptButtonVisible ? View.VISIBLE : View.GONE);
-        deleteButton.setVisibility(deleteButtonVisible ? View.VISIBLE : View.GONE);
+        if (post.completed) ratingFragment.setVisibility(View.VISIBLE);
+        else {
+            acceptButton.setVisibility(validator.showAcceptButton(post, isEmployer) ? View.VISIBLE : View.GONE);
+            deleteButton.setVisibility(validator.showDeleteButton(post, isEmployer) ? View.VISIBLE : View.GONE);
+        }
     }
 
     public void onClickAccept() {
@@ -162,5 +180,19 @@ public class PostDetails extends RunApp {
         };
 
         post.updateDeletedTag(firebaseResponse);
+    }
+
+    public void onClickPositiveRating() {
+        positiveButton.setVisibility(View.GONE);
+        negativeButton.setVisibility(View.GONE);
+        ratingHeading.setText(R.string.rating_thanks);
+        positiveRating.setVisibility(View.VISIBLE);
+    }
+
+    public void onClickNegativeRating() {
+        positiveButton.setVisibility(View.GONE);
+        negativeButton.setVisibility(View.GONE);
+        ratingHeading.setText(R.string.rating_thanks);
+        negativeRating.setVisibility(View.VISIBLE);
     }
 }

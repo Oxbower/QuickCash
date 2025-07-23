@@ -316,7 +316,7 @@
                         android:layout_height="56dp"
                         android:backgroundTint="@color/company_mint"
                         android:textColor="@color/white"
-                        android:text="Accept Posting"
+                        android:text="Accept"
                         android:textStyle="bold"
                         android:textSize="18sp"
                         android:visibility="gone"
@@ -340,11 +340,85 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"/>
 
-                    <androidx.fragment.app.FragmentContainerView
-                        android:id="@+id/rating_fragment"
-                        android:name="com.example.quickcash.utils.services.UserRater"
+                    <LinearLayout
+                        android:id="@+id/ratingFragment"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/rating_background"
+                        android:padding="15dp"
+                        android:gravity="center_vertical"
+                        android:visibility="gone"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:background="@drawable/rating_comment_background"
+                            android:text="@string/rating_comment"
+                            android:textAlignment="center"
+                            android:textSize="16sp"
+                            android:textColor="@color/black"/>
+
+                        <TextView
+                            android:id="@+id/ratingHeading"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="20dp"
+                            android:text="@string/rate_experience"
+                            android:textAlignment="center"
+                            android:textSize="22sp"
+                            android:textColor="@color/black"
+                            android:textStyle="bold"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/positiveButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="5dp"
+                                android:backgroundTint="@color/company_mint"
+                                android:text="Good"/>
+
+                            <Button
+                                android:id="@+id/negativeButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="5dp"
+                                android:backgroundTint="@color/red"
+                                android:text="Bad"/>
+
+                            <Button
+                                android:id="@+id/positiveRating"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="5dp"
+                                android:backgroundTint="@color/company_mint"
+                                android:text="Good"
+                                android:visibility="gone"/>
+
+                            <Button
+                                android:id="@+id/negativeRating"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="5dp"
+                                android:backgroundTint="@color/red"
+                                android:text="Bad"
+                                android:visibility="gone"/>
+                        </LinearLayout>
+                    </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </LinearLayout>
         </ScrollView>

@@ -151,7 +151,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
-    public void updateCompletedTage(FirebaseCallback<Void> callback) {
+    public void updateCompletedTag(FirebaseCallback<Void> callback) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setCompleted(true);
