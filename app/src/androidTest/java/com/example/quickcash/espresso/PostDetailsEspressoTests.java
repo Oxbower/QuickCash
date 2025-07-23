@@ -21,6 +21,7 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import com.example.quickcash.R;
 import com.example.quickcash.activities.PostDetails;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
@@ -37,7 +38,9 @@ import java.util.List;
 public class PostDetailsEspressoTests {
     @Rule
     public ActivityScenarioRule<PostDetails> activity = new ActivityScenarioRule<>(PostDetails.class);
+
     private PostModel mockPost;
+    private UserModel fakeUser;
 
     public void mockCallback(PostModel post) {
         doAnswer(invocation -> {
@@ -66,6 +69,16 @@ public class PostDetailsEspressoTests {
             when(mockPost.isAccepted()).thenReturn(true);
             when(mockPost.isCompleted()).thenReturn(true);
             mockCallback(mockPost);
+
+            fakeUser = new UserModel();
+            fakeUser.setUserModel(
+                    TestConstants.ValidUser.EMAIL,
+                    TestConstants.ValidUser.PASSWORD,
+                    TestConstants.ValidUser.NAME,
+                    TestConstants.ValidUser.PHONE_NUMBER,
+                    TestConstants.ValidUser.ROLE_EMPLOYEE,
+                    TestConstants.ValidUser.UP_RATINGS,
+                    TestConstants.ValidUser.DOWN_RATINGS);
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Setup failed", e);
             throw new Exception("PostingDetails Espresso setup failed.", e);

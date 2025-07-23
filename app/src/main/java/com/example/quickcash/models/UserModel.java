@@ -44,4 +44,12 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     public String getUID() {
         return authManager.getUID();
     }
+
+    public String getPercentPositive() {
+        if (this.upRatings + this.downRatings == 0) {
+            return "Unrated";
+        }
+        int percent = Math.round(this.upRatings / (float) (this.upRatings + this.downRatings) * 100);
+        return percent + "%";
+    }
 }

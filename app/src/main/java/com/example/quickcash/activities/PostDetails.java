@@ -183,6 +183,7 @@ public class PostDetails extends RunApp {
     }
 
     public void onClickPositiveRating() {
+        this.authManager.getUserModel().upRatings++;
         positiveButton.setVisibility(View.GONE);
         negativeButton.setVisibility(View.GONE);
         ratingHeading.setText(R.string.rating_thanks);
@@ -190,6 +191,7 @@ public class PostDetails extends RunApp {
     }
 
     public void onClickNegativeRating() {
+        this.authManager.getUserModel().downRatings++;
         positiveButton.setVisibility(View.GONE);
         negativeButton.setVisibility(View.GONE);
         ratingHeading.setText(R.string.rating_thanks);

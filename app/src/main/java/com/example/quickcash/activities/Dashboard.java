@@ -37,6 +37,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     private DashboardValidation validator;
 
     private TextView accountName;
+    private TextView userRating;
     private LinearLayout activePosts;
     private LinearLayout totalIncomeLayout;
     private TextView activePostsEmpty;
@@ -93,6 +94,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
 
     private void initializeUI() {
         accountName = findViewById(R.id.accountName);
+        userRating = findViewById(R.id.userRating);
         activePosts = findViewById(R.id.activePosts);
         activePostsEmpty = findViewById(R.id.activePostsEmpty);
         activeJobsEmpty = findViewById(R.id.activeJobsEmpty);
@@ -200,7 +202,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
                 authManager.setUserModel(user);
 
                 if (accountName != null) accountName.setText(controller.getUserName());
-
+                userRating.setText(user.getPercentPositive());
                 dashboardSwitcher();
 
                 FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {

@@ -5,16 +5,16 @@
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="JobSearchEspressoTests">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="testUserSeesRatingFragment()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="testEmployerSeesDeleteButton()">
+      <SelectionState runConfigName="PostDetailsEspressoTests">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="testEmployeeSeesAcceptButton()">
+      <SelectionState runConfigName="testUserPositiveRating()">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
+      <SelectionState runConfigName="testUserNegativeRating()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

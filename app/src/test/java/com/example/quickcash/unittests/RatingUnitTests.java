@@ -1,9 +1,7 @@
 package com.example.quickcash.unittests;
 
 import static org.junit.Assert.assertEquals;
-import static org.mockito.Mockito.mock;
 
-import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.constants.TestConstants;
 
@@ -11,8 +9,6 @@ import org.junit.Before;
 import org.junit.Test;
 
 public class RatingUnitTests {
-    UserController mockController;
-
     UserModel positiveUser;
     UserModel negativeUser;
     UserModel newUser;
@@ -33,7 +29,6 @@ public class RatingUnitTests {
 
     @Before
     public void setup() {
-        mockController = mock(UserController.class);
         positiveUser = new UserModel();
         negativeUser = new UserModel();
         newUser = new UserModel();
@@ -45,16 +40,16 @@ public class RatingUnitTests {
 
     @Test
     public void checkIfPositiveRating() {
-        assertEquals(positiveUserRating, mockController.getPercentPositive(positiveUser.upRatings, positiveUser.downRatings));
+        assertEquals(positiveUserRating, positiveUser.getPercentPositive());
     }
 
     @Test
     public void checkIfNegativeRating() {
-        assertEquals(negativeUserRating, mockController.getPercentPositive(negativeUser.upRatings, negativeUser.downRatings));
+        assertEquals(negativeUserRating, negativeUser.getPercentPositive());
     }
 
     @Test
     public void checkIfNoRating() {
-        assertEquals(newUserRating, mockController.getPercentPositive(newUser.upRatings, newUser.downRatings));
+        assertEquals(newUserRating, newUser.getPercentPositive());
     }
 }
