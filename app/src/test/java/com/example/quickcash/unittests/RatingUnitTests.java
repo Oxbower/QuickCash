@@ -1,5 +1,8 @@
 package com.example.quickcash.unittests;
 
+import static com.example.quickcash.utils.constants.TestConstants.UserRatingConstants.negativeUserRating;
+import static com.example.quickcash.utils.constants.TestConstants.UserRatingConstants.newUserRating;
+import static com.example.quickcash.utils.constants.TestConstants.UserRatingConstants.positiveUserRating;
 import static org.junit.Assert.assertEquals;
 
 import com.example.quickcash.models.UserModel;
@@ -20,12 +23,6 @@ public class RatingUnitTests {
     private static final String employee = TestConstants.ValidUser.ROLE_EMPLOYEE;
     private static final String employer = TestConstants.ValidUser.ROLE_EMPLOYER;
 
-    private static final int upRatings = 8;
-    private static final int downRatings = 2;
-    private static final int noRatings = 0;
-    private static final String positiveUserRating = "80%";
-    private static final String negativeUserRating = "20%";
-    private static final String newUserRating = "Unrated";
 
     @Before
     public void setup() {
@@ -33,9 +30,13 @@ public class RatingUnitTests {
         negativeUser = new UserModel();
         newUser = new UserModel();
 
-        positiveUser.setUserModel(email, password, name, phoneNumber, employee, upRatings, downRatings);
-        negativeUser.setUserModel(email, password, name, phoneNumber, employer, downRatings, upRatings);
-        newUser.setUserModel(email, password, name, phoneNumber, employee, noRatings, noRatings);
+        positiveUser.setUserModel(email, password, name, phoneNumber, employee);
+        positiveUser.upRatings = TestConstants.UserRatingConstants.moreRatings;
+        positiveUser.downRatings = TestConstants.UserRatingConstants.fewerRatings;
+        negativeUser.setUserModel(email, password, name, phoneNumber, employer);
+        negativeUser.upRatings = TestConstants.UserRatingConstants.fewerRatings;
+        negativeUser.downRatings = TestConstants.UserRatingConstants.moreRatings;
+        newUser.setUserModel(email, password, name, phoneNumber, employee);
     }
 
     @Test

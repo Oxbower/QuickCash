@@ -76,9 +76,7 @@ public class PostDetailsEspressoTests {
                     TestConstants.ValidUser.PASSWORD,
                     TestConstants.ValidUser.NAME,
                     TestConstants.ValidUser.PHONE_NUMBER,
-                    TestConstants.ValidUser.ROLE_EMPLOYEE,
-                    TestConstants.ValidUser.UP_RATINGS,
-                    TestConstants.ValidUser.DOWN_RATINGS);
+                    TestConstants.ValidUser.ROLE_EMPLOYEE);
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Setup failed", e);
             throw new Exception("PostingDetails Espresso setup failed.", e);

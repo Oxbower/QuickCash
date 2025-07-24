@@ -23,14 +23,14 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
 
     public UserModel() {}
 
-    public void setUserModel(String email, String password, String name, String phoneNumber, String role, int upRatings, int downRatings) {
+    public void setUserModel(String email, String password, String name, String phoneNumber, String role) {
         this.email = email;
         this.password = password;
         this.name = name;
         this.phoneNumber = phoneNumber;
         this.role = role;
-        this.upRatings = upRatings;
-        this.downRatings = downRatings;
+        this.upRatings = 0;
+        this.downRatings = 0;
     }
 
     public void writeDocument(FirebaseCallback<UserModel> callback) {

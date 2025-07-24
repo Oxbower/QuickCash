@@ -104,4 +104,12 @@ public class TestConstants {
         public static final String START_DATE = "15-October-2025";
         public static final String URGENCY = "High";
     }
+
+    public static final class UserRatingConstants {
+        public static final String positiveUserRating = "80%";
+        public static final String negativeUserRating = "20%";
+        public static final String newUserRating = "Unrated";
+        public static final int moreRatings = 8;
+        public static final int fewerRatings = 2;
+    }
 }
