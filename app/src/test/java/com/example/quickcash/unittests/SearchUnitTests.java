@@ -116,8 +116,8 @@ public class SearchUnitTests {
             highPosts = Arrays.asList(post3, post4);
             searchPost4 = List.of(post4);
             posts3and4 = Arrays.asList(post3, post4);
-            userLat=44.6375234;
-            userLon =-63.5872235;
+            userLat = 44.6375234;
+            userLon = -63.5872235;
             postNearToUser = Arrays.asList(post1,post4);
     }
 
@@ -189,7 +189,7 @@ public class SearchUnitTests {
 
     @Test
     public void ifSearchByRadius(){
-        mockController =new PostController(null);
+        mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         assertEquals(postNearToUser,mockController.filterByRadius(userLat,userLon,10,mockController.openPosts));

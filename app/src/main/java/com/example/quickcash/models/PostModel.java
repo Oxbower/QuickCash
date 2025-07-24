@@ -175,5 +175,6 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
     public void setLatitude(double lat){this.latitude=lat;}
+
     public void setLongitude(double lon){this.longitude=lon;}
 }

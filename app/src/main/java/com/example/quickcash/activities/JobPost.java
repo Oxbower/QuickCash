@@ -313,8 +313,8 @@ public class JobPost extends RunApp {
                 categoryText,
                 dateText,
                 urgencyText);
-        double lat=locationService.getUserLatitude();
-        double lon=locationService.getUserLongitude();
+        double lat = locationService.getUserLatitude();
+        double lon = locationService.getUserLongitude();
         post.setLongitude(lon);
         post.setLatitude(lat);
         this.controller.createNewPost(firebaseResponse, post);

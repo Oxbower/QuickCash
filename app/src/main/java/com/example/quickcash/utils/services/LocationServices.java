@@ -47,6 +47,7 @@ public class LocationServices {
         this.userLatitude = userLatitude;
         this.userLongitude = userLongitude;
     }
+
     public double getUserLatitude(){return userLatitude;}
 
     public double getUserLongitude() {return userLongitude;}
