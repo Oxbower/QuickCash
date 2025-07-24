@@ -11,6 +11,7 @@ import android.widget.TextView;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
@@ -19,11 +20,15 @@ import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.PostingDetailsValidation;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PostDetails extends RunApp {
     private Context viewContext;
     private PostModel post;
     private PostingDetailsValidation validator;
     private boolean isEmployer;
+    private String otherUserId;
 
     private TextView jobTitle;
     private TextView description;
@@ -37,6 +42,7 @@ public class PostDetails extends RunApp {
     private TextView durationValue;
     private Button acceptButton;
     private Button deleteButton;
+    private Button completeButton;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
@@ -98,6 +104,7 @@ public class PostDetails extends RunApp {
         durationValue = findViewById(R.id.durationValue);
         acceptButton = findViewById(R.id.acceptButton);
         deleteButton = findViewById(R.id.deleteButton);
+        completeButton = findViewById(R.id.completedButton);
         ratingFragment = findViewById(R.id.ratingFragment);
         ratingHeading = findViewById(R.id.ratingHeading);
         positiveButton = findViewById(R.id.positiveButton);
@@ -116,6 +123,7 @@ public class PostDetails extends RunApp {
         } else {
             acceptButton.setOnClickListener(v -> onClickAccept());
             deleteButton.setOnClickListener(v -> onClickDelete());
+            completeButton.setOnClickListener(v -> onClickComplete());
         }
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
@@ -147,11 +155,20 @@ public class PostDetails extends RunApp {
         startDateValue.setText(post.startDate);
         durationValue.setText(post.duration + " " + post.durationUnit);
 
-        if (post.completed) ratingFragment.setVisibility(View.VISIBLE);
-        else {
+        if (post.completed) {
+            ratingFragment.setVisibility(View.VISIBLE);
+            if ((post.ratedByEmployer && isEmployer) || (post.ratedByEmployee && !isEmployer)) setRatingSubmitted();
+        } else {
             acceptButton.setVisibility(validator.showAcceptButton(post, isEmployer) ? View.VISIBLE : View.GONE);
             deleteButton.setVisibility(validator.showDeleteButton(post, isEmployer) ? View.VISIBLE : View.GONE);
+            completeButton.setVisibility(validator.showCompleteButton(post, isEmployer) ? View.VISIBLE : View.GONE);
         }
+    }
+
+    private void setRatingSubmitted() {
+        positiveButton.setVisibility(View.GONE);
+        negativeButton.setVisibility(View.GONE);
+        ratingHeading.setText(R.string.rating_thanks);
     }
 
     public void onClickAccept() {
@@ -182,19 +199,91 @@ public class PostDetails extends RunApp {
         post.updateDeletedTag(firebaseResponse);
     }
 
+    public void onClickComplete() {
+        FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<PostModel> resp) {
+                moveToDashboardActivity(viewContext);
+            }
+
+            @Override
+            public void onError(Response<PostModel> resp) {}
+        };
+
+        post.updateCompletedTag(firebaseResponse);
+    }
+
     public void onClickPositiveRating() {
-        this.authManager.getUserModel().upRatings++;
-        positiveButton.setVisibility(View.GONE);
-        negativeButton.setVisibility(View.GONE);
-        ratingHeading.setText(R.string.rating_thanks);
-        positiveRating.setVisibility(View.VISIBLE);
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<UserModel> response) {
+                UserModel newOtherUser = response.data;
+                newOtherUser.upRatings++;
+                setRatingSubmitted();
+
+                FirebaseCallback<UserModel> updateRatingResponse = new FirebaseCallback<>() {
+                    @Override
+                    public void onSuccess(Response<UserModel> response) {}
+
+                    @Override
+                    public void onError(Response<UserModel> response) {}
+                };
+
+                List<String> newList = new ArrayList<>();
+                if (isEmployer) newList.add(post.employeeId);
+                else newList.add(post.employerId);
+
+                newOtherUser.updateRating(updateRatingResponse, newList, FieldConstants.UserModelAttributes.UP_RATINGS);
+                post.updateRatedByTag(updateRatingResponse, authManager.getUserModel().role);
+            }
+
+            @Override
+            public void onError(Response<UserModel> response) {}
+        };
+
+        if (isEmployer) otherUserId = post.employeeId;
+        else otherUserId = post.employerId;
+
+        UserModel otherUser = new UserModel();
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(otherUserId);
+        otherUser.readDocument(firebaseResponse, nestedDoc, UserModel.class);
     }
 
     public void onClickNegativeRating() {
-        this.authManager.getUserModel().downRatings++;
-        positiveButton.setVisibility(View.GONE);
-        negativeButton.setVisibility(View.GONE);
-        ratingHeading.setText(R.string.rating_thanks);
-        negativeRating.setVisibility(View.VISIBLE);
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<UserModel> response) {
+                UserModel newOtherUser = response.data;
+                newOtherUser.upRatings++;
+                setRatingSubmitted();
+
+                FirebaseCallback<UserModel> updateRatingResponse = new FirebaseCallback<>() {
+                    @Override
+                    public void onSuccess(Response<UserModel> response) {}
+
+                    @Override
+                    public void onError(Response<UserModel> response) {}
+                };
+
+                List<String> newList = new ArrayList<>();
+                if (isEmployer) newList.add(post.employeeId);
+                else newList.add(post.employerId);
+
+                newOtherUser.updateRating(updateRatingResponse, newList, FieldConstants.UserModelAttributes.DOWN_RATINGS);
+                post.updateRatedByTag(updateRatingResponse, authManager.getUserModel().role);
+            }
+
+            @Override
+            public void onError(Response<UserModel> response) {}
+        };
+
+        if (isEmployer) otherUserId = post.employeeId;
+        else otherUserId = post.employerId;
+
+        UserModel otherUser = new UserModel();
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(otherUserId);
+        otherUser.readDocument(firebaseResponse, nestedDoc, UserModel.class);
     }
 }

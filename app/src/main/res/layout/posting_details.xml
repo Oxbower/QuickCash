@@ -340,6 +340,21 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"/>
 
+                    <Button
+                        android:id="@+id/completedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:backgroundTint="@color/company_slate"
+                        android:textColor="@color/white"
+                        android:text="Complete"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:visibility="gone"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"/>
+
                     <LinearLayout
                         android:id="@+id/ratingFragment"
                         android:layout_width="match_parent"

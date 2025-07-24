@@ -35,7 +35,8 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public boolean deleted;
     public boolean completed;
     public boolean accepted;
-
+    public boolean ratedByEmployer;
+    public boolean ratedByEmployee;
 
     public class UniqueID extends PostModel {
         @Exclude
@@ -77,6 +78,8 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.deleted = false;
         this.accepted = false;
         this.completed = false;
+        this.ratedByEmployer = false;
+        this.ratedByEmployee = false;
     }
 
     public void genID (String poster) {
@@ -108,6 +111,14 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
 
     public void setDeleted(boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public void setRatedByEmployer() {
+        this.ratedByEmployer = true;
+    }
+
+    public void setRatedByEmployee() {
+        this.ratedByEmployee = true;
     }
 
     public void writeDocument(FirebaseCallback<PostModel> callback) {
@@ -151,7 +162,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
-    public void updateCompletedTag(FirebaseCallback<Void> callback) {
+    public void updateCompletedTag(FirebaseCallback<PostModel> callback) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setCompleted(true);
@@ -168,6 +179,22 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
         fieldsToUpdate.put(FieldConstants.PostModelAttributes.DELETED, true);
+        DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
+    }
+
+    public void updateRatedByTag(FirebaseCallback<UserModel> callback, String userType) {
+        List<String> nestedPath = new ArrayList<>();
+        Map<String, Object> fieldsToUpdate = new HashMap<>();
+        nestedPath.add(postId);
+
+        if (userType.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
+            setRatedByEmployer();
+            fieldsToUpdate.put(FieldConstants.PostModelAttributes.RATED_BY_EMPLOYER, true);
+        } else {
+            setRatedByEmployee();
+            fieldsToUpdate.put(FieldConstants.PostModelAttributes.RATED_BY_EMPLOYEE, true);
+        }
+
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 }
