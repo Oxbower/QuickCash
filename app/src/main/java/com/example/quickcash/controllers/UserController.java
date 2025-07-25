@@ -9,6 +9,8 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.lib.Logger;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class UserController {
     private final AuthManager authManager;
@@ -28,6 +30,7 @@ public class UserController {
                         Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Account successfully created");
                         callback.onSuccess(response);
                     }
+
                     @Override
                     public void onError(Response<UserModel> response) {
                         Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "Failed to create user account");
@@ -67,6 +70,7 @@ public class UserController {
                             callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
                         }
                     }
+
                     @Override
                     public void onError(Response<UserModel> response) {
                         callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
@@ -107,7 +111,19 @@ public class UserController {
             return;
         }
 
-        currentUserModel.writeDocument(new FirebaseCallback<UserModel>() {
+        Map<String, Object> updates = new HashMap<>();
+        if (currentUserModel.name != null && !currentUserModel.name.trim().isEmpty()) {
+            updates.put("name", currentUserModel.name.trim());
+        }
+        if (currentUserModel.phoneNumber != null && !currentUserModel.phoneNumber.trim().isEmpty()) {
+            updates.put("phoneNumber", currentUserModel.phoneNumber.trim());
+        }
+        if (updates.isEmpty()) {
+            Logger.warning(EnvironmentConstants.FIREBASE_DATABASE_TAG, "No changes detected for user account update.");
+            return;
+        }
+
+        currentUserModel.updateUserInformation(updates, new FirebaseCallback<UserModel>() {
             @Override
             public void onSuccess(Response<UserModel> response) {
                 Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, "User account information updated successfully.");
