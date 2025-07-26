@@ -132,6 +132,7 @@ public class DashboardEspressoTests {
         onView(withId(R.id.welcomeMessage)).check(matches(isDisplayed()));
         onView(withId(R.id.accountName)).check(matches(isDisplayed()));
         onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
+        onView(withId(R.id.userRating)).check(matches(isDisplayed()));
     }
 
     @Test
