@@ -28,6 +28,7 @@ public class AccountSettings extends RunApp {
 
     private TextView statusLabel;
     private TextView accountName;
+    private TextView userRating;
     private TextView favUsersTitle;
     private EditText nameField;
     private EditText emailField;
@@ -56,6 +57,7 @@ public class AccountSettings extends RunApp {
             this.dependencyInjection();
 
             accountName.setText(userModel.name);
+            userRating.setText(userModel.getPercentPositive());
             nameField.setText(userModel.name);
             emailField.setText(userModel.email);
         }
@@ -76,11 +78,13 @@ public class AccountSettings extends RunApp {
         setupRoleBasedUI(this.userModel);
         setupListeners();
         accountName.setText(userModel.name);
+        userRating.setText(userModel.getPercentPositive());
         nameField.setText(userModel.name);
         emailField.setText(userModel.email);
     }
 
     private void initializeUI() {
+        userRating = findViewById(R.id.userRating);
         favoriteJobCategories = findViewById(R.id.favoriteJobTypes);
         favoriteUsers = findViewById(R.id.favoriteUsers);
         statusLabel = findViewById(R.id.statusLabel);

@@ -101,18 +101,17 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal">
 
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/tmp_stars"
-                                android:textSize="16sp"
-                                android:textColor="@color/company_slate"
-                                android:layout_marginEnd="8dp"/>
+                            <ImageView
+                                android:src="@drawable/positive_icon"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginEnd="8dp"
+                                android:background="@null"/>
 
                             <TextView
+                                android:id="@+id/userRating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/tmp_rating"
                                 android:textSize="14sp"
                                 android:textColor="@color/black"/>
                         </LinearLayout>
