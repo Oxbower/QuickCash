@@ -2,15 +2,14 @@ package com.example.quickcash.controllers;
 
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.lib.Logger;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.HashMap;
-import java.util.Map;
 
 public class UserController {
     private final AuthManager authManager;
@@ -100,38 +99,6 @@ public class UserController {
             } else {
                 Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, EnvironmentConstants.FAILED_RESET_PASSWORD);
                 callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
-            }
-        });
-    }
-
-    public void updateAccountInformation() {
-        UserModel currentUserModel = authManager.getUserModel();
-        if (currentUserModel == null) {
-            Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, "Current UserModel is null, cannot update account information.");
-            return;
-        }
-
-        Map<String, Object> updates = new HashMap<>();
-        if (currentUserModel.name != null && !currentUserModel.name.trim().isEmpty()) {
-            updates.put("name", currentUserModel.name.trim());
-        }
-        if (currentUserModel.phoneNumber != null && !currentUserModel.phoneNumber.trim().isEmpty()) {
-            updates.put("phoneNumber", currentUserModel.phoneNumber.trim());
-        }
-        if (updates.isEmpty()) {
-            Logger.warning(EnvironmentConstants.FIREBASE_DATABASE_TAG, "No changes detected for user account update.");
-            return;
-        }
-
-        currentUserModel.updateUserInformation(updates, new FirebaseCallback<UserModel>() {
-            @Override
-            public void onSuccess(Response<UserModel> response) {
-                Logger.success(EnvironmentConstants.FIREBASE_DATABASE_TAG, "User account information updated successfully.");
-            }
-
-            @Override
-            public void onError(Response<UserModel> response) {
-                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, "Failed to update user account information: " + response.message);
             }
         });
     }

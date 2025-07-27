@@ -7,31 +7,41 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast; // Import Toast
+
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.validation.UserValidation;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class AccountSettings extends RunApp {
     private UserController userController;
     private UserModel userModel;
+    private UserValidation validator;
+
     private LinearLayout favoriteJobCategories;
-    private LinearLayout favoriteUsers;
     private TextView statusLabel;
     private TextView accountName;
     private TextView userRating;
     private TextView favUsersTitle;
     private EditText nameField;
     private EditText emailField;
-    private EditText phoneField; // Added phoneField
+    private EditText phoneField;
     private Button editButton;
-    private Button saveButton; // Added saveButton
+    private Button saveButton;
     private Button resetPasswordButton;
     private Button addPayPalButton;
     private ImageButton logoutButton;
@@ -40,22 +50,22 @@ public class AccountSettings extends RunApp {
     private ImageButton postingsButton;
     private RecyclerView userRecycler;
 
-    private boolean isEditing = false; // Added state variable for edit mode
+    private boolean isEditing = false;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.account_settings);
         setViewCompat(this);
-        this.initializeUI();
 
-        // Set initial state for input fields and save button
+        validator = new UserValidation();
+        this.initializeUI();
         nameField.setEnabled(false);
         emailField.setEnabled(false);
         phoneField.setEnabled(false);
-        saveButton.setEnabled(false);
 
         boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
+
         if (!isDebug) {
             userModel = this.authManager.getUserModel();
             this.setupListeners();
@@ -64,10 +74,7 @@ public class AccountSettings extends RunApp {
             userRating.setText(userModel.getPercentPositive());
             nameField.setText(userModel.name);
             emailField.setText(userModel.email);
-            // Assuming phone number is also part of UserModel and needs to be displayed
-            if (userModel.phoneNumber != null) {
-                phoneField.setText(userModel.phoneNumber);
-            }
+            phoneField.setText(userModel.phoneNumber);
         }
     }
 
@@ -88,23 +95,19 @@ public class AccountSettings extends RunApp {
         userRating.setText(userModel.getPercentPositive());
         nameField.setText(userModel.name);
         emailField.setText(userModel.email);
-        // Assuming phone number is also part of UserModel and needs to be displayed
-        if (userModel.phoneNumber != null) {
-            phoneField.setText(userModel.phoneNumber);
-        }
+        phoneField.setText(userModel.phoneNumber);
     }
 
     private void initializeUI() {
         userRating = findViewById(R.id.userRating);
         favoriteJobCategories = findViewById(R.id.favoriteJobTypes);
-        favoriteUsers = findViewById(R.id.favoriteUsers);
         statusLabel = findViewById(R.id.statusLabel);
         accountName = findViewById(R.id.accountName);
         favUsersTitle = findViewById(R.id.favouriteUsersTitle);
         nameField = findViewById(R.id.nameField);
         emailField = findViewById(R.id.emailField);
         phoneField = findViewById(R.id.phoneField);
-        editButton = findViewById(R.id.editButton);
+        editButton = findViewById(R.id.editToggleButton);
         saveButton = findViewById(R.id.saveButton);
         resetPasswordButton = findViewById(R.id.resetPasswordButton);
         addPayPalButton = findViewById(R.id.addPayPalButton);
@@ -154,36 +157,46 @@ public class AccountSettings extends RunApp {
 
     private void toggleEditMode() {
         isEditing = !isEditing;
+        nameField.setEnabled(isEditing);
+        phoneField.setEnabled(isEditing);
 
-        if (nameField != null) nameField.setEnabled(isEditing);
-        if (emailField != null) emailField.setEnabled(isEditing);
-        if (phoneField != null) phoneField.setEnabled(isEditing);
-        if (saveButton != null) saveButton.setEnabled(isEditing);
+        if (isEditing) {
+            saveButton.setVisibility(View.VISIBLE);
+            editButton.setVisibility(View.GONE);
+        } else {
+            saveButton.setVisibility(View.GONE);
+            editButton.setVisibility(View.VISIBLE);
+        }
     }
 
     private void saveAccountInformation() {
-        String newName = nameField != null ? nameField.getText().toString().trim() : "";
-        String newEmail = emailField != null ? emailField.getText().toString().trim() : "";
-        String newPhone = phoneField != null ? phoneField.getText().toString().trim() : "";
+        FirebaseCallback<Void> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<Void> response) {
+                toggleEditMode();
+            }
 
-        if (newName.isEmpty() || newEmail.isEmpty() || newPhone.isEmpty()) {
-            Toast.makeText(this, "All fields must be filled.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (userModel != null) {
-            userModel.name = newName;
-            userModel.email = newEmail;
-            userModel.phoneNumber = newPhone;
-        }
+            @Override
+            public void onError(Response<Void> response) {}
+        };
 
-        try {
-            userController.updateAccountInformation();
-            Toast.makeText(this, "Profile updated successfully!", Toast.LENGTH_SHORT).show();
-            accountName.setText(newName);
-            toggleEditMode();
-        } catch (Exception e) {
-            Toast.makeText(this, "Failed to update profile: " + e.getMessage(), Toast.LENGTH_LONG).show();
-        }
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(authManager.getUID());
+
+        String newName = nameField.getText().toString().trim();
+        String newPhone = phoneField.getText().toString().trim();
+
+        if (!validator.validateName(newName)) newName = userModel.name;
+        if (!validator.validatePhoneNumber(newPhone)) newPhone = userModel.phoneNumber;
+
+        Map<String, Object> fieldsToUpdate = new HashMap<>();
+        fieldsToUpdate.put(FieldConstants.UserModelAttributes.NAME, newName);
+        fieldsToUpdate.put(FieldConstants.UserModelAttributes.PHONE_NUMBER, newPhone);
+
+        accountName.setText(newName);
+        nameField.setText(newName);
+        phoneField.setText(newPhone);
+        userModel.updateUserInformation(firebaseResponse, nestedDoc, fieldsToUpdate);
     }
 
     private void showEmployeeFavorites(UserModel user) {

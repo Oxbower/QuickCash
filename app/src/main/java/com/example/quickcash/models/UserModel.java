@@ -1,13 +1,10 @@
 package com.example.quickcash.models;
 
 import com.example.quickcash.utils.FirebaseCallback;
-import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.DatabaseCollections;
-import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
 import com.google.firebase.database.Exclude;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.DatabaseReference;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -64,15 +61,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
     }
 
-    public void updateUserInformation(Map<String, Object> updates, FirebaseCallback<UserModel> callback) {
-        DatabaseReference rootRef = FirebaseDatabase.getInstance().getReference();
-        DatabaseReference userRef = rootRef.child(DatabaseCollections.USER_COLLECTION).child(authManager.getUID());
-        userRef.updateChildren(updates)
-                .addOnSuccessListener(aVoid -> {
-                    callback.onSuccess(new com.example.quickcash.utils.Response<UserModel>(true, null, ResponseTypes.SUCCESS));
-                })
-                .addOnFailureListener(e -> {
-                    callback.onError(new com.example.quickcash.utils.Response<UserModel>(false, null, ResponseTypes.SERVER_ERROR));
-                });
+    public void updateUserInformation(FirebaseCallback<Void> callback, List<String> nestedDoc, Map<String, Object> fieldsToUpdate) {
+        DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
     }
 }
