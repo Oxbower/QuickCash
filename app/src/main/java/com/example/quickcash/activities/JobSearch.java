@@ -224,8 +224,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
         postResults.clear();
         List<PostModel> temp = controller.filter(filters);
-//        postResults.addAll(temp);
-//        recyclerFiller(postResults);
         recycler.posts.clear();
         recycler.posts.addAll(temp);
         recycler.notifyDataSetChanged();
