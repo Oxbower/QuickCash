@@ -43,6 +43,8 @@ public class PostDetails extends RunApp {
     private Button acceptButton;
     private Button deleteButton;
     private Button completeButton;
+    private Button employerProfile;
+    private Button employeeProfile;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
@@ -114,6 +116,8 @@ public class PostDetails extends RunApp {
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
+        employeeProfile = findViewById(R.id.employeeProfileButton);
+        employerProfile = findViewById(R.id.employerProfileButton);
     }
 
     private void setupListeners() {
@@ -127,8 +131,17 @@ public class PostDetails extends RunApp {
         }
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
-        if (isEmployer) postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
-        else postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
+        if (isEmployer) {
+            postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
+            employerProfile.setVisibility(View.GONE);
+            employeeProfile.setVisibility(View.VISIBLE);
+            employeeProfile.setOnClickListener(v -> moveToPublicProfileActivity(viewContext, post.employeeId));
+        } else {
+            postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
+            employerProfile.setVisibility(View.VISIBLE);
+            employeeProfile.setVisibility(View.GONE);
+            employerProfile.setOnClickListener(v -> moveToPublicProfileActivity(viewContext, post.employerId));
+        }
     }
 
     private PostModel getSelectedPost() {
