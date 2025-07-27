@@ -210,17 +210,19 @@ public class PostDetails extends RunApp {
     }
 
     public void onClickComplete() {
-        FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
-            @Override
-            public void onSuccess(Response<PostModel> resp) {
-                moveToDashboardActivity(viewContext);
-            }
+        processPayment();
 
-            @Override
-            public void onError(Response<PostModel> resp) {}
-        };
-
-        post.updateCompletedTag(firebaseResponse);
+//        FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
+//            @Override
+//            public void onSuccess(Response<PostModel> resp) {
+//                moveToDashboardActivity(viewContext);
+//            }
+//
+//            @Override
+//            public void onError(Response<PostModel> resp) {}
+//        };
+//
+//        post.updateCompletedTag(firebaseResponse);
     }
 
     public void onClickPositiveRating() {
@@ -298,12 +300,13 @@ public class PostDetails extends RunApp {
     }
 
     protected void processPayment() {
-        final String amount = enterAmount.getText().toString();
+        final String amount = "1000"; //switch this to value listed in db
         final PayPalPayment payment = new PayPalPayment(new BigDecimal(
-                amount), "CAD", "Purchased Goods", PayPalPayment.PAYMENT_INTENT_SALE);
+                amount), "CAD", "QuickCash Transaction Complete", PayPalPayment.PAYMENT_INTENT_SALE);
+
         final Intent intent = new Intent(this, PaymentActivity.class);
         intent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, payPalConfiguration);
         intent.putExtra(PaymentActivity.EXTRA_PAYMENT, payment);
-        startActivity(intent);
+        paypalActivityResultLauncher.launch(intent);
     }
 }

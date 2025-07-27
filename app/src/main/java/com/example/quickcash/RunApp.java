@@ -29,6 +29,7 @@ import com.example.quickcash.activities.PostDetails;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.services.LocationServices;
 
 import com.paypal.android.sdk.payments.PayPalConfiguration;
@@ -37,6 +38,9 @@ import com.paypal.android.sdk.payments.PayPalService;
 import com.paypal.android.sdk.payments.PaymentActivity;
 import com.paypal.android.sdk.payments.PaymentConfirmation;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.math.BigDecimal;
 
 public abstract class RunApp extends AppCompatActivity {
@@ -44,6 +48,7 @@ public abstract class RunApp extends AppCompatActivity {
     protected LocationManager locationManager;
     public LocationServices locationService;
     protected PayPalConfiguration payPalConfiguration;
+    protected ActivityResultLauncher<Intent> paypalActivityResultLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,10 +56,35 @@ public abstract class RunApp extends AppCompatActivity {
         authManager = new AuthManager();
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
         configurePayPal();
+        initPaypalActivity();
     }
 
     protected void initLocationServices(Context context) {
         locationService = new LocationServices(context, locationManager);
+    }
+
+    protected void initPaypalActivity() {
+        paypalActivityResultLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    final PaymentConfirmation confirmation = result.getData().getParcelableExtra(PaymentActivity.EXTRA_RESULT_CONFIRMATION);
+                    if (confirmation != null) {
+                        try {
+                            String paymentDetails = confirmation.toJSONObject().toString(4);
+                            JSONObject payObj = new JSONObject(paymentDetails);
+                            String payId = payObj.getJSONObject("response").getString("id");
+                            String state = payObj.getJSONObject("response").getString("state");
+                            //paymentTextView.setText(String.format("Payment", state, payId));
+                        } catch (JSONException e) {
+                            Logger.error("Paypal", "Error completing transaction");
+                        }
+                    }
+                } else if (result.getResultCode() == PaymentActivity.RESULT_EXTRAS_INVALID) {
+                    Logger.debug("Paypal", "Launcher Invalid");
+                } else if (result.getResultCode() == PaymentActivity.RESULT_CANCELED) {
+                    Logger.debug("Paypal", "Launcher Cancelled");
+                }
+            });
     }
 
     protected void configurePayPal() {
@@ -62,7 +92,6 @@ public abstract class RunApp extends AppCompatActivity {
             .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
             .clientId(BuildConfig.PAYPAL_CLIENT_ID);
     }
-
 
     protected void setViewCompat(ComponentActivity activity) {
         EdgeToEdge.enable(activity);
