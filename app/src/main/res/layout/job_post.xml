@@ -27,8 +27,7 @@
             android:id="@+id/appLogo"
             android:src="@drawable/qcash_logo"
             android:layout_width="145dp"
-            android:layout_height="80dp"
-            android:contentDescription="@string/logo_description"/>
+            android:layout_height="80dp"/>
 
         <!-- Used to space logo from end -->
         <View
@@ -255,8 +254,7 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/home_button_description"/>
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/profileButton"
@@ -267,8 +265,7 @@
             android:scaleType="fitCenter"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
-            android:background="@null"
-            android:contentDescription="@string/profile_button_description"/>
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/postingsButton"
@@ -277,7 +274,6 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/postings_button_description"/>
+            android:background="@null"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

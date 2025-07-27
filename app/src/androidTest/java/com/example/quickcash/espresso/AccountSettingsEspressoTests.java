@@ -2,11 +2,14 @@ package com.example.quickcash.espresso;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -19,6 +22,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.activities.AccountSettings;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.UserModel;
+import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
@@ -28,15 +32,18 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
+import java.util.HashMap;
+import java.util.List;
+
 public class AccountSettingsEspressoTests {
     @Rule
     public ActivityScenarioRule<AccountSettings> activity = new ActivityScenarioRule<>(AccountSettings.class);
 
     private AuthManager mockAuthManager;
     private UserController mockController;
+
     public UserModel fakeEmployeeUser;
     public UserModel fakeEmployerUser;
-
 
     @Before
     public void setup() throws Exception {
@@ -45,15 +52,15 @@ public class AccountSettingsEspressoTests {
             when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
             mockController = mock(UserController.class);
 
-            fakeEmployeeUser = new UserModel();
+            fakeEmployeeUser = mock(UserModel.class);
             fakeEmployerUser = new UserModel();
 
-            fakeEmployeeUser.setUserModel(
-                    TestConstants.ValidUser.EMAIL,
-                    TestConstants.ValidUser.PASSWORD,
-                    TestConstants.ValidUser.NAME,
-                    TestConstants.ValidUser.PHONE_NUMBER,
-                    TestConstants.ValidUser.ROLE_EMPLOYEE);
+            fakeEmployeeUser.email = TestConstants.ValidUser.EMAIL;
+            fakeEmployeeUser.password = TestConstants.ValidUser.PASSWORD;
+            fakeEmployeeUser.name = TestConstants.ValidUser.NAME;
+            fakeEmployeeUser.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
+            fakeEmployeeUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
+
             fakeEmployerUser.setUserModel(
                     TestConstants.ValidUser.EMAIL,
                     TestConstants.ValidUser.PASSWORD,
@@ -73,20 +80,28 @@ public class AccountSettingsEspressoTests {
 
     @Test
     public void checkIfSettingsUIExists() {
-        onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
         onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));
+        onView(withId(R.id.accountName)).check(matches(isDisplayed()));
+        onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
         onView(withId(R.id.homeButton)).check(matches(isDisplayed()));
         onView(withId(R.id.profileButton)).check(matches(isDisplayed()));
         onView(withId(R.id.postingsButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.editButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.accountName)).check(matches(isDisplayed()));
+        onView(withId(R.id.editToggleButton)).check(matches(isDisplayed()));
         onView(withId(R.id.nameField)).check(matches(isDisplayed()));
         onView(withId(R.id.emailField)).check(matches(isDisplayed()));
-        onView(withId(R.id.userPicture)).check(matches(isDisplayed()));
+        onView(withId(R.id.phoneField)).check(matches(isDisplayed()));
         onView(withId(R.id.addPayPalButton)).check(matches(isDisplayed()));
-        onView(withId(R.id.userRating)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void checkIfEditAllowed () {
+        onView(withId(R.id.editToggleButton)).perform(click());
+        onView(withId(R.id.nameField)).perform(replaceText(TestConstants.UpdatedUserInfo.NEW_NAME), closeSoftKeyboard());
+        onView(withId(R.id.phoneField)).perform(replaceText(TestConstants.UpdatedUserInfo.NEW_PHONE), closeSoftKeyboard());
+        onView(withId(R.id.saveButton)).perform(click());
+
+        verify(fakeEmployeeUser).updateUserInformation(any(FirebaseCallback.class), any(List.class), any(HashMap.class));
     }
 
     @Test

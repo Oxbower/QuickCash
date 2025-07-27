@@ -2,10 +2,10 @@ package com.example.quickcash.controllers;
 
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.lib.Logger;
 
 import java.util.ArrayList;
@@ -22,7 +22,6 @@ public class UserController {
         this.authManager.createAccount(user.email, user.password, task -> {
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
-
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
@@ -37,7 +36,6 @@ public class UserController {
                         callback.onError(response);
                     }
                 };
-
                 user.setAuthManager(this.authManager);
                 user.writeDocument(userCallback);
             } else {
@@ -51,20 +49,17 @@ public class UserController {
         this.authManager.loginAccount(email, password, task -> {
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
-
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
                         UserModel user = response.data;
                         String userRole = user.role;
-
                         if (!authManager.isVerifiedByEmail()) {
                             authManager.logoutAccount();
                             Logger.error(EnvironmentConstants.FIREBASE_AUTH_TAG, "User not verified");
                             callback.onError(new Response<>(false, null, ResponseTypes.FORBIDDEN));
                             return;
                         }
-
                         if (!userRole.equals(role)) {
                             authManager.logoutAccount();
                             Logger.warning(EnvironmentConstants.FIREBASE_AUTH_TAG, "User role did not match expected role");
@@ -80,7 +75,6 @@ public class UserController {
                         callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
                     }
                 };
-
                 UserModel user = new UserModel();
                 user.setAuthManager(this.authManager);
                 List<String> nestedDoc = new ArrayList<>();

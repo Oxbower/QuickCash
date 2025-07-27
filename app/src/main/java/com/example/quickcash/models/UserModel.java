@@ -60,4 +60,8 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         fieldsToUpdate.put(ratingType, this.upRatings);
         DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
     }
+
+    public void updateUserInformation(FirebaseCallback<Void> callback, List<String> nestedDoc, Map<String, Object> fieldsToUpdate) {
+        DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
+    }
 }
