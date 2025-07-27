@@ -25,6 +25,7 @@ public class AccountSettings extends RunApp {
     private LinearLayout favoriteUsers;
     private TextView statusLabel;
     private TextView accountName;
+    private TextView userRating;
     private TextView favUsersTitle;
     private EditText nameField;
     private EditText emailField;
@@ -60,6 +61,7 @@ public class AccountSettings extends RunApp {
             this.setupListeners();
             this.dependencyInjection();
             accountName.setText(userModel.name);
+            userRating.setText(userModel.getPercentPositive());
             nameField.setText(userModel.name);
             emailField.setText(userModel.email);
             // Assuming phone number is also part of UserModel and needs to be displayed
@@ -83,6 +85,7 @@ public class AccountSettings extends RunApp {
         setupRoleBasedUI(this.userModel);
         setupListeners();
         accountName.setText(userModel.name);
+        userRating.setText(userModel.getPercentPositive());
         nameField.setText(userModel.name);
         emailField.setText(userModel.email);
         // Assuming phone number is also part of UserModel and needs to be displayed
@@ -92,6 +95,7 @@ public class AccountSettings extends RunApp {
     }
 
     private void initializeUI() {
+        userRating = findViewById(R.id.userRating);
         favoriteJobCategories = findViewById(R.id.favoriteJobTypes);
         favoriteUsers = findViewById(R.id.favoriteUsers);
         statusLabel = findViewById(R.id.statusLabel);
