@@ -59,8 +59,8 @@ public abstract class RunApp extends AppCompatActivity {
 
     protected void configurePayPal() {
         payPalConfiguration = new PayPalConfiguration()
-                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
-                .clientId(BuildConfig.PAYPAL_CLIENT_ID);
+            .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
+            .clientId(BuildConfig.PAYPAL_CLIENT_ID);
     }
 
 
