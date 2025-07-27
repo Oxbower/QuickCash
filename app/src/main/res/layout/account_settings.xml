@@ -173,6 +173,7 @@
                         android:background="@drawable/content_section_banner">
 
                         <TextView
+                            android:id="@+id/accountDetailsTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
