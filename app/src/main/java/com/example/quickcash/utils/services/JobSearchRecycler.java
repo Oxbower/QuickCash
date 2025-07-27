@@ -16,7 +16,7 @@ import java.util.List;
 
 public class JobSearchRecycler extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     LayoutInflater inflater;
-    List<PostModel> posts;
+    public List<PostModel> posts;
     ItemClickListener listener;
     JobSearchRecycler recycler;
 

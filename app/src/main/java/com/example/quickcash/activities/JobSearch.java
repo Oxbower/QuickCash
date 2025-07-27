@@ -209,8 +209,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
                 double radius = Double.parseDouble(radiusStr);
                 double userLat = locationService.getUserLatitude();
                 double userLon = locationService.getUserLongitude();
-                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE,userLon);
-                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE,userLat);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, userLon);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, userLat);
                 filters.put(FieldConstants.FILTER_KEYS.RADIUS, radius);
             } catch (NumberFormatException e) {
                 Logger.error("JOB_SEARCH", "Number Format Exception");
@@ -224,8 +224,11 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
         postResults.clear();
         List<PostModel> temp = controller.filter(filters);
-        postResults.addAll(temp);
-        recyclerFiller(postResults);
+//        postResults.addAll(temp);
+//        recyclerFiller(postResults);
+        recycler.posts.clear();
+        recycler.posts.addAll(temp);
+        recycler.notifyDataSetChanged();
         filterPopup.setVisibility(View.GONE);
     }
 
@@ -265,9 +268,9 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         durationUnitsFilter.setSelection(0);
         urgencyFilter.setSelection(0);
         radius.setText("");
-        postResults.clear();
-        postResults.addAll(controller.openPosts);
-        recyclerFiller(postResults);
+        recycler.posts.clear();
+        recycler.posts.addAll(controller.openPosts);
+        recycler.notifyDataSetChanged();
         filterPopup.setVisibility(View.GONE);
     }
 
@@ -306,6 +309,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
             for (PostModel model : posts) {
                 Logger.info("POSTS", model.title);
             }
+
             recycler = new JobSearchRecycler(viewContext, posts);
             LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
             recyclerView.setLayoutManager(layoutManager);

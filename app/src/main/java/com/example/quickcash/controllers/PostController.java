@@ -9,6 +9,7 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.lib.ObjectFilter;
 import com.example.quickcash.utils.lib.DistanceCalculator;
 
@@ -171,7 +172,7 @@ public class PostController {
         filteredPosts = filterByPayRange(filters, filteredPosts);
         filteredPosts = filterByDurationRange(filters, filteredPosts);
         filteredPosts = filterByUrgency(filters, filteredPosts);
-        filteredPosts = filterByRadius(filters,filteredPosts);
+        filteredPosts = filterByRadius(filters, filteredPosts);
         return filteredPosts;
     }
 
@@ -319,22 +320,20 @@ public class PostController {
 
         return filterByUrgency(urgency, posts);
     }
+
     private List<PostModel> filterByRadius(@NonNull HashMap<String, Object> filters, List<PostModel> posts){
         List<PostModel> searchResults = new ArrayList<>();
-        Number radiusNum = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.RADIUS));
-        Number lat = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LATITUDE));
-        Number lon = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LONGITUDE));
-        double radiusKm = radiusNum.doubleValue();
-        double userLat = lat.doubleValue();
-        double userLon = lon.doubleValue();
-        boolean radiusSet = radiusKm > 0;
+        double radius = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.RADIUS));
+        double lat = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LATITUDE));
+        double lon = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LONGITUDE));
+        boolean radiusSet = radius > 0;
 
         if (!radiusSet){
             searchResults.addAll(posts);
             return searchResults;
         }
-        return filterByRadius(userLat, userLon, radiusKm, posts);
-//        return searchResults;
+
+        return filterByRadius(lat, lon, radius, posts);
     }
 
    public List<PostModel> filterByRadius(double userLat, double userLon, double radius, @NonNull List<PostModel> posts){
@@ -343,15 +342,18 @@ public class PostController {
        for (PostModel post : posts) {
            double postLat = post.latitude;
            double postLon = post.longitude;
+//           Logger.info("FILTERED POSTS", " " + postLat + " " + postLon);
 
            double distanceKm = DistanceCalculator.calculateDistance(userLat, userLon, postLat, postLon);
+           Logger.info("FILTERED POSTS", distanceKm + " " + post.title);
+
 
            if (distanceKm <= radius) {
+//               Logger.info("FILTERED POSTS", distanceKm + " " + post.title);
                searchResult.add(post);
            }
        }
 
        return searchResult;
-
    }
 }
