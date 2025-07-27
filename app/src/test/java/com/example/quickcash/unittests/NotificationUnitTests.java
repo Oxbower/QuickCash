@@ -21,48 +21,47 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 
+import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Collections;
 
 public class NotificationUnitTests {
     private PostController postController;
-    private AuthManager mockAuthManager;
+    private NotificationController mockNotifController;
+    private PreferenceModel spyPref;
+    private PostModel post;
+    private UserModel employee;
+    private String employeeUID;
 
     @Before
     public void setup() {
-        mockAuthManager = mock(AuthManager.class);
-        postController = new PostController(mockAuthManager);
-    }
+        postController = new PostController(null);
+        mockNotifController = mock(NotificationController.class);
+        Field notifField = PostController.class.getDeclaredField("notificationController");
+        notifField.setAccessible(true);
+        notifField.set(postController, mockNotifController);
 
-    @Test
-    public void matchingPreference() {
-        PostModel post = new PostModel();
-        post.postId = "job001";
-        post.title = "Babysitting";
-        post.category = "Child Care";
-        post.latitude = 45.0f;
-        post.longitude = -75.0f;
-
-        UserModel employee = new UserModel();
-        String UID = employee.getUID();
-        employee.name = "Alice";
+        //constant test employee
+        employee = new UserModel();
+        employeeUID = "testUID";
+        employee.name = "Test Employee";
         employee.latitude = 45.001f;
         employee.longitude = -75.001f;
 
+        //constant test job post
+        post = new PostModel();
+        post.postId = "post001";
+        post.title = "Test Job";
+        post.category = "Child Care";
+        post.latitude = 45.0f;
+        post.longitude = -75.0f;
+    }
+
+    @Test
+    public void matchingPreference() throws Exception{
         try (
                 MockedStatic<UserController> userStatic = mockStatic(UserController.class);
-                MockedStatic<LocationServices> locationStatic = mockStatic(LocationServices.class);
-                MockedConstruction<PreferenceModel> prefMock = mockConstruction(PreferenceModel.class, (mockPref, context) -> {
-                    when(mockPref.getAuthManager()).thenReturn(mockAuthManager);
-                    doAnswer(invocation -> {
-                        String userId = invocation.getArgument(0);
-                        FirebaseCallback<PreferenceModel> callback = invocation.getArgument(1);
-                        PreferenceModel pref = new PreferenceModel();
-                        pref.preferredCategories = List.of("Child Care"); // match
-                        callback.onSuccess(new Response<>(true, pref, ResponseTypes.SUCCESS));
-                        return null;
-                    }).when(mockPref).getPreferencesByUserId(anyString(), any());
-                })
+                MockedStatic<LocationServices> locationStatic = mockStatic(LocationServices.class)
         ) {
             userStatic.when(() -> UserController.getAllEmployees(any())).thenAnswer(invocation -> {
                 FirebaseCallback<List<UserModel>> callback = invocation.getArgument(0);
@@ -71,13 +70,23 @@ public class NotificationUnitTests {
             });
 
             locationStatic.when(() -> LocationServices.calculateDistanceBetween(anyFloat(), anyFloat(), anyFloat(), anyFloat()))
-                    .thenReturn(10.0f); // within range
+                    .thenReturn(10.0f); //within range
 
-            NotificationController mockNotifController = mock(NotificationController.class);
-            PostController spyPostController = spy(postController);
-            doReturn(mockNotifController).when(spyPostController).createNotificationController();
+            PreferenceModel mockPref = mock(PreferenceModel.class);
+            mockPref.preferredCategories = List.of("Child Care"); //matching preference
 
-            spyPostController.jobPostMatchNotification(post);
+            spyPref = spy(new PreferenceModel());
+            doAnswer(invocation -> {
+                FirebaseCallback<PreferenceModel> callback = invocation.getArgument(1);
+                callback.onSuccess(new Response<>(true, mockPref, ResponseTypes.SUCCESS));
+                return null;
+            }).when(spyPref).getPreferencesByUserId(eq(employeeUID), any());
+
+            Field prefField = PostController.class.getDeclaredField("preferenceModel");
+            prefField.setAccessible(true);
+            prefField.set(postController, spyPref);
+
+            postController.jobPostMatchNotification(post);
 
             verify(mockNotifController, timeout(500)).notifyEmployeeAboutPost(post, employee);
             verify(mockNotifController, timeout(500)).notifyEmployerAboutRecommendation(post, employee);
@@ -85,33 +94,10 @@ public class NotificationUnitTests {
     }
 
     @Test
-    public void notMatchedPreferences() {
-        PostModel post = new PostModel();
-        post.postId = "post456";
-        post.title = "Dog Walking";
-        post.category = "Pet Care";
-        post.latitude = 30.0f;
-        post.longitude = -40.0f;
-
-        UserModel employee = new UserModel();
-        employee.UID = "emp002";
-        employee.name = "Non-Matching User";
-        employee.latitude = 26.0f;
-        employee.longitude = -39.0f;
-
+    public void notMatchedPreferences() throws Exception{
         try (
                 MockedStatic<UserController> userStatic = mockStatic(UserController.class);
-                MockedStatic<LocationServices> locationStatic = mockStatic(LocationServices.class);
-                MockedConstruction<PreferenceModel> prefMock = mockConstruction(PreferenceModel.class, (mockPref, context) -> {
-                    when(mockPref.getAuthManager()).thenReturn(mockAuthManager);
-                    doAnswer(invocation -> {
-                        FirebaseCallback<PreferenceModel> callback = invocation.getArgument(1);
-                        PreferenceModel pref = new PreferenceModel();
-                        pref.preferredCategories = List.of("Cooking"); // mismatch
-                        callback.onSuccess(new Response<>(true, pref, ResponseTypes.SUCCESS));
-                        return null;
-                    }).when(mockPref).getPreferencesByUserId(anyString(), any());
-                })
+                MockedStatic<LocationServices> locationStatic = mockStatic(LocationServices.class)
         ) {
             userStatic.when(() -> UserController.getAllEmployees(any())).thenAnswer(invocation -> {
                 FirebaseCallback<List<UserModel>> callback = invocation.getArgument(0);
@@ -120,13 +106,23 @@ public class NotificationUnitTests {
             });
 
             locationStatic.when(() -> LocationServices.calculateDistanceBetween(anyFloat(), anyFloat(), anyFloat(), anyFloat()))
-                    .thenReturn(10.0f);  // within range
+                    .thenReturn(10.0f);
 
-            NotificationController mockNotifController = mock(NotificationController.class);
-            PostController spyPostController = spy(postController);
-            doReturn(mockNotifController).when(spyPostController).createNotificationController();
+            PreferenceModel mockPref = mock(PreferenceModel.class);
+            mockPref.preferredCategories = List.of("Cooking"); //mismatch
 
-            spyPostController.jobPostMatchNotification(post);
+            spyPref = spy(new PreferenceModel());
+            doAnswer(invocation -> {
+                FirebaseCallback<PreferenceModel> callback = invocation.getArgument(1);
+                callback.onSuccess(new Response<>(true, mockPref, ResponseTypes.SUCCESS));
+                return null;
+            }).when(spyPref).getPreferencesByUserId(eq(employeeUID), any());
+
+            Field prefField = PostController.class.getDeclaredField("preferenceModel");
+            prefField.setAccessible(true);
+            prefField.set(postController, spyPref);
+
+            postController.jobPostMatchNotification(post);
 
             verify(mockNotifController, never()).notifyEmployeeAboutPost(any(), any());
             verify(mockNotifController, never()).notifyEmployerAboutRecommendation(any(), any());
@@ -134,33 +130,10 @@ public class NotificationUnitTests {
     }
 
     @Test
-    public void noPreferences() {
-        PostModel post = new PostModel();
-        post.postId = "post123";
-        post.title = "Snow Shoveling";
-        post.category = "Outdoor";
-        post.latitude = 55.0f;
-        post.longitude = -60.0f;
-
-        UserModel employee = new UserModel();
-        employee.UID = "emp001";
-        employee.name = "Test User";
-        employee.latitude = 55.0f;
-        employee.longitude = -75.0f;
-
+    public void noPreferences() throws Exception{
         try (
                 MockedStatic<UserController> userStatic = mockStatic(UserController.class);
-                MockedStatic<LocationServices> locationStatic = mockStatic(LocationServices.class);
-                MockedConstruction<PreferenceModel> prefMock = mockConstruction(PreferenceModel.class, (mockPref, context) -> {
-                    when(mockPref.getAuthManager()).thenReturn(mockAuthManager);
-                    doAnswer(invocation -> {
-                        FirebaseCallback<PreferenceModel> callback = invocation.getArgument(1);
-                        PreferenceModel pref = new PreferenceModel();
-                        pref.preferredCategories = null; // no preferences
-                        callback.onSuccess(new Response<>(true, pref, ResponseTypes.SUCCESS));
-                        return null;
-                    }).when(mockPref).getPreferencesByUserId(anyString(), any());
-                })
+                MockedStatic<LocationServices> locationStatic = mockStatic(LocationServices.class)
         ) {
             userStatic.when(() -> UserController.getAllEmployees(any())).thenAnswer(invocation -> {
                 FirebaseCallback<List<UserModel>> callback = invocation.getArgument(0);
@@ -169,13 +142,23 @@ public class NotificationUnitTests {
             });
 
             locationStatic.when(() -> LocationServices.calculateDistanceBetween(anyFloat(), anyFloat(), anyFloat(), anyFloat()))
-                    .thenReturn(10.0f);  // within range
+                    .thenReturn(10.0f);
 
-            NotificationController mockNotifController = mock(NotificationController.class);
-            PostController spyPostController = spy(postController);
-            doReturn(mockNotifController).when(spyPostController).createNotificationController();
+            PreferenceModel mockPref = mock(PreferenceModel.class);
+            mockPref.preferredCategories = null; //no preferences
 
-            spyPostController.jobPostMatchNotification(post);
+            spyPref = spy(new PreferenceModel());
+            doAnswer(invocation -> {
+                FirebaseCallback<PreferenceModel> callback = invocation.getArgument(1);
+                callback.onSuccess(new Response<>(true, mockPref, ResponseTypes.SUCCESS));
+                return null;
+            }).when(spyPref).getPreferencesByUserId(eq(employeeUID), any());
+
+            Field prefField = PostController.class.getDeclaredField("preferenceModel");
+            prefField.setAccessible(true);
+            prefField.set(postController, spyPref);
+
+            postController.jobPostMatchNotification(post);
 
             verify(mockNotifController, never()).notifyEmployeeAboutPost(any(), any());
             verify(mockNotifController, never()).notifyEmployerAboutRecommendation(any(), any());
