@@ -24,7 +24,9 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.validation.UserValidation;
 import com.example.quickcash.utils.lib.Logger;
+
 import com.paypal.android.sdk.payments.PayPalPayment;
 import com.paypal.android.sdk.payments.PayPalService;
 import com.paypal.android.sdk.payments.PaymentActivity;
@@ -32,21 +34,24 @@ import com.paypal.android.sdk.payments.PaymentActivity;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class AccountSettings extends RunApp {
     private UserController userController;
     private UserModel userModel;
+    private UserValidation validator;
 
     private LinearLayout favoriteJobCategories;
-    private LinearLayout favoriteUsers;
-
     private TextView statusLabel;
     private TextView accountName;
     private TextView userRating;
     private TextView favUsersTitle;
     private EditText nameField;
     private EditText emailField;
+    private EditText phoneField;
     private Button editButton;
+    private Button saveButton;
     private Button resetPasswordButton;
     private Button addPayPalButton;
     private ImageButton logoutButton;
@@ -55,13 +60,19 @@ public class AccountSettings extends RunApp {
     private ImageButton postingsButton;
     private RecyclerView userRecycler;
 
+    private boolean isEditing = false;
+
     @Override
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.account_settings);
         setViewCompat(this);
 
+        validator = new UserValidation();
         this.initializeUI();
+        nameField.setEnabled(false);
+        emailField.setEnabled(false);
+        phoneField.setEnabled(false);
 
         boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
 
@@ -74,6 +85,7 @@ public class AccountSettings extends RunApp {
             userRating.setText(userModel.getPercentPositive());
             nameField.setText(userModel.name);
             emailField.setText(userModel.email);
+            phoneField.setText(userModel.phoneNumber);
         }
     }
 
@@ -93,22 +105,25 @@ public class AccountSettings extends RunApp {
         setupRoleBasedUI(this.userModel);
         setupListeners();
         togglePaypalButton();
+
         accountName.setText(userModel.name);
         userRating.setText(userModel.getPercentPositive());
         nameField.setText(userModel.name);
         emailField.setText(userModel.email);
+        phoneField.setText(userModel.phoneNumber);
     }
 
     private void initializeUI() {
         userRating = findViewById(R.id.userRating);
         favoriteJobCategories = findViewById(R.id.favoriteJobTypes);
-        favoriteUsers = findViewById(R.id.favoriteUsers);
         statusLabel = findViewById(R.id.statusLabel);
         accountName = findViewById(R.id.accountName);
         favUsersTitle = findViewById(R.id.favouriteUsersTitle);
         nameField = findViewById(R.id.nameField);
         emailField = findViewById(R.id.emailField);
-        editButton = findViewById(R.id.editButton);
+        phoneField = findViewById(R.id.phoneField);
+        editButton = findViewById(R.id.editToggleButton);
+        saveButton = findViewById(R.id.saveButton);
         resetPasswordButton = findViewById(R.id.resetPasswordButton);
         addPayPalButton = findViewById(R.id.addPayPalButton);
         logoutButton = findViewById(R.id.logoutButton);
@@ -120,21 +135,17 @@ public class AccountSettings extends RunApp {
 
     private void setupListeners() {
         editButton.setOnClickListener(v -> toggleEditMode());
-
+        saveButton.setOnClickListener(v -> saveAccountInformation());
         resetPasswordButton.setOnClickListener(v -> {
             // To be implemented in iteration 3.
         });
-
         addPayPalButton.setOnClickListener(v -> validatePaypalConn());
-
         logoutButton.setOnClickListener(v -> {
             userController.logout();
             moveToLoginActivity(this);
         });
-
         homeButton.setOnClickListener(v -> moveToDashboardActivity(this));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(this));
-
         postingsButton.setOnClickListener(v -> {
             if (userModel.paypalLinked) {
                 if (userModel.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER))
@@ -144,7 +155,6 @@ public class AccountSettings extends RunApp {
                 Toast.makeText(this, "Paypal not linked!", Toast.LENGTH_SHORT).show();
             }
         });
-
         findViewById(R.id.userPicture).setOnClickListener(v -> {
             // To be implemented in iteration 3.
         });
@@ -165,7 +175,47 @@ public class AccountSettings extends RunApp {
     }
 
     private void toggleEditMode() {
-        // To be implemented in iteration 3.
+        isEditing = !isEditing;
+        nameField.setEnabled(isEditing);
+        phoneField.setEnabled(isEditing);
+
+        if (isEditing) {
+            saveButton.setVisibility(View.VISIBLE);
+            editButton.setVisibility(View.GONE);
+        } else {
+            saveButton.setVisibility(View.GONE);
+            editButton.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void saveAccountInformation() {
+        FirebaseCallback<Void> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<Void> response) {
+                toggleEditMode();
+            }
+
+            @Override
+            public void onError(Response<Void> response) {}
+        };
+
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(authManager.getUID());
+
+        String newName = nameField.getText().toString().trim();
+        String newPhone = phoneField.getText().toString().trim();
+
+        if (!validator.validateName(newName)) newName = userModel.name;
+        if (!validator.validatePhoneNumber(newPhone)) newPhone = userModel.phoneNumber;
+
+        Map<String, Object> fieldsToUpdate = new HashMap<>();
+        fieldsToUpdate.put(FieldConstants.UserModelAttributes.NAME, newName);
+        fieldsToUpdate.put(FieldConstants.UserModelAttributes.PHONE_NUMBER, newPhone);
+
+        accountName.setText(newName);
+        nameField.setText(newName);
+        phoneField.setText(newPhone);
+        userModel.updateUserInformation(firebaseResponse, nestedDoc, fieldsToUpdate);
     }
 
     private void togglePaypalButton() {
@@ -201,8 +251,7 @@ public class AccountSettings extends RunApp {
             }
 
             @Override
-            public void onError(Response<UserModel> response) {
-            }
+            public void onError(Response<UserModel> response) {}
         };
 
         List<String> nestedDoc = new ArrayList<>();

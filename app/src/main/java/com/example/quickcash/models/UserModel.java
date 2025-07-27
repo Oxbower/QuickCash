@@ -64,6 +64,10 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
     }
 
+    public void updateUserInformation(FirebaseCallback<Void> callback, List<String> nestedDoc, Map<String, Object> fieldsToUpdate) {
+        DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
+    }
+
     public void linkPaypal (FirebaseCallback<UserModel> callback, List<String> nestedDoc) {
         this.paypalLinked = true;
         Map<String, Object> fieldsToUpdate = new HashMap<>();

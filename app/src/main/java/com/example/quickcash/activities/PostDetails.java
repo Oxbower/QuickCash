@@ -27,13 +27,13 @@ import com.paypal.android.sdk.payments.PaymentActivity;
 
 import java.math.BigDecimal;
 
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class PostDetails extends RunApp {
     private Context viewContext;
     private PostModel post;
+    private UserModel otherUser;
     private PostingDetailsValidation validator;
     private boolean isEmployer;
     private String otherUserId;
@@ -56,10 +56,8 @@ public class PostDetails extends RunApp {
     private ImageButton postingsButton;
     private LinearLayout ratingFragment;
     private TextView ratingHeading;
-    private Button positiveButton;
-    private Button negativeButton;
-    private Button positiveRating;
-    private Button negativeRating;
+    private ImageButton positiveButton;
+    private ImageButton negativeButton;
     private EditText enterAmount;
     private TextView paymentStatus;
 
@@ -88,15 +86,17 @@ public class PostDetails extends RunApp {
         if (getIntent() != null && getIntent().hasExtra("post")) {
             this.post = getSelectedPost();
             this.isEmployer = getUserRole();
+            this.otherUser = this.authManager.getUserModel();
             this.displayPostDetails();
         }
     }
 
-    public void dependencyInjection (PostModel post, boolean isEmployer) {
+    public void dependencyInjection (PostModel post, UserModel otherUser, boolean isEmployer) {
         // Used when testing with mocks.
         this.validator = new PostingDetailsValidation();
         this.post = post;
         this.isEmployer = isEmployer;
+        this.otherUser = otherUser;
         this.setupListeners();
         this.displayPostDetails();
     }
@@ -119,8 +119,6 @@ public class PostDetails extends RunApp {
         ratingHeading = findViewById(R.id.ratingHeading);
         positiveButton = findViewById(R.id.positiveButton);
         negativeButton = findViewById(R.id.negativeButton);
-        positiveRating = findViewById(R.id.positiveRating);
-        negativeRating = findViewById(R.id.negativeRating);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
@@ -184,12 +182,12 @@ public class PostDetails extends RunApp {
     public void onClickAccept() {
         FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<PostModel> resp) {
+            public void onSuccess(Response<PostModel> response) {
                 moveToDashboardActivity(viewContext);
             }
 
             @Override
-            public void onError(Response<PostModel> resp) {}
+            public void onError(Response<PostModel> response) {}
         };
 
         post.updateAcceptedTag(firebaseResponse, authManager);
@@ -198,12 +196,12 @@ public class PostDetails extends RunApp {
     public void onClickDelete() {
         FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<PostModel> resp) {
+            public void onSuccess(Response<PostModel> response) {
                 moveToDashboardActivity(viewContext);
             }
 
             @Override
-            public void onError(Response<PostModel> resp) {}
+            public void onError(Response<PostModel> response) {}
         };
 
         post.updateDeletedTag(firebaseResponse);
@@ -214,12 +212,12 @@ public class PostDetails extends RunApp {
 
 //        FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
 //            @Override
-//            public void onSuccess(Response<PostModel> resp) {
+//        public void onSuccess(Response<PostModel> response) {
 //                moveToDashboardActivity(viewContext);
 //            }
 //
 //            @Override
-//            public void onError(Response<PostModel> resp) {}
+//            public void onError(Response<PostModel> response) {}
 //        };
 //
 //        post.updateCompletedTag(firebaseResponse);
@@ -246,7 +244,7 @@ public class PostDetails extends RunApp {
                 else newList.add(post.employerId);
 
                 newOtherUser.updateRating(updateRatingResponse, newList, FieldConstants.UserModelAttributes.UP_RATINGS);
-                post.updateRatedByTag(updateRatingResponse, authManager.getUserModel().role);
+                post.updateRatedByTag(updateRatingResponse, otherUser.role);
             }
 
             @Override
@@ -256,7 +254,6 @@ public class PostDetails extends RunApp {
         if (isEmployer) otherUserId = post.employeeId;
         else otherUserId = post.employerId;
 
-        UserModel otherUser = new UserModel();
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(otherUserId);
         otherUser.readDocument(firebaseResponse, nestedDoc, UserModel.class);
@@ -283,7 +280,7 @@ public class PostDetails extends RunApp {
                 else newList.add(post.employerId);
 
                 newOtherUser.updateRating(updateRatingResponse, newList, FieldConstants.UserModelAttributes.DOWN_RATINGS);
-                post.updateRatedByTag(updateRatingResponse, authManager.getUserModel().role);
+                post.updateRatedByTag(updateRatingResponse, otherUser.role);
             }
 
             @Override
@@ -293,7 +290,6 @@ public class PostDetails extends RunApp {
         if (isEmployer) otherUserId = post.employeeId;
         else otherUserId = post.employerId;
 
-        UserModel otherUser = new UserModel();
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(otherUserId);
         otherUser.readDocument(firebaseResponse, nestedDoc, UserModel.class);
