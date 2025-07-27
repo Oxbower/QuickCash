@@ -1,5 +1,6 @@
 package com.example.quickcash;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.location.LocationManager;
@@ -81,7 +82,7 @@ public abstract class RunApp extends AppCompatActivity {
                     }
                 } else if (result.getResultCode() == PaymentActivity.RESULT_EXTRAS_INVALID) {
                     Logger.debug("Paypal", "Launcher Invalid");
-                } else if (result.getResultCode() == PaymentActivity.RESULT_CANCELED) {
+                } else if (result.getResultCode() == Activity.RESULT_CANCELED) {
                     Logger.debug("Paypal", "Launcher Cancelled");
                 }
             });

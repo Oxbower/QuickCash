@@ -2,6 +2,7 @@ package com.example.quickcash.models;
 
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
+import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
 import com.google.firebase.database.Exclude;
 
@@ -18,9 +19,9 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     public String phoneNumber;
     public String name;
     public String role;
-    public String paypalEmail;
     public int upRatings;
     public int downRatings;
+    public boolean paypalLinked;
 
     public UserModel() {}
 
@@ -32,7 +33,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         this.role = role;
         this.upRatings = 0;
         this.downRatings = 0;
-        this.paypalEmail = null;
+        this.paypalLinked = false;
     }
 
     public void writeDocument(FirebaseCallback<UserModel> callback) {
@@ -63,7 +64,10 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
     }
 
-    public void setPaypalEmail(String paypalEmail) {
-        this.paypalEmail = paypalEmail;
+    public void linkPaypal (FirebaseCallback<UserModel> callback, List<String> nestedDoc) {
+        this.paypalLinked = true;
+        Map<String, Object> fieldsToUpdate = new HashMap<>();
+        fieldsToUpdate.put(FieldConstants.UserModelAttributes.PAYPAL_LINKED, true);
+        DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
     }
 }

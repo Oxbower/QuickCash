@@ -300,7 +300,11 @@ public class PostDetails extends RunApp {
     }
 
     protected void processPayment() {
-        final String amount = "1000"; //switch this to value listed in db
+        Intent svc = new Intent(this, PayPalService.class);
+        svc.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, payPalConfiguration);
+        startService(svc);
+
+        final String amount = post.pay; //switch this to value listed in db
         final PayPalPayment payment = new PayPalPayment(new BigDecimal(
                 amount), "CAD", "QuickCash Transaction Complete", PayPalPayment.PAYMENT_INTENT_SALE);
 
