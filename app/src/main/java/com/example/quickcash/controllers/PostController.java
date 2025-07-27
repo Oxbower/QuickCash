@@ -321,35 +321,35 @@ public class PostController {
     }
     private List<PostModel> filterByRadius(@NonNull HashMap<String, Object> filters, List<PostModel> posts){
         List<PostModel> searchResults = new ArrayList<>();
-//        Number radiusNum = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.RADIUS));
-//        Number lat = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LATITUDE));
-//        Number lon = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LONGITUDE));
-//        double radiusKm = radiusNum.doubleValue();
-//        double userLat = lat.doubleValue();
-//        double userLon = lon.doubleValue();
-//        boolean radiusSet = radiusKm > 0;
-//
-//        if (!radiusSet){
-//            searchResults.addAll(posts);
-//            return searchResults;
-//        }
-//        return filterByRadius(userLat, userLon, radiusKm, posts);
-        return searchResults;
+        Number radiusNum = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.RADIUS));
+        Number lat = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LATITUDE));
+        Number lon = (Number) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LONGITUDE));
+        double radiusKm = radiusNum.doubleValue();
+        double userLat = lat.doubleValue();
+        double userLon = lon.doubleValue();
+        boolean radiusSet = radiusKm > 0;
+
+        if (!radiusSet){
+            searchResults.addAll(posts);
+            return searchResults;
+        }
+        return filterByRadius(userLat, userLon, radiusKm, posts);
+//        return searchResults;
     }
 
    public List<PostModel> filterByRadius(double userLat, double userLon, double radius, @NonNull List<PostModel> posts){
        List<PostModel> searchResult = new ArrayList<>();
 
-//       for (PostModel post : posts) {
-//           double postLat = post.latitude;
-//           double postLon = post.longitude;
-//
-//           double distanceKm = DistanceCalculator.calculateDistance(userLat, userLon, postLat, postLon);
-//
-//           if (distanceKm <= radius) {
-//               searchResult.add(post);
-//           }
-//       }
+       for (PostModel post : posts) {
+           double postLat = post.latitude;
+           double postLon = post.longitude;
+
+           double distanceKm = DistanceCalculator.calculateDistance(userLat, userLon, postLat, postLon);
+
+           if (distanceKm <= radius) {
+               searchResult.add(post);
+           }
+       }
 
        return searchResult;
 

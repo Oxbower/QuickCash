@@ -204,16 +204,23 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         if (validator.isValidUrgency(urgencyInput)) filters.put(FieldConstants.FILTER_KEYS.URGENCY, urgencyInput);
         else filters.put(FieldConstants.FILTER_KEYS.URGENCY, "");
 
-//        if (!radiusStr.isEmpty()) {
-//            try {
-//                double radius = Double.parseDouble(radiusStr);
-//                double userLat = locationService.getUserLatitude();
-//                double userLon = locationService.getUserLongitude();
-//                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE,userLon);
-//                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE,userLat);
-//                filters.put(FieldConstants.FILTER_KEYS.RADIUS, radius);
-//            } catch (NumberFormatException e) {return;}
-//        }
+        if (!radiusStr.isEmpty()) {
+            try {
+                double radius = Double.parseDouble(radiusStr);
+                double userLat = locationService.getUserLatitude();
+                double userLon = locationService.getUserLongitude();
+                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE,userLon);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE,userLat);
+                filters.put(FieldConstants.FILTER_KEYS.RADIUS, radius);
+            } catch (NumberFormatException e) {
+                Logger.error("JOB_SEARCH", "Number Format Exception");
+                return;
+            }
+        } else {
+            filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, 0);
+            filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, 0);
+            filters.put(FieldConstants.FILTER_KEYS.RADIUS, 0);
+        }
 
         postResults.clear();
         List<PostModel> temp = controller.filter(filters);
