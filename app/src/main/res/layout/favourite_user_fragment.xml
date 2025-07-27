@@ -12,8 +12,8 @@
     android:gravity="center_vertical">
 
     <ImageView
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
         android:src="@drawable/profile_active"
         android:layout_marginEnd="12dp"/>
 
@@ -28,31 +28,28 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tmp_account_name"
-            android:textSize="14sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="@color/black"/>
 
-        <!-- Star Rating -->
+        <!-- Rating -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="@string/tmp_stars"
-                android:textSize="14sp"
-                android:textColor="@color/company_slate"
-                android:layout_marginEnd="8dp"/>
+            <ImageView
+                android:src="@drawable/positive_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="5dp"
+                android:background="@null"/>
 
             <TextView
+                android:id="@+id/userRating"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:text="@string/tmp_rating"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:textColor="@color/black"/>
         </LinearLayout>
     </LinearLayout>

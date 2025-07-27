@@ -9,7 +9,6 @@
     android:outlineAmbientShadowColor="@color/black"
     tools:context=".activities.Login">
 
-
     <androidx.cardview.widget.CardView
         android:layout_width="390dp"
         android:layout_height="wrap_content"
@@ -35,14 +34,14 @@
                 android:layout_height="180dp"
                 android:layout_margin="10dp"
                 android:layout_gravity="center"
-                android:contentDescription="@string/logo_description" />
+                android:contentDescription="@string/logo_description"/>
 
             <TextView
                 android:id="@+id/statusLabel"
                 android:layout_width="match_parent"
                 android:layout_height="75dp"
                 android:layout_gravity="center|clip_vertical"
-                android:textAlignment="center" />
+                android:textAlignment="center"/>
 
             <EditText
                 android:id="@+id/loginEmail"
@@ -54,7 +53,7 @@
                 android:background="@drawable/user_input_background"
                 android:hint="@string/email_hint"
                 android:autofillHints="@string/email_hint"
-                android:textColorHint="@color/dark_grey" />
+                android:textColorHint="@color/dark_grey"/>
 
             <EditText
                 android:id="@+id/loginPassword"
@@ -66,7 +65,7 @@
                 android:background="@drawable/user_input_background"
                 android:hint="@string/password_hint"
                 android:autofillHints="@string/password_hint"
-                android:textColorHint="@color/dark_grey" />
+                android:textColorHint="@color/dark_grey"/>
 
             <Spinner
                 android:id="@+id/loginRole"
@@ -75,7 +74,7 @@
                 android:layout_marginTop="10dp"
                 android:paddingStart="15dp"
                 android:background="@drawable/user_input_background"
-                android:hint="@string/role_hint" />
+                android:hint="@string/role_hint"/>
 
             <Button
                 android:id="@+id/loginButton"
@@ -104,7 +103,7 @@
                     android:padding="10dp"
                     android:backgroundTint="@color/company_aquamarine"
                     android:text="@string/forgot_password_button"
-                    android:textSize="16sp" />
+                    android:textSize="16sp"/>
 
                 <Button
                     android:id="@+id/createAccountButton"
@@ -116,8 +115,7 @@
                     android:padding="10dp"
                     android:backgroundTint="@color/company_aquamarine"
                     android:text="@string/create_account_button"
-                    android:textSize="16sp" />
-
+                    android:textSize="16sp"/>
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
