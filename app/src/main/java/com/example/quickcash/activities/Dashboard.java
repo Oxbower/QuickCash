@@ -1,6 +1,7 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.location.LocationManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
@@ -14,6 +15,7 @@ import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.DashboardController;
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -34,6 +36,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     private Context viewContext;
     private DashboardController controller;
     private PostController postController;
+    private UserController userController;
     private DashboardValidation validator;
 
     private TextView accountName;
@@ -198,8 +201,11 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
             @Override
             public void onSuccess(Response<UserModel> response) {
                 UserModel user = response.data;
+                user.setAuthManager(authManager);
                 controller.setCurrentUser(user);
                 authManager.setUserModel(user);
+                userController = new UserController(authManager);
+                userController.setUserCoordinates(viewContext, (LocationManager) getSystemService(Context.LOCATION_SERVICE), user.getUID());
 
                 if (accountName != null) accountName.setText(controller.getUserName());
                 userRating.setText(user.getPercentPositive());

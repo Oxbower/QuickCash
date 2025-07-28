@@ -35,6 +35,8 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public boolean deleted;
     public boolean completed;
     public boolean accepted;
+    public double latitude;
+    public double longitude;
     public boolean ratedByEmployer;
     public boolean ratedByEmployee;
 

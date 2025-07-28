@@ -3,6 +3,7 @@ package com.example.quickcash.utils.firebase;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
@@ -163,6 +164,9 @@ public final class DatabaseRaw {
                     T parsedDocument = document.getValue(object);
 
                     if (parsedDocument != null) {
+                        if (parsedDocument instanceof UserModel) {
+                            ((UserModel) parsedDocument).UID = document.getKey();
+                        }
                         objectList.add(parsedDocument);
                     }
                 }

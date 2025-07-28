@@ -2,6 +2,7 @@ package com.example.quickcash.activities;
 
 import android.content.Context;
 import android.location.Address;
+import android.location.LocationManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -307,5 +308,6 @@ public class JobPost extends RunApp {
                 dateText,
                 urgencyText);
         this.controller.createNewPost(firebaseResponse, post);
+        this.controller.setPostCoordinates(post, this, (LocationManager) getSystemService(Context.LOCATION_SERVICE));
     }
 }
