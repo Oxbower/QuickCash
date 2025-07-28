@@ -20,6 +20,13 @@
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyBPx5pDbDxdI7G8BGGbWh3kQKVcqzNYJLQ" />
+        <service
+            android:name="com.paypal.android.sdk.payments.PayPalService"
+            android:exported="false"/>
+
+        <activity
+            android:name="com.paypal.android.sdk.payments.PaymentActivity"
+            android:exported="false"/>
 
         <activity
             android:name=".activities.MapsActivity"

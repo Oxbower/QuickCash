@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -113,8 +114,12 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
 
         postingsButton.setOnClickListener(v -> {
-            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
-            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
+            if (controller.getCurrentUser().paypalLinked) {
+                if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
+                if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
+            } else {
+                Toast.makeText(this, "Paypal not linked!", Toast.LENGTH_SHORT).show();
+            }
         });
     }
 

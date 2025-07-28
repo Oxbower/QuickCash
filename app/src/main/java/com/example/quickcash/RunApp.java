@@ -1,5 +1,6 @@
 package com.example.quickcash;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.location.LocationManager;
@@ -8,6 +9,8 @@ import android.widget.TextView;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -24,22 +27,63 @@ import com.example.quickcash.activities.PostDetails;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.services.LocationServices;
+import com.paypal.android.sdk.payments.PayPalConfiguration;
+import com.paypal.android.sdk.payments.PaymentActivity;
+import com.paypal.android.sdk.payments.PaymentConfirmation;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public abstract class RunApp extends AppCompatActivity {
     protected AuthManager authManager;
     protected LocationManager locationManager;
     public LocationServices locationService;
+    protected PayPalConfiguration payPalConfiguration;
+    protected ActivityResultLauncher<Intent> paypalActivityResultLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         authManager = new AuthManager();
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
+        configurePayPal();
+        initPaypalActivity();
     }
 
     protected void initLocationServices(Context context) {
         locationService = new LocationServices(context, locationManager);
+    }
+
+    protected void initPaypalActivity() {
+        paypalActivityResultLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    final PaymentConfirmation confirmation = result.getData().getParcelableExtra(PaymentActivity.EXTRA_RESULT_CONFIRMATION);
+                    if (confirmation != null) {
+                        try {
+                            String paymentDetails = confirmation.toJSONObject().toString(4);
+                            JSONObject payObj = new JSONObject(paymentDetails);
+                            String payId = payObj.getJSONObject("response").getString("id");
+                            String state = payObj.getJSONObject("response").getString("state");
+                            //paymentTextView.setText(String.format("Payment", state, payId));
+                        } catch (JSONException e) {
+                            Logger.error("Paypal", "Error completing transaction");
+                        }
+                    }
+                } else if (result.getResultCode() == PaymentActivity.RESULT_EXTRAS_INVALID) {
+                    Logger.debug("Paypal", "Launcher Invalid");
+                } else if (result.getResultCode() == Activity.RESULT_CANCELED) {
+                    Logger.debug("Paypal", "Launcher Cancelled");
+                }
+            });
+    }
+
+    protected void configurePayPal() {
+        payPalConfiguration = new PayPalConfiguration()
+            .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
+            .clientId(BuildConfig.PAYPAL_CLIENT_ID);
     }
 
     protected void setViewCompat(ComponentActivity activity) {

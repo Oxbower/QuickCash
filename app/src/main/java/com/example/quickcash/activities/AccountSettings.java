@@ -1,13 +1,17 @@
 package com.example.quickcash.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.CookieManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash.R;
@@ -21,10 +25,16 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.UserValidation;
+import com.example.quickcash.utils.lib.Logger;
 
+import com.paypal.android.sdk.payments.PayPalPayment;
+import com.paypal.android.sdk.payments.PayPalService;
+import com.paypal.android.sdk.payments.PaymentActivity;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
 
 public class AccountSettings extends RunApp {
@@ -70,6 +80,7 @@ public class AccountSettings extends RunApp {
             userModel = this.authManager.getUserModel();
             this.setupListeners();
             this.dependencyInjection();
+
             accountName.setText(userModel.name);
             userRating.setText(userModel.getPercentPositive());
             nameField.setText(userModel.name);
@@ -82,6 +93,7 @@ public class AccountSettings extends RunApp {
         // Used when regularly running app.
         this.userController = new UserController(this.authManager);
         setupRoleBasedUI(this.userModel);
+        togglePaypalButton();
     }
 
     public void dependencyInjection(AuthManager authManager, UserController controller, UserModel user) {
@@ -89,8 +101,11 @@ public class AccountSettings extends RunApp {
         this.userController = controller;
         this.authManager = authManager;
         this.userModel = user;
+
         setupRoleBasedUI(this.userModel);
         setupListeners();
+        togglePaypalButton();
+
         accountName.setText(userModel.name);
         userRating.setText(userModel.getPercentPositive());
         nameField.setText(userModel.name);
@@ -124,9 +139,7 @@ public class AccountSettings extends RunApp {
         resetPasswordButton.setOnClickListener(v -> {
             // To be implemented in iteration 3.
         });
-        addPayPalButton.setOnClickListener(v -> {
-            // To be implemented in iteration 3.
-        });
+        addPayPalButton.setOnClickListener(v -> validatePaypalConn());
         logoutButton.setOnClickListener(v -> {
             userController.logout();
             moveToLoginActivity(this);
@@ -134,8 +147,13 @@ public class AccountSettings extends RunApp {
         homeButton.setOnClickListener(v -> moveToDashboardActivity(this));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(this));
         postingsButton.setOnClickListener(v -> {
-            if (userModel.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(this);
-            else moveToJobSearchActivity(this);
+            if (userModel.paypalLinked) {
+                if (userModel.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER))
+                    moveToJobPostActivity(this);
+                else moveToJobSearchActivity(this);
+            } else {
+                Toast.makeText(this, "Paypal not linked!", Toast.LENGTH_SHORT).show();
+            }
         });
         findViewById(R.id.userPicture).setOnClickListener(v -> {
             // To be implemented in iteration 3.
@@ -152,6 +170,7 @@ public class AccountSettings extends RunApp {
             favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYER);
             statusLabel.setText("No favourite employers");
         }
+
         statusLabel.setVisibility(View.VISIBLE);
     }
 
@@ -199,6 +218,14 @@ public class AccountSettings extends RunApp {
         userModel.updateUserInformation(firebaseResponse, nestedDoc, fieldsToUpdate);
     }
 
+    private void togglePaypalButton() {
+        if (userModel.paypalLinked) {
+            addPayPalButton.setText(EnvironmentConstants.PAYPAL_LINKED);
+            addPayPalButton.setEnabled(false);
+            addPayPalButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.company_mint));
+        }
+    }
+
     private void showEmployeeFavorites(UserModel user) {
         favoriteJobCategories.setVisibility(View.VISIBLE);
         viewRecyclerPopulator(user);
@@ -214,5 +241,21 @@ public class AccountSettings extends RunApp {
             postingsButton.setImageResource(R.drawable.create_post_button);
             showEmployerFavorites(user);
         } else showEmployeeFavorites(user);
+    }
+
+    protected void validatePaypalConn() {
+        FirebaseCallback<UserModel> response = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<UserModel> response) {
+                togglePaypalButton();
+            }
+
+            @Override
+            public void onError(Response<UserModel> response) {}
+        };
+
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(authManager.getUID());
+        userModel.linkPaypal(response, nestedDoc);
     }
 }
