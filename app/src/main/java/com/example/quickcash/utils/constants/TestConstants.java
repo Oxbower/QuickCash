@@ -92,6 +92,7 @@ public class TestConstants {
     }
 
     public static final class JobPost4 {
+        public static final String POST_ID = "Job Post 4";
         public static final String POSTER_ID = "JobPoster4";
         public static final String POSTER_NAME = "Poster 4";
         public static final String TITLE = "Test Job Post 4";

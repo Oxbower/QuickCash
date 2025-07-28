@@ -1,60 +1,86 @@
 package com.example.quickcash.unittests;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static java.util.Arrays.asList;
 
+import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
+import com.example.quickcash.utils.FirebaseCallback;
+import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants;
+import com.example.quickcash.utils.constants.env.ResponseTypes;
+import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.firebase.DatabaseRaw;
 
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class NotificationUnitTests {
-    public NotificationController mockController;
+    public NotificationController notifController;
+    public AuthManager mockAuthManager;
+    public PostController postController;
+    public UserController mockUserController;
 
-    public UserModel fakeEmployee;
-    public UserModel fakeEmployer;
     public UserModel relevantUser;
     public UserModel irrelevantUser;
     public PostModel relevantPost;
     public PostModel irrelevantPost;
 
-    public List<NotificationModel> storedPosts;
+    public List<UserModel> allEmployees;
+    public List<PreferenceModel> allPreferences;
     public List<NotificationModel> employeeNotifications;
-    public List<NotificationModel> storedUsers;
+    public List<NotificationModel> unreadEmployeeNotifications;
     public List<NotificationModel> employerNotifications;
+    public List<NotificationModel> unreadEmployerNotifications;
     public List<NotificationModel> emptyNotifications;
+
+    public void mockGetAllUserCallback (List<UserModel> employees) {
+        doAnswer(invoke -> {
+            FirebaseCallback<List<UserModel>> callback = invoke.getArgument(0);
+            callback.onSuccess(new Response<>(true, employees, ResponseTypes.SUCCESS));
+            return null;
+        }).when(mockUserController).getAllEmployees(any(FirebaseCallback.class));
+    }
+
+    public void mockGetAllUserPrefCallback (Map<String, List<PreferenceModel>> userPreferences) {
+        //preferences will have to be tested as well, need to see implementation first.
+        for (Map.Entry<String, List<PreferenceModel>> tuple : userPreferences.entrySet()) {
+            String userId = tuple.getKey();
+            List<PreferenceModel> prefList = tuple.getValue();
+
+            doAnswer(invoke -> {
+                FirebaseCallback<List<PreferenceModel>> callback = invoke.getArgument(1);
+                callback.onSuccess(new Response<>(true, prefList, ResponseTypes.SUCCESS));
+                return null;
+            }).when(mockPreferenceModel).getPreferencesByUserId(eq(userId), any(FirebaseCallback.class));
+        }
+    }
 
     @Before
     public void setup() {
-        mockController = new NotificationController(null);
+        postController = new PostController(mockAuthManager);
+        notifController = new NotificationController(mockAuthManager);
 
-        fakeEmployee = new UserModel();
-        fakeEmployee.id = TestConstants.ValidUser.UID;
-        fakeEmployee.email = TestConstants.ValidUser.EMAIL;
-        fakeEmployee.password = TestConstants.ValidUser.PASSWORD;
-        fakeEmployee.name = TestConstants.ValidUser.NAME;
-        fakeEmployee.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
-        fakeEmployee.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
-        fakeEmployee.favouriteJobTypes = List.of(FieldConstants.JOB_CATEGORIES.BABYSITTING);
-        fakeEmployee.favouriteUsers = asList(TestConstants.JobPost1.POSTER_ID, TestConstants.JobPost4.POSTER_ID);
-
-        fakeEmployer = new UserModel();
-        fakeEmployee.id = TestConstants.ValidUser.UID;
-        fakeEmployer.email = TestConstants.ValidUser.EMAIL;
-        fakeEmployer.password = TestConstants.ValidUser.PASSWORD;
-        fakeEmployer.name = TestConstants.ValidUser.NAME;
-        fakeEmployer.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
-        fakeEmployer.role = TestConstants.ValidUser.ROLE_EMPLOYER;
-        fakeEmployer.favouriteUsers = asList(TestConstants.User1.EMPLOYEE_ID, TestConstants.User3.EMPLOYEE_ID);
-
+        //Store employee users and their preferences
         relevantUser = mock(UserModel.class);
         relevantUser.id = TestConstants.User1.EMPLOYEE_ID;
         relevantUser.email = TestConstants.ValidUser.EMAIL;
@@ -62,7 +88,9 @@ public class NotificationUnitTests {
         relevantUser.name = TestConstants.User1.ACCOUNT_NAME;
         relevantUser.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
         relevantUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
-        relevantUser.favouriteJobTypes = List.of(FieldConstants.JOB_CATEGORIES.TECHNOLOGY);
+
+        relevantUserPref = mock(PreferenceModel.class);
+        relevantUserPref.preferredCategories = List.of(FieldConstants.JOB_CATEGORIES.TECHNOLOGY);
 
         irrelevantUser = mock(UserModel.class);
         irrelevantUser.id = TestConstants.User3.EMPLOYEE_ID;
@@ -71,8 +99,18 @@ public class NotificationUnitTests {
         irrelevantUser.name = TestConstants.User3.ACCOUNT_NAME;
         irrelevantUser.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
         irrelevantUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
-        irrelevantUser.favouriteJobTypes = List.of(FieldConstants.JOB_CATEGORIES.MANUAL_LABOUR);
 
+        irrelevantUserPref = mock(PreferenceModel.class);
+        irrelevantUserPref.preferredCategories = List.of(FieldConstants.JOB_CATEGORIES.MANUAL_LABOUR);
+
+        allEmployees = asList(relevantUser, irrelevantUser);
+        allPreferences = asList(relevantUserPref, irrelevantUserPref);
+
+        Map<String, List<PreferenceModel>> prefTuple = new HashMap<>();
+        prefTuple.put(relevantUser.id, relevantUserPref);
+        prefTuple.put(relevantUser.id, irrelevantUserPref);
+
+        //Store posts
         relevantPost = mock(PostModel.class);
         relevantPost.id = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
         relevantPost.title = TestConstants.JobPost4.TITLE;
@@ -105,87 +143,149 @@ public class NotificationUnitTests {
         irrelevantPost.accepted = false;
         irrelevantPost.completed = false;
 
-        NotificationModel post1 = mock(NotificationModel.class);
-        post1.id = TestConstants.JobPost1.POST_ID;
-        post1.title = TestConstants.JobPost1.TITLE;
-        post1.posterName = TestConstants.JobPost1.POSTER_NAME;
-        post1.duration = TestConstants.JobPost1.DURATION + " " + TestConstants.JobPost1.DURATION_UNIT;
-        post1.pay = TestConstants.JobPost1.PAY;
-        post1.jobType = TestConstants.JobPost1.JOB_TYPE;
-        post1.startDate = TestConstants.JobPost1.START_DATE;
-        post1.urgency = TestConstants.JobPost1.URGENCY;
-        post1.read = false;
+        //Notifications for the employee
+        NotificationModel postNotif1 = mock(NotificationModel.class);
+        postNotif1.notificationId = TestConstants.JobPost1.POST_ID;
+        postNotif1.userId = TestConstants.User1.EMPLOYEE_ID;
+        postNotif1.postId = TestConstants.JobPost1.POST_ID;
+        postNotif1.postTitle = TestConstants.JobPost1.TITLE;
+        postNotif1.posterName = TestConstants.JobPost1.POSTER_NAME; //need this, add it in please!
+        postNotif1.duration = TestConstants.JobPost1.DURATION + " " + TestConstants.JobPost1.DURATION_UNIT;
+        postNotif1.payRate = TestConstants.JobPost1.PAY;
+        postNotif1.postCategory = TestConstants.JobPost1.JOB_TYPE;
+        postNotif1.urgency = TestConstants.JobPost1.URGENCY; //need this, add it in please!
+        postNotif1.read = false;
 
-        NotificationModel post2 = mock(NotificationModel.class);
-        post2.id = TestConstants.JobPost2.POST_ID;
-        post2.title = TestConstants.JobPost2.TITLE;
-        post2.posterName = TestConstants.JobPost2.POSTER_NAME;
-        post2.duration = TestConstants.JobPost2.DURATION + " " + TestConstants.JobPost2.DURATION_UNIT;
-        post2.pay = TestConstants.JobPost2.PAY;
-        post2.jobType = TestConstants.JobPost2.JOB_TYPE;
-        post2.startDate = TestConstants.JobPost2.START_DATE;
-        post2.urgency = TestConstants.JobPost2.URGENCY;
-        post2.read = true;
+        NotificationModel postNotif2 = mock(NotificationModel.class);
+        postNotif2.notificationId = TestConstants.JobPost4.POST_ID;
+        postNotif2.userId = TestConstants.User1.EMPLOYEE_ID;
+        postNotif2.postId = TestConstants.JobPost4.POST_ID;
+        postNotif2.postTitle = TestConstants.JobPost4.TITLE;
+        postNotif2.posterName = TestConstants.JobPost4.POSTER_NAME;
+        postNotif2.duration = TestConstants.JobPost4.DURATION + " " + TestConstants.JobPost4.DURATION_UNIT;
+        postNotif2.payRate = TestConstants.JobPost4.PAY;
+        postNotif2.postCategory = TestConstants.JobPost4.JOB_TYPE;
+        postNotif2.urgency = TestConstants.JobPost4.URGENCY;
+        postNotif2.read = false;
 
-        NotificationModel post3 = mock(NotificationModel.class);
-        post3.id = TestConstants.JobPost3.POST_ID;
-        post3.title = TestConstants.JobPost3.TITLE;
-        post3.posterName = TestConstants.JobPost3.POSTER_NAME;
-        post3.duration = TestConstants.JobPost3.DURATION + " " + TestConstants.JobPost3.DURATION_UNIT;
-        post3.pay = TestConstants.JobPost3.PAY;
-        post3.jobType = TestConstants.JobPost3.JOB_TYPE;
-        post3.startDate = TestConstants.JobPost3.START_DATE;
-        post3.urgency = TestConstants.JobPost3.URGENCY;
-        post3.read = false;
+        NotificationModel postNotif3 = mock(NotificationModel.class);
+        postNotif3.notificationId = TestConstants.JobPost1.POST_ID;
+        postNotif3.userId = TestConstants.User1.EMPLOYEE_ID;
+        postNotif3.postId = TestConstants.JobPost3.POST_ID;
+        postNotif3.postTitle = TestConstants.JobPost3.TITLE;
+        postNotif3.posterName = TestConstants.JobPost3.POSTER_NAME;
+        postNotif3.duration = TestConstants.JobPost3.DURATION + " " + TestConstants.JobPost3.DURATION_UNIT;
+        postNotif3.payRate = TestConstants.JobPost3.PAY;
+        postNotif3.postCategory = TestConstants.JobPost3.JOB_TYPE;
+        postNotif3.urgency = TestConstants.JobPost3.URGENCY;
+        postNotif3.read = true;
 
-        storedPosts = asList(post1, post2, post3);
-        employeeNotifications = asList(post1, post3);
+        employeeNotifications = asList(postNotif1, postNotif2, postNotif3);
+        unreadEmployeeNotifications = asList(postNotif1, postNotif2);
 
-        NotificationModel user1 = new NotificationModel();
-        user1.setEmployerNotificationModel(
-                TestCosntants.User1.EMPLOYEE_ID,
-                TestConstants.User1.ACCOUNT_NAME,
-                TestConstants.User1.JOB_TITLE,
-                TestConstants.User1.USER_RATING,
-                false);
+        //Notifications for the employer
+        NotificationModel employeeNotif1 = mock(NotificationModel.class);
+        employeeNotif1.notificationId = TestConstants.JobPost3.POST_ID + TestConstants.User1.EMPLOYEE_ID;
+        employeeNotif1.userId = TestConstants.JobPost3.POSTER_ID;
+        employeeNotif1.postId = TestConstants.JobPost3.POST_ID;
+        employeeNotif1.postTitle = TestConstants.JobPost3.TITLE;
+        employeeNotif1.postCategory = TestConstants.JobPost3.JOB_TYPE;
+        employeeNotif1.matchedUserId = TestConstants.User1.EMPLOYEE_ID;
+        employeeNotif1.matchedUserName = TestConstants.User1.ACCOUNT_NAME;
+        employeeNotif1.userRating = TestConstants.User1.USER_RATING; //we want to show the recommended employees rating in the notifs!
+        employeeNotif1.read = false;
 
-        NotificationModel user2 = new NotificationModel();
-        user1.setEmployerNotificationModel(
-                TestCosntants.User2.EMPLOYEE_ID,
-                TestConstants.User2.ACCOUNT_NAME,
-                TestConstants.User2.JOB_TITLE,
-                TestConstants.User2.USER_RATING,
-                false);
+        NotificationModel employeeNotif2 = mock(NotificationModel.class);
+        employeeNotif2.notificationId = TestConstants.JobPost3.POST_ID + TestConstants.User2.EMPLOYEE_ID;
+        employeeNotif2.userId = TestConstants.JobPost3.POSTER_ID;
+        employeeNotif2.postId = TestConstants.JobPost3.POST_ID;
+        employeeNotif2.postTitle = TestConstants.JobPost3.TITLE;
+        employeeNotif2.postCategory = TestConstants.JobPost3.JOB_TYPE;
+        employeeNotif2.matchedUserId = TestConstants.User2.EMPLOYEE_ID;
+        employeeNotif2.matchedUserName = TestConstants.User2.ACCOUNT_NAME;
+        employeeNotif2.userRating = TestConstants.User2.USER_RATING; //we want to show the recommended employees rating in the notifs!
+        employeeNotif2.read = false;
 
-        NotificationModel user3 = new NotificationModel();
-        user1.setEmployerNotificationModel(
-                TestCosntants.User3.EMPLOYEE_ID,
-                TestConstants.User3.ACCOUNT_NAME,
-                TestConstants.User3.JOB_TITLE,
-                TestConstants.User3.USER_RATING,
-                true);
+        NotificationModel employeeNotif3 = mock(NotificationModel.class);
+        employeeNotif3.notificationId = TestConstants.JobPost3.POST_ID + TestConstants.User3.EMPLOYEE_ID;
+        employeeNotif3.userId = TestConstants.JobPost3.POSTER_ID;
+        employeeNotif3.postId = TestConstants.JobPost3.POST_ID;
+        employeeNotif3.postTitle = TestConstants.JobPost3.TITLE;
+        employeeNotif3.postCategory = TestConstants.JobPost3.JOB_TYPE;
+        employeeNotif3.matchedUserId = TestConstants.User3.EMPLOYEE_ID;
+        employeeNotif3.matchedUserName = TestConstants.User3.ACCOUNT_NAME;
+        employeeNotif3.userRating = TestConstants.User3.USER_RATING; //we want to show the recommended employees rating in the notifs!
+        employeeNotif3.read = true;
 
-        storedUsers = asList(user1, user2, user3);
-        employerNotifications = asList(user1, user2);
+        employerNotifications = asList(employeeNotif1, employeeNotif2, employeeNotif3);
+        unreadEmployerNotifications = asList(employeeNotif1, employeeNotif2);
         emptyNotifications = new ArrayList<>();
+
+        mockGetAllUserCallback(allEmployees);
+        mockGetAllUserPrefCallback(prefTuple);
     }
 
     @Test
     public void ifUnreadEmployeeNotifications() {
-        assertEquals(employeeNotifications, mockController.filterByRead(storedPosts));
+        //lets split this up to a public facing function and a backend facing one, so its easier to test
+        //and not a mock callback hell.
+        assertEquals(unreadEmployeeNotifications, notifController.filterByRead(employeeNotifications));
     }
 
     @Test
     public void ifUnreadEmployerNotifications() {
-        assertEquals(employerNotifications, mockController.filterByRead(storedUsers));
+        //lets split this up to a public facing function and a backend facing one, so its easier to test
+        //and not a mock callback hell.
+        assertEquals(unreadEmployerNotifications, notifController.filterByRead(employerNotifications));
     }
 
     @Test
-    public void ifRelevantToEmployee() {
-        relevantUser.id = TestConstants.User1.EMPLOYEE_ID;
-        relevantUser.name = TestConstants.User1.ACCOUNT_NAME;
-        relevantUser.favouriteJobTypes = List.of(FieldConstants.JOB_CATEGORIES.TECHNOLOGY);
+    public void ifNotificationIsRead () {
+        notifController.notificationModel = employeeNotifications.get(1);
 
-        assertTrue(mockController.)
+        try(MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
+            mockedStatic.when(() ->
+                    DatabaseRaw.updateField(anyString(), any(FirebaseCallback.class), anyList(), any(Map.class))
+            ).thenAnswer(i -> {
+                FirebaseCallback<?> callback = i.getArgument(1);
+                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+                return null;
+            });
+
+            notifController.markNotificationAsRead(relevantUser.id, postNotif2.notificationId);
+            mockedStatic.verify(() -> DatabaseRaw.updateField(anyString(), any(FirebaseCallback.class), anyList(), any(Map.class)), times(2));
+        }
+    }
+
+    @Test
+    public void checkIfNotifyEmployeeWorks () {
+        notifController.notificationModel = employeeNotifications.get(1);
+
+        notifController.notifyEmployeeAboutPost(relevantPost, relevantUser);
+        verify(mockNotificationModel).setEmployeeNotificationModel(
+                anyString(),
+                anyString(),
+                anyString(),
+                anyString(),
+                anyString(),
+                anyString());
+
+        verify(mockNotificationModel).writeDocument(any(FirebaseCallback.class));
+    }
+
+    @Test
+    public void checkIfNotifyEmployerWorks () {
+        notifController.notificationModel = employerNotifications.get(1);
+
+        notifController.notifyEmployeeAboutPost(relevantPost, relevantUser);
+        verify(mockNotificationModel).setEmployeeNotificationModel(
+                anyString(),
+                anyString(),
+                anyString(),
+                anyString(),
+                anyString(),
+                anyString());
+
+        verify(mockNotificationModel).writeDocument(any(FirebaseCallback.class));
     }
 }
