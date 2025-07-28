@@ -280,8 +280,8 @@ public class JobPost extends RunApp {
         if (validator.validatePositiveNumber(durationText)) message += EnvironmentConstants.INVALID_DURATION + "\n";
         if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
         if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
-        if (urgencyText.equals(getString(R.string.base_urgency_item))) message += EnvironmentConstants.INVALID_URGENCY + "\n";
-        if (categoryText.equals(getString(R.string.base_category_item))) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
+        if (urgencyText.equals(FieldConstants.URGENCY_TYPES.SELECT)) message += EnvironmentConstants.INVALID_URGENCY + "\n";
+        if (categoryText.equals(FieldConstants.JOB_CATEGORIES.SELECT)) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
         if (locationText.trim().isEmpty() || !locationText.equals(addressChosen)) message += EnvironmentConstants.INVALID_LOCATION + "\n";
 
         setStatusMessage(message);

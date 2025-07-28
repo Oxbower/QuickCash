@@ -40,6 +40,7 @@ public class AccountSettings extends RunApp {
     private EditText nameField;
     private EditText emailField;
     private EditText phoneField;
+    private EditText radiusField;
     private Button editButton;
     private Button saveButton;
     private Button resetPasswordButton;
@@ -63,6 +64,7 @@ public class AccountSettings extends RunApp {
         nameField.setEnabled(false);
         emailField.setEnabled(false);
         phoneField.setEnabled(false);
+        radiusField.setEnabled(false);
 
         boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
 
@@ -75,6 +77,7 @@ public class AccountSettings extends RunApp {
             nameField.setText(userModel.name);
             emailField.setText(userModel.email);
             phoneField.setText(userModel.phoneNumber);
+            radiusField.setText(userModel.locationRadius);
         }
     }
 
@@ -96,6 +99,7 @@ public class AccountSettings extends RunApp {
         nameField.setText(userModel.name);
         emailField.setText(userModel.email);
         phoneField.setText(userModel.phoneNumber);
+        radiusField.setText(userModel.locationRadius);
     }
 
     private void initializeUI() {
@@ -107,6 +111,7 @@ public class AccountSettings extends RunApp {
         nameField = findViewById(R.id.nameField);
         emailField = findViewById(R.id.emailField);
         phoneField = findViewById(R.id.phoneField);
+        radiusField = findViewById(R.id.radiusField);
         editButton = findViewById(R.id.editToggleButton);
         saveButton = findViewById(R.id.saveButton);
         resetPasswordButton = findViewById(R.id.resetPasswordButton);
@@ -159,6 +164,7 @@ public class AccountSettings extends RunApp {
         isEditing = !isEditing;
         nameField.setEnabled(isEditing);
         phoneField.setEnabled(isEditing);
+        radiusField.setEnabled(isEditing);
 
         if (isEditing) {
             saveButton.setVisibility(View.VISIBLE);
@@ -185,17 +191,21 @@ public class AccountSettings extends RunApp {
 
         String newName = nameField.getText().toString().trim();
         String newPhone = phoneField.getText().toString().trim();
+        int newRadius = Integer.parseInt(radiusField.getText().toString().trim());
 
         if (!validator.validateName(newName)) newName = userModel.name;
         if (!validator.validatePhoneNumber(newPhone)) newPhone = userModel.phoneNumber;
+        if (!validator.validateRadius(newRadius)) newRadius = userModel.locationRadius;
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
         fieldsToUpdate.put(FieldConstants.UserModelAttributes.NAME, newName);
         fieldsToUpdate.put(FieldConstants.UserModelAttributes.PHONE_NUMBER, newPhone);
+        fieldsToUpdate.put(FieldConstants.UserModelAttributes.RADIUS, newRadius);
 
         accountName.setText(newName);
         nameField.setText(newName);
         phoneField.setText(newPhone);
+        radiusField.setText(newRadius);
         userModel.updateUserInformation(firebaseResponse, nestedDoc, fieldsToUpdate);
     }
 

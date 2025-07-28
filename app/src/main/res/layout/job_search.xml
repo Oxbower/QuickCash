@@ -294,25 +294,7 @@
                     android:textSize="12sp"
                     android:textColor="@color/black"/>
 
-                <!-- Urgency Filter -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:text="@string/filter_urgency_title"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"/>
-
-                <Spinner
-                    android:id="@+id/urgencyFilter"
-                    android:layout_width="240dp"
-                    android:layout_height="35dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@drawable/user_input_background"
-                    android:textAlignment="center"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"/>
-
+                <!-- Radius Filter -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -321,18 +303,35 @@
                     android:textSize="16sp"
                     android:textColor="@color/black" />
 
-                <!-- radius filter -->
-                 <EditText
-                    android:id="@+id/filterRadius"
-                    android:layout_width="240dp"
-                    android:layout_height="35dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@drawable/user_input_background"
-                    android:inputType="numberDecimal"
-                    android:hint="@string/radius_hint"
-                    android:textAlignment="center"
-                    android:textSize="12sp"
-                    android:textColor="@color/black"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_gravity="center_vertical"
+                        android:padding="10dp"
+                        android:background="@drawable/left_input_background"
+                        android:text="@string/radius_hint"
+                        android:textSize="12sp"
+                        android:textColor="@color/dark_grey"/>
+
+                    <EditText
+                        android:id="@+id/filterRadius"
+                        android:inputType="number"
+                        android:layout_width="0dp"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="3dp"
+                        android:padding="10dp"
+                        android:background="@drawable/right_input_background"
+                        android:textSize="14sp"
+                        android:textColor="@color/black"/>
+                </LinearLayout>
 
                 <!-- Filter Buttons -->
                 <Button

@@ -57,7 +57,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     private EditText maxDuration;
     private EditText radius;
     private Spinner durationUnitsFilter;
-    private Spinner urgencyFilter;
     private RecyclerView recyclerView;
 
     private ImageButton homeButton;
@@ -89,11 +88,12 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     private void dependencyInjection() {
         // Used when regularly running app.
         this.controller = new PostController(this.authManager);
-        locationService.getCurrentUserLocation(new FirebaseCallback<Address>() {
+        locationService.getCurrentUserLocation(new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<Address> resp) {}
+            public void onSuccess(Response<Address> response) {}
+
             @Override
-            public void onError(Response<Address> resp) {}
+            public void onError(Response<Address> response) {}
         });
 
         onLoad();
@@ -122,7 +122,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         maxDuration = findViewById(R.id.maxDuration);
         radius = findViewById(R.id.filterRadius);
         durationUnitsFilter = findViewById(R.id.durationUnits);
-        urgencyFilter = findViewById(R.id.urgencyFilter);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
@@ -132,7 +131,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     private void initializeSpinners() {
         this.loadJobTypes();
         this.loadDurationUnits();
-        this.loadUrgencyTypes();
     }
 
     private void loadJobTypes() {
@@ -147,13 +145,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, durationUnits);
         durationUnitsFilter.setAdapter(adapter);
-    }
-
-    private void loadUrgencyTypes() {
-        List<String> urgencyTypes = FieldConstants.URGENCY_TYPES.URGENCY_TYPES_LIST;
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencyTypes);
-        urgencyFilter.setAdapter(adapter);
     }
 
     private void setUpListeners() {
@@ -192,7 +183,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         String maxDurationInput = maxDuration.getText().toString().trim();
         String durationUnitsInput = durationUnitsFilter.getSelectedItem().toString().trim();
         String radiusStr = radius.getText().toString().trim();
-        String urgencyInput = urgencyFilter.getSelectedItem().toString().trim();
 
         if (validator.isValidJobType(jobTypeInput)) filters.put(FieldConstants.FILTER_KEYS.JOB_CATEGORY, jobTypeInput);
         else filters.put(FieldConstants.FILTER_KEYS.JOB_CATEGORY, "");
@@ -200,9 +190,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         buildMinMaxFilter(minPayInput, maxPayInput, filters, 1, 2);
         buildMinMaxFilter(minDurationInput, maxDurationInput, filters, 3, 4);
         filters.put(FieldConstants.FILTER_KEYS.DURATION_UNITS, durationUnitsInput);
-
-        if (validator.isValidUrgency(urgencyInput)) filters.put(FieldConstants.FILTER_KEYS.URGENCY, urgencyInput);
-        else filters.put(FieldConstants.FILTER_KEYS.URGENCY, "");
 
         if (!radiusStr.isEmpty()) {
             try {
@@ -264,7 +251,6 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         minDuration.setText("");
         maxDuration.setText("");
         durationUnitsFilter.setSelection(0);
-        urgencyFilter.setSelection(0);
         radius.setText("");
         recycler.posts.clear();
         recycler.posts.addAll(controller.openPosts);
@@ -299,9 +285,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     private void recyclerFiller(ArrayList<PostModel> posts) {
-        if (posts.isEmpty()) {
-            statusLabel.setText(EnvironmentConstants.NO_POSTS_FOUND);
-        } else {
+        if (posts.isEmpty()) statusLabel.setText(EnvironmentConstants.NO_POSTS_FOUND);
+        else {
             statusLabel.setText("");
 
             for (PostModel model : posts) {

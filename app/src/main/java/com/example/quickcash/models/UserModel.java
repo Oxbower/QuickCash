@@ -18,6 +18,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     public String phoneNumber;
     public String name;
     public String role;
+    public int locationRadius;
     public int upRatings;
     public int downRatings;
 
@@ -29,6 +30,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         this.name = name;
         this.phoneNumber = phoneNumber;
         this.role = role;
+        this.locationRadius = 5;
         this.upRatings = 0;
         this.downRatings = 0;
     }
@@ -48,9 +50,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     }
 
     public String getPercentPositive() {
-        if (this.upRatings + this.downRatings == 0) {
-            return "Unrated";
-        }
+        if (this.upRatings + this.downRatings == 0) return "Unrated";
         int percent = Math.round(this.upRatings / (float) (this.upRatings + this.downRatings) * 100);
         return percent + "%";
     }

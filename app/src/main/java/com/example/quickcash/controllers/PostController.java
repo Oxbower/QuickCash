@@ -9,9 +9,8 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.lib.ObjectFilter;
 import com.example.quickcash.utils.lib.DistanceCalculator;
+import com.example.quickcash.utils.lib.ObjectFilter;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -25,6 +24,7 @@ public class PostController {
     private final UserModel currentUser = new UserModel();
     private final ObjectFilter<PostModel> objectFilter;
     public static List<PostModel> allPosts;
+    public static List<PostModel> localPosts;
     public static List<PostModel> openPosts;
     public static List<PostModel> deletedPosts;
 
@@ -111,6 +111,15 @@ public class PostController {
             public void onSuccess(Response<List<PostModel>> response) {
                 List<PostModel> postList = response.data;
                 allPosts.addAll(postList);
+
+                HashMap<String, Object> filters = new HashMap<>();
+                double radius = Double.parseDouble(authManager.getUserModel().locationRadius);
+                double userLat = locationService.getUserLatitude();
+                double userLon = locationService.getUserLongitude();
+                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, userLon);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, userLat);
+                filters.put(FieldConstants.FILTER_KEYS.RADIUS, radius);
+                localPosts.add(filterByRadius(allPosts));
                 callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             }
 
@@ -321,37 +330,22 @@ public class PostController {
         return filterByUrgency(urgency, posts);
     }
 
-    private List<PostModel> filterByRadius(@NonNull HashMap<String, Object> filters, List<PostModel> posts){
-        List<PostModel> searchResults = new ArrayList<>();
+    private List<PostModel> filterByRadius(@NonNull HashMap<String, Object> filters, List<PostModel> posts) {
         double radius = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.RADIUS));
         double lat = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LATITUDE));
         double lon = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LONGITUDE));
-        boolean radiusSet = radius > 0;
-
-        if (!radiusSet){
-            searchResults.addAll(posts);
-            return searchResults;
-        }
 
         return filterByRadius(lat, lon, radius, posts);
     }
 
-   public List<PostModel> filterByRadius(double userLat, double userLon, double radius, @NonNull List<PostModel> posts){
+   public List<PostModel> filterByRadius(double userLat, double userLon, double radius, @NonNull List<PostModel> posts) {
        List<PostModel> searchResult = new ArrayList<>();
 
        for (PostModel post : posts) {
            double postLat = post.latitude;
            double postLon = post.longitude;
-//           Logger.info("FILTERED POSTS", " " + postLat + " " + postLon);
-
            double distanceKm = DistanceCalculator.calculateDistance(userLat, userLon, postLat, postLon);
-           Logger.info("FILTERED POSTS", distanceKm + " " + post.title);
-
-
-           if (distanceKm <= radius) {
-//               Logger.info("FILTERED POSTS", distanceKm + " " + post.title);
-               searchResult.add(post);
-           }
+           if (distanceKm <= radius) searchResult.add(post);
        }
 
        return searchResult;

@@ -93,6 +93,7 @@ public class FieldConstants {
         public static final String PHONE_NUMBER = "phoneNumber";
         public static final String NAME = "name";
         public static final String ROLE = "role";
+        public static final String RADIUS = "locationRadius";
         public static final String UP_RATINGS = "upRatings";
         public static final String DOWN_RATINGS = "downRatings";
     }

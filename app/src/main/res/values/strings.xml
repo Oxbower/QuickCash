@@ -15,7 +15,7 @@
     <string name="location_hint">Location</string>
     <string name="duration_hint">Duration</string>
     <string name="search_hint">Search</string>
-    <string name="radius_hint">radius</string>
+    <string name="radius_hint">Radius</string>
 
     <string name="account_button">Create Account</string>
     <string name="login_button">Login</string>
@@ -46,6 +46,7 @@
     <string name="title_activity_maps">MapsActivity</string>
     <string name="total_income">Total Income:</string>
     <string name="account_details_title">Account Details</string>
+    <string name="radius_title">Location Radius</string>
     <string name="favourites_title">Favourites</string>
     <string name="fav_job_title">Job Types</string>
     <string name="fav_employers_title">Employers</string>
@@ -66,9 +67,6 @@
     <string name="max">Max</string>
     <string name='filter_radius_title'>Filter By Radius</string>
 
-    <!-- Look into these; maybe funny KP. -->
-    <string name="base_urgency_item">Select Urgency Level</string>
-    <string name="base_category_item">Select Job Category</string>
     <string name="rating_comment">This job has been completed and a payment has been made via PayPal.</string>
     <string name="rate_experience">Rate your experience:</string>
     <string name="rating_thanks">Thank you for your feedback!</string>
