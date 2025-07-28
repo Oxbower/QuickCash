@@ -44,6 +44,7 @@ public class TestConstants {
     }
 
     public static final class JobPost1 {
+        public static final String POST_ID = "Job Post 1";
         public static final String POSTER_ID = "JobPoster1";
         public static final String POSTER_NAME = "Poster 1";
         public static final String TITLE = "The Industrial Revolution and its Consequences 1";
@@ -59,6 +60,7 @@ public class TestConstants {
     }
 
     public static final class JobPost2 {
+        public static final String POST_ID = "Job Post 2";
         public static final String POSTER_ID = "JobPoster2";
         public static final String POSTER_NAME = "Poster 2";
         public static final String TITLE = "Quiz Employment Listing 2";
@@ -74,6 +76,7 @@ public class TestConstants {
     }
 
     public static final class JobPost3 {
+        public static final String POST_ID = "Job Post 3";
         public static final String POSTER_ID = JobPost1.POSTER_ID;
         public static final String POSTER_NAME = JobPost1.POSTER_NAME;
         public static final String TITLE = "Test Job Post 3";
@@ -101,5 +104,26 @@ public class TestConstants {
         public static final String JOB_TYPE = "Technology";
         public static final String START_DATE = "15-October-2025";
         public static final String URGENCY = "High";
+    }
+
+    public static final class User1 {
+        public static final String EMPLOYEE_ID = "ID 1";
+        public static final String ACCOUNT_NAME = "Testing User 1";
+        public static final String JOB_TITLE = "Testing Title 1";
+        public static final String USER_RATING = "80%";
+    }
+
+    public static final class User2 {
+        public static final String EMPLOYEE_ID = User1.EMPLOYEE_ID;
+        public static final String ACCOUNT_NAME = User1.ACCOUNT_NAME;
+        public static final String JOB_TITLE = "Testing Title 2";
+        public static final String USER_RATING = "80%";
+    }
+
+    public static final class User3 {
+        public static final String EMPLOYEE_ID = "ID 3";
+        public static final String ACCOUNT_NAME = "Testing User 3";
+        public static final String JOB_TITLE = "Testing Title 3";
+        public static final String USER_RATING = "50%";
     }
 }
