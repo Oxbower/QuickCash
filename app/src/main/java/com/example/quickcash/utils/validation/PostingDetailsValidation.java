@@ -10,4 +10,8 @@ public class PostingDetailsValidation {
     public boolean showDeleteButton(PostModel post, boolean isEmployer) {
         return isEmployer && !post.accepted && !post.completed;
     }
+
+    public boolean showCompleteButton(PostModel post, boolean isEmployer) {
+        return isEmployer && post.accepted && !post.completed;
+    }
 }
