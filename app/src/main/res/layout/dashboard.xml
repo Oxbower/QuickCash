@@ -27,14 +27,13 @@
             android:id="@+id/appLogo"
             android:src="@drawable/qcash_logo"
             android:layout_width="145dp"
-            android:layout_height="80dp"
-            android:contentDescription="@string/logo_description" />
+            android:layout_height="80dp"/>
 
         <!-- Used to space logo from end -->
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"/>
     </LinearLayout>
 
     <!-- Main Content -->
@@ -58,7 +57,6 @@
             android:orientation="vertical">
 
             <!-- Profile Header -->
-            <!-- Header with Profile -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -95,38 +93,36 @@
                             android:textStyle="bold"
                             android:textColor="@color/black"/>
 
-                        <!-- Star Rating -->
+                        <!-- Rating -->
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal">
 
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/tmp_stars"
-                                android:textSize="16sp"
-                                android:textColor="@color/company_slate"
-                                android:layout_marginEnd="8dp"/>
+                            <ImageView
+                                android:src="@drawable/positive_icon"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginEnd="5dp"
+                                android:background="@null"/>
 
                             <TextView
+                                android:id="@+id/userRating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/tmp_rating"
                                 android:textSize="14sp"
                                 android:textColor="@color/black"/>
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Profile Picture Section -->
+                    <!-- Profile Picture -->
                     <ImageView
                         android:id="@+id/userPicture"
                         android:src="@drawable/profile_active"
                         android:layout_width="75dp"
                         android:layout_height="75dp"
                         android:layout_gravity="center_vertical"
-                        android:background="@null"
-                        android:contentDescription="@string/profile_icon_description"/>
+                        android:background="@null"/>
                 </LinearLayout>
 
                 <!-- Total Income -->
@@ -150,7 +146,6 @@
                         android:id="@+id/incomeAmount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tmp_income"
                         android:textSize="22sp"
                         android:textStyle="bold"
                         android:textColor="@color/black"/>
@@ -224,9 +219,9 @@
                         <TextView
                             android:id="@+id/activeJobsTitle"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="50dp"
+                            android:gravity="center_vertical"
                             android:paddingStart="16dp"
-                            android:padding="8dp"
                             android:background="@drawable/content_section_banner"
                             android:text="@string/active_jobs_title"
                             android:textColor="@color/white"
@@ -266,9 +261,9 @@
                         <TextView
                             android:id="@+id/completedJobsTitle"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="50dp"
+                            android:gravity="center_vertical"
                             android:paddingStart="16dp"
-                            android:padding="8dp"
                             android:background="@drawable/content_section_banner"
                             android:text="@string/completed_jobs_title"
                             android:textColor="@color/white"
@@ -322,8 +317,7 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/home_button_description"/>
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/profileButton"
@@ -334,8 +328,7 @@
             android:scaleType="fitCenter"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
-            android:background="@null"
-            android:contentDescription="@string/profile_button_description"/>
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/postingsButton"
@@ -344,7 +337,6 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/postings_button_description"/>
+            android:background="@null"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
