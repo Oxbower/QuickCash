@@ -9,6 +9,8 @@ public class TestConstants {
         public static final String ROLE_EMPLOYEE = "Employee";
         public static final String ROLE_EMPLOYER = "Employer";
         public static final String UID = "123456789";
+        public static final int UP_RATINGS = 500;
+        public static final int DOWN_RATINGS = 500;
     }
 
     public static final class InvalidUser {
@@ -26,7 +28,6 @@ public class TestConstants {
     }
 
     public static final class JobPost {
-        // Fix this ordering!!! -KP.
         public static final String POSTER_ID = "fake123";
         public static final String TITLE = "test creating job post";
         public static final String ADDRESS = LocationConstants.VALID;
@@ -41,6 +42,7 @@ public class TestConstants {
         public static final String START_DAY = "25";
         public static final String START_MONTH = "December";
         public static final String START_YEAR = "2025";
+        public static final String EMPLOYEE_ID = "fake456";
     }
 
     public static final class JobPost1 {
@@ -101,5 +103,18 @@ public class TestConstants {
         public static final String JOB_TYPE = "Technology";
         public static final String START_DATE = "15-October-2025";
         public static final String URGENCY = "High";
+    }
+
+    public static final class UserRatingConstants {
+        public static final String positiveUserRating = "80%";
+        public static final String negativeUserRating = "20%";
+        public static final String newUserRating = "Unrated";
+        public static final int moreRatings = 8;
+        public static final int fewerRatings = 2;
+    }
+
+    public static final class UpdatedUserInfo {
+        public static final String NEW_NAME = "New Name";
+        public static final String NEW_PHONE = "9025554321";
     }
 }

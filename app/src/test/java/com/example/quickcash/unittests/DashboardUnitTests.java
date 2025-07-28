@@ -30,7 +30,7 @@ public class DashboardUnitTests {
     private static final String employer = TestConstants.ValidUser.ROLE_EMPLOYER;
 
     @Before
-    public void setup () {
+    public void setup() {
         validator = new DashboardValidation();
         mockAuthManager = mock(AuthManager.class);
 
