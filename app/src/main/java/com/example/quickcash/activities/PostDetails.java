@@ -169,6 +169,7 @@ public class PostDetails extends RunApp {
         priorityTag.setText(post.urgency + " Priority");
         postedByValue.setText(post.employerName);
         locationValue.setText(post.address);
+        paymentInfo.setText(post.transactionID);
         rateValue.setText(
                 post.rate.equalsIgnoreCase("Hourly") ?
                         "$" + post.pay + "/hr" : post.pay + " (fixed)"
@@ -313,20 +314,18 @@ public class PostDetails extends RunApp {
                                 String paymentDetails = confirmation.toJSONObject().toString(4);
                                 JSONObject payObj = new JSONObject(paymentDetails);
                                 String payId = payObj.getJSONObject("response").getString("id");
-                                String state = payObj.getJSONObject("response").getString("state");
-                                String info = String.format("Payment", state, payId);
 
                                 FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
                                     @Override
                                     public void onSuccess(Response<PostModel> response) {
-                                        paymentInfo.setText(info);
+                                        moveToDashboardActivity(viewContext);
                                     }
 
                                     @Override
                                     public void onError(Response<PostModel> response) {}
                                 };
 
-                                post.updateCompletedTag(firebaseResponse, info);
+                                post.updateCompletedTag(firebaseResponse, payId);
                             } catch (JSONException e) {
                                 Logger.error("PayPal", "Error completing transaction");
                             }
