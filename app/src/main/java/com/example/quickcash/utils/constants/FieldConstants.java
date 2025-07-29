@@ -83,6 +83,7 @@ public class FieldConstants {
         public static final String ACCEPTED = "accepted";
         public static final String RATED_BY_EMPLOYER = "ratedByEmployer";
         public static final String RATED_BY_EMPLOYEE = "ratedByEmployee";
+        public static final String TRANSACTION_ID = "transactionID";
     }
 
     public static final class UserModelAttributes {

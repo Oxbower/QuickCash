@@ -221,35 +221,8 @@ public class PostDetails extends RunApp {
     }
 
     public void onClickComplete() {
-//        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
-//            @Override
-//            public void onSuccess(Response<UserModel> response) {
-//                UserModel newOtherUser = response.data;
-//                float pay = post.pay + newOtherUser.totalIncome;
-//
-//                FirebaseCallback<Void> updateIncomeResponse = new FirebaseCallback<>() {
-//                    @Override
-//                    public void onSuccess(Response<Void> response) {}
-//
-//                    @Override
-//                    public void onError(Response<Void> response) {}
-//                };
-//
-//                List<String> newList = new ArrayList<>();
-//                newList.add(post.employeeId);
-//
-//                newOtherUser.updateTotalIncome(updateIncomeResponse, newList, pay);
-//            }
-//
-//            @Override
-//            public void onError(Response<UserModel> response) {}
-//        };
-
         processPayment();
-//        otherUserId = post.employeeId;
-//        List<String> nestedDoc = new ArrayList<>();
-//        nestedDoc.add(otherUserId);
-//        otherUser.readDocument(firebaseResponse, nestedDoc, UserModel.class);
+
     }
 
     public void onClickPositiveRating() {
@@ -341,8 +314,19 @@ public class PostDetails extends RunApp {
                                 JSONObject payObj = new JSONObject(paymentDetails);
                                 String payId = payObj.getJSONObject("response").getString("id");
                                 String state = payObj.getJSONObject("response").getString("state");
-                                paymentInfo.setText(String.format("Payment", state, payId));
-                                // Add something to update PostModel's paymentInfo in database.
+                                String info = String.format("Payment", state, payId);
+
+                                FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
+                                    @Override
+                                    public void onSuccess(Response<PostModel> response) {
+                                        paymentInfo.setText(info);
+                                    }
+
+                                    @Override
+                                    public void onError(Response<PostModel> response) {}
+                                };
+
+                                post.updateCompletedTag(firebaseResponse, info);
                             } catch (JSONException e) {
                                 Logger.error("PayPal", "Error completing transaction");
                             }
