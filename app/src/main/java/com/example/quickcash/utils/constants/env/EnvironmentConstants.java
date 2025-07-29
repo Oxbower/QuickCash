@@ -39,10 +39,8 @@ public final class EnvironmentConstants {
     public static final String SUCCESSFUL_COORDINATE_UPDATE = "Coordinates updated successfully in Firebase.";
     public static final String FAILED_COORDINATE_UPDATE = "Failed to update user coordinates.";
     public static final String FAILED_LOCATION_RETRIEVAL = "Could not retrieve user location.";
-    public static final String SUCCESSFUL_EMPLOYEE_NOTIFICATION_SAVE = "Employee notification saved.";
-    public static final String SUCCESSFUL_EMPLOYER_NOTIFICATION_SAVE = "Employer notification saved.";
-    public static final String FAILED_EMPLOYEE_NOTIFICATION_SAVE = "Failed to save employee notification.";
-    public static final String FAILED_EMPLOYER_NOTIFICATION_SAVE = "Failed to save employer notification.";
+    public static final String SUCCESSFUL_NOTIFICATION_SAVE = "Notification saved.";
+    public static final String FAILED_NOTIFICATION_SAVE = "Failed to save notification.";
     public static final String NO_EMPLOYEE_FOR_NOTIFICATION = "No employees found for notification.";
     public static final String NO_PREFERENCES = "Failed to fetch preferences for employee.";
     public static final String FAILED_EMPLOYEE_RETRIEVAL = "Failed to fetch employees for notification.";

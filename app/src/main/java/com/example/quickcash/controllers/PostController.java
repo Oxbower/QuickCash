@@ -32,13 +32,16 @@ public class PostController {
     private final AuthManager authManager;
     private final UserModel currentUser = new UserModel();
     private final ObjectFilter<PostModel> objectFilter;
+    public NotificationController notificationController;
+    public PreferenceModel preferenceModel = new PreferenceModel();
     public static List<PostModel> allPosts;
     public static List<PostModel> openPosts;
     public static List<PostModel> deletedPosts;
 
     public PostController(AuthManager authManager) {
         this.authManager = authManager;
-        currentUser.setAuthManager(this.authManager);
+        this.currentUser.setAuthManager(this.authManager);
+        this.notificationController = new NotificationController();
         this.objectFilter = new ObjectFilter<>();
         allPosts = new ArrayList<>();
         openPosts = new ArrayList<>();
@@ -332,7 +335,7 @@ public class PostController {
     public void setPostCoordinates(PostModel post, Context context, LocationManager locationManager) {
         LocationServices locationServices = new LocationServices(context, locationManager);
 
-        locationServices.searchAddress(post.address, new FirebaseCallback<List<Address>>() {
+        locationServices.searchAddress(post.address, new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<List<Address>> response) {
                 List<Address> addresses = response.data;
@@ -340,7 +343,7 @@ public class PostController {
 
                 Address address = addresses.get(0);
                 double latitude = address.getLatitude();
-                double  longitude = address.getLongitude();
+                double longitude = address.getLongitude();
 
                 post.latitude = latitude;
                 post.longitude = longitude;
@@ -349,10 +352,10 @@ public class PostController {
                 nestedDoc.add(post.postId);
 
                 Map<String, Object> addressCoordinates = new HashMap<>();
-                addressCoordinates.put("latitude", latitude);
-                addressCoordinates.put("longitude", longitude);
+                addressCoordinates.put(FieldConstants.PostModelAttributes.LATITUDE, latitude);
+                addressCoordinates.put(FieldConstants.PostModelAttributes.LONGITUDE, longitude);
 
-                FirebaseCallback<Void> callback = new FirebaseCallback<Void>() {
+                FirebaseCallback<Void> callback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<Void> response) {}
 
@@ -360,8 +363,7 @@ public class PostController {
                     public void onError(Response<Void> response) {}
                 };
 
-                DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, addressCoordinates);
-
+                post.updateField(callback, nestedDoc, addressCoordinates);
             }
 
             @Override
@@ -370,7 +372,7 @@ public class PostController {
     }
 
     public void jobPostMatchNotification(PostModel post) {
-        UserController.getAllEmployees(new FirebaseCallback<List<UserModel>>() {
+        UserController.getAllEmployees(new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<List<UserModel>> response) {
                 List<UserModel> employees = response.data;
@@ -379,24 +381,21 @@ public class PostController {
                     return;
                 }
 
-                NotificationController notificationController = new NotificationController(authManager);
-
-                for(UserModel employee : employees) {
-                    PreferenceModel preferenceModel = new PreferenceModel();
-                    preferenceModel.getPreferencesByUserId(employee.UID, new FirebaseCallback<PreferenceModel>() {
+                for (UserModel employee : employees) {
+                    preferenceModel.getPreferencesByUserId(employee.UID, new FirebaseCallback<>() {
                         @Override
                         public void onSuccess(Response<PreferenceModel> response) {
                             PreferenceModel preferences = response.data;
 
-                            if(preferences == null || preferences.preferredCategories == null || !preferences.preferredCategories.contains(post.category)) {
+                            if (preferences == null || preferences.preferredCategories == null || !preferences.preferredCategories.contains(post.category)) {
                                 return;
                             }
 
                             float distanceBetween = LocationServices.calculateDistanceBetween(employee.latitude, employee.longitude, post.latitude, post.longitude);
 
-                            if(distanceBetween <= 10.0f) {
-                                notificationController.notifyEmployeeAboutPost(post, employee);
-                                notificationController.notifyEmployerAboutRecommendation(post, employee);
+                            if (distanceBetween <= 10.0f) {
+                                notificationController.pushNotificationAboutPost(notificationController.buildNotification(post, employee, false));
+                                notificationController.pushNotificationAboutPost(notificationController.buildNotification(post, employee, true));
                             }
                         }
 

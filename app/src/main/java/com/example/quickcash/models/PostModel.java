@@ -199,4 +199,8 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
 
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
+
+    public void updateField(FirebaseCallback<Void> callback, List<String> nestedDoc, Map<String, Object> fieldsToUpdate) {
+        DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, fieldsToUpdate);
+    }
 }

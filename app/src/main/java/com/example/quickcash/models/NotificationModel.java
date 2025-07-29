@@ -11,30 +11,34 @@ import java.util.List;
 public class NotificationModel extends BaseModel<NotificationModel> implements Serializable {
     public String notificationId;
     public String userId;
+    public String posterName;
     public String postId;
     public String postTitle;
     public String postCategory;
     public String payRate;
     public String duration;
+    public String urgency;
+    public String rating;
     public boolean read;
     public String matchedUserId;
     public String matchedUserName;
 
-
     public NotificationModel() {}
 
-    public void setEmployeeNotificationModel(String userId, String postId, String postTitle, String postCategory, String payRate, String duration) {
+    public void setEmployeeNotificationModel(String userId, String posterName, String postId, String postTitle, String postCategory, String payRate, String duration, String urgency) {
         this.notificationId = postId;
+        this.posterName = posterName;
         this.userId = userId;
         this.postId = postId;
         this.postTitle = postTitle;
         this.postCategory = postCategory;
         this.payRate = payRate;
         this.duration = duration;
+        this.urgency = urgency;
         this.read = false;
     }
 
-    public void setEmployerNotificationModel(String userId, String postId, String postTitle, String postCategory, String matchedUserId, String matchedUserName) {
+    public void setEmployerNotificationModel(String userId, String postId, String postTitle, String postCategory, String matchedUserId, String matchedUserName, String rating) {
         this.notificationId = postId + matchedUserId;
         this.userId = userId;
         this.postId = postId;
@@ -42,6 +46,7 @@ public class NotificationModel extends BaseModel<NotificationModel> implements S
         this.postCategory = postCategory;
         this.matchedUserId = matchedUserId;
         this.matchedUserName = matchedUserName;
+        this.rating = rating;
         this.read = false;
     }
 

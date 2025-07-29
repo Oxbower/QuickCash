@@ -145,7 +145,7 @@ public class UserController {
     public void setUserCoordinates(Context context, LocationManager locationManager, String userId) {
         LocationServices locationServices = new LocationServices(context, locationManager);
 
-        locationServices.getCurrentUserLocation(new FirebaseCallback<Location>() {
+        locationServices.getCurrentUserLocation(new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<Location> response) {
                 Location location = response.data;

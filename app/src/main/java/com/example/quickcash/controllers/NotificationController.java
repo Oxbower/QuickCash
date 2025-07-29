@@ -18,40 +18,29 @@ import java.util.List;
 import java.util.Map;
 
 public class NotificationController {
-    private final AuthManager authManager;
+    public NotificationController() {}
 
-    public NotificationController(AuthManager authManager) {
-        this.authManager = authManager;
+    public NotificationModel buildNotification (PostModel post, UserModel user, boolean isEmployer) {
+        NotificationModel notificationModel = new NotificationModel();
+
+        if (isEmployer)
+            notificationModel.setEmployerNotificationModel(post.employerId, post.postId, post.title, post.category, user.UID, user.name, user.getPercentPositive());
+        else
+            notificationModel.setEmployeeNotificationModel(user.UID, post.employerName, post.postId, post.title, post.category, post.pay, post.duration, post.urgency);
+
+        return notificationModel;
     }
 
-    public void notifyEmployeeAboutPost(PostModel post, UserModel user) {
-        NotificationModel notificationModel = new NotificationModel();
-        notificationModel.setEmployeeNotificationModel(user.UID, post.postId, post.title, post.category, post.pay, post.duration);
+    public void pushNotificationAboutPost(NotificationModel notificationModel) {
         notificationModel.writeDocument(new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<NotificationModel> res) {
-                Logger.success(EnvironmentConstants.NOTIFICATIONS_TAG, EnvironmentConstants.SUCCESSFUL_EMPLOYEE_NOTIFICATION_SAVE);
+            public void onSuccess(Response<NotificationModel> response) {
+                Logger.success(EnvironmentConstants.NOTIFICATIONS_TAG, EnvironmentConstants.SUCCESSFUL_NOTIFICATION_SAVE);
             }
 
             @Override
-            public void onError(Response<NotificationModel> res) {
-                Logger.error(EnvironmentConstants.NOTIFICATIONS_TAG, EnvironmentConstants.FAILED_EMPLOYEE_NOTIFICATION_SAVE);
-            }
-        });
-    }
-
-    public void notifyEmployerAboutRecommendation(PostModel post, UserModel user) {
-        NotificationModel notificationModel = new NotificationModel();
-        notificationModel.setEmployerNotificationModel(post.employerId, post.postId, post.title, post.category, user.UID, user.name);
-        notificationModel.writeDocument(new FirebaseCallback<>() {
-            @Override
-            public void onSuccess(Response<NotificationModel> res) {
-                Logger.success(EnvironmentConstants.NOTIFICATIONS_TAG, EnvironmentConstants.SUCCESSFUL_EMPLOYER_NOTIFICATION_SAVE);
-            }
-
-            @Override
-            public void onError(Response<NotificationModel> res) {
-                Logger.error(EnvironmentConstants.NOTIFICATIONS_TAG, EnvironmentConstants.FAILED_EMPLOYER_NOTIFICATION_SAVE);
+            public void onError(Response<NotificationModel> response) {
+                Logger.error(EnvironmentConstants.NOTIFICATIONS_TAG, EnvironmentConstants.FAILED_NOTIFICATION_SAVE);
             }
         });
     }
@@ -62,7 +51,7 @@ public class NotificationController {
 
         DatabaseRaw.readDatabaseStaticCollection(
                 DatabaseCollections.NOTIFICATION_COLLECTION,
-                new FirebaseCallback<List<NotificationModel>>() {
+                new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<List<NotificationModel>> response) {
                         List<NotificationModel> unreadNotifications = new ArrayList<>();
