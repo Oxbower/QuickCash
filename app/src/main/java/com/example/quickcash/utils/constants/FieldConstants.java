@@ -93,5 +93,6 @@ public class FieldConstants {
         public static final String ROLE = "role";
         public static final String UP_RATINGS = "upRatings";
         public static final String DOWN_RATINGS = "downRatings";
+        public static final String TOTAL_INCOME = "totalIncome";
     }
 }

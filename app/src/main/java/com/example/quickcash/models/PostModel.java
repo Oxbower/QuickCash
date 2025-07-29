@@ -35,6 +35,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public boolean deleted;
     public boolean completed;
     public boolean accepted;
+    public String paymentInfo;
     public boolean ratedByEmployer;
     public boolean ratedByEmployee;
 
@@ -75,6 +76,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.urgency = urgency;
         this.employeeId = "";
         this.employeeName = "";
+        this.paymentInfo = "";
         this.deleted = false;
         this.accepted = false;
         this.completed = false;

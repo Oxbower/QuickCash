@@ -20,7 +20,6 @@ import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.activities.JobSearch;
 import com.example.quickcash.activities.Login;
-import com.example.quickcash.activities.PayPal;
 import com.example.quickcash.activities.PostDetails;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
@@ -103,13 +102,6 @@ public abstract class RunApp extends AppCompatActivity {
         Intent jobSearchIntent = new Intent(context, JobSearch.class);
         jobSearchIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(jobSearchIntent);
-        finish();
-    }
-
-    protected void moveToPayPalActivity(Context context) {
-        Intent payPalIntent = new Intent(context, PayPal.class);
-        payPalIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
-        startActivity(payPalIntent);
         finish();
     }
 
