@@ -26,9 +26,9 @@ public class PayPalTests {
         employerUser = new UserModel();
 
         employeeUser.setUserModel(email, password, name, phoneNumber, employee);
-        employeeUser.linkedPayPal(false);
+        employeeUser.linkedPayPal = false;
         employerUser.setUserModel(email, password, name, phoneNumber, employer);
-        employerUser.linkedPayPal(true);
+        employerUser.linkedPayPal = true;
     }
 
     @Test

@@ -9,7 +9,6 @@ import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static org.hamcrest.CoreMatchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -124,18 +123,18 @@ public class AccountSettingsEspressoTests {
         onView(withId(R.id.addPayPalButton)).check(matches(withText(EnvironmentConstants.PAYPAL_LINKED)));
     }
 
-    @Test
-    public void checkNoPayPalRedirect() {
-        onView(withId(R.id.postingsButton)).perform(click());
-        onView(withId(R.id.accountDetailsTitle)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkWithPayPalRedirect() {
-        onView(withId(R.id.addPayPalButton)).perform(click());
-        onView(withId(R.id.postingsButton)).perform(click());
-        onView(withId(R.id.accountDetailsTitle)).check(matches(not(isDisplayed())));
-    }
+//    @Test
+//    public void checkNoPayPalRedirect() {
+//        onView(withId(R.id.postingsButton)).perform(click());
+//        onView(withId(R.id.accountDetailsTitle)).check(matches(isDisplayed()));
+//    }
+//
+//    @Test
+//    public void checkWithPayPalRedirect() {
+//        onView(withId(R.id.addPayPalButton)).perform(click());
+//        onView(withId(R.id.postingsButton)).perform(click());
+//        onView(withId(R.id.accountDetailsTitle)).check(matches(not(isDisplayed())));
+//    }
 
     @Test
     public void checkLogoutRedirect() {

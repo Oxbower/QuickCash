@@ -1,9 +1,7 @@
 package com.example.quickcash.activities;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.webkit.CookieManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -25,13 +23,7 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.validation.UserValidation;
-import com.example.quickcash.utils.lib.Logger;
 
-import com.paypal.android.sdk.payments.PayPalPayment;
-import com.paypal.android.sdk.payments.PayPalService;
-import com.paypal.android.sdk.payments.PaymentActivity;
-
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
@@ -147,7 +139,7 @@ public class AccountSettings extends RunApp {
         homeButton.setOnClickListener(v -> moveToDashboardActivity(this));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(this));
         postingsButton.setOnClickListener(v -> {
-            if (userModel.paypalLinked) {
+            if (userModel.linkedPayPal) {
                 if (userModel.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER))
                     moveToJobPostActivity(this);
                 else moveToJobSearchActivity(this);
@@ -219,7 +211,7 @@ public class AccountSettings extends RunApp {
     }
 
     private void togglePaypalButton() {
-        if (userModel.paypalLinked) {
+        if (userModel.linkedPayPal) {
             addPayPalButton.setText(EnvironmentConstants.PAYPAL_LINKED);
             addPayPalButton.setEnabled(false);
             addPayPalButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.company_mint));

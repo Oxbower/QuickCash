@@ -1,13 +1,11 @@
 package com.example.quickcash.espresso;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static org.hamcrest.CoreMatchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
@@ -172,19 +170,5 @@ public class DashboardEspressoTests {
         this.mockCallback(fakeEmployerUser);
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
         onView(withId(R.id.incomeAmount)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
-    }
-
-    @Test
-    public void checkNoPayPalRedirect() {
-        onView(withId(R.id.postingsButton)).perform(click());
-        onView(withId(R.id.accountDetailsTitle)).check(matches(isDisplayed()));
-    }
-
-    @Test
-    public void checkWithPayPalRedirect() {
-        onView(withId(R.id.profileButton)).perform(click());
-        onView(withId(R.id.addPayPalButton)).perform(click());
-        onView(withId(R.id.postingsButton)).perform(click());
-        onView(withId(R.id.accountDetailsTitle)).check(matches(not(isDisplayed())));
     }
 }

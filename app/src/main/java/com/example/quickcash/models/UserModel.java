@@ -21,7 +21,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     public String role;
     public int upRatings;
     public int downRatings;
-    public boolean paypalLinked;
+    public boolean linkedPayPal;
 
     public UserModel() {}
 
@@ -33,7 +33,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
         this.role = role;
         this.upRatings = 0;
         this.downRatings = 0;
-        this.paypalLinked = false;
+        this.linkedPayPal = false;
     }
 
     public void writeDocument(FirebaseCallback<UserModel> callback) {
@@ -69,7 +69,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     }
 
     public void linkPaypal (FirebaseCallback<UserModel> callback, List<String> nestedDoc) {
-        this.paypalLinked = true;
+        this.linkedPayPal = true;
         Map<String, Object> fieldsToUpdate = new HashMap<>();
         fieldsToUpdate.put(FieldConstants.UserModelAttributes.PAYPAL_LINKED, true);
         DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, callback, nestedDoc, fieldsToUpdate);
