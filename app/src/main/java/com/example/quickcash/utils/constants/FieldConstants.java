@@ -81,5 +81,16 @@ public class FieldConstants {
         public static final String DELETED = "deleted";
         public static final String COMPLETED = "completed";
         public static final String ACCEPTED = "accepted";
+        public static final String RATED_BY_EMPLOYER = "ratedByEmployer";
+        public static final String RATED_BY_EMPLOYEE = "ratedByEmployee";
+    }
+
+    public static final class UserModelAttributes {
+        public static final String EMAIL = "email";
+        public static final String PHONE_NUMBER = "phoneNumber";
+        public static final String NAME = "name";
+        public static final String ROLE = "role";
+        public static final String UP_RATINGS = "upRatings";
+        public static final String DOWN_RATINGS = "downRatings";
     }
 }

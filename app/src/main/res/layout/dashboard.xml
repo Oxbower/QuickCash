@@ -28,13 +28,13 @@
             android:src="@drawable/qcash_logo"
             android:layout_width="145dp"
             android:layout_height="80dp"
-            android:contentDescription="@string/logo_description" />
+            android:contentDescription="@string/logo_description"/>
 
         <!-- Used to space logo from end -->
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"/>
     </LinearLayout>
 
     <!-- Main Content -->
@@ -58,7 +58,6 @@
             android:orientation="vertical">
 
             <!-- Profile Header -->
-            <!-- Header with Profile -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -95,30 +94,29 @@
                             android:textStyle="bold"
                             android:textColor="@color/black"/>
 
-                        <!-- Star Rating -->
+                        <!-- Rating -->
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal">
 
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/tmp_stars"
-                                android:textSize="16sp"
-                                android:textColor="@color/company_slate"
-                                android:layout_marginEnd="8dp"/>
+                            <ImageView
+                                android:src="@drawable/positive_icon"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginEnd="5dp"
+                                android:background="@null"/>
 
                             <TextView
+                                android:id="@+id/userRating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/tmp_rating"
                                 android:textSize="14sp"
                                 android:textColor="@color/black"/>
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Profile Picture Section -->
+                    <!-- Profile Picture -->
                     <ImageView
                         android:id="@+id/userPicture"
                         android:src="@drawable/profile_active"

@@ -5,6 +5,7 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -20,6 +21,7 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import com.example.quickcash.R;
 import com.example.quickcash.activities.PostDetails;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.TestConstants;
@@ -36,7 +38,9 @@ import java.util.List;
 public class PostDetailsEspressoTests {
     @Rule
     public ActivityScenarioRule<PostDetails> activity = new ActivityScenarioRule<>(PostDetails.class);
+
     private PostModel mockPost;
+    private UserModel fakeUser;
 
     public void mockCallback(PostModel post) {
         doAnswer(invocation -> {
@@ -61,13 +65,18 @@ public class PostDetailsEspressoTests {
             mockPost.pay = TestConstants.JobPost.PAY;
             mockPost.duration = TestConstants.JobPost.DURATION;
             mockPost.durationUnit = TestConstants.JobPost.DURATION_UNIT;
-            mockPost.deleted = false;
-            mockPost.accepted = false;
-            mockPost.completed = false;
 
             when(mockPost.isAccepted()).thenReturn(true);
-            when(mockPost.isCompleted()).thenReturn(false);
+            when(mockPost.isCompleted()).thenReturn(true);
             mockCallback(mockPost);
+
+            fakeUser = new UserModel();
+            fakeUser.setUserModel(
+                    TestConstants.ValidUser.EMAIL,
+                    TestConstants.ValidUser.PASSWORD,
+                    TestConstants.ValidUser.NAME,
+                    TestConstants.ValidUser.PHONE_NUMBER,
+                    TestConstants.ValidUser.ROLE_EMPLOYEE);
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Setup failed", e);
             throw new Exception("PostingDetails Espresso setup failed.", e);
@@ -79,6 +88,7 @@ public class PostDetailsEspressoTests {
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockPost, false));
         onView(withId(R.id.acceptButton)).check(matches(isDisplayed())).perform(click());
         onView(withId(R.id.deleteButton)).check(matches(not(isDisplayed())));
+        onView(withId(R.id.ratingFragment)).check(matches(not(isDisplayed())));
 
         verify(mockPost).updateAcceptedTag(any(FirebaseCallback.class), any(AuthManager.class));
     }
@@ -88,6 +98,7 @@ public class PostDetailsEspressoTests {
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockPost, true));
         onView(withId(R.id.acceptButton)).check(matches(not(isDisplayed())));
         onView(withId(R.id.deleteButton)).check(matches(isDisplayed())).perform(click());
+        onView(withId(R.id.ratingFragment)).check(matches(not(isDisplayed())));
 
         verify(mockPost).updateDeletedTag(any(FirebaseCallback.class));
     }
@@ -106,5 +117,32 @@ public class PostDetailsEspressoTests {
         onView(withId(R.id.acceptButton)).check(matches(isDisplayed())).perform(click());
 
         verify(mockPost).updateAcceptedTag(any(FirebaseCallback.class), any(AuthManager.class));
+    }
+
+    @Test
+    public void testUserSeesRatingFragment() {
+        mockPost.completed = true;
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockPost, true));
+        onView(withId(R.id.acceptButton)).check(matches(not(isDisplayed())));
+        onView(withId(R.id.deleteButton)).check(matches(not(isDisplayed())));
+        onView(withId(R.id.ratingFragment)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void testUserPositiveRating() {
+        mockPost.completed = true;
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockPost, false));
+        onView(withId(R.id.positiveButton)).check(matches(isDisplayed())).perform(click());
+        onView(withId(R.id.ratingHeading)).check(matches(withText(R.string.rating_thanks)));
+        onView(withId(R.id.positiveRating)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void testUserNegativeRating() {
+        mockPost.completed = true;
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockPost, false));
+        onView(withId(R.id.negativeButton)).check(matches(isDisplayed())).perform(click());
+        onView(withId(R.id.ratingHeading)).check(matches(withText(R.string.rating_thanks)));
+        onView(withId(R.id.negativeRating)).check(matches(isDisplayed()));
     }
 }
