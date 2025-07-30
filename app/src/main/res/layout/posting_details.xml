@@ -28,8 +28,7 @@
             android:id="@+id/appLogo"
             android:src="@drawable/qcash_logo"
             android:layout_width="145dp"
-            android:layout_height="80dp"
-            android:contentDescription="@string/logo_description"/>
+            android:layout_height="80dp"/>
 
         <!-- Used to space logo from end -->
         <View
@@ -305,7 +304,7 @@
                         android:layout_height="56dp"
                         android:backgroundTint="@color/company_mint"
                         android:textColor="@color/white"
-                        android:text="Accept"
+                        android:text="@string/accept_button"
                         android:textStyle="bold"
                         android:textSize="18sp"
                         android:visibility="gone"
@@ -320,7 +319,7 @@
                         android:layout_height="56dp"
                         android:backgroundTint="@color/red"
                         android:textColor="@color/white"
-                        android:text="Delete"
+                        android:text="@string/delete_button"
                         android:textStyle="bold"
                         android:textSize="18sp"
                         android:visibility="gone"
@@ -335,7 +334,7 @@
                         android:layout_height="56dp"
                         android:backgroundTint="@color/company_slate"
                         android:textColor="@color/white"
-                        android:text="Complete"
+                        android:text="@string/complete_button"
                         android:textStyle="bold"
                         android:textSize="18sp"
                         android:visibility="gone"
@@ -385,42 +384,27 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:layout_margin="10dp"
                             android:gravity="center"
                             android:orientation="horizontal">
 
-                            <Button
+                            <ImageButton
                                 android:id="@+id/positiveButton"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_margin="5dp"
-                                android:backgroundTint="@color/company_mint"
-                                android:text="Good"/>
+                                android:src="@drawable/positive_button"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_marginEnd="20dp"
+                                android:scaleType="fitCenter"
+                                android:background="@null"/>
 
-                            <Button
+                            <ImageButton
                                 android:id="@+id/negativeButton"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_margin="5dp"
-                                android:backgroundTint="@color/red"
-                                android:text="Bad"/>
-
-                            <Button
-                                android:id="@+id/positiveRating"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_margin="5dp"
-                                android:backgroundTint="@color/company_mint"
-                                android:text="Good"
-                                android:visibility="gone"/>
-
-                            <Button
-                                android:id="@+id/negativeRating"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_margin="5dp"
-                                android:backgroundTint="@color/red"
-                                android:text="Bad"
-                                android:visibility="gone"/>
+                                android:src="@drawable/negative_button"
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_marginStart="20dp"
+                                android:scaleType="fitCenter"
+                                android:background="@null"/>
                         </LinearLayout>
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -428,35 +412,33 @@
                 <!-- View employer profile -->
                 <Button
                     android:id="@+id/employerProfileButton"
-                    android:layout_width="372dp"
-                    android:layout_height="50dp"
-                    android:layout_gravity="bottom|center"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
                     android:backgroundTint="@color/company_mint"
                     android:text="@string/view_employer_profile"
                     android:textColor="@color/white"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"/>
                 <!-- View employee profile -->
                 <Button
                     android:id="@+id/employeeProfileButton"
-                    android:layout_width="372dp"
-                    android:layout_height="50dp"
-                    android:layout_gravity="bottom|center"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
                     android:backgroundTint="@color/company_mint"
                     android:text="@string/view_employee_profile"
                     android:textColor="@color/white"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"/>
             </LinearLayout>
         </ScrollView>
     </androidx.cardview.widget.CardView>
@@ -481,8 +463,7 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/home_button_description"/>
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/profileButton"
@@ -493,8 +474,7 @@
             android:scaleType="fitCenter"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
-            android:background="@null"
-            android:contentDescription="@string/profile_button_description"/>
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/postingsButton"
@@ -503,7 +483,6 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/postings_button_description"/>
+            android:background="@null"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

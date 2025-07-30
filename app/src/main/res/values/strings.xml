@@ -22,27 +22,19 @@
     <string name="reset_password_button">Reset Password</string>
     <string name="create_account_button">Create an Account</string>
     <string name="post_job_button">Post Job</string>
-    <string name="edit_photo_icon">Edit Photo</string>
     <string name="paypal_button">Add PayPal Account</string>
     <string name="fav_employers_button">Favourite Employers</string>
     <string name="fav_job_type_button">Favourite Job Types</string>
     <string name="apply_filter_button">Apply Filters</string>
     <string name="clear_filter_button">Clear Filters</string>
-
-    <string name="logo_description">Quick Cash logo</string>
-    <string name="profile_icon_description">User profile icon</string>
-    <string name="logout_button_description">Logout button</string>
-    <string name="home_button_description">Homepage button</string>
-    <string name="profile_button_description">Account profile page button</string>
-    <string name="postings_button_description">Postings page button</string>
-    <string name="filter_button_description">Filter button</string>
-    <string name="search_button_description">Search button</string>
+    <string name="edit_toggle_button">Edit</string>
+    <string name="save_button">Save</string>
+    <string name="accept_button">Accept</string>
+    <string name="delete_button">Delete</string>
+    <string name="complete_button">Complete</string>
 
     <string name="welcome_message">Welcome,</string>
     <string name="tmp_account_name">User Name!</string>
-    <string name="tmp_stars">★★★★☆</string>
-    <string name="tmp_rating">4.0</string>
-    <string name="tmp_income">$1234.56</string>
 
     <string name="active_jobs_title">Current Jobs</string>
     <string name="completed_jobs_title">Completed Jobs</string>
@@ -80,6 +72,7 @@
     <string name="rating_thanks">Thank you for your feedback!</string>
     <string name="add_to_favourites">Add to Favourites</string>
     <string name="previously_completed_jobs">Previously Completed Jobs</string>
+    <string name="job_posts_history">Job Posts History</string>
     <string name="recommended_for_title">Recommended For:</string>
     <string name="view_employer_profile">View Employer Profile</string>
     <string name="view_employee_profile">View Employee Profile</string>
