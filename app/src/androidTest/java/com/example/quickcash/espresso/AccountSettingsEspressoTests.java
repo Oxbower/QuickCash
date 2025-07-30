@@ -91,6 +91,7 @@ public class AccountSettingsEspressoTests {
         onView(withId(R.id.nameField)).check(matches(isDisplayed()));
         onView(withId(R.id.emailField)).check(matches(isDisplayed()));
         onView(withId(R.id.phoneField)).check(matches(isDisplayed()));
+        onView(withId(R.id.radiusField)).check(matches(isDisplayed()));
         onView(withId(R.id.addPayPalButton)).check(matches(isDisplayed()));
     }
 

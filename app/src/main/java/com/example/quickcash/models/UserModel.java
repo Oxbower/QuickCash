@@ -18,6 +18,8 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     public String phoneNumber;
     public String name;
     public String role;
+    public double latitude;
+    public double longitude;
     public int locationRadius;
     public int upRatings;
     public int downRatings;

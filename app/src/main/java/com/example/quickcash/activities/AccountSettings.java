@@ -77,7 +77,7 @@ public class AccountSettings extends RunApp {
             nameField.setText(userModel.name);
             emailField.setText(userModel.email);
             phoneField.setText(userModel.phoneNumber);
-            radiusField.setText(userModel.locationRadius);
+            radiusField.setText(String.format("%s", userModel.locationRadius));
         }
     }
 

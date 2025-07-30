@@ -67,6 +67,9 @@ public class JobPost extends RunApp {
 
     private ArrayAdapter<String> addressAdapter;
     private String addressChosen;
+    private List<Address> addresses;
+    private double addressLatitude;
+    private double addressLongitude;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -218,7 +221,7 @@ public class JobPost extends RunApp {
                     FirebaseCallback<List<Address>> callback = new FirebaseCallback<List<Address>>() {
                         @Override
                         public void onSuccess(Response<List<Address>> response) {
-                            List<Address> addresses = response.data;
+                            addresses = response.data;
                             List<String> parsedAddress = new ArrayList<>();
 
                             for (Address address : addresses) {
@@ -254,6 +257,8 @@ public class JobPost extends RunApp {
             String selectedItem = (String) parent.getItemAtPosition(position);
             location.setAdapter(null);
             addressChosen = selectedItem;
+            addressLatitude = addresses.get(position).getLatitude();
+            addressLongitude = addresses.get(position).getLongitude();
         });
 
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
@@ -313,10 +318,9 @@ public class JobPost extends RunApp {
                 categoryText,
                 dateText,
                 urgencyText);
-        double lat = locationService.getUserLatitude();
-        double lon = locationService.getUserLongitude();
-        post.setLongitude(lon);
-        post.setLatitude(lat);
+
+        post.setLongitude(addressLongitude);
+        post.setLatitude(addressLatitude);
         this.controller.createNewPost(firebaseResponse, post);
     }
 }
