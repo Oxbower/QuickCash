@@ -36,7 +36,9 @@ import org.json.JSONObject;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PostDetails extends RunApp {
     private Context viewContext;
@@ -223,7 +225,6 @@ public class PostDetails extends RunApp {
 
     public void onClickComplete() {
         processPayment();
-
     }
 
     public void onClickPositiveRating() {
@@ -318,6 +319,7 @@ public class PostDetails extends RunApp {
                                 FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
                                     @Override
                                     public void onSuccess(Response<PostModel> response) {
+                                        addToTotalIncome();
                                         moveToDashboardActivity(viewContext);
                                     }
 
@@ -347,5 +349,36 @@ public class PostDetails extends RunApp {
         intent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, payPalConfiguration);
         intent.putExtra(PaymentActivity.EXTRA_PAYMENT, payment);
         payPalActivityResultLauncher.launch(intent);
+    }
+
+    protected void addToTotalIncome() {
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(post.employeeId);
+
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<UserModel> response) {
+                UserModel newUser = response.data;
+                float pay = Float.parseFloat(post.pay.replace("$", ""));
+                float newTotalIncome = newUser.totalIncome + pay;
+
+                FirebaseCallback<Void> firebaseUserResponse = new FirebaseCallback<>() {
+                    @Override
+                    public void onSuccess(Response<Void> response) {}
+
+                    @Override
+                    public void onError(Response<Void> response) {}
+                };
+
+                Map<String, Object> fieldsToUpdate = new HashMap<>();
+                fieldsToUpdate.put(FieldConstants.UserModelAttributes.TOTAL_INCOME, newTotalIncome);
+                newUser.updateUserInformation(firebaseUserResponse, nestedDoc, fieldsToUpdate);
+            }
+
+            @Override
+            public void onError(Response<UserModel> response) {}
+        };
+
+        otherUser.readDocument(firebaseResponse, nestedDoc, UserModel.class);
     }
 }

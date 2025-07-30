@@ -35,9 +35,11 @@ public class AccountSettings extends RunApp {
     private UserValidation validator;
 
     private LinearLayout favoriteJobCategories;
+    private LinearLayout totalIncomeContainer;
     private TextView statusLabel;
     private TextView accountName;
     private TextView userRating;
+    private TextView incomeAmount;
     private TextView favUsersTitle;
     private EditText nameField;
     private EditText emailField;
@@ -75,6 +77,10 @@ public class AccountSettings extends RunApp {
 
             accountName.setText(userModel.name);
             userRating.setText(userModel.getPercentPositive());
+            if (userModel.role.equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) {
+                totalIncomeContainer.setVisibility(View.VISIBLE);
+                incomeAmount.setText(String.format("$%.2f", userModel.totalIncome));
+            }
             nameField.setText(userModel.name);
             emailField.setText(userModel.email);
             phoneField.setText(userModel.phoneNumber);
@@ -100,6 +106,10 @@ public class AccountSettings extends RunApp {
 
         accountName.setText(userModel.name);
         userRating.setText(userModel.getPercentPositive());
+        if (userModel.role.equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) {
+            totalIncomeContainer.setVisibility(View.VISIBLE);
+            incomeAmount.setText(String.format("$%.2f", userModel.totalIncome));
+        }
         nameField.setText(userModel.name);
         emailField.setText(userModel.email);
         phoneField.setText(userModel.phoneNumber);
@@ -110,6 +120,7 @@ public class AccountSettings extends RunApp {
         favoriteJobCategories = findViewById(R.id.favoriteJobTypes);
         statusLabel = findViewById(R.id.statusLabel);
         accountName = findViewById(R.id.accountName);
+        incomeAmount = findViewById(R.id.incomeAmount);
         favUsersTitle = findViewById(R.id.favouriteUsersTitle);
         nameField = findViewById(R.id.nameField);
         emailField = findViewById(R.id.emailField);
@@ -123,6 +134,7 @@ public class AccountSettings extends RunApp {
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
         userRecycler = findViewById(R.id.usersRecyclerView);
+        totalIncomeContainer = findViewById(R.id.totalIncomeContainer);
     }
 
     private void setupListeners() {
