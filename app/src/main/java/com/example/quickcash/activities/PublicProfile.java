@@ -14,7 +14,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.DashboardController;
+import com.example.quickcash.controllers.FavouriteController;
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.FavouriteModel;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -37,15 +39,19 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     private DashboardController controller;
     private PostController postController;
     private DashboardValidation validator;
+    private FavouriteController favouriteController;
+
 
     private TextView accountName;
     private TextView userRating;
     private LinearLayout totalIncomeLayout;
+    private TextView postsTitle;
     private TextView completedJobsEmpty;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
     private Button addToFavButton;
+    private TextView statusLabel;
     private RecyclerView completedJobsContent;
     private String otherUserID;
 
@@ -72,6 +78,7 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         // Used when regularly running app.
         this.controller = new DashboardController(this.authManager);
         this.postController = new PostController(this.authManager);
+        this.favouriteController = new FavouriteController(this.authManager);
         this.validator = new DashboardValidation();
     }
 
@@ -89,39 +96,48 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         accountName = findViewById(R.id.accountName);
         userRating = findViewById(R.id.userRating);
         totalIncomeLayout = findViewById(R.id.totalIncomeContainer);
+        postsTitle = findViewById(R.id.pastJobsTitle);
         completedJobsEmpty = findViewById(R.id.pastJobsEmpty);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
         addToFavButton = findViewById(R.id.addFavouritesButton);
+        addToFavButton.setVisibility(View.GONE);
+        statusLabel = findViewById(R.id.statusLabel);
         completedJobsContent = findViewById(R.id.pastJobsRecyclerView);
     }
 
     private void setupListeners() {
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
-        //TODO: logic for ↴
-        //addToFavButton.setOnClickListener(v -> PublicProfileController.addToFavourites());
-
         postingsButton.setOnClickListener(v -> {
-            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
-            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
+            if (authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
+            if (authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
         });
     }
 
-    public void profileSwitcher() {
-        String userRole = controller.getUserRole();
-        String validatedRole = validator.isUserType(controller.getCurrentUser());
+    private void setupAddToFavouritesListener(String otherUserID) {
+        addToFavButton.setOnClickListener(v -> {
+            favouriteController.addToFavourites(otherUserID, new FirebaseCallback<>() {
+                @Override
+                public void onSuccess(Response<FavouriteModel> response) {
+                    addToFavButton.setEnabled(false);
+                    String currentUserRole = authManager.getUserModel().role;
+                    String message = currentUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ? EnvironmentConstants.EMPLOYEE_ADDED_TO_FAVOURITES : EnvironmentConstants.EMPLOYER_ADDED_TO_FAVOURITES;
+                    statusLabel.setText(message);
+                    statusLabel.setVisibility(View.VISIBLE);
+                }
 
-        if (!validatedRole.equals(userRole)) {
-            Logger.error(EnvironmentConstants.VALIDATOR_TAG, String.format("Fatal Error: Role: %s is not possible to attain", validatedRole));
-            moveToLoginActivity(this);
-        }
-
-        profileSwitcher(userRole);
+                @Override
+                public void onError(Response<FavouriteModel> response) {
+                    statusLabel.setText(EnvironmentConstants.FAILED_TO_ADD_TO_FAVOURITES);
+                    statusLabel.setVisibility(View.VISIBLE);
+                }
+            });
+        });
     }
-
     public void profileSwitcher(String userRole) {
+        userRole = authManager.getUserModel().role;
         boolean isEmployer = userRole != null && userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
         postingsButton.setImageResource(isEmployer ? R.drawable.create_post_button : R.drawable.postings_button);
         totalIncomeLayout.setVisibility(isEmployer ? View.GONE : View.VISIBLE);
@@ -143,32 +159,6 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         }
     }
 
-    private void loadEmployerPosts () {
-        List<PostModel> posts = postController.allPosts;
-        Map<String, Object> filters = new HashMap<>();
-
-        filters.put(FieldConstants.PostModelAttributes.EMPLOYER_ID, otherUserID);
-        filters.put(FieldConstants.PostModelAttributes.ACCEPTED, true);
-        filters.put(FieldConstants.PostModelAttributes.DELETED, false);
-        filters.put(FieldConstants.PostModelAttributes.COMPLETED, true);
-        List<PostModel> completedJobsList = postController.dynamicFiltering(filters, posts);
-
-        if (!completedJobsList.isEmpty()) viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, completedJobsList);
-    }
-
-    private void loadEmployeePosts () {
-        List<PostModel> posts = postController.allPosts;
-        Map<String, Object> filters = new HashMap<>();
-
-        filters.put(FieldConstants.PostModelAttributes.EMPLOYEE_ID, otherUserID);
-        filters.put(FieldConstants.PostModelAttributes.ACCEPTED, true);
-        filters.put(FieldConstants.PostModelAttributes.DELETED, false);
-        filters.put(FieldConstants.PostModelAttributes.COMPLETED, true);
-        List<PostModel> completedJobsList = postController.dynamicFiltering(filters, posts);
-
-        if (!completedJobsList.isEmpty()) viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, completedJobsList);
-    }
-
     public void onLoad() {
         FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
@@ -176,24 +166,32 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
                 UserModel user = response.data;
                 controller.setCurrentUser(user);
 
+                if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
+                    postsTitle.setText(R.string.job_posts_history);
+                } else {
+                    postsTitle.setText(R.string.previously_completed_jobs);
+                }
+
                 if (accountName != null) accountName.setText(controller.getUserName());
                 userRating.setText(user.getPercentPositive());
-                profileSwitcher();
+                profileSwitcher(authManager.getUserModel().role);
+                addToFavouriteHandler(otherUserID);
 
-                FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {
+                FirebaseCallback<List<PostModel>> postCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<List<PostModel>> response) {
-                        boolean isEmployer = user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
-
-                        if (isEmployer) loadEmployerPosts();
-                        else loadEmployeePosts();
+                        viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, response.data);
                     }
 
                     @Override
                     public void onError(Response<List<PostModel>> response) {}
                 };
 
-                postController.compilePostingsList(firebaseResponse);
+                if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
+                    postController.getPostByPoster(otherUserID, postCallback);
+                } else {
+                    postController.getCompletedJobsByEmployee(otherUserID, postCallback);
+                }
             }
 
             @Override
@@ -212,5 +210,28 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     public void onItemClick(JobSearchRecycler recycler, View view, int position) {
         PostModel selected = recycler.getPost(position);
         showItemDetails(viewContext, selected);
+    }
+
+    public void addToFavouriteHandler(String otherUserID) {
+        String loggedInUser = authManager.getUID();
+        String loggedInUserRole = authManager.getUserModel().role;
+
+        String employerId = loggedInUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ? loggedInUser : otherUserID;
+        String employeeId = loggedInUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ? otherUserID : loggedInUser;
+
+        postController.checkIfUsersWorkedTogether(employerId, employeeId, new FirebaseCallback<Boolean>() {
+            @Override
+            public void onSuccess(Response<Boolean> response) {
+                if(response.data) {
+                    addToFavButton.setVisibility(View.VISIBLE);
+                    setupAddToFavouritesListener(otherUserID);
+                } else {
+                    addToFavButton.setVisibility(View.GONE);
+                }
+            }
+
+            @Override
+            public void onError(Response<Boolean> response) {}
+        });
     }
 }

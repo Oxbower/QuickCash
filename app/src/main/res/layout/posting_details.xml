@@ -412,35 +412,33 @@
                 <!-- View employer profile -->
                 <Button
                     android:id="@+id/employerProfileButton"
-                    android:layout_width="372dp"
-                    android:layout_height="50dp"
-                    android:layout_gravity="bottom|center"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
                     android:backgroundTint="@color/company_mint"
                     android:text="@string/view_employer_profile"
                     android:textColor="@color/white"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"/>
                 <!-- View employee profile -->
                 <Button
                     android:id="@+id/employeeProfileButton"
-                    android:layout_width="372dp"
-                    android:layout_height="50dp"
-                    android:layout_gravity="bottom|center"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
                     android:backgroundTint="@color/company_mint"
                     android:text="@string/view_employee_profile"
                     android:textColor="@color/white"
-                    android:textSize="20sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"/>
             </LinearLayout>
         </ScrollView>
     </androidx.cardview.widget.CardView>
