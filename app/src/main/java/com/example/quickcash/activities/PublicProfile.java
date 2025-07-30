@@ -38,8 +38,8 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     private Context viewContext;
     private DashboardController controller;
     private PostController postController;
-    private DashboardValidation validator;
     private FavouriteController favouriteController;
+    private UserModel user;
 
 
     private TextView accountName;
@@ -63,13 +63,13 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
 
         viewContext = PublicProfile.this;
         this.initializeUI();
-        this.setupListeners();
 
         boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
         this.otherUserID = getIntent().getStringExtra("user");
 
         if (!isDebug) {
             dependencyInjection();
+            this.setupListeners();
             onLoad();
         }
     }
@@ -79,16 +79,17 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         this.controller = new DashboardController(this.authManager);
         this.postController = new PostController(this.authManager);
         this.favouriteController = new FavouriteController(this.authManager);
-        this.validator = new DashboardValidation();
+        this.user = new UserModel();
     }
 
-    public void dependencyInjection(AuthManager authManager, PostController postController, DashboardController controller) {
+    public void dependencyInjection(AuthManager authManager, PostController postController, DashboardController controller, String otherUserID, UserModel user) {
         // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = controller;
         this.postController = postController;
-        this.validator = new DashboardValidation();
-
+        this.otherUserID = otherUserID;
+        this.user = user;
+        setupListeners();
         onLoad();
     }
 
@@ -102,7 +103,7 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
         addToFavButton = findViewById(R.id.addFavouritesButton);
-        addToFavButton.setVisibility(View.GONE);
+//        addToFavButton.setVisibility(View.GONE);
         statusLabel = findViewById(R.id.statusLabel);
         completedJobsContent = findViewById(R.id.pastJobsRecyclerView);
     }
@@ -136,11 +137,12 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
             });
         });
     }
+
     public void profileSwitcher(String userRole) {
         userRole = authManager.getUserModel().role;
         boolean isEmployer = userRole != null && userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
-        postingsButton.setImageResource(isEmployer ? R.drawable.create_post_button : R.drawable.postings_button);
-        totalIncomeLayout.setVisibility(isEmployer ? View.GONE : View.VISIBLE);
+        postingsButton.setImageResource(isEmployer ? R.drawable.postings_button : R.drawable.create_post_button);
+        totalIncomeLayout.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
     private void viewRecyclerPopulator(RecyclerView recyclerView, TextView viewMessage, List<PostModel> posts) {
@@ -174,13 +176,14 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
 
                 if (accountName != null) accountName.setText(controller.getUserName());
                 userRating.setText(user.getPercentPositive());
+                Logger.info("AAAAAAAAAAAAAAAAAAAAAAAAAAAAA", authManager.getUserModel().role);
                 profileSwitcher(authManager.getUserModel().role);
                 addToFavouriteHandler(otherUserID);
 
                 FirebaseCallback<List<PostModel>> postCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<List<PostModel>> response) {
-                        viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, response.data);
+//                        viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, response.data);
                     }
 
                     @Override
@@ -200,7 +203,6 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
             }
         };
 
-        UserModel user = new UserModel();
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(otherUserID);
         user.readDocument(firebaseResponse, nestedDoc, UserModel.class);
@@ -215,23 +217,25 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     public void addToFavouriteHandler(String otherUserID) {
         String loggedInUser = authManager.getUID();
         String loggedInUserRole = authManager.getUserModel().role;
+        addToFavButton.setVisibility(View.VISIBLE);
+        setupAddToFavouritesListener(otherUserID);
 
         String employerId = loggedInUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ? loggedInUser : otherUserID;
         String employeeId = loggedInUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ? otherUserID : loggedInUser;
 
-        postController.checkIfUsersWorkedTogether(employerId, employeeId, new FirebaseCallback<Boolean>() {
-            @Override
-            public void onSuccess(Response<Boolean> response) {
-                if(response.data) {
-                    addToFavButton.setVisibility(View.VISIBLE);
-                    setupAddToFavouritesListener(otherUserID);
-                } else {
-                    addToFavButton.setVisibility(View.GONE);
-                }
-            }
-
-            @Override
-            public void onError(Response<Boolean> response) {}
-        });
+//        postController.checkIfUsersWorkedTogether(employerId, employeeId, new FirebaseCallback<Boolean>() {
+//            @Override
+//            public void onSuccess(Response<Boolean> response) {
+//                if(response.data) {
+//                    addToFavButton.setVisibility(View.VISIBLE);
+//                    setupAddToFavouritesListener(otherUserID);
+//                } else {
+//                    addToFavButton.setVisibility(View.GONE);
+//                }
+//            }
+//
+//            @Override
+//            public void onError(Response<Boolean> response) {}
+//        });
     }
 }

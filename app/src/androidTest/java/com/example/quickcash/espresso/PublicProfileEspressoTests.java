@@ -9,11 +9,13 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
@@ -36,6 +38,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class PublicProfileEspressoTests {
@@ -46,13 +49,12 @@ public class PublicProfileEspressoTests {
 
     private DashboardController mockDashboardController;
     private AuthManager mockAuthManager;
-    private UserController userControllerMock;
     private PostController mockPostController;
     public UserModel fakeEmployeeUser;
     public UserModel fakeEmployerUser;
     public DashboardValidation dashboardValidation;
 
-    private void mockCallback(UserModel user) {
+    private void mockCallback(UserModel user, List<PostModel> posts) {
         doAnswer(invoke -> {
             FirebaseCallback<UserModel> callback = invoke.getArgument(0);
             callback.onSuccess(new Response<>(true, user, ResponseTypes.SUCCESS));
@@ -64,6 +66,18 @@ public class PublicProfileEspressoTests {
             callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             return null;
         }).when(mockPostController).compilePostingsList(any(FirebaseCallback.class));
+
+        doAnswer(invoke -> {
+            FirebaseCallback<List<PostModel>> callback = invoke.getArgument(1);
+            callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+            return null;
+        }).when(mockPostController).getPostByPoster(any(), any(FirebaseCallback.class));
+
+        doAnswer(invoke -> {
+            FirebaseCallback<List<PostModel>> callback = invoke.getArgument(1);
+            callback.onSuccess(new Response<>(true, posts, ResponseTypes.SUCCESS));
+            return null;
+        }).when(mockPostController).getCompletedJobsByEmployee(any(), any(FirebaseCallback.class));
     }
 
     private void setCurrentUser(UserModel[] storedUser) {
@@ -71,10 +85,21 @@ public class PublicProfileEspressoTests {
             storedUser[0] = invoke.getArgument(0);
             return null;
         }).when(mockDashboardController).setCurrentUser(any(UserModel.class));
+    }
 
-        when(mockDashboardController.getUserName()).thenAnswer(invoke -> storedUser[0].name);
-        when(mockDashboardController.getUserRole()).thenAnswer(invoke -> storedUser[0].role);
-        when(mockDashboardController.getCurrentUser()).thenAnswer(invoke -> storedUser[0]);
+    private void setMockUser(UserModel[] storedUser) {
+        when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
+        when(mockAuthManager.getUserModel()).thenReturn(storedUser[0]);
+        when(mockDashboardController.getUserName()).thenReturn(TestConstants.ValidUser.NAME);
+
+    }
+
+    private void mockUserCallback(UserModel user) {
+        doAnswer(invoke -> {
+            FirebaseCallback<UserModel> callback = invoke.getArgument(0);
+            callback.onSuccess(new Response<>(true, user, ResponseTypes.SUCCESS));
+            return null;
+        }).when(user).readDocument(any(FirebaseCallback.class), any(List.class), any());
     }
 
     @Before
@@ -88,40 +113,64 @@ public class PublicProfileEspressoTests {
             mockAuthManager = mock(AuthManager.class);
             when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
 
-            fakeEmployeeUser = new UserModel();
-            fakeEmployerUser = new UserModel();
+            fakeEmployeeUser = mock(UserModel.class);
+            fakeEmployerUser = mock(UserModel.class);
 
-            fakeEmployeeUser.setUserModel(
-                    TestConstants.ValidUser.EMAIL,
-                    TestConstants.ValidUser.PASSWORD,
-                    TestConstants.ValidUser.NAME,
-                    TestConstants.ValidUser.PHONE_NUMBER,
-                    TestConstants.ValidUser.ROLE_EMPLOYEE);
-            fakeEmployerUser.setUserModel(
-                    TestConstants.ValidUser.EMAIL,
-                    TestConstants.ValidUser.PASSWORD,
-                    TestConstants.ValidUser.NAME,
-                    TestConstants.ValidUser.PHONE_NUMBER,
-                    TestConstants.ValidUser.ROLE_EMPLOYER);
+            fakeEmployerUser.email = TestConstants.ValidUser.EMAIL;
+            fakeEmployerUser.password = TestConstants.ValidUser.PASSWORD;
+            fakeEmployerUser.name = TestConstants.ValidUser.NAME;
+            fakeEmployerUser.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
+            fakeEmployerUser.role = TestConstants.ValidUser.ROLE_EMPLOYER;
+
+            fakeEmployeeUser.email = TestConstants.ValidUser.EMAIL;
+            fakeEmployeeUser.password = TestConstants.ValidUser.PASSWORD;
+            fakeEmployeeUser.name = TestConstants.ValidUser.NAME;
+            fakeEmployeeUser.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
+            fakeEmployeeUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
 
             fakeEmployerUser.setAuthManager(mockAuthManager);
             fakeEmployeeUser.setAuthManager(mockAuthManager);
 
-            final UserModel[] storedUser = new UserModel[1];
-            this.setCurrentUser(storedUser);
-            this.mockCallback(fakeEmployeeUser);
+            List<PostModel> posts = getPosts();
 
-            publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+            final UserModel[] storedUser = new UserModel[1];
+            storedUser[0] = fakeEmployeeUser;
+            this.setCurrentUser(storedUser);
+            this.mockCallback(fakeEmployeeUser, posts);
+            setMockUser(storedUser);
+            publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, TestConstants.ValidUser.UID, fakeEmployeeUser));
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate dashboard mock controller. Aborting...");
-            throw new Exception(String.format("Dashboard espresso test aborted; mock failed, %s.", e));
+            throw new Exception(String.format("Public profile espresso test aborted; mock failed, %s.", e));
         }
+    }
+
+    @NonNull
+    private static List<PostModel> getPosts() {
+        PostModel post = new PostModel();
+        post.setPostModel(
+                TestConstants.JobPost1.TITLE,
+                TestConstants.JobPost1.ADDRESS,
+                TestConstants.JobPost1.DURATION,
+                TestConstants.JobPost1.DURATION_UNIT,
+                TestConstants.JobPost1.RATE,
+                TestConstants.JobPost1.PAY,
+                TestConstants.JobPost1.DESCRIPTION,
+                TestConstants.JobPost1.JOB_TYPE,
+                TestConstants.JobPost1.START_DATE,
+                TestConstants.JobPost1.URGENCY);
+        post.setEmployerID(TestConstants.JobPost1.POSTER_ID);
+        post.setEmployerName(TestConstants.JobPost1.POSTER_NAME);
+        List<PostModel> posts = new ArrayList<>();
+        posts.add(post);
+        return posts;
     }
 
     @Test
     public void checkUIExistsForEmployeePublicProfile() {
-        this.mockCallback(fakeEmployeeUser);
-        publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+        this.mockCallback(fakeEmployeeUser, getPosts());
+        mockUserCallback(fakeEmployeeUser);
+        publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, TestConstants.ValidUser.UID, fakeEmployeeUser));
 
         onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
@@ -139,8 +188,8 @@ public class PublicProfileEspressoTests {
 
     @Test
     public void checkUIExistsForEmployerPublicProfile() {
-        this.mockCallback(fakeEmployerUser);
-        publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+        this.mockCallback(fakeEmployerUser, getPosts());
+        publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, TestConstants.ValidUser.UID, fakeEmployerUser));
 
         onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
@@ -157,8 +206,8 @@ public class PublicProfileEspressoTests {
 
     @Test
     public void checkAddToFavouritesButtonForEmployee() {
-        this.mockCallback(fakeEmployeeUser);
-        publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+        this.mockCallback(fakeEmployeeUser, getPosts());
+        publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, TestConstants.ValidUser.UID, fakeEmployeeUser));
 
         onView(withId(R.id.addFavouritesButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.EMPLOYEE_ADDED_TO_FAVOURITES)));
@@ -167,8 +216,8 @@ public class PublicProfileEspressoTests {
 
     @Test
     public void checkAddToFavouritesButtonForEmployer() {
-        this.mockCallback(fakeEmployerUser);
-        publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+        this.mockCallback(fakeEmployerUser, getPosts());
+        publicProfileActivity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, TestConstants.ValidUser.UID, fakeEmployerUser));
 
         onView(withId(R.id.addFavouritesButton)).perform(click());
         onView(withId(R.id.statusLabel)).check(matches(withText(EnvironmentConstants.EMPLOYER_ADDED_TO_FAVOURITES)));
