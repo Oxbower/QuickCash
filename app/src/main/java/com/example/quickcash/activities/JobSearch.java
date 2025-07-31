@@ -4,6 +4,7 @@ import android.content.Context;
 import android.location.Address;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
+import android.location.Location;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -97,10 +98,10 @@ public class JobSearch extends RunApp {
         this.controller = new PostController(this.authManager);
         locationService.getCurrentUserLocation(new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<Address> response) {}
+            public void onSuccess(Response<Location> response) {}
 
             @Override
-            public void onError(Response<Address> response) {}
+            public void onError(Response<Location> response) {}
         });
 
         onLoad();
@@ -260,7 +261,6 @@ public class JobSearch extends RunApp {
         minDuration.setText("");
         maxDuration.setText("");
         durationUnitsFilter.setSelection(0);
-        urgencyFilter.setSelection(0);
         postResults.clear();
         postResults.addAll(controller.openPosts);
         viewRecyclerPopulator(postResults);

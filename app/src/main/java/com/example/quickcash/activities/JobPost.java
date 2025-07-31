@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
 import android.location.Address;
+import android.location.Location;
 import android.location.LocationManager;
 import android.os.Bundle;
 import android.os.Handler;
@@ -107,13 +108,12 @@ public class JobPost extends RunApp {
         this.notificationsController = new NotificationsController();
         this.loadNotifications();
         this.validator = new PostValidation();
-        locationService.getCurrentUserLocation(new FirebaseCallback<Address>() {
+        locationService.getCurrentUserLocation(new FirebaseCallback<>() {
             @Override
-            public void onSuccess(Response<Address> resp) {}
+            public void onSuccess(Response<Location> resp) {}
             @Override
-            public void onError(Response<Address> resp) {}
+            public void onError(Response<Location> resp) {}
         });
-
     }
 
     public void dependencyInjection(PostController controller, NotificationsController notificationsController, LocationServices locationService, String locationTest) {
