@@ -396,7 +396,6 @@ public class AccountSettings extends RunApp {
                             UserModel favouriteUser = response.data;
                             favouriteUsersCollection.add(favouriteUser);
                             remainingItems[0] -= 1;
-                            Logger.info("USERCOUNT", "" + remainingItems[0]);
 
                             if (remainingItems[0] <= 0)
                                 viewRecyclerPopulator(userRecycler, statusLabel);
