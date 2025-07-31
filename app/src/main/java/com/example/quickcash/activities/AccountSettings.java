@@ -22,11 +22,12 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.UserValidation;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class AccountSettings extends RunApp {
@@ -225,6 +226,7 @@ public class AccountSettings extends RunApp {
     private void togglePaypalButton() {
         if (userModel.linkedPayPal) {
             addPayPalButton.setText(EnvironmentConstants.PAYPAL_LINKED);
+            Logger.info("NOW LOOK HERE", "PAYPAL NONSENSE");
             addPayPalButton.setEnabled(false);
             addPayPalButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.company_mint));
         }
@@ -251,6 +253,7 @@ public class AccountSettings extends RunApp {
         FirebaseCallback<UserModel> response = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<UserModel> response) {
+                Logger.info("LOOK OVER HERE", "HELP ME");
                 togglePaypalButton();
             }
 
@@ -260,6 +263,6 @@ public class AccountSettings extends RunApp {
 
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(authManager.getUID());
-        userModel.linkPaypal(response, nestedDoc);
+        userModel.linkPayPal(response, nestedDoc);
     }
 }

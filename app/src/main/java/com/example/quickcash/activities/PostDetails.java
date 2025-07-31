@@ -359,8 +359,8 @@ public class PostDetails extends RunApp {
             @Override
             public void onSuccess(Response<UserModel> response) {
                 UserModel newUser = response.data;
-                float pay = Float.parseFloat(post.pay.replace("$", ""));
-                float newTotalIncome = newUser.totalIncome + pay;
+                double pay = Float.parseFloat(post.pay.replace("$", ""));
+                double newTotalIncome = newUser.totalIncome + pay;
 
                 FirebaseCallback<Void> firebaseUserResponse = new FirebaseCallback<>() {
                     @Override
