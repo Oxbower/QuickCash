@@ -47,7 +47,7 @@ import java.util.List;
 
 public class PublicProfileEspressoTests {
     @Rule
-    public ActivityScenarioRule<PublicProfile> publicProfileActivity = new ActivityScenarioRule<PublicProfile>(PublicProfile.class);
+    public ActivityScenarioRule<PublicProfile> publicProfileActivity = new ActivityScenarioRule<>(PublicProfile.class);
     private DashboardController mockDashboardController;
     private FavouriteController mockFavouriteController;
     private AuthManager mockAuthManager;
@@ -142,6 +142,8 @@ public class PublicProfileEspressoTests {
             fakeEmployerUser.upRatings = TestConstants.ValidUser.UP_RATINGS;
             fakeEmployerUser.downRatings = TestConstants.ValidUser.DOWN_RATINGS;
 
+            fakeEmployerUser.setAuthManager(mockAuthManager);
+
             fakeEmployeeUser.email = TestConstants.ValidUser.EMAIL;
             fakeEmployeeUser.password = TestConstants.ValidUser.PASSWORD;
             fakeEmployeeUser.name = TestConstants.ValidUser.NAME;
@@ -150,7 +152,6 @@ public class PublicProfileEspressoTests {
             fakeEmployeeUser.upRatings = TestConstants.ValidUser.UP_RATINGS;
             fakeEmployeeUser.downRatings = TestConstants.ValidUser.DOWN_RATINGS;
 
-            fakeEmployerUser.setAuthManager(mockAuthManager);
             fakeEmployeeUser.setAuthManager(mockAuthManager);
 
             List<String> favouriteUsers = new ArrayList<>();

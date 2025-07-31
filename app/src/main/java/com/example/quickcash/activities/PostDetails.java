@@ -65,8 +65,7 @@ public class PostDetails extends RunApp {
     private Button acceptButton;
     private Button deleteButton;
     private Button completeButton;
-    private Button employerProfile;
-    private Button employeeProfile;
+    private Button viewProfile;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
@@ -102,7 +101,8 @@ public class PostDetails extends RunApp {
 
         if (getIntent() != null && getIntent().hasExtra("post")) {
             this.post = getSelectedPost();
-            this.isEmployer = getUserRole();
+            if (post.accepted) viewProfile.setVisibility(View.VISIBLE);
+            this.isEmployer = this.authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
             this.otherUser = this.authManager.getUserModel();
             this.displayPostDetails();
         }
@@ -140,10 +140,7 @@ public class PostDetails extends RunApp {
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
-        employeeProfile = findViewById(R.id.employeeProfileButton);
-        employeeProfile.setVisibility(View.GONE);
-        employerProfile = findViewById(R.id.employerProfileButton);
-        employerProfile.setVisibility(View.GONE);
+        viewProfile = findViewById(R.id.viewProfileButton);
     }
 
     private void setupListeners() {
@@ -159,31 +156,25 @@ public class PostDetails extends RunApp {
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
 
-        if (isEmployer) {
-            postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
-            if (!post.accepted) {
-                employerProfile.setVisibility(View.GONE);
+        postingsButton.setOnClickListener(v -> {
+            if (isEmployer) {
+                moveToJobPostActivity(viewContext);
             } else {
-                employeeProfile.setVisibility(View.VISIBLE);
-                employeeProfile.setOnClickListener(v -> moveToPublicProfileActivity(viewContext, post.employeeId));
+                moveToJobSearchActivity(viewContext);
             }
-        } else {
-            postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
-            if (!post.accepted) {
-                employeeProfile.setVisibility(View.GONE);
+        });
+
+        viewProfile.setOnClickListener(v -> {
+            if (isEmployer) {
+                moveToPublicProfileActivity(viewContext, post.employeeId);
             } else {
-                employerProfile.setVisibility(View.VISIBLE);
-                employerProfile.setOnClickListener(v -> moveToPublicProfileActivity(viewContext, post.employerId));
+                moveToPublicProfileActivity(viewContext, post.employerId);
             }
-        }
+        });
     }
 
     private PostModel getSelectedPost() {
         return this.getIntent().getSerializableExtra("post", PostModel.class);
-    }
-
-    private boolean getUserRole() {
-        return this.authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
     }
 
     public void displayPostDetails() {

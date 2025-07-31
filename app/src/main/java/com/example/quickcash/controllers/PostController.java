@@ -110,9 +110,7 @@ public class PostController {
             public void onSuccess(Response<List<PostModel>> response) {
                 List<PostModel> employerPosts = new ArrayList<>();
                 for (PostModel post : response.data) {
-                    if (employerId.equals(post.employerId)) {
-                        employerPosts.add(post);
-                    }
+                    if (employerId.equals(post.employerId)) employerPosts.add(post);
                 }
                 callback.onSuccess(new Response<>(true, employerPosts, ResponseTypes.SUCCESS));
             }

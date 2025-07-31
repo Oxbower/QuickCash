@@ -33,9 +33,7 @@ public class FavouriteController {
                     model = new FavouriteModel();
                 }
 
-                if (!model.favouriteUsers.contains(favouriteUserId)) {
-                    model.favouriteUsers.add(favouriteUserId);
-                }
+                if (!model.favouriteUsers.contains(favouriteUserId)) model.favouriteUsers.add(favouriteUserId);
 
                 model.setAuthManager(authManager);
                 model.writeDocument(callback);
@@ -67,15 +65,7 @@ public class FavouriteController {
             }
 
             @Override
-            public void onError(Response<FavouriteModel> response) {
-                if (ResponseTypes.NOT_FOUND.equals(response.message)) {
-                    FavouriteModel model = new FavouriteModel();
-//                    model.setAuthManager(authManager);
-                    callback.onSuccess(new Response<>(true, model, ResponseTypes.NOT_FOUND));
-                } else {
-                    callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
-                }
-            }
+            public void onError(Response<FavouriteModel> response) {}
         }, nestedDoc, FavouriteModel.class);
     }
 }
