@@ -22,7 +22,6 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.UserValidation;
 
 import java.util.ArrayList;
@@ -157,11 +156,8 @@ public class AccountSettings extends RunApp {
                     moveToJobPostActivity(this);
                 else moveToJobSearchActivity(this);
             } else {
-                Toast.makeText(this, "Paypal not linked!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, EnvironmentConstants.PAYPAL_NOT_LINKED, Toast.LENGTH_LONG).show();
             }
-        });
-        findViewById(R.id.userPicture).setOnClickListener(v -> {
-            // To be implemented in iteration 3.
         });
     }
 
@@ -170,10 +166,10 @@ public class AccountSettings extends RunApp {
         userRecycler.setVisibility(View.GONE);
         if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
             favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYEE);
-            statusLabel.setText("No favourite employees");
+            statusLabel.setText(EnvironmentConstants.NO_FAV_EMPLOYEES);
         } else {
             favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYER);
-            statusLabel.setText("No favourite employers");
+            statusLabel.setText(EnvironmentConstants.NO_FAV_EMPLOYERS);
         }
 
         statusLabel.setVisibility(View.VISIBLE);
@@ -226,7 +222,6 @@ public class AccountSettings extends RunApp {
     private void togglePaypalButton() {
         if (userModel.linkedPayPal) {
             addPayPalButton.setText(EnvironmentConstants.PAYPAL_LINKED);
-            Logger.info("NOW LOOK HERE", "PAYPAL NONSENSE");
             addPayPalButton.setEnabled(false);
             addPayPalButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.company_mint));
         }
@@ -253,7 +248,6 @@ public class AccountSettings extends RunApp {
         FirebaseCallback<UserModel> response = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<UserModel> response) {
-                Logger.info("LOOK OVER HERE", "HELP ME");
                 togglePaypalButton();
             }
 

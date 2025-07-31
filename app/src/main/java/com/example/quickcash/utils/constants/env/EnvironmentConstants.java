@@ -34,4 +34,7 @@ public final class EnvironmentConstants {
     public static final String UNVERIFIED = "Your email is unverified.";
     public static final String NO_POSTS_FOUND = "No job postings found.";
     public static final String PAYPAL_LINKED = "PayPal Linked";
+    public static final String PAYPAL_NOT_LINKED = "PayPal not linked!";
+    public static final String NO_FAV_EMPLOYEES = "No favourite employees";
+    public static final String NO_FAV_EMPLOYERS = "No favourite employers";
 }
