@@ -79,11 +79,12 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         this.user = new UserModel();
     }
 
-    public void dependencyInjection(AuthManager authManager, PostController postController, DashboardController controller, String otherUserID, UserModel user) {
+    public void dependencyInjection(AuthManager authManager, FavouriteController favouriteController, PostController postController, DashboardController controller, String otherUserID, UserModel user) {
         // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = controller;
         this.postController = postController;
+        this.favouriteController = favouriteController;
         this.otherUserID = otherUserID;
         this.user = user;
         setupListeners();
@@ -100,7 +101,6 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
         addToFavButton = findViewById(R.id.addFavouritesButton);
-//        addToFavButton.setVisibility(View.GONE);
         statusLabel = findViewById(R.id.statusLabel);
         completedJobsContent = findViewById(R.id.pastJobsRecyclerView);
     }
@@ -121,7 +121,9 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
                 public void onSuccess(Response<FavouriteModel> response) {
                     addToFavButton.setEnabled(false);
                     String currentUserRole = authManager.getUserModel().role;
-                    String message = currentUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ? EnvironmentConstants.EMPLOYEE_ADDED_TO_FAVOURITES : EnvironmentConstants.EMPLOYER_ADDED_TO_FAVOURITES;
+                    String message = currentUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ?
+                            EnvironmentConstants.EMPLOYER_ADDED_TO_FAVOURITES :
+                            EnvironmentConstants.EMPLOYEE_ADDED_TO_FAVOURITES;
                     statusLabel.setText(message);
                     statusLabel.setVisibility(View.VISIBLE);
                 }
@@ -139,7 +141,7 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         String userRole = authManager.getUserModel().role;
         boolean isEmployer = userRole != null && userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
         postingsButton.setImageResource(isEmployer ? R.drawable.postings_button : R.drawable.create_post_button);
-        totalIncomeLayout.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
+        totalIncomeLayout.setVisibility(isEmployer ? View.GONE : View.VISIBLE);
     }
 
     private void viewRecyclerPopulator(RecyclerView recyclerView, TextView viewMessage, List<PostModel> posts) {
@@ -226,6 +228,7 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
 
             }
         };
+
         favouriteController.getFavourites(callback);
         setupAddToFavouritesListener(otherUserID);
     }
