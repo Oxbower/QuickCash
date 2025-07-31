@@ -157,19 +157,13 @@ public class PostDetails extends RunApp {
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
 
         postingsButton.setOnClickListener(v -> {
-            if (isEmployer) {
-                moveToJobPostActivity(viewContext);
-            } else {
-                moveToJobSearchActivity(viewContext);
-            }
+            if (isEmployer) moveToJobPostActivity(viewContext);
+            else moveToJobSearchActivity(viewContext);
         });
 
         viewProfile.setOnClickListener(v -> {
-            if (isEmployer) {
-                moveToPublicProfileActivity(viewContext, post.employeeId);
-            } else {
-                moveToPublicProfileActivity(viewContext, post.employerId);
-            }
+            if (isEmployer) moveToPublicProfileActivity(viewContext, post.employeeId);
+            else moveToPublicProfileActivity(viewContext, post.employerId);
         });
     }
 

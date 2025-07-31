@@ -29,9 +29,7 @@ public class FavouriteController {
             @Override
             public void onSuccess(Response<FavouriteModel> response) {
                 FavouriteModel model = response.data;
-                if (model == null) {
-                    model = new FavouriteModel();
-                }
+                if (model == null) model = new FavouriteModel();
 
                 if (!model.favouriteUsers.contains(favouriteUserId)) model.favouriteUsers.add(favouriteUserId);
 

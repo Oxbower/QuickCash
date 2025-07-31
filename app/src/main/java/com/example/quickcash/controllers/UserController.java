@@ -26,7 +26,6 @@ public class UserController {
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
-                        //really shitty work around lmao
                         FavouriteModel favouriteModel = new FavouriteModel();
                         favouriteModel.setAuthManager(authManager);
                         favouriteModel.favouriteUsers = new ArrayList<>();
