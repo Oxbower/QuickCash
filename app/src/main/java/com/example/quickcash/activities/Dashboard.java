@@ -25,15 +25,15 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.GenericAdapter;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.services.JobSearchRecycler;
 import com.example.quickcash.utils.validation.DashboardValidation;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickListener {
+public class Dashboard extends RunApp {
     private Context viewContext;
     private DashboardController controller;
     private PostController postController;
@@ -151,19 +151,37 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     private void viewRecyclerPopulator(RecyclerView recyclerView, TextView viewMessage, List<PostModel> posts) {
-        if (posts.isEmpty()) {
-            viewMessage.setVisibility(View.VISIBLE);
-            recyclerView.setVisibility(View.GONE);
-        } else {
-            viewMessage.setVisibility(View.GONE);
-            recyclerView.setVisibility(View.VISIBLE);
-            JobSearchRecycler recycler = new JobSearchRecycler(viewContext, posts);
-            LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
+        if (posts.isEmpty()) return;
+        viewMessage.setVisibility(View.GONE);
+        recyclerView.setVisibility(View.VISIBLE);
 
-            recyclerView.setLayoutManager(layoutManager);
-            recycler.setItemClickListener(recycler, this);
-            recyclerView.setAdapter(recycler);
-        }
+        recyclerView.setLayoutManager(new LinearLayoutManager(viewContext));
+
+        GenericAdapter<PostModel> adapter = new GenericAdapter<>(
+                posts,
+                R.layout.job_fragment,
+                (itemView, post, pos) -> {
+                    TextView title = itemView.findViewById(R.id.postTitle);
+                    TextView employerName = itemView.findViewById(R.id.employerName);
+                    TextView jobType = itemView.findViewById(R.id.jobType);
+                    TextView startDate = itemView.findViewById(R.id.startDate);
+                    TextView pay = itemView.findViewById(R.id.pay);
+                    TextView duration = itemView.findViewById(R.id.duration);
+                    TextView urgency = itemView.findViewById(R.id.urgency);
+
+                    title.setText(post.title);
+                    employerName.setText(post.employerName);
+                    jobType.setText(post.category);
+                    startDate.setText(post.startDate);
+                    pay.setText(post.pay);
+                    duration.setText(post.duration);
+                    urgency.setText(post.urgency);
+
+                    itemView.setOnClickListener(v -> showItemDetails(viewContext, post));
+                }
+        );
+
+        recyclerView.setAdapter(adapter);
     }
 
     private void loadEmployerPosts () {
@@ -244,11 +262,5 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         };
 
         controller.getUser(firebaseResponse);
-    }
-
-    @Override
-    public void onItemClick(JobSearchRecycler recycler, View view, int position) {
-        PostModel selected = recycler.getPost(position);
-        showItemDetails(viewContext, selected);
     }
 }
