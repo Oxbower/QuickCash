@@ -27,12 +27,9 @@ import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.services.JobSearchRecycler;
-import com.example.quickcash.utils.validation.DashboardValidation;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClickListener  {
     private Context viewContext;
@@ -138,8 +135,8 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         });
     }
 
-    public void profileSwitcher(String userRole) {
-        userRole = authManager.getUserModel().role;
+    public void profileSwitcher() {
+        String userRole = authManager.getUserModel().role;
         boolean isEmployer = userRole != null && userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
         postingsButton.setImageResource(isEmployer ? R.drawable.postings_button : R.drawable.create_post_button);
         totalIncomeLayout.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
@@ -176,14 +173,13 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
 
                 if (accountName != null) accountName.setText(controller.getUserName());
                 userRating.setText(user.getPercentPositive());
-                Logger.info("AAAAAAAAAAAAAAAAAAAAAAAAAAAAA", authManager.getUserModel().role);
-                profileSwitcher(authManager.getUserModel().role);
+                profileSwitcher();
                 addToFavouriteHandler(otherUserID);
 
                 FirebaseCallback<List<PostModel>> postCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<List<PostModel>> response) {
-//                        viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, response.data);
+                        viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, response.data);
                     }
 
                     @Override
@@ -215,27 +211,22 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     }
 
     public void addToFavouriteHandler(String otherUserID) {
-        String loggedInUser = authManager.getUID();
-        String loggedInUserRole = authManager.getUserModel().role;
         addToFavButton.setVisibility(View.VISIBLE);
+        FirebaseCallback<FavouriteModel> callback = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<FavouriteModel> response) {
+                FavouriteModel fav = response.data;
+                if (fav.favouriteUsers.contains(otherUserID)) {
+                    addToFavButton.setVisibility(View.GONE);
+                }
+            }
+
+            @Override
+            public void onError(Response<FavouriteModel> response) {
+
+            }
+        };
+        favouriteController.getFavourites(callback);
         setupAddToFavouritesListener(otherUserID);
-
-        String employerId = loggedInUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ? loggedInUser : otherUserID;
-        String employeeId = loggedInUserRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER) ? otherUserID : loggedInUser;
-
-//        postController.checkIfUsersWorkedTogether(employerId, employeeId, new FirebaseCallback<Boolean>() {
-//            @Override
-//            public void onSuccess(Response<Boolean> response) {
-//                if(response.data) {
-//                    addToFavButton.setVisibility(View.VISIBLE);
-//                    setupAddToFavouritesListener(otherUserID);
-//                } else {
-//                    addToFavButton.setVisibility(View.GONE);
-//                }
-//            }
-//
-//            @Override
-//            public void onError(Response<Boolean> response) {}
-//        });
     }
 }
