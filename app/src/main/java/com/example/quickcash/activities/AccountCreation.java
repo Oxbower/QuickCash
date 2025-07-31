@@ -123,6 +123,7 @@ public class AccountCreation extends RunApp {
 
             @Override
             public void onError(Response<UserModel> response) {
+                Logger.error(EnvironmentConstants.FIREBASE_DATABASE_TAG, response.message);
                 setStatusMessage(EnvironmentConstants.FAILED_ACCOUNT_CREATION);
             }
         };

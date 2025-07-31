@@ -148,34 +148,6 @@ public class PostController {
         }, nestedDoc, PostModel.class);
     }
 
-    public void checkIfUsersWorkedTogether(String employerId, String employeeId, FirebaseCallback<Boolean> callback) {
-        PostModel postModel = new PostModel();
-        List<String> nestedDoc = new ArrayList<>();
-
-        postModel.readListDocument(new FirebaseCallback<>() {
-            @Override
-            public void onSuccess(Response<List<PostModel>> response) {
-                for (PostModel post : response.data) {
-                    if (post.completed) {
-                        String postEmployeeId = post.employeeId;
-                        String postEmployerId = post.employerId;
-
-                        if(employerId.equals(postEmployerId) && employeeId.equals(postEmployeeId)) {
-                            callback.onSuccess(new Response<>(true, true, ResponseTypes.SUCCESS));
-                            return;
-                        }
-                    }
-                }
-                callback.onSuccess(new Response<>(true, false, ResponseTypes.SUCCESS));
-            }
-
-            @Override
-            public void onError(Response<List<PostModel>> response) {
-                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
-            }
-        }, nestedDoc, PostModel.class);
-    }
-
     public <T> void compilePostingsList(FirebaseCallback<T> callback) {
         FirebaseCallback<List<PostModel>> postCallback = new FirebaseCallback<>() {
             @Override

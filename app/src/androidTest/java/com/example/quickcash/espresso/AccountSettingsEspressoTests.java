@@ -53,25 +53,22 @@ public class AccountSettingsEspressoTests {
             mockController = mock(UserController.class);
 
             fakeEmployeeUser = mock(UserModel.class);
-            fakeEmployerUser = new UserModel();
-
             fakeEmployeeUser.email = TestConstants.ValidUser.EMAIL;
             fakeEmployeeUser.password = TestConstants.ValidUser.PASSWORD;
             fakeEmployeeUser.name = TestConstants.ValidUser.NAME;
             fakeEmployeeUser.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
             fakeEmployeeUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
-
-            fakeEmployerUser.setUserModel(
-                    TestConstants.ValidUser.EMAIL,
-                    TestConstants.ValidUser.PASSWORD,
-                    TestConstants.ValidUser.NAME,
-                    TestConstants.ValidUser.PHONE_NUMBER,
-                    TestConstants.ValidUser.ROLE_EMPLOYER);
-
-            fakeEmployerUser.setAuthManager(mockAuthManager);
+            fakeEmployeeUser.totalIncome = TestConstants.ValidUser.TOTAL_INCOME;
             fakeEmployeeUser.setAuthManager(mockAuthManager);
 
-            activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));
+            fakeEmployerUser = mock(UserModel.class);
+            fakeEmployerUser.email = TestConstants.ValidUser.EMAIL;
+            fakeEmployerUser.password = TestConstants.ValidUser.PASSWORD;
+            fakeEmployerUser.name = TestConstants.ValidUser.NAME;
+            fakeEmployerUser.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
+            fakeEmployerUser.role = TestConstants.ValidUser.ROLE_EMPLOYER;
+            fakeEmployerUser.linkedPayPal = false;
+            fakeEmployerUser.setAuthManager(mockAuthManager);
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate mock controller. Aborting...");
             throw new Exception(String.format("Account settings espresso tests aborted; mock failed, %s.", e));
@@ -80,6 +77,7 @@ public class AccountSettingsEspressoTests {
 
     @Test
     public void checkIfSettingsUIExists() {
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
         onView(withId(R.id.logoutButton)).check(matches(isDisplayed()));
         onView(withId(R.id.accountName)).check(matches(isDisplayed()));
@@ -96,6 +94,7 @@ public class AccountSettingsEspressoTests {
 
     @Test
     public void checkIfEditAllowed () {
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));
         onView(withId(R.id.editToggleButton)).perform(click());
         onView(withId(R.id.nameField)).perform(replaceText(TestConstants.UpdatedUserInfo.NEW_NAME), closeSoftKeyboard());
         onView(withId(R.id.phoneField)).perform(replaceText(TestConstants.UpdatedUserInfo.NEW_PHONE), closeSoftKeyboard());
@@ -118,7 +117,32 @@ public class AccountSettingsEspressoTests {
     }
 
     @Test
+    public void checkIfPayPalConnects() {
+        fakeEmployerUser.linkedPayPal = true;
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployerUser));
+        onView(withId(R.id.addPayPalButton)).perform(click());
+        onView(withId(R.id.addPayPalButton)).check(matches(withText(EnvironmentConstants.PAYPAL_LINKED)));
+    }
+
+    @Test
+    public void checkNoPayPalRedirect() {
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));
+        onView(withId(R.id.postingsButton)).perform(click());
+        onView(withId(R.id.accountDetailsTitle)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void checkWithPayPalRedirect() {
+        fakeEmployerUser.linkedPayPal = true;
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployerUser));
+        onView(withId(R.id.addPayPalButton)).perform(click());
+        onView(withId(R.id.postingsButton)).perform(click());
+        onView(withId(R.id.title)).check(matches(isDisplayed()));
+    }
+
+    @Test
     public void checkLogoutRedirect() {
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));
         onView(withId(R.id.logoutButton)).perform(click());
         verify(mockController).logout();
         onView(withId(R.id.loginEmail)).check(matches(isDisplayed()));

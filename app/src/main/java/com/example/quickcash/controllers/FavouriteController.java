@@ -5,6 +5,7 @@ import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +25,7 @@ public class FavouriteController {
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(currentUserId);
 
-        favouriteModel.readDocument(new FirebaseCallback<FavouriteModel>() {
+        favouriteModel.readDocument(new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<FavouriteModel> response) {
                 FavouriteModel model = response.data;
@@ -54,16 +55,14 @@ public class FavouriteController {
         }, nestedDoc, FavouriteModel.class);
     }
 
-    public void getFavourites(FirebaseCallback<FavouriteModel> callback) {
-        String currentUserId = authManager.getUID();
+    public void getFavourites(FirebaseCallback<FavouriteModel> callback, String uid) {
         List<String> nestedDoc = new ArrayList<>();
-        nestedDoc.add(currentUserId);
+        nestedDoc.add(uid);
 
-        favouriteModel.readDocument(new FirebaseCallback<FavouriteModel>() {
+        favouriteModel.readDocument(new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<FavouriteModel> response) {
                 FavouriteModel model = response.data;
-                model.setAuthManager(authManager);
                 callback.onSuccess(new Response<>(true, model, ResponseTypes.SUCCESS));
             }
 
@@ -71,7 +70,7 @@ public class FavouriteController {
             public void onError(Response<FavouriteModel> response) {
                 if (ResponseTypes.NOT_FOUND.equals(response.message)) {
                     FavouriteModel model = new FavouriteModel();
-                    model.setAuthManager(authManager);
+//                    model.setAuthManager(authManager);
                     callback.onSuccess(new Response<>(true, model, ResponseTypes.NOT_FOUND));
                 } else {
                     callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));

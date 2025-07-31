@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/background_grey"
     android:outlineAmbientShadowColor="@color/black"
-    tools:context=".activities.Dashboard">
+    tools:context=".activities.PublicProfile">
 
     <!-- Top Toolbar -->
     <LinearLayout
@@ -54,11 +54,10 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="638dp"
+            android:layout_height="wrap_content"
             android:orientation="vertical">
 
             <!-- Profile Header -->
-            <!-- Header with Profile -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -148,10 +147,42 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="16dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:gravity="center_horizontal">
+
+                <TextView
+                    android:id="@+id/statusLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+
+                <!-- Add favourites -->
+                <Button
+                    android:id="@+id/addFavouritesButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginBottom="8dp"
+                    android:backgroundTint="@color/company_mint"
+                    android:text="@string/add_to_favourites"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
             <!-- Main Content -->
             <ScrollView
                 android:layout_width="match_parent"
-                android:layout_height="402dp">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:id="@+id/profileContent"
@@ -170,9 +201,9 @@
                         <TextView
                             android:id="@+id/pastJobsTitle"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="50dp"
+                            android:gravity="center_vertical"
                             android:background="@drawable/content_section_banner"
-                            android:padding="8dp"
                             android:paddingStart="16dp"
                             android:text="@string/previously_completed_jobs"
                             android:textColor="@color/white"
@@ -200,42 +231,6 @@
                             android:text="@string/no_recent_jobs"
                             android:textAlignment="center"
                             android:textSize="16sp" />
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:layout_marginBottom="16dp"
-                            android:paddingBottom="16dp"
-                            android:gravity="center_horizontal">
-
-                            <TextView
-                                android:id="@+id/statusLabel"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:gravity="center"
-                                android:textColor="@color/black"
-                                android:textSize="16sp"
-                                android:visibility="gone" />
-
-                            <!-- Add favourites -->
-                            <Button
-                                android:id="@+id/addFavouritesButton"
-                                android:layout_width="355dp"
-                                android:layout_height="50dp"
-                                android:layout_gravity="bottom|center"
-                                android:layout_marginTop="7dp"
-                                android:layout_marginBottom="8dp"
-                                android:backgroundTint="@color/company_mint"
-                                android:text="@string/add_to_favourites"
-                                android:textColor="@color/white"
-                                android:textSize="20sp"
-                                android:textStyle="bold"
-                                app:layout_constraintBottom_toBottomOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent" />
-                        </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
             </ScrollView>
