@@ -1,6 +1,8 @@
 package com.example.quickcash.activities;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -8,6 +10,10 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
+import com.example.quickcash.BuildConfig;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.models.PostModel;
@@ -19,9 +25,20 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.PostingDetailsValidation;
+import com.paypal.android.sdk.payments.PayPalConfiguration;
+import com.paypal.android.sdk.payments.PayPalPayment;
+import com.paypal.android.sdk.payments.PayPalService;
+import com.paypal.android.sdk.payments.PaymentActivity;
+import com.paypal.android.sdk.payments.PaymentConfirmation;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PostDetails extends RunApp {
     private Context viewContext;
@@ -30,6 +47,9 @@ public class PostDetails extends RunApp {
     private PostingDetailsValidation validator;
     private boolean isEmployer;
     private String otherUserId;
+
+    protected ActivityResultLauncher<Intent> payPalActivityResultLauncher;
+    protected PayPalConfiguration payPalConfiguration;
 
     private TextView jobTitle;
     private TextView description;
@@ -51,6 +71,7 @@ public class PostDetails extends RunApp {
     private TextView ratingHeading;
     private ImageButton positiveButton;
     private ImageButton negativeButton;
+    private TextView paymentInfo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +81,8 @@ public class PostDetails extends RunApp {
 
         this.viewContext = PostDetails.this;
         this.initializeUI();
+        this.configurePayPal();
+        this.initPayPalActivity();
 
         boolean isDebug = getIntent().getBooleanExtra(EnvironmentConstants.DEBUG_TAG, true) && EnvironmentSettings.DEBUG;
 
@@ -108,6 +131,7 @@ public class PostDetails extends RunApp {
         completeButton = findViewById(R.id.completedButton);
         ratingFragment = findViewById(R.id.ratingFragment);
         ratingHeading = findViewById(R.id.ratingHeading);
+        paymentInfo = findViewById(R.id.paymentInfo);
         positiveButton = findViewById(R.id.positiveButton);
         negativeButton = findViewById(R.id.negativeButton);
         homeButton = findViewById(R.id.homeButton);
@@ -143,16 +167,14 @@ public class PostDetails extends RunApp {
         jobTitle.setText(post.title);
         description.setText(post.description);
         categoryTag.setText(post.category);
-        expireTag.setText("Expires in " + post.startDate);
-        priorityTag.setText(post.urgency + " Priority");
+        expireTag.setText(String.format("Expires in %s", post.startDate));
+        priorityTag.setText(String.format("%s Priority", post.urgency));
         postedByValue.setText(post.employerName);
         locationValue.setText(post.address);
-        rateValue.setText(
-                post.rate.equalsIgnoreCase("Hourly") ?
-                        "$" + post.pay + "/hr" : post.pay + " (fixed)"
-        );
+        paymentInfo.setText(post.transactionID);
+        rateValue.setText(String.format("$%s (fixed)", post.pay));
         startDateValue.setText(post.startDate);
-        durationValue.setText(post.duration + " " + post.durationUnit);
+        durationValue.setText(String.format("%s %s", post.duration, post.durationUnit));
 
         if (post.completed) {
             ratingFragment.setVisibility(View.VISIBLE);
@@ -199,17 +221,7 @@ public class PostDetails extends RunApp {
     }
 
     public void onClickComplete() {
-        FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
-            @Override
-            public void onSuccess(Response<PostModel> response) {
-                moveToDashboardActivity(viewContext);
-            }
-
-            @Override
-            public void onError(Response<PostModel> response) {}
-        };
-
-        post.updateCompletedTag(firebaseResponse);
+        processPayment();
     }
 
     public void onClickPositiveRating() {
@@ -281,6 +293,89 @@ public class PostDetails extends RunApp {
 
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(otherUserId);
+        otherUser.readDocument(firebaseResponse, nestedDoc, UserModel.class);
+    }
+
+    protected void configurePayPal() {
+        payPalConfiguration = new PayPalConfiguration()
+                .environment(PayPalConfiguration.ENVIRONMENT_SANDBOX)
+                .clientId(BuildConfig.PAYPAL_CLIENT_ID);
+    }
+
+    protected void initPayPalActivity() {
+        payPalActivityResultLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        final PaymentConfirmation confirmation = result.getData().getParcelableExtra(PaymentActivity.EXTRA_RESULT_CONFIRMATION);
+                        if (confirmation != null) {
+                            try {
+                                String paymentDetails = confirmation.toJSONObject().toString(4);
+                                JSONObject payObj = new JSONObject(paymentDetails);
+                                String payId = payObj.getJSONObject("response").getString("id");
+
+                                FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
+                                    @Override
+                                    public void onSuccess(Response<PostModel> response) {
+                                        addToTotalIncome();
+                                        moveToDashboardActivity(viewContext);
+                                    }
+
+                                    @Override
+                                    public void onError(Response<PostModel> response) {}
+                                };
+
+                                post.updateCompletedTag(firebaseResponse, payId);
+                            } catch (JSONException e) {
+                                Logger.error("PayPal", "Error completing transaction");
+                            }
+                        }
+                    } else if (result.getResultCode() == PaymentActivity.RESULT_EXTRAS_INVALID) {
+                        Logger.debug("Paypal", "Launcher Invalid");
+                    } else if (result.getResultCode() == Activity.RESULT_CANCELED) {
+                        Logger.debug("Paypal", "Launcher Cancelled");
+                    }
+                });
+    }
+
+    protected void processPayment() {
+        final String amount = post.pay;
+        final PayPalPayment payment = new PayPalPayment(new BigDecimal(
+                amount), EnvironmentConstants.CURRENCY, EnvironmentConstants.TRANSACTION_SUCCESS, PayPalPayment.PAYMENT_INTENT_SALE);
+
+        final Intent intent = new Intent(this, PaymentActivity.class);
+        intent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, payPalConfiguration);
+        intent.putExtra(PaymentActivity.EXTRA_PAYMENT, payment);
+        payPalActivityResultLauncher.launch(intent);
+    }
+
+    protected void addToTotalIncome() {
+        List<String> nestedDoc = new ArrayList<>();
+        nestedDoc.add(post.employeeId);
+
+        FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<UserModel> response) {
+                UserModel newUser = response.data;
+                double pay = Float.parseFloat(post.pay.replace("$", ""));
+                double newTotalIncome = newUser.totalIncome + pay;
+
+                FirebaseCallback<Void> firebaseUserResponse = new FirebaseCallback<>() {
+                    @Override
+                    public void onSuccess(Response<Void> response) {}
+
+                    @Override
+                    public void onError(Response<Void> response) {}
+                };
+
+                Map<String, Object> fieldsToUpdate = new HashMap<>();
+                fieldsToUpdate.put(FieldConstants.UserModelAttributes.TOTAL_INCOME, newTotalIncome);
+                newUser.updateUserInformation(firebaseUserResponse, nestedDoc, fieldsToUpdate);
+            }
+
+            @Override
+            public void onError(Response<UserModel> response) {}
+        };
+
         otherUser.readDocument(firebaseResponse, nestedDoc, UserModel.class);
     }
 }

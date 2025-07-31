@@ -20,9 +20,8 @@ public class FieldConstants {
     }
 
     public static final class RATE_TYPES {
-        public static final String HOURLY = "Hourly";
         public static final String FIXED = "Fixed";
-        public static final List<String> RATE_TYPES_LIST = Arrays.asList("Hourly", "Fixed");
+        public static final List<String> RATE_TYPES_LIST = Arrays.asList("Fixed");
     }
 
     public static final class JOB_CATEGORIES {
@@ -86,15 +85,18 @@ public class FieldConstants {
         public static final String ACCEPTED = "accepted";
         public static final String RATED_BY_EMPLOYER = "ratedByEmployer";
         public static final String RATED_BY_EMPLOYEE = "ratedByEmployee";
+        public static final String TRANSACTION_ID = "transactionID";
     }
 
     public static final class UserModelAttributes {
         public static final String EMAIL = "email";
         public static final String PHONE_NUMBER = "phoneNumber";
         public static final String NAME = "name";
+        public static final String PAYPAL_LINKED = "linkedPayPal";
         public static final String ROLE = "role";
         public static final String RADIUS = "locationRadius";
         public static final String UP_RATINGS = "upRatings";
         public static final String DOWN_RATINGS = "downRatings";
+        public static final String TOTAL_INCOME = "totalIncome";
     }
 }

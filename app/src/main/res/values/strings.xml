@@ -65,10 +65,11 @@
     <string name="filter_urgency_title">Filter By Urgency</string>
     <string name="min">Min</string>
     <string name="max">Max</string>
-    <string name='filter_radius_title'>Filter By Radius</string>
+    <string name="filter_radius_title">Filter By Radius</string>
 
     <string name="rating_comment">This job has been completed and a payment has been made via PayPal.</string>
     <string name="rate_experience">Rate your experience:</string>
+    <string name="payment_title">Transaction ID:</string>
     <string name="rating_thanks">Thank you for your feedback!</string>
     <string name="recommended_for_title">Recommended For:</string>
 </resources>
