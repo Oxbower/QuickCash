@@ -38,7 +38,6 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     private FavouriteController favouriteController;
     private UserModel user;
 
-
     private TextView accountName;
     private TextView userRating;
     private LinearLayout totalIncomeLayout;

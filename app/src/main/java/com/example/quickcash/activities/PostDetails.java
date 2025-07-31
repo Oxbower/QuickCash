@@ -1,6 +1,7 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.opengl.Visibility;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -116,7 +117,9 @@ public class PostDetails extends RunApp {
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
         employeeProfile = findViewById(R.id.employeeProfileButton);
+        employeeProfile.setVisibility(View.GONE);
         employerProfile = findViewById(R.id.employerProfileButton);
+        employerProfile.setVisibility(View.GONE);
     }
 
     private void setupListeners() {
@@ -128,18 +131,26 @@ public class PostDetails extends RunApp {
             deleteButton.setOnClickListener(v -> onClickDelete());
             completeButton.setOnClickListener(v -> onClickComplete());
         }
+
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
+
         if (isEmployer) {
             postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
-            employerProfile.setVisibility(View.GONE);
-            employeeProfile.setVisibility(View.VISIBLE);
-            employeeProfile.setOnClickListener(v -> moveToPublicProfileActivity(viewContext, post.employeeId));
+            if (!post.accepted) {
+                employerProfile.setVisibility(View.GONE);
+            } else {
+                employeeProfile.setVisibility(View.VISIBLE);
+                employeeProfile.setOnClickListener(v -> moveToPublicProfileActivity(viewContext, post.employeeId));
+            }
         } else {
             postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
-            employerProfile.setVisibility(View.VISIBLE);
-            employeeProfile.setVisibility(View.GONE);
-            employerProfile.setOnClickListener(v -> moveToPublicProfileActivity(viewContext, post.employerId));
+            if (!post.accepted) {
+                employeeProfile.setVisibility(View.GONE);
+            } else {
+                employerProfile.setVisibility(View.VISIBLE);
+                employerProfile.setOnClickListener(v -> moveToPublicProfileActivity(viewContext, post.employerId));
+            }
         }
     }
 
