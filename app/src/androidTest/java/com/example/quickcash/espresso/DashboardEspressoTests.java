@@ -62,6 +62,8 @@ public class DashboardEspressoTests {
             callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             return null;
         }).when(mockPostController).compilePostingsList(any(FirebaseCallback.class));
+
+        when(mockAuthManager.getUserModel()).thenReturn(fakeEmployeeUser);
     }
 
     private void setCurrentUser(UserModel[] storedUser) {
@@ -109,6 +111,7 @@ public class DashboardEspressoTests {
 
             fakeEmployerUser.setAuthManager(mockAuthManager);
             fakeEmployeeUser.setAuthManager(mockAuthManager);
+            fakeEmployeeUser.totalIncome = TestConstants.ValidUser.TOTAL_INCOME;
 
             final UserModel[] storedUser = new UserModel[1];
             this.setCurrentUser(storedUser);

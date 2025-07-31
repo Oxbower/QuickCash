@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -43,6 +44,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     private TextView userRating;
     private LinearLayout activePosts;
     private LinearLayout totalIncomeLayout;
+    private TextView incomeAmount;
     private TextView activePostsEmpty;
     private TextView activeJobsEmpty;
     private TextView completedJobsEmpty;
@@ -99,6 +101,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     private void initializeUI() {
         accountName = findViewById(R.id.accountName);
         userRating = findViewById(R.id.userRating);
+        incomeAmount = findViewById(R.id.incomeAmount);
         activePosts = findViewById(R.id.activePosts);
         activePostsEmpty = findViewById(R.id.activePostsEmpty);
         activeJobsEmpty = findViewById(R.id.activeJobsEmpty);
@@ -118,8 +121,12 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
         postingsButton.setOnClickListener(v -> {
-            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
-            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
+            if (controller.getCurrentUser().linkedPayPal) {
+                if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
+                if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
+            } else {
+                Toast.makeText(this, EnvironmentConstants.PAYPAL_NOT_LINKED, Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
@@ -136,9 +143,10 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     public void dashboardSwitcher(String userRole) {
-        boolean isEmployer = userRole != null && userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
+        boolean isEmployer = userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
         postingsButton.setImageResource(isEmployer ? R.drawable.create_post_button : R.drawable.postings_button);
         totalIncomeLayout.setVisibility(isEmployer ? View.GONE : View.VISIBLE);
+        if (!isEmployer) incomeAmount.setText(String.format("$%.2f", authManager.getUserModel().totalIncome));
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 

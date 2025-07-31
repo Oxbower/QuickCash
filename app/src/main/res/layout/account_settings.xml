@@ -134,9 +134,11 @@
 
                     <!-- Total Income -->
                     <LinearLayout
+                        android:id="@+id/totalIncomeContainer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:visibility="gone">
 
                         <TextView
                             android:id="@+id/totalIncome"
@@ -173,6 +175,7 @@
                         android:background="@drawable/content_section_banner">
 
                         <TextView
+                            android:id="@+id/accountDetailsTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -263,17 +266,6 @@
                             android:layout_marginBottom="25dp"
                             android:paddingStart="15dp"
                             android:background="@drawable/user_input_background"/>
-
-                        <Button
-                            android:id="@+id/resetPasswordButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="45dp"
-                            android:layout_marginBottom="5dp"
-                            android:backgroundTint="@color/company_slate"
-                            android:text="@string/reset_password_button"
-                            android:textColor="@color/white"
-                            android:textSize="16sp"
-                            android:textStyle="bold"/>
 
                         <Button
                             android:id="@+id/addPayPalButton"

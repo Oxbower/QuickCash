@@ -37,6 +37,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public boolean accepted;
     public double latitude;
     public double longitude;
+    public String transactionID;
     public boolean ratedByEmployer;
     public boolean ratedByEmployee;
 
@@ -77,6 +78,7 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.urgency = urgency;
         this.employeeId = "";
         this.employeeName = "";
+        this.transactionID = "";
         this.deleted = false;
         this.accepted = false;
         this.completed = false;
@@ -164,13 +166,14 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
-    public void updateCompletedTag(FirebaseCallback<PostModel> callback) {
+    public void updateCompletedTag(FirebaseCallback<PostModel> callback, String transactionID) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setCompleted(true);
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
         fieldsToUpdate.put(FieldConstants.PostModelAttributes.COMPLETED, true);
+        fieldsToUpdate.put(FieldConstants.PostModelAttributes.TRANSACTION_ID, transactionID);
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
