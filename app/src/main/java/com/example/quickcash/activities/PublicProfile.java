@@ -25,19 +25,20 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.GenericAdapter;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.services.JobSearchRecycler;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClickListener  {
+public class PublicProfile extends RunApp {
     private Context viewContext;
     private DashboardController controller;
     private PostController postController;
     private FavouriteController favouriteController;
     private UserModel user;
 
+    private RecyclerView recyclerView;
     private TextView accountName;
     private TextView userRating;
     private LinearLayout totalIncomeLayout;
@@ -49,7 +50,6 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     private ImageButton postingsButton;
     private Button addToFavButton;
     private TextView statusLabel;
-    private RecyclerView completedJobsContent;
     private String otherUserID;
 
     @Override
@@ -103,7 +103,7 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         postingsButton = findViewById(R.id.postingsButton);
         addToFavButton = findViewById(R.id.addFavouritesButton);
         statusLabel = findViewById(R.id.statusLabel);
-        completedJobsContent = findViewById(R.id.pastJobsRecyclerView);
+        recyclerView = findViewById(R.id.pastJobsRecyclerView);
     }
 
     private void setupListeners() {
@@ -146,19 +146,37 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     }
 
     private void viewRecyclerPopulator(RecyclerView recyclerView, TextView viewMessage, List<PostModel> posts) {
-        if (posts.isEmpty()) {
-            viewMessage.setVisibility(View.VISIBLE);
-            recyclerView.setVisibility(View.GONE);
-        } else {
-            recyclerView.setVisibility(View.VISIBLE);
-            viewMessage.setVisibility(View.GONE);
-            JobSearchRecycler recycler = new JobSearchRecycler(viewContext, posts);
-            LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
+        if (posts.isEmpty()) return;
+        viewMessage.setVisibility(View.GONE);
+        recyclerView.setVisibility(View.VISIBLE);
 
-            recyclerView.setLayoutManager(layoutManager);
-            recycler.setItemClickListener(recycler, this);
-            recyclerView.setAdapter(recycler);
-        }
+        recyclerView.setLayoutManager(new LinearLayoutManager(viewContext));
+
+        GenericAdapter<PostModel> adapter = new GenericAdapter<>(
+                posts,
+                R.layout.job_fragment,
+                (itemView, post, pos) -> {
+                    TextView title = itemView.findViewById(R.id.postTitle);
+                    TextView employerName = itemView.findViewById(R.id.employerName);
+                    TextView jobType = itemView.findViewById(R.id.jobType);
+                    TextView startDate = itemView.findViewById(R.id.startDate);
+                    TextView pay = itemView.findViewById(R.id.pay);
+                    TextView duration = itemView.findViewById(R.id.duration);
+                    TextView urgency = itemView.findViewById(R.id.urgency);
+
+                    title.setText(post.title);
+                    employerName.setText(post.employerName);
+                    jobType.setText(post.category);
+                    startDate.setText(post.startDate);
+                    pay.setText(post.pay);
+                    duration.setText(post.duration);
+                    urgency.setText(post.urgency);
+
+                    itemView.setOnClickListener(v -> showItemDetails(viewContext, post));
+                }
+        );
+
+        recyclerView.setAdapter(adapter);
     }
 
     public void onLoad() {
@@ -182,7 +200,7 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
                 FirebaseCallback<List<PostModel>> postCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<List<PostModel>> response) {
-                        viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, response.data);
+                        viewRecyclerPopulator(recyclerView, completedJobsEmpty, response.data);
                     }
 
                     @Override
@@ -202,12 +220,6 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(otherUserID);
         user.readDocument(firebaseResponse, nestedDoc, UserModel.class);
-    }
-
-    @Override
-    public void onItemClick(JobSearchRecycler recycler, View view, int position) {
-        PostModel selected = recycler.getPost(position);
-        showItemDetails(viewContext, selected);
     }
 
     public void addToFavouriteHandler(String otherUserID) {
