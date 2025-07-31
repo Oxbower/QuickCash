@@ -1,17 +1,25 @@
 package com.example.quickcash.controllers;
 
+import android.content.Context;
+import android.location.Address;
+import android.location.LocationManager;
+
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.models.PreferenceModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
+import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.lib.ObjectFilter;
+import com.example.quickcash.utils.services.LocationServices;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,13 +32,16 @@ public class PostController {
     private final AuthManager authManager;
     private final UserModel currentUser = new UserModel();
     private final ObjectFilter<PostModel> objectFilter;
+    public NotificationsController notificationController;
+    public PreferenceModel preferenceModel = new PreferenceModel();
     public static List<PostModel> allPosts;
     public static List<PostModel> openPosts;
     public static List<PostModel> deletedPosts;
 
     public PostController(AuthManager authManager) {
         this.authManager = authManager;
-        currentUser.setAuthManager(this.authManager);
+        this.currentUser.setAuthManager(this.authManager);
+        this.notificationController = new NotificationsController();
         this.objectFilter = new ObjectFilter<>();
         allPosts = new ArrayList<>();
         openPosts = new ArrayList<>();
@@ -75,6 +86,7 @@ public class PostController {
                 FirebaseCallback<PostModel> postCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<PostModel> response) {
+                        jobPostMatchNotification(post);
                         callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
                     }
 
@@ -359,5 +371,87 @@ public class PostController {
         if (urgency == null) urgency = "";
 
         return filterByUrgency(urgency, posts);
+    }
+
+    public void setPostCoordinates(PostModel post, Context context, LocationManager locationManager) {
+        LocationServices locationServices = new LocationServices(context, locationManager);
+
+        locationServices.searchAddress(post.address, new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<Address>> response) {
+                List<Address> addresses = response.data;
+                if(addresses.isEmpty()) return;
+
+                Address address = addresses.get(0);
+                double latitude = address.getLatitude();
+                double longitude = address.getLongitude();
+
+                post.latitude = latitude;
+                post.longitude = longitude;
+
+                List<String> nestedDoc = new ArrayList<>();
+                nestedDoc.add(post.postId);
+
+                Map<String, Object> addressCoordinates = new HashMap<>();
+                addressCoordinates.put(FieldConstants.PostModelAttributes.LATITUDE, latitude);
+                addressCoordinates.put(FieldConstants.PostModelAttributes.LONGITUDE, longitude);
+
+                FirebaseCallback<Void> callback = new FirebaseCallback<>() {
+                    @Override
+                    public void onSuccess(Response<Void> response) {}
+
+                    @Override
+                    public void onError(Response<Void> response) {}
+                };
+
+                post.updateField(callback, nestedDoc, addressCoordinates);
+            }
+
+            @Override
+            public void onError(Response<List<Address>> response) {}
+        });
+    }
+
+    public void jobPostMatchNotification(PostModel post) {
+        UserController.getAllEmployees(new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<UserModel>> response) {
+                List<UserModel> employees = response.data;
+                if(employees == null || employees.isEmpty()) {
+                    Logger.info(EnvironmentConstants.NOTIFICATIONS_TAG, EnvironmentConstants.NO_EMPLOYEE_FOR_NOTIFICATION);
+                    return;
+                }
+
+                for (UserModel employee : employees) {
+                    preferenceModel.getPreferencesByUserId(employee.UID, new FirebaseCallback<>() {
+                        @Override
+                        public void onSuccess(Response<PreferenceModel> response) {
+                            PreferenceModel preferences = response.data;
+
+                            if (preferences == null || preferences.preferredCategories == null || !preferences.preferredCategories.contains(post.category)) {
+                                return;
+                            }
+
+                            float distanceBetween = LocationServices.calculateDistanceBetween(employee.latitude, employee.longitude, post.latitude, post.longitude);
+
+                            if (distanceBetween <= 10.0f) {
+                                notificationController.pushNotificationAboutPost(notificationController.buildNotification(post, employee, false));
+                                notificationController.pushNotificationAboutPost(notificationController.buildNotification(post, employee, true));
+                            }
+                        }
+
+                        @Override
+                        public void onError(Response<PreferenceModel> response) {
+                            Logger.error(EnvironmentConstants.PREFERENCES_TAG, EnvironmentConstants.NO_PREFERENCES);
+                        }
+                    });
+                }
+            }
+
+            @Override
+            public void onError(Response<List<UserModel>> response) {
+                Logger.error(EnvironmentConstants.NOTIFICATIONS_TAG, EnvironmentConstants.FAILED_EMPLOYEE_RETRIEVAL);
+            }
+        });
     }
 }

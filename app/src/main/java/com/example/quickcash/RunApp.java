@@ -20,6 +20,7 @@ import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.activities.JobSearch;
 import com.example.quickcash.activities.Login;
+import com.example.quickcash.activities.Notifications;
 import com.example.quickcash.activities.PostDetails;
 import com.example.quickcash.activities.PublicProfile;
 import com.example.quickcash.models.PostModel;
@@ -103,6 +104,13 @@ public abstract class RunApp extends AppCompatActivity {
         Intent jobSearchIntent = new Intent(context, JobSearch.class);
         jobSearchIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(jobSearchIntent);
+        finish();
+    }
+
+    protected void moveToNotificationsActivity(Context context) {
+        Intent notificationsIntent = new Intent(context, Notifications.class);
+        notificationsIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
+        startActivity(notificationsIntent);
         finish();
     }
 

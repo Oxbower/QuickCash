@@ -6,11 +6,13 @@
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
       <SelectionState runConfigName="Tests in 'com.example.quickcash.espresso'">
+      <SelectionState runConfigName="Tests in 'com.example.quickcash.espresso'">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
       <SelectionState runConfigName="AccountSettingsEspressoTests">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
+      <SelectionState runConfigName="Tests in 'com.example.quickcash.espresso'">
       <SelectionState runConfigName="checkIfPayPalConnects()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>

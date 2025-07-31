@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.opengl.Visibility;
 import android.content.Intent;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -17,6 +19,8 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import com.example.quickcash.BuildConfig;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
+import com.example.quickcash.controllers.NotificationsController;
+import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -43,6 +47,7 @@ import java.util.Map;
 
 public class PostDetails extends RunApp {
     private Context viewContext;
+    private NotificationsController notificationsController;
     private PostModel post;
     private UserModel otherUser;
     private PostingDetailsValidation validator;
@@ -66,6 +71,7 @@ public class PostDetails extends RunApp {
     private Button deleteButton;
     private Button completeButton;
     private Button viewProfile;
+    private ImageButton notificationButton;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
@@ -82,6 +88,8 @@ public class PostDetails extends RunApp {
         setViewCompat(this);
 
         this.viewContext = PostDetails.this;
+        this.notificationsController = new NotificationsController();
+        this.validator = new PostingDetailsValidation();
         this.initializeUI();
         this.configurePayPal();
         this.initPayPalActivity();
@@ -92,13 +100,12 @@ public class PostDetails extends RunApp {
             Logger.debug(EnvironmentConstants.ESPRESSO_TAG, "Debugger is off");
             this.dependencyInjection();
             this.setupListeners();
+            this.loadNotifications();
         }
     }
 
     private void dependencyInjection () {
         // Used when regularly running app.
-        this.validator = new PostingDetailsValidation();
-
         if (getIntent() != null && getIntent().hasExtra("post")) {
             this.post = getSelectedPost();
             if (post.accepted) viewProfile.setVisibility(View.VISIBLE);
@@ -110,7 +117,6 @@ public class PostDetails extends RunApp {
 
     public void dependencyInjection (PostModel post, UserModel otherUser, boolean isEmployer) {
         // Used when testing with mocks.
-        this.validator = new PostingDetailsValidation();
         this.post = post;
         this.isEmployer = isEmployer;
         this.otherUser = otherUser;
@@ -129,6 +135,7 @@ public class PostDetails extends RunApp {
         rateValue = findViewById(R.id.rateValue);
         startDateValue = findViewById(R.id.startDateValue);
         durationValue = findViewById(R.id.durationValue);
+        notificationButton = findViewById(R.id.notificationButton);
         acceptButton = findViewById(R.id.acceptButton);
         deleteButton = findViewById(R.id.deleteButton);
         completeButton = findViewById(R.id.completedButton);
@@ -152,7 +159,7 @@ public class PostDetails extends RunApp {
             deleteButton.setOnClickListener(v -> onClickDelete());
             completeButton.setOnClickListener(v -> onClickComplete());
         }
-
+        notificationButton.setOnClickListener(v -> moveToNotificationsActivity(viewContext));
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
 
@@ -193,6 +200,26 @@ public class PostDetails extends RunApp {
             deleteButton.setVisibility(validator.showDeleteButton(post, isEmployer) ? View.VISIBLE : View.GONE);
             completeButton.setVisibility(validator.showCompleteButton(post, isEmployer) ? View.VISIBLE : View.GONE);
         }
+    }
+
+    private void loadNotifications() {
+        FirebaseCallback<List<NotificationModel>> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<NotificationModel>> response) {
+                List<NotificationModel> notifications = response.data;
+
+                if (!notifications.isEmpty()) {
+                    notificationButton.setImageResource(R.drawable.flashing_notifications_button);
+                    Drawable drawable = notificationButton.getDrawable();
+                    if (drawable instanceof AnimationDrawable) ((AnimationDrawable) drawable).start();
+                }
+            }
+
+            @Override
+            public void onError(Response<List<NotificationModel>> response) {}
+        };
+
+        notificationsController.getAllUnreadUserNotifications(authManager.getUID(), firebaseResponse);
     }
 
     private void setRatingSubmitted() {
@@ -320,7 +347,7 @@ public class PostDetails extends RunApp {
                             try {
                                 String paymentDetails = confirmation.toJSONObject().toString(4);
                                 JSONObject payObj = new JSONObject(paymentDetails);
-                                String payId = payObj.getJSONObject("response").getString("id");
+                                String payId = payObj.getJSONObject(FieldConstants.PayPalAttributes.RESPONSE).getString(FieldConstants.PayPalAttributes.ID);
 
                                 FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
                                     @Override
@@ -335,13 +362,13 @@ public class PostDetails extends RunApp {
 
                                 post.updateCompletedTag(firebaseResponse, payId);
                             } catch (JSONException e) {
-                                Logger.error("PayPal", "Error completing transaction");
+                                Logger.error(EnvironmentConstants.PAYPAL_TAG, "Error completing transaction");
                             }
                         }
                     } else if (result.getResultCode() == PaymentActivity.RESULT_EXTRAS_INVALID) {
-                        Logger.debug("Paypal", "Launcher Invalid");
+                        Logger.debug(EnvironmentConstants.PAYPAL_TAG, "Launcher Invalid");
                     } else if (result.getResultCode() == Activity.RESULT_CANCELED) {
-                        Logger.debug("Paypal", "Launcher Cancelled");
+                        Logger.debug(EnvironmentConstants.PAYPAL_TAG, "Launcher Cancelled");
                     }
                 });
     }

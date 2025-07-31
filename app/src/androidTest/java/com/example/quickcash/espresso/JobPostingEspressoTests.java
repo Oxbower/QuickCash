@@ -25,6 +25,7 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import com.example.quickcash.R;
 import com.example.quickcash.activities.JobPost;
+import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -34,7 +35,6 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.services.LocationServices;
-import com.example.quickcash.utils.validation.PostValidation;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -48,6 +48,7 @@ public class JobPostingEspressoTests {
     @Rule
     public ActivityScenarioRule<JobPost> activity = new ActivityScenarioRule<>(JobPost.class);
     private PostController mockController;
+    private NotificationsController mockNotificationsController;
     private LocationServices mockLocationService;
 
     private final String title = TestConstants.JobPost.TITLE;
@@ -75,6 +76,7 @@ public class JobPostingEspressoTests {
     public void setup() throws Exception {
         try {
             mockController = mock(PostController.class);
+            mockNotificationsController = mock(NotificationsController.class);
             mockLocationService = mock(LocationServices.class);
 
             List<Address> fakeAddresses = new ArrayList<>();
@@ -84,7 +86,7 @@ public class JobPostingEspressoTests {
             this.setReturnedAddress(fakeAddresses);
 
             activity.getScenario().onActivity(activity -> {
-               activity.dependencyInjection(mockController, new PostValidation(), mockLocationService, location);
+               activity.dependencyInjection(mockController, mockNotificationsController, mockLocationService, location);
             });
         }
         catch (Exception e) {
@@ -268,4 +270,10 @@ public class JobPostingEspressoTests {
 
         verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
+
+//    @Test
+//    public void checkNotificationRedirect() {
+//        onView(withId(R.id.notificationButton)).perform(click());
+//        onView(withId(R.id.notificationsTitle)).check(matches(isDisplayed()));
+//    }
 }
