@@ -167,17 +167,14 @@ public class PostDetails extends RunApp {
         jobTitle.setText(post.title);
         description.setText(post.description);
         categoryTag.setText(post.category);
-        expireTag.setText("Expires in " + post.startDate);
-        priorityTag.setText(post.urgency + " Priority");
+        expireTag.setText(String.format("Expires in %s", post.startDate));
+        priorityTag.setText(String.format("%s Priority", post.urgency));
         postedByValue.setText(post.employerName);
         locationValue.setText(post.address);
         paymentInfo.setText(post.transactionID);
-        rateValue.setText(
-                post.rate.equalsIgnoreCase("Hourly") ?
-                        "$" + post.pay + "/hr" : post.pay + " (fixed)"
-        );
+        rateValue.setText(String.format("$%s (fixed)", post.pay));
         startDateValue.setText(post.startDate);
-        durationValue.setText(post.duration + " " + post.durationUnit);
+        durationValue.setText(String.format("%s %s", post.duration, post.durationUnit));
 
         if (post.completed) {
             ratingFragment.setVisibility(View.VISIBLE);
@@ -343,7 +340,7 @@ public class PostDetails extends RunApp {
     protected void processPayment() {
         final String amount = post.pay;
         final PayPalPayment payment = new PayPalPayment(new BigDecimal(
-                amount), "CAD", "QuickCash Transaction Complete", PayPalPayment.PAYMENT_INTENT_SALE);
+                amount), EnvironmentConstants.CURRENCY, EnvironmentConstants.TRANSACTION_SUCCESS, PayPalPayment.PAYMENT_INTENT_SALE);
 
         final Intent intent = new Intent(this, PaymentActivity.class);
         intent.putExtra(PayPalService.EXTRA_PAYPAL_CONFIGURATION, payPalConfiguration);

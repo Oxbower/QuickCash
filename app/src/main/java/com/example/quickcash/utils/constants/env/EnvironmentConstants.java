@@ -1,6 +1,7 @@
 package com.example.quickcash.utils.constants.env;
 
 public final class EnvironmentConstants {
+    public static final String CURRENCY = "CAD";
     public static final String DEBUG_TAG = "DEBUG";
     public static final int REQUEST_LOCATION_PERMISSION = 101;
     public static final String FIREBASE_DATABASE_TAG = "FirebaseRTDB";
@@ -37,4 +38,5 @@ public final class EnvironmentConstants {
     public static final String PAYPAL_NOT_LINKED = "PayPal not linked!";
     public static final String NO_FAV_EMPLOYEES = "No favourite employees";
     public static final String NO_FAV_EMPLOYERS = "No favourite employers";
+    public static final String TRANSACTION_SUCCESS = "QuickCash Transaction Complete";
 }

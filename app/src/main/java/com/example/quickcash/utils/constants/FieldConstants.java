@@ -20,9 +20,8 @@ public class FieldConstants {
     }
 
     public static final class RATE_TYPES {
-        public static final String HOURLY = "Hourly";
         public static final String FIXED = "Fixed";
-        public static final List<String> RATE_TYPES_LIST = Arrays.asList("Hourly", "Fixed");
+        public static final List<String> RATE_TYPES_LIST = Arrays.asList("Fixed");
     }
 
     public static final class JOB_CATEGORIES {
