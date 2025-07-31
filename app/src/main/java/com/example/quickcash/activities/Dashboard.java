@@ -1,12 +1,15 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
 import android.location.LocationManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -14,8 +17,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.DashboardController;
+import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -24,28 +29,31 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.GenericAdapter;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.services.JobSearchRecycler;
 import com.example.quickcash.utils.validation.DashboardValidation;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickListener {
+public class Dashboard extends RunApp {
     private Context viewContext;
     private DashboardController controller;
     private PostController postController;
     private UserController userController;
+    private NotificationsController notificationsController;
     private DashboardValidation validator;
 
     private TextView accountName;
     private TextView userRating;
     private LinearLayout activePosts;
     private LinearLayout totalIncomeLayout;
+    private TextView incomeAmount;
     private TextView activePostsEmpty;
     private TextView activeJobsEmpty;
     private TextView completedJobsEmpty;
+    private ImageButton notificationButton;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
@@ -59,7 +67,8 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         setContentView(R.layout.dashboard);
         setViewCompat(this);
 
-        viewContext = Dashboard.this;
+        this.viewContext = Dashboard.this;
+        this.validator = new DashboardValidation();
         this.initializeUI();
         this.setupListeners();
 
@@ -82,27 +91,28 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         // Used when regularly running app.
         this.controller = new DashboardController(this.authManager);
         this.postController = new PostController(this.authManager);
-        this.validator = new DashboardValidation();
+        this.notificationsController = new NotificationsController();
     }
 
-    public void dependencyInjection(AuthManager authManager, PostController postController, DashboardController controller) {
+    public void dependencyInjection(AuthManager authManager, PostController postController, DashboardController controller, NotificationsController notificationsController) {
         // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = controller;
         this.postController = postController;
-        this.validator = new DashboardValidation();
-
+        this.notificationsController = notificationsController;
         onLoad();
     }
 
     private void initializeUI() {
         accountName = findViewById(R.id.accountName);
         userRating = findViewById(R.id.userRating);
+        incomeAmount = findViewById(R.id.incomeAmount);
         activePosts = findViewById(R.id.activePosts);
         activePostsEmpty = findViewById(R.id.activePostsEmpty);
         activeJobsEmpty = findViewById(R.id.activeJobsEmpty);
         totalIncomeLayout = findViewById(R.id.totalIncomeContainer);
         completedJobsEmpty = findViewById(R.id.completedJobsEmpty);
+        notificationButton = findViewById(R.id.notificationButton);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
@@ -112,12 +122,16 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     private void setupListeners() {
+        notificationButton.setOnClickListener(v -> moveToNotificationsActivity(viewContext));
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
-
         postingsButton.setOnClickListener(v -> {
-            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
-            if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
+            if (controller.getCurrentUser().linkedPayPal) {
+                if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
+                if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
+            } else {
+                Toast.makeText(this, EnvironmentConstants.PAYPAL_NOT_LINKED, Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
@@ -134,26 +148,45 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     public void dashboardSwitcher(String userRole) {
-        boolean isEmployer = userRole != null && userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
+        boolean isEmployer = userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
         postingsButton.setImageResource(isEmployer ? R.drawable.create_post_button : R.drawable.postings_button);
         totalIncomeLayout.setVisibility(isEmployer ? View.GONE : View.VISIBLE);
+        if (!isEmployer) incomeAmount.setText(String.format("$%.2f", authManager.getUserModel().totalIncome));
         if (activePosts != null) activePosts.setVisibility(isEmployer ? View.VISIBLE : View.GONE);
     }
 
     private void viewRecyclerPopulator(RecyclerView recyclerView, TextView viewMessage, List<PostModel> posts) {
-        if (posts.isEmpty()) {
-            viewMessage.setVisibility(View.VISIBLE);
-            recyclerView.setVisibility(View.GONE);
-        } else {
-            viewMessage.setVisibility(View.GONE);
-            recyclerView.setVisibility(View.VISIBLE);
-            JobSearchRecycler recycler = new JobSearchRecycler(viewContext, posts);
-            LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
+        if (posts.isEmpty()) return;
+        viewMessage.setVisibility(View.GONE);
+        recyclerView.setVisibility(View.VISIBLE);
 
-            recyclerView.setLayoutManager(layoutManager);
-            recycler.setItemClickListener(recycler, this);
-            recyclerView.setAdapter(recycler);
-        }
+        recyclerView.setLayoutManager(new LinearLayoutManager(viewContext));
+
+        GenericAdapter<PostModel> adapter = new GenericAdapter<>(
+                posts,
+                R.layout.job_fragment,
+                (itemView, post, pos) -> {
+                    TextView title = itemView.findViewById(R.id.postTitle);
+                    TextView employerName = itemView.findViewById(R.id.employerName);
+                    TextView jobType = itemView.findViewById(R.id.jobType);
+                    TextView startDate = itemView.findViewById(R.id.startDate);
+                    TextView pay = itemView.findViewById(R.id.pay);
+                    TextView duration = itemView.findViewById(R.id.duration);
+                    TextView urgency = itemView.findViewById(R.id.urgency);
+
+                    title.setText(post.title);
+                    employerName.setText(post.employerName);
+                    jobType.setText(post.category);
+                    startDate.setText(post.startDate);
+                    pay.setText(post.pay);
+                    duration.setText(post.duration);
+                    urgency.setText(post.urgency);
+
+                    itemView.setOnClickListener(v -> showItemDetails(viewContext, post));
+                }
+        );
+
+        recyclerView.setAdapter(adapter);
     }
 
     private void loadEmployerPosts () {
@@ -196,6 +229,26 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         if (!completedJobsList.isEmpty()) viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, completedJobsList);
     }
 
+    private void loadNotifications() {
+        FirebaseCallback<List<NotificationModel>> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<NotificationModel>> response) {
+                List<NotificationModel> notifications = response.data;
+
+                if (!notifications.isEmpty()) {
+                    notificationButton.setImageResource(R.drawable.flashing_notifications_button);
+                    Drawable drawable = notificationButton.getDrawable();
+                    if (drawable instanceof AnimationDrawable) ((AnimationDrawable) drawable).start();
+                }
+            }
+
+            @Override
+            public void onError(Response<List<NotificationModel>> response) {}
+        };
+
+        notificationsController.getAllUnreadUserNotifications(authManager.getUID(), firebaseResponse);
+    }
+
     public void onLoad() {
         FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
@@ -210,6 +263,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
                 if (accountName != null) accountName.setText(controller.getUserName());
                 userRating.setText(user.getPercentPositive());
                 dashboardSwitcher();
+                loadNotifications();
 
                 FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {
                     @Override
@@ -234,11 +288,5 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         };
 
         controller.getUser(firebaseResponse);
-    }
-
-    @Override
-    public void onItemClick(JobSearchRecycler recycler, View view, int position) {
-        PostModel selected = recycler.getPost(position);
-        showItemDetails(viewContext, selected);
     }
 }

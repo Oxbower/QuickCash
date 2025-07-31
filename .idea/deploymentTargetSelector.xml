@@ -5,34 +5,21 @@
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="checkIfSettingsUIExists()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
+      <SelectionState runConfigName="Tests in 'com.example.quickcash.espresso'">
       <SelectionState runConfigName="Tests in 'com.example.quickcash.espresso'">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="PostDetailsEspressoTests">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="AccountCreationEspressoTests">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="testUserPositiveRating()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="checkIfSettingsUIExists()">
+      <SelectionState runConfigName="AccountSettingsEspressoTests">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
       <SelectionState runConfigName="Tests in 'com.example.quickcash.espresso'">
+      <SelectionState runConfigName="checkIfPayPalConnects()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="PostDetailsEspressoTests">
+      <SelectionState runConfigName="checkNoPayPalRedirect()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="AccountCreationEspressoTests">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="testUserPositiveRating()">
+      <SelectionState runConfigName="checkWithPayPalRedirect()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

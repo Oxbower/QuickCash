@@ -67,8 +67,18 @@
     <!-- Look into these; maybe funny KP. -->
     <string name="base_urgency_item">Select Urgency Level</string>
     <string name="base_category_item">Select Job Category</string>
-    <string name="rating_comment">This job has been completed and a payment has been made via PayPal.</string>
+    <string name="rating_comment">This job has been completed.</string>
+    <string name="payment_title">Transaction ID:</string>
     <string name="rate_experience">Rate your experience:</string>
     <string name="rating_thanks">Thank you for your feedback!</string>
     <string name="recommended_for_title">Recommended For:</string>
+    <string name="notification_title">Notifications</string>
+    <string name="recommended_jobs">Recommend Jobs</string>
+    <string name="recommended_employees">Recommended Employees</string>
+    <string name="no_notifications">No notifications</string>
+    <string name="no_posts_found">No job postings found</string>
+
+    <string name="posted_by">Posted By</string>
+    <string name="rate">Rate</string>
+    <string name="start_date">Start Date</string>
 </resources>

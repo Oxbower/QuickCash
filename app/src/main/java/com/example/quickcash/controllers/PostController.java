@@ -11,12 +11,10 @@ import com.example.quickcash.models.PreferenceModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
-import com.example.quickcash.utils.constants.DatabaseCollections;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.firebase.DatabaseRaw;
 import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.lib.ObjectFilter;
 import com.example.quickcash.utils.services.LocationServices;
@@ -32,7 +30,7 @@ public class PostController {
     private final AuthManager authManager;
     private final UserModel currentUser = new UserModel();
     private final ObjectFilter<PostModel> objectFilter;
-    public NotificationController notificationController;
+    public NotificationsController notificationController;
     public PreferenceModel preferenceModel = new PreferenceModel();
     public static List<PostModel> allPosts;
     public static List<PostModel> openPosts;
@@ -41,7 +39,7 @@ public class PostController {
     public PostController(AuthManager authManager) {
         this.authManager = authManager;
         this.currentUser.setAuthManager(this.authManager);
-        this.notificationController = new NotificationController();
+        this.notificationController = new NotificationsController();
         this.objectFilter = new ObjectFilter<>();
         allPosts = new ArrayList<>();
         openPosts = new ArrayList<>();
