@@ -1,5 +1,7 @@
 package com.example.quickcash.controllers;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 
 import com.example.quickcash.models.PostModel;
@@ -99,8 +101,49 @@ public class PostController {
         List<String> nestedDoc = new ArrayList<>();
     }
 
-    public <T> void getPostByPoster(FirebaseCallback<T> callback) {
-        // To be implemented in iteration 3.
+    public void getPostByPoster(String employerId, FirebaseCallback<List<PostModel>> callback) {
+        PostModel postModel = new PostModel();
+        List<String> nestedDoc = new ArrayList<>();
+
+        postModel.readListDocument(new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<PostModel>> response) {
+                List<PostModel> employerPosts = new ArrayList<>();
+                for (PostModel post : response.data) {
+                    if (employerId.equals(post.employerId)) employerPosts.add(post);
+                }
+                callback.onSuccess(new Response<>(true, employerPosts, ResponseTypes.SUCCESS));
+            }
+
+            @Override
+            public void onError(Response<List<PostModel>> response) {
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
+            }
+        }, nestedDoc, PostModel.class);
+    }
+
+    public void getCompletedJobsByEmployee(String employeeId, FirebaseCallback<List<PostModel>> callback) {
+        PostModel postModel = new PostModel();
+        List<String> nestedDoc = new ArrayList<>();
+
+        postModel.readListDocument(new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<PostModel>> response) {
+                List<PostModel> completedJobs = new ArrayList<>();
+                for (PostModel post : response.data) {
+                    if (post != null && post.completed && employeeId.equals(post.employeeId)) {
+                        completedJobs.add(post);
+                    }
+                }
+
+                callback.onSuccess(new Response<>(true, completedJobs, ResponseTypes.SUCCESS));
+            }
+
+            @Override
+            public void onError(Response<List<PostModel>> response) {
+                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
+            }
+        }, nestedDoc, PostModel.class);
     }
 
     public <T> void compilePostingsList(FirebaseCallback<T> callback) {
