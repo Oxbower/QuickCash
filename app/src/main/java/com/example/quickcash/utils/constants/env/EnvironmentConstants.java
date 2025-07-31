@@ -5,6 +5,7 @@ public final class EnvironmentConstants {
     public static final String DEBUG_TAG = "DEBUG";
     public static final int REQUEST_LOCATION_PERMISSION = 101;
     public static final String FIREBASE_DATABASE_TAG = "FirebaseRTDB";
+    public static final String PAYPAL_TAG = "PayPal";
     public static final String FIREBASE_AUTH_TAG = "FirebaseAuth";
     public static final String UNIT_TAG = "Unit";
     public static final String ESPRESSO_TAG = "Espresso";

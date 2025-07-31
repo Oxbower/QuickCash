@@ -97,4 +97,9 @@ public class FieldConstants {
         public static final String DOWN_RATINGS = "downRatings";
         public static final String TOTAL_INCOME = "totalIncome";
     }
+
+    public static final class PayPalAttributes {
+        public static final String RESPONSE = "response";
+        public static final String ID = "id";
+    }
 }

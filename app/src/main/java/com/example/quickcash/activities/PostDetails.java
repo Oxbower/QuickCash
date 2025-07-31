@@ -339,7 +339,7 @@ public class PostDetails extends RunApp {
                             try {
                                 String paymentDetails = confirmation.toJSONObject().toString(4);
                                 JSONObject payObj = new JSONObject(paymentDetails);
-                                String payId = payObj.getJSONObject("response").getString("id");
+                                String payId = payObj.getJSONObject(FieldConstants.PayPalAttributes.RESPONSE).getString(FieldConstants.PayPalAttributes.ID);
 
                                 FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
                                     @Override
@@ -354,13 +354,13 @@ public class PostDetails extends RunApp {
 
                                 post.updateCompletedTag(firebaseResponse, payId);
                             } catch (JSONException e) {
-                                Logger.error("PayPal", "Error completing transaction");
+                                Logger.error(EnvironmentConstants.PAYPAL_TAG, "Error completing transaction");
                             }
                         }
                     } else if (result.getResultCode() == PaymentActivity.RESULT_EXTRAS_INVALID) {
-                        Logger.debug("Paypal", "Launcher Invalid");
+                        Logger.debug(EnvironmentConstants.PAYPAL_TAG, "Launcher Invalid");
                     } else if (result.getResultCode() == Activity.RESULT_CANCELED) {
-                        Logger.debug("Paypal", "Launcher Cancelled");
+                        Logger.debug(EnvironmentConstants.PAYPAL_TAG, "Launcher Cancelled");
                     }
                 });
     }
