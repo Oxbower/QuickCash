@@ -414,7 +414,7 @@
                         <LinearLayout
                             android:id="@+id/favoriteUsers"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:orientation="vertical">
 
                             <TextView
@@ -431,8 +431,9 @@
                                 android:id="@+id/usersRecyclerView"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:padding="15dp"
-                                android:scrollbars="vertical">
+                                android:scrollbars="vertical"
+                                android:background="@drawable/content_section_scrollable"
+                                android:visibility="gone">
                             </androidx.recyclerview.widget.RecyclerView>
 
                             <TextView
@@ -441,8 +442,7 @@
                                 android:layout_height="wrap_content"
                                 android:textSize="16sp"
                                 android:textColor="@color/dark_grey"
-                                android:textAlignment="center"
-                                android:visibility="gone"/>
+                                android:textAlignment="center"/>
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>

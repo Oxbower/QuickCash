@@ -10,11 +10,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
+import com.example.quickcash.controllers.FavouriteController;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.FavouriteModel;
 import com.example.quickcash.models.PreferenceModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -23,6 +26,8 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
 import com.example.quickcash.utils.firebase.AuthManager;
+import com.example.quickcash.utils.lib.GenericAdapter;
+import com.example.quickcash.utils.lib.Logger;
 import com.example.quickcash.utils.validation.UserValidation;
 
 import java.util.ArrayList;
@@ -35,6 +40,8 @@ import java.util.List;
 
 public class AccountSettings extends RunApp {
     private UserController userController;
+    private FavouriteController favouriteController;
+
     private UserModel userModel;
     private UserValidation validator;
     private PreferenceModel preferenceModel;
@@ -66,6 +73,7 @@ public class AccountSettings extends RunApp {
     private Button otherButton;
 
     private List<String> selectedJobCategories = new ArrayList<>();
+    private List<UserModel> favouriteUsersCollection = new ArrayList<>();
 
     private boolean isEditing = false;
 
@@ -86,6 +94,9 @@ public class AccountSettings extends RunApp {
         if (!isDebug) {
             userModel = this.authManager.getUserModel();
             preferenceModel = new PreferenceModel();
+
+            favouriteController = new FavouriteController(authManager);
+
             this.setupListeners();
             this.dependencyInjection();
 
@@ -107,6 +118,7 @@ public class AccountSettings extends RunApp {
         setupRoleBasedUI(this.userModel);
         loadPreferencesFromFirebase();
         togglePaypalButton();
+        this.onLoad();
     }
 
     public void dependencyInjection(AuthManager authManager, UserController controller, UserModel user) {
@@ -179,18 +191,26 @@ public class AccountSettings extends RunApp {
         });
     }
 
-    private void viewRecyclerPopulator(UserModel user) {
-        // To be implemented in iteration 3.
-        userRecycler.setVisibility(View.GONE);
-        if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
-            favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYEE);
-            statusLabel.setText(EnvironmentConstants.NO_FAV_EMPLOYEES);
-        } else {
-            favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYER);
-            statusLabel.setText(EnvironmentConstants.NO_FAV_EMPLOYERS);
-        }
+    private void viewRecyclerPopulator(RecyclerView recyclerView, TextView textView) {
+        if (favouriteUsersCollection.isEmpty()) return;
+        textView.setVisibility(View.GONE);
+        recyclerView.setVisibility(View.VISIBLE);
 
-        statusLabel.setVisibility(View.VISIBLE);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        GenericAdapter<UserModel> adapter = new GenericAdapter<>(
+                favouriteUsersCollection,
+                R.layout.favourite_user_fragment,
+                (itemView, user, pos) -> {
+                    TextView name = itemView.findViewById(R.id.accountName);
+                    TextView rating = itemView.findViewById(R.id.userRating);
+
+                    name.setText(user.name);
+                    rating.setText(user.getPercentPositive());
+                }
+        );
+
+        recyclerView.setAdapter(adapter);
     }
 
     private void toggleEditMode() {
@@ -245,9 +265,10 @@ public class AccountSettings extends RunApp {
         }
     }
 
-    private void showEmployeeFavorites(UserModel user) {
+    private void showEmployeeFavorites() {
         favoriteJobCategories.setVisibility(View.VISIBLE);
-        viewRecyclerPopulator(user);
+        favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYER);
+        statusLabel.setText(EnvironmentConstants.NO_FAV_EMPLOYERS);
 
         setupJobCategoryToggle(babysittingButton, FieldConstants.JOB_CATEGORIES.BABYSITTING);
         setupJobCategoryToggle(yardWorkButton, FieldConstants.JOB_CATEGORIES.YARD_WORK);
@@ -258,16 +279,17 @@ public class AccountSettings extends RunApp {
         setupJobCategoryToggle(otherButton, FieldConstants.JOB_CATEGORIES.OTHER);
     }
 
-    private void showEmployerFavorites(UserModel user) {
+    private void showEmployerFavorites() {
         favoriteJobCategories.setVisibility(View.GONE);
-        viewRecyclerPopulator(user);
+        favUsersTitle.setText(FieldConstants.ROLE_TYPES.EMPLOYEE);
+        statusLabel.setText(EnvironmentConstants.NO_FAV_EMPLOYEES);
     }
 
     private void setupRoleBasedUI(UserModel user) {
         if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
             postingsButton.setImageResource(R.drawable.create_post_button);
-            showEmployerFavorites(user);
-        } else showEmployeeFavorites(user);
+            showEmployerFavorites();
+        } else showEmployeeFavorites();
     }
 
     protected void validatePaypalConn() {
@@ -346,5 +368,51 @@ public class AccountSettings extends RunApp {
             button.setSelected(false);
             button.setBackgroundColor(getResources().getColor(R.color.company_slate, null));
         }
+    }
+
+    private void onLoad() {
+        FirebaseCallback<FavouriteModel> firebaseCallback = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<FavouriteModel> response) {
+                FavouriteModel favouriteModel = response.data;
+                final int[] remainingItems = {favouriteModel.favouriteUsers.size()};
+
+                //read all the userModels with the same Id's
+                for (String id : favouriteModel.favouriteUsers) {
+                    //this is a stupid check but it is a necessity
+                    if (id == null || id.equals("1")) {
+                        remainingItems[0] -= 1;
+                        continue;
+                    }
+
+                    List<String> nestedDoc = new ArrayList<>();
+                    nestedDoc.add(id);
+
+                    FirebaseCallback<UserModel> userModelCallback = new FirebaseCallback<>() {
+                        @Override
+                        public void onSuccess(Response<UserModel> response) {
+                            UserModel favouriteUser = response.data;
+                            favouriteUsersCollection.add(favouriteUser);
+                            remainingItems[0] -= 1;
+
+                            if (remainingItems[0] <= 0)
+                                viewRecyclerPopulator(userRecycler, statusLabel);
+                        }
+
+                        @Override
+                        public void onError(Response<UserModel> response) {
+                            remainingItems[0] -= 1;
+                        }
+                    };
+
+                    userModel.readDocument(userModelCallback, nestedDoc, UserModel.class);
+                }
+            }
+
+            @Override
+            public void onError(Response<FavouriteModel> response) {}
+        };
+
+        favouriteController.getFavourites(firebaseCallback, authManager.getUID());
     }
 }
