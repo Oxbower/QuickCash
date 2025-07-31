@@ -9,8 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FavouriteModel extends BaseModel<FavouriteModel> implements Serializable {
-
-    public List<String> favouriteUsers = new ArrayList<>();
+    public List<String> favouriteUsers;
 
     public FavouriteModel() {}
 

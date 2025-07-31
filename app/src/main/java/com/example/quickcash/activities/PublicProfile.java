@@ -41,6 +41,7 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     private TextView accountName;
     private TextView userRating;
     private LinearLayout totalIncomeLayout;
+    private TextView incomeAmount;
     private TextView postsTitle;
     private TextView completedJobsEmpty;
     private ImageButton homeButton;
@@ -64,9 +65,9 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
         this.otherUserID = getIntent().getStringExtra("user");
 
         if (!isDebug) {
-            dependencyInjection();
+            this.dependencyInjection();
             this.setupListeners();
-            onLoad();
+            this.onLoad();
         }
     }
 
@@ -93,6 +94,7 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
     private void initializeUI() {
         accountName = findViewById(R.id.accountName);
         userRating = findViewById(R.id.userRating);
+        incomeAmount = findViewById(R.id.incomeAmount);
         totalIncomeLayout = findViewById(R.id.totalIncomeContainer);
         postsTitle = findViewById(R.id.pastJobsTitle);
         completedJobsEmpty = findViewById(R.id.pastJobsEmpty);
@@ -111,10 +113,10 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
             if (authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
             if (authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
         });
+        addToFavButton.setOnClickListener(v -> setupAddToFavouritesListener(otherUserID));
     }
 
     private void setupAddToFavouritesListener(String otherUserID) {
-        addToFavButton.setOnClickListener(v -> {
             favouriteController.addToFavourites(otherUserID, new FirebaseCallback<>() {
                 @Override
                 public void onSuccess(Response<FavouriteModel> response) {
@@ -133,14 +135,14 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
                     statusLabel.setVisibility(View.VISIBLE);
                 }
             });
-        });
     }
 
     public void profileSwitcher() {
-        String userRole = authManager.getUserModel().role;
-        boolean isEmployer = userRole != null && userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
+        String userRole = controller.getUserRole();
+        boolean isEmployer = userRole.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
         postingsButton.setImageResource(isEmployer ? R.drawable.postings_button : R.drawable.create_post_button);
         totalIncomeLayout.setVisibility(isEmployer ? View.GONE : View.VISIBLE);
+        if (!isEmployer) incomeAmount.setText(String.format("$%.2f", controller.getIncome()));
     }
 
     private void viewRecyclerPopulator(RecyclerView recyclerView, TextView viewMessage, List<PostModel> posts) {
@@ -187,11 +189,8 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
                     public void onError(Response<List<PostModel>> response) {}
                 };
 
-                if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
-                    postController.getPostByPoster(otherUserID, postCallback);
-                } else {
-                    postController.getCompletedJobsByEmployee(otherUserID, postCallback);
-                }
+                if (user.role.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) postController.getPostByPoster(otherUserID, postCallback);
+                else postController.getCompletedJobsByEmployee(otherUserID, postCallback);
             }
 
             @Override
@@ -217,18 +216,14 @@ public class PublicProfile extends RunApp implements JobSearchRecycler.ItemClick
             @Override
             public void onSuccess(Response<FavouriteModel> response) {
                 FavouriteModel fav = response.data;
-                if (fav.favouriteUsers.contains(otherUserID)) {
-                    addToFavButton.setVisibility(View.GONE);
-                }
+                if (fav.favouriteUsers.contains(otherUserID)) addToFavButton.setVisibility(View.GONE);
             }
 
             @Override
-            public void onError(Response<FavouriteModel> response) {
-
-            }
+            public void onError(Response<FavouriteModel> response) {}
         };
 
-        favouriteController.getFavourites(callback);
-        setupAddToFavouritesListener(otherUserID);
+        //collects this users favourite users
+        favouriteController.getFavourites(callback, authManager.getUID());
     }
 }

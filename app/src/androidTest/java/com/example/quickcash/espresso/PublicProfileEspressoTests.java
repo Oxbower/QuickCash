@@ -48,7 +48,6 @@ import java.util.List;
 public class PublicProfileEspressoTests {
     @Rule
     public ActivityScenarioRule<PublicProfile> publicProfileActivity = new ActivityScenarioRule<PublicProfile>(PublicProfile.class);
-
     private DashboardController mockDashboardController;
     private FavouriteController mockFavouriteController;
     private AuthManager mockAuthManager;
@@ -87,7 +86,7 @@ public class PublicProfileEspressoTests {
             FirebaseCallback<FavouriteModel> callback = invoke.getArgument(0);
             callback.onSuccess(new Response<>(true, favouriteModel, ResponseTypes.SUCCESS));
             return null;
-        }).when(mockFavouriteController).getFavourites(any(FirebaseCallback.class));
+        }).when(mockFavouriteController).getFavourites(any(FirebaseCallback.class), any());
 
         doAnswer(invoke -> {
             FirebaseCallback<FavouriteModel> callback = invoke.getArgument(1);
@@ -106,7 +105,9 @@ public class PublicProfileEspressoTests {
     private void setMockUser(UserModel[] storedUser) {
         when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
         when(mockAuthManager.getUserModel()).thenReturn(storedUser[0]);
+        when(mockDashboardController.getUserRole()).thenReturn(storedUser[0].role);
         when(mockDashboardController.getUserName()).thenReturn(TestConstants.ValidUser.NAME);
+        when(mockDashboardController.getIncome()).thenReturn(TestConstants.ValidUser.TOTAL_INCOME);
         when(storedUser[0].getPercentPositive()).thenReturn(TestConstants.UserRatingConstants.positiveUserRating);
     }
 

@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/background_grey"
     android:outlineAmbientShadowColor="@color/black"
-    tools:context=".activities.Dashboard">
+    tools:context=".activities.PublicProfile">
 
     <!-- Top Toolbar -->
     <LinearLayout
@@ -58,7 +58,6 @@
             android:orientation="vertical">
 
             <!-- Profile Header -->
-            <!-- Header with Profile -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -147,6 +146,7 @@
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -160,12 +160,10 @@
                     android:id="@+id/statusLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:gravity="center"
                     android:textColor="@color/black"
                     android:textSize="16sp"
                     android:visibility="gone" />
-
 
                 <!-- Add favourites -->
                 <Button
@@ -180,6 +178,7 @@
                     android:textSize="20sp"
                     android:textStyle="bold"/>
             </LinearLayout>
+
             <!-- Main Content -->
             <ScrollView
                 android:layout_width="match_parent"
@@ -202,9 +201,9 @@
                         <TextView
                             android:id="@+id/pastJobsTitle"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="50dp"
+                            android:gravity="center_vertical"
                             android:background="@drawable/content_section_banner"
-                            android:padding="8dp"
                             android:paddingStart="16dp"
                             android:text="@string/previously_completed_jobs"
                             android:textColor="@color/white"
@@ -232,8 +231,6 @@
                             android:text="@string/no_recent_jobs"
                             android:textAlignment="center"
                             android:textSize="16sp" />
-
-
                     </LinearLayout>
                 </LinearLayout>
             </ScrollView>
