@@ -12,9 +12,11 @@ import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.services.JobSearchRecycler;
 
 public class Notifications extends RunApp {
     private Context viewContext;
@@ -81,14 +83,24 @@ public class Notifications extends RunApp {
         });
     }
 
-    private void loadEmployeeNotifications() {
-
-    }
-
     public void notificationsSwitcher() {
         if (isEmployer) {
             postingsButton.setImageResource(R.drawable.create_post_button);
             notificationsHeading.setText(R.string.recommended_employees);
         }
+    }
+
+    private void loadEmployeeNotifications() {
+
+    }
+
+    private void loadEmployerNotifications() {
+
+    }
+
+    @Override
+    public void onItemClick(JobSearchRecycler recycler, View view, int position) {
+        PostModel selected = recycler.getPost(position);
+        showItemDetails(viewContext, selected);
     }
 }
