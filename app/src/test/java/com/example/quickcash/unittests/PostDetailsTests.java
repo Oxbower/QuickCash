@@ -9,7 +9,7 @@ import com.example.quickcash.utils.validation.PostingDetailsValidation;
 import org.junit.Before;
 import org.junit.Test;
 
-public class PostDetailsTest {
+public class PostDetailsTests {
     private PostModel post;
     private PostingDetailsValidation validator;
 

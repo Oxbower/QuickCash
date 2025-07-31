@@ -11,6 +11,7 @@ public class TestConstants {
         public static final String UID = "123456789";
         public static final int UP_RATINGS = 500;
         public static final int DOWN_RATINGS = 500;
+        public static final double TOTAL_INCOME = 300.0;
     }
 
     public static final class InvalidUser {

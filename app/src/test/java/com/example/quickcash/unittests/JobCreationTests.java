@@ -1,6 +1,15 @@
 package com.example.quickcash.unittests;
 
-import static com.example.quickcash.utils.constants.TestConstants.JobPost.*;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.ADDRESS;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.DESCRIPTION;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.DURATION;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.DURATION_UNIT;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.JOB_TYPE;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.PAY;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.RATE;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.START_DATE;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.TITLE;
+import static com.example.quickcash.utils.constants.TestConstants.JobPost.URGENCY;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -9,6 +18,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
@@ -16,7 +26,6 @@ import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
-import com.example.quickcash.models.PostModel;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -44,7 +53,7 @@ public class JobCreationTests {
         post.setAuthManager(mockAuthManager);
         post.setPostModel(TITLE, ADDRESS, DURATION, DURATION_UNIT, RATE, PAY, DESCRIPTION, JOB_TYPE, START_DATE, URGENCY);
 
-        try(MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
+        try (MockedStatic<DatabaseRaw> mockedStatic = Mockito.mockStatic(DatabaseRaw.class)) {
             mockedStatic.when(() ->
                     DatabaseRaw.writeDatabase(anyString(), any(), anyList(), any(PostModel.class))
             ).thenAnswer(i -> {
@@ -54,14 +63,14 @@ public class JobCreationTests {
             });
 
             mockedStatic.when(() ->
-                DatabaseRaw.readDatabaseStaticSingleValue(anyString(), any(), any(), any())
+                    DatabaseRaw.readDatabaseStaticSingleValue(anyString(), any(), any(), any())
             ).thenAnswer(i -> {
                 FirebaseCallback<UserModel> callback = i.getArgument(1);
                 callback.onSuccess(new Response<>(true, mockUser, ResponseTypes.SUCCESS));
                 return null;
             });
 
-            FirebaseCallback<PostModel> callback = new FirebaseCallback<PostModel>() {
+            FirebaseCallback<PostModel> callback = new FirebaseCallback<>() {
                 @Override
                 public void onSuccess(Response<PostModel> response) {}
 
