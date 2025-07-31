@@ -71,5 +71,14 @@
         <activity
             android:name=".activities.PostDetails"
             android:exported="true"/>
+
+        <activity
+            android:name=".activities.PublicProfile"
+            android:exported="true"/>
+
+        <activity
+            android:name=".activities.Notifications"
+            android:exported="true"/>
     </application>
+
 </manifest>

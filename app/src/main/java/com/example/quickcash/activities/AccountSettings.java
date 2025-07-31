@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.PreferenceModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
@@ -29,10 +30,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class AccountSettings extends RunApp {
     private UserController userController;
     private UserModel userModel;
     private UserValidation validator;
+    private PreferenceModel preferenceModel;
 
     private LinearLayout favoriteJobCategories;
     private LinearLayout totalIncomeContainer;
@@ -53,6 +58,15 @@ public class AccountSettings extends RunApp {
     private ImageButton profileButton;
     private ImageButton postingsButton;
     private RecyclerView userRecycler;
+    private Button babysittingButton;
+    private Button yardWorkButton;
+    private Button manualLabourButton;
+    private Button technologyButton;
+    private Button tutoringButton;
+    private Button cleaningButton;
+    private Button otherButton;
+
+    private List<String> selectedJobCategories = new ArrayList<>();
 
     private boolean isEditing = false;
 
@@ -73,6 +87,7 @@ public class AccountSettings extends RunApp {
 
         if (!isDebug) {
             userModel = this.authManager.getUserModel();
+            preferenceModel = new PreferenceModel();
             this.setupListeners();
             this.dependencyInjection();
 
@@ -93,6 +108,7 @@ public class AccountSettings extends RunApp {
         // Used when regularly running app.
         this.userController = new UserController(this.authManager);
         setupRoleBasedUI(this.userModel);
+        loadPreferencesFromFirebase();
         togglePaypalButton();
     }
 
@@ -138,6 +154,13 @@ public class AccountSettings extends RunApp {
         postingsButton = findViewById(R.id.postingsButton);
         userRecycler = findViewById(R.id.usersRecyclerView);
         totalIncomeContainer = findViewById(R.id.totalIncomeContainer);
+        babysittingButton = findViewById(R.id.babysittingButton);
+        yardWorkButton = findViewById(R.id.yardWorkButton);
+        manualLabourButton = findViewById(R.id.manualLabourButton);
+        technologyButton = findViewById(R.id.technologyButton);
+        tutoringButton = findViewById(R.id.tutoringButton);
+        cleaningButton = findViewById(R.id.cleaningButton);
+        otherButton = findViewById(R.id.otherButton);
     }
 
     private void setupListeners() {
@@ -235,6 +258,14 @@ public class AccountSettings extends RunApp {
     private void showEmployeeFavorites(UserModel user) {
         favoriteJobCategories.setVisibility(View.VISIBLE);
         viewRecyclerPopulator(user);
+
+        setupJobCategoryToggle(babysittingButton, FieldConstants.JOB_CATEGORIES.BABYSITTING);
+        setupJobCategoryToggle(yardWorkButton, FieldConstants.JOB_CATEGORIES.YARD_WORK);
+        setupJobCategoryToggle(manualLabourButton, FieldConstants.JOB_CATEGORIES.MANUAL_LABOUR);
+        setupJobCategoryToggle(technologyButton, FieldConstants.JOB_CATEGORIES.TECHNOLOGY);
+        setupJobCategoryToggle(tutoringButton, FieldConstants.JOB_CATEGORIES.TUTORING);
+        setupJobCategoryToggle(cleaningButton, FieldConstants.JOB_CATEGORIES.CLEANING);
+        setupJobCategoryToggle(otherButton, FieldConstants.JOB_CATEGORIES.OTHER);
     }
 
     private void showEmployerFavorites(UserModel user) {
@@ -263,5 +294,67 @@ public class AccountSettings extends RunApp {
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(authManager.getUID());
         userModel.linkPayPal(response, nestedDoc);
+    }
+
+    private void setupJobCategoryToggle(Button button, String jobCategory) {
+        setToggleState(button, jobCategory);
+
+        button.setOnClickListener(v -> {
+            boolean isSelected = !button.isSelected();
+            button.setSelected(isSelected);
+
+            if(isSelected) {
+                selectedJobCategories.add(jobCategory);
+            } else {
+                selectedJobCategories.remove(jobCategory);
+            }
+
+            setToggleState(button, jobCategory);
+
+            preferenceModel.savePreferencesToFirebase(authManager, selectedJobCategories, new FirebaseCallback<PreferenceModel>() {
+                @Override
+                public void onSuccess(Response<PreferenceModel> response) {}
+
+                @Override
+                public void onError(Response<PreferenceModel> response) {}
+            });
+        });
+    }
+
+    private void loadPreferencesFromFirebase() {
+        preferenceModel.getPreferencesFromFirebase(authManager, new FirebaseCallback<PreferenceModel>() {
+            @Override
+            public void onSuccess(Response<PreferenceModel> response) {
+                PreferenceModel data = response.data;
+                if (data != null && data.preferredCategories != null) {
+                    selectedJobCategories.clear();
+                    selectedJobCategories.addAll(data.preferredCategories);
+                    updateToggleButtonStates();
+                }
+            }
+
+            @Override
+            public void onError(Response<PreferenceModel> response) {}
+        });
+    }
+
+    private void updateToggleButtonStates() {
+        setToggleState(babysittingButton, FieldConstants.JOB_CATEGORIES.BABYSITTING);
+        setToggleState(yardWorkButton, FieldConstants.JOB_CATEGORIES.YARD_WORK);
+        setToggleState(manualLabourButton, FieldConstants.JOB_CATEGORIES.MANUAL_LABOUR);
+        setToggleState(technologyButton, FieldConstants.JOB_CATEGORIES.TECHNOLOGY);
+        setToggleState(tutoringButton, FieldConstants.JOB_CATEGORIES.TUTORING);
+        setToggleState(cleaningButton, FieldConstants.JOB_CATEGORIES.CLEANING);
+        setToggleState(otherButton, FieldConstants.JOB_CATEGORIES.OTHER);
+    }
+
+    private void setToggleState(Button button, String jobCategory) {
+        if (selectedJobCategories.contains(jobCategory)) {
+            button.setSelected(true);
+            button.setBackgroundColor(getResources().getColor(R.color.company_periwinkle, null));
+        } else {
+            button.setSelected(false);
+            button.setBackgroundColor(getResources().getColor(R.color.company_slate, null));
+        }
     }
 }

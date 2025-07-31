@@ -23,7 +23,7 @@ public class JobSearchEspressoTests {
         onView(withId(R.id.searchBar)).check(matches(isDisplayed()));
         onView(withId(R.id.searchButton)).check(matches(isDisplayed()));
         onView(withId(R.id.filterMenu)).check(matches(isDisplayed()));
-        onView(withId(R.id.resultsRecyclerView)).check(matches(isDisplayed()));
+        onView(withId(R.id.statusLabel)).check(matches(isDisplayed()));
         onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
         onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));

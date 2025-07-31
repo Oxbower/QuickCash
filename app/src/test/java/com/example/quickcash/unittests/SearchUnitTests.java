@@ -121,11 +121,13 @@ public class SearchUnitTests {
             postNearToUser = Arrays.asList(post1,post4);
     }
 
-    @Test
-    public void ifFilteredByJobPoster1() {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
+    }
+
+    @Test
+    public void ifFilteredByJobPoster1() {
         ArrayList<String> employers1 = new ArrayList<>();
         ArrayList<String> employers2 = new ArrayList<>();
         employers1.add(JobPost1.POSTER_ID);
@@ -136,9 +138,6 @@ public class SearchUnitTests {
 
     @Test
     public void ifFilteredByBabysitting() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
-        mockController.initializePostingLists();
         ArrayList<String> cat1 = new ArrayList<>();
         ArrayList<String> cat2 = new ArrayList<>();
         cat1.add(FieldConstants.JOB_CATEGORIES.BABYSITTING);
@@ -149,41 +148,26 @@ public class SearchUnitTests {
 
     @Test
     public void ifFilteredByPay() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
-        mockController.initializePostingLists();
         assertEquals(pay200to400, mockController.filterByPayRange(200, 400, mockController.openPosts));
     }
 
     @Test
     public void ifFilteredByDuration() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
-        mockController.initializePostingLists();
         assertEquals(duration1to30Days, mockController.filterByDurationRange(1, 30, DURATION_UNITS.DAYS, mockController.openPosts));
     }
 
     @Test
     public void ifFilteredByHighUrgency() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
-        mockController.initializePostingLists();
         assertEquals(highPosts, mockController.filterByUrgency(FieldConstants.URGENCY_TYPES.HIGH, mockController.openPosts));
     }
 
     @Test
     public void ifSearchForPost4() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
-        mockController.initializePostingLists();
         assertEquals(searchPost4, mockController.search(JobPost4.TITLE));
     }
 
     @Test
     public void ifSearchForPosts3and4() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
-        mockController.initializePostingLists();
         assertEquals(posts3and4, mockController.search("Test Job Post"));
     }
 

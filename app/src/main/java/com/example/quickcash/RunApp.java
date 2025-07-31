@@ -20,7 +20,9 @@ import com.example.quickcash.activities.ForgotPassword;
 import com.example.quickcash.activities.JobPost;
 import com.example.quickcash.activities.JobSearch;
 import com.example.quickcash.activities.Login;
+import com.example.quickcash.activities.Notifications;
 import com.example.quickcash.activities.PostDetails;
+import com.example.quickcash.activities.PublicProfile;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.firebase.AuthManager;
@@ -105,10 +107,25 @@ public abstract class RunApp extends AppCompatActivity {
         finish();
     }
 
+    protected void moveToNotificationsActivity(Context context) {
+        Intent notificationsIntent = new Intent(context, Notifications.class);
+        notificationsIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
+        startActivity(notificationsIntent);
+        finish();
+    }
+
     protected void showItemDetails(Context context, PostModel selected) {
         Intent detailIntent = new Intent(context, PostDetails.class);
         detailIntent.putExtra("post", selected);
         detailIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
         startActivity(detailIntent);
+    }
+
+    protected void moveToPublicProfileActivity(Context context, String otherUserID) {
+        Intent profileIntent = new Intent(context, PublicProfile.class);
+        profileIntent.putExtra("user", otherUserID);
+        profileIntent.putExtra(EnvironmentConstants.DEBUG_TAG, false);
+        startActivity(profileIntent);
+        finish();
     }
 }

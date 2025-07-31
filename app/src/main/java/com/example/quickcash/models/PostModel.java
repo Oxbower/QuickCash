@@ -35,12 +35,11 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public boolean deleted;
     public boolean completed;
     public boolean accepted;
+    public double latitude;
+    public double longitude;
     public String transactionID;
     public boolean ratedByEmployer;
     public boolean ratedByEmployee;
-    public double latitude;
-    public double longitude;
-
 
     public class UniqueID extends PostModel {
         @Exclude
@@ -204,6 +203,10 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         }
 
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
+    }
+
+    public void updateField(FirebaseCallback<Void> callback, List<String> nestedDoc, Map<String, Object> fieldsToUpdate) {
+        DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, fieldsToUpdate);
     }
     public void setLatitude(double lat) {
         this.latitude = lat;

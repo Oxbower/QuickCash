@@ -20,6 +20,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import com.example.quickcash.R;
 import com.example.quickcash.activities.Dashboard;
 import com.example.quickcash.controllers.DashboardController;
+import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
@@ -44,6 +45,7 @@ public class DashboardEspressoTests {
     private DashboardController mockDashboardController;
     private AuthManager mockAuthManager;
     private PostController mockPostController;
+    private NotificationsController mockNotificationsController;
 
     public UserModel fakeEmployeeUser;
     public UserModel fakeEmployerUser;
@@ -89,6 +91,7 @@ public class DashboardEspressoTests {
 
             mockDashboardController = mock(DashboardController.class);
             mockPostController = mock(PostController.class);
+            mockNotificationsController = mock(NotificationsController.class);
 
             mockAuthManager = mock(AuthManager.class);
             when(mockAuthManager.getUID()).thenReturn(TestConstants.ValidUser.UID);
@@ -117,7 +120,7 @@ public class DashboardEspressoTests {
             this.setCurrentUser(storedUser);
             this.mockCallback(fakeEmployeeUser);
 
-            activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+            activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockNotificationsController));
         } catch (Exception e) {
             Log.e(EnvironmentConstants.ESPRESSO_TAG, "Failed to instantiate dashboard mock controller. Aborting...");
             throw new Exception(String.format("Dashboard espresso test aborted; mock failed, %s.", e));
@@ -128,6 +131,7 @@ public class DashboardEspressoTests {
     public void checkIfDashboardUIExists() {
         onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
+        onView(withId(R.id.notificationButton)).check(matches(isDisplayed()));
         onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));
         onView(withId(R.id.homeButton)).check(matches(isDisplayed()));
         onView(withId(R.id.profileButton)).check(matches(isDisplayed()));
@@ -147,7 +151,7 @@ public class DashboardEspressoTests {
     @Test
     public void checkEmployeeDashboard() {
         this.mockCallback(fakeEmployeeUser);
-        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockNotificationsController));
         onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
         onView(withId(R.id.completedJobs)).check(matches(isDisplayed()));
     }
@@ -155,7 +159,7 @@ public class DashboardEspressoTests {
     @Test
     public void checkEmployerDashboard() {
         this.mockCallback(fakeEmployerUser);
-        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockNotificationsController));
         onView(withId(R.id.activePosts)).check(matches(isDisplayed()));
         onView(withId(R.id.activeJobs)).check(matches(isDisplayed()));
         onView(withId(R.id.completedJobs)).check(matches(isDisplayed()));
@@ -164,14 +168,20 @@ public class DashboardEspressoTests {
     @Test
     public void checkEmployeeDashboardShowIncome() {
         this.mockCallback(fakeEmployeeUser);
-        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockNotificationsController));
         onView(withId(R.id.incomeAmount)).check(matches(isDisplayed()));
     }
 
     @Test
     public void checkEmployerDashboardNotShowIncome() {
         this.mockCallback(fakeEmployerUser);
-        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController));
+        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockNotificationsController));
         onView(withId(R.id.incomeAmount)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
     }
+
+//    @Test
+//    public void checkNotificationRedirect() {
+//        onView(withId(R.id.notificationButton)).perform(click());
+//        onView(withId(R.id.notificationsTitle)).check(matches(isDisplayed()));
+//    }
 }

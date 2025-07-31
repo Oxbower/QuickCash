@@ -52,20 +52,23 @@ public class LocationServices {
 
     public double getUserLongitude() {return userLongitude;}
 
-    public void getCurrentUserLocation(FirebaseCallback<Address> callback) {
-        //HEY! when calling this function always make sure to add the following at the end of the call
-        //locationManager.removeUpdates(locationListener);
-        //need to do this since it spawns another thread in the main loop which will deadlock gradle
+    public void getCurrentUserLocation(FirebaseCallback<Location> callback) {
         new Handler(Looper.getMainLooper()).post(() -> {
             try {
                 locationManager.requestLocationUpdates(
                         LocationManager.GPS_PROVIDER,
                         5000,
                         10,
-                        locationListener);
-                callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
+                        new LocationListener() {
+                            @Override
+                            public void onLocationChanged(@NonNull Location location) {
+                                updateLatLong(location.getLatitude(), location.getLongitude());
+                                locationManager.removeUpdates(this);
+                                callback.onSuccess(new Response<>(true, location, ResponseTypes.SUCCESS));
+                            }
+                        });
             } catch (SecurityException e) {
-                callback.onSuccess(new Response<>(false, null, ResponseTypes.FORBIDDEN));
+                callback.onError(new Response<>(false, null, ResponseTypes.FORBIDDEN));
             }
         });
     }
@@ -129,4 +132,9 @@ public class LocationServices {
         });
     }
 
+    public static float calculateDistanceBetween(double latitude1, double longitude1, double latitude2, double longitude2) {
+        float[] result = new float[1];
+        Location.distanceBetween(latitude1, longitude1, latitude2, longitude2, result);
+        return result[0] / 1000f;
+    }
 }

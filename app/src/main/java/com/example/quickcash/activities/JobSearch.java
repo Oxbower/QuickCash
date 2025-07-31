@@ -2,6 +2,8 @@ package com.example.quickcash.activities;
 
 import android.content.Context;
 import android.location.Address;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -17,15 +19,17 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
+import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.lib.GenericAdapter;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.services.JobSearchRecycler;
 import com.example.quickcash.utils.services.LocationServices;
 import com.example.quickcash.utils.validation.SearchValidation;
 
@@ -33,14 +37,16 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickListener {
+public class JobSearch extends RunApp {
     private Context viewContext;
     private PostController controller;
+    private NotificationsController notificationsController;
     private SearchValidation validator;
-    private JobSearchRecycler recycler;
     private ArrayList<PostModel> postResults;
+    private GenericAdapter<PostModel> adapter;
 
     private EditText searchBar;
+    private ImageButton notificationButton;
     private ImageButton searchButton;
     private ImageButton filterMenu;
     private FrameLayout filterPopup;
@@ -70,9 +76,10 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         setViewCompat(this);
         initLocationServices(this);
 
-        viewContext = JobSearch.this;
-        validator = new SearchValidation();
-        postResults = new ArrayList<>();
+        this.viewContext = JobSearch.this;
+        this.notificationsController = new NotificationsController();
+        this.validator = new SearchValidation();
+        this.postResults = new ArrayList<>();
         this.initializeUI();
         this.initializeSpinners();
         this.setUpListeners();
@@ -97,6 +104,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         });
 
         onLoad();
+        loadNotifications();
     }
 
     public void dependencyInjection(PostController controller, LocationServices locationService) {
@@ -122,6 +130,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         maxDuration = findViewById(R.id.maxDuration);
         radius = findViewById(R.id.filterRadius);
         durationUnitsFilter = findViewById(R.id.durationUnits);
+        notificationButton = findViewById(R.id.notificationButton);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
@@ -148,6 +157,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     private void setUpListeners() {
+        notificationButton.setOnClickListener(v -> moveToNotificationsActivity(viewContext));
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
         postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
@@ -164,7 +174,7 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         postResults.clear();
         List<PostModel> temp = controller.search(searchInputs);
         postResults.addAll(temp);
-        recyclerFiller(postResults);
+        viewRecyclerPopulator(postResults);
         searchBar.clearFocus();
     }
 
@@ -211,9 +221,8 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
 
         postResults.clear();
         List<PostModel> temp = controller.filter(filters);
-        recycler.posts.clear();
-        recycler.posts.addAll(temp);
-        recycler.notifyDataSetChanged();
+        postResults.addAll(temp);
+        viewRecyclerPopulator(postResults);
         filterPopup.setVisibility(View.GONE);
     }
 
@@ -251,10 +260,10 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         minDuration.setText("");
         maxDuration.setText("");
         durationUnitsFilter.setSelection(0);
-        radius.setText("");
-        recycler.posts.clear();
-        recycler.posts.addAll(controller.openPosts);
-        recycler.notifyDataSetChanged();
+        urgencyFilter.setSelection(0);
+        postResults.clear();
+        postResults.addAll(controller.openPosts);
+        viewRecyclerPopulator(postResults);
         filterPopup.setVisibility(View.GONE);
     }
 
@@ -268,13 +277,37 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         filterPopup.setVisibility(View.GONE);
     }
 
+    private void loadNotifications() {
+        FirebaseCallback<List<NotificationModel>> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<NotificationModel>> response) {
+                List<NotificationModel> notifications = response.data;
+
+                if (!notifications.isEmpty()) {
+                    notificationButton.setImageResource(R.drawable.flashing_notifications_button);
+                    Drawable drawable = notificationButton.getDrawable();
+                    if (drawable instanceof AnimationDrawable) ((AnimationDrawable) drawable).start();
+                }
+            }
+
+            @Override
+            public void onError(Response<List<NotificationModel>> response) {}
+        };
+
+        notificationsController.getAllUnreadUserNotifications(authManager.getUID(), firebaseResponse);
+    }
+
     public void onLoad() {
         FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<List<PostModel>> response) {
                 controller.initializePostingLists();
                 postResults.addAll(controller.openPosts);
-                recyclerFiller(postResults);
+
+                if (!postResults.isEmpty()) {
+                    statusLabel.setVisibility(View.GONE);
+                    viewRecyclerPopulator(postResults);
+                }
             }
 
             @Override
@@ -284,26 +317,43 @@ public class JobSearch extends RunApp implements JobSearchRecycler.ItemClickList
         this.controller.compilePostingsList(firebaseResponse);
     }
 
-    private void recyclerFiller(ArrayList<PostModel> posts) {
-        if (posts.isEmpty()) statusLabel.setText(EnvironmentConstants.NO_POSTS_FOUND);
-        else {
-            statusLabel.setText("");
+    private void viewRecyclerPopulator(List<PostModel> posts) {
+        if (posts.isEmpty()) {
+            recyclerView.setVisibility(View.GONE);
+            statusLabel.setVisibility(View.VISIBLE);
+        } else {
+            recyclerView.setVisibility(View.VISIBLE);
+            statusLabel.setVisibility(View.GONE);
 
-            for (PostModel model : posts) {
-                Logger.info("POSTS", model.title);
-            }
+            recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-            recycler = new JobSearchRecycler(viewContext, posts);
-            LinearLayoutManager layoutManager = new LinearLayoutManager(viewContext);
-            recyclerView.setLayoutManager(layoutManager);
-            recycler.setItemClickListener(recycler, this);
-            recyclerView.setAdapter(recycler);
+             adapter = new GenericAdapter<>(
+                    postResults,
+                    R.layout.job_fragment,
+                    (itemView, post, pos) -> {
+                        TextView title = itemView.findViewById(R.id.postTitle);
+                        TextView employerName = itemView.findViewById(R.id.employerName);
+                        TextView jobType = itemView.findViewById(R.id.jobType);
+                        TextView startDate = itemView.findViewById(R.id.startDate);
+                        TextView pay = itemView.findViewById(R.id.pay);
+                        TextView duration = itemView.findViewById(R.id.duration);
+                        TextView urgency = itemView.findViewById(R.id.urgency);
+
+                        title.setText(post.title);
+                        employerName.setText(post.employerName);
+                        jobType.setText(post.category);
+                        startDate.setText(post.startDate);
+                        pay.setText(post.pay);
+                        duration.setText(post.duration);
+                        urgency.setText(post.urgency);
+
+                        itemView.setOnClickListener(v -> showItemDetails(viewContext, post));
+                    }
+            );
+
+            recyclerView.setAdapter(adapter);
         }
-    }
 
-    @Override
-    public void onItemClick(JobSearchRecycler recycler, View view, int position) {
-        PostModel selected = recycler.getPost(position);
-        showItemDetails(viewContext, selected);
+        adapter.notifyDataSetChanged();
     }
 }
