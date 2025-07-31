@@ -192,6 +192,6 @@ public class SearchUnitTests {
         mockController = new PostController(null);
         mockController.allPosts.addAll(storedPosts);
         mockController.initializePostingLists();
-        assertEquals(postNearToUser,mockController.filterByRadius(userLat,userLon,10,mockController.openPosts));
+        assertEquals(postNearToUser, mockController.filterByRadius(userLat, userLon, 1, mockController.openPosts));
     }
 }

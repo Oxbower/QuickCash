@@ -115,7 +115,7 @@ public class AccountSettings extends RunApp {
         nameField.setText(userModel.name);
         emailField.setText(userModel.email);
         phoneField.setText(userModel.phoneNumber);
-        radiusField.setText(userModel.locationRadius);
+        radiusField.setText(String.format("%s", userModel.locationRadius));
     }
 
     private void initializeUI() {
@@ -220,7 +220,7 @@ public class AccountSettings extends RunApp {
         accountName.setText(newName);
         nameField.setText(newName);
         phoneField.setText(newPhone);
-        radiusField.setText(newRadius);
+        radiusField.setText(String.format("%s", newRadius));
         userModel.updateUserInformation(firebaseResponse, nestedDoc, fieldsToUpdate);
     }
 

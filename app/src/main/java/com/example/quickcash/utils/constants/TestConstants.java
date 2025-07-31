@@ -12,6 +12,7 @@ public class TestConstants {
         public static final int UP_RATINGS = 500;
         public static final int DOWN_RATINGS = 500;
         public static final double TOTAL_INCOME = 300.0;
+        public static final int RADIUS = 5;
     }
 
     public static final class InvalidUser {
@@ -117,5 +118,6 @@ public class TestConstants {
     public static final class UpdatedUserInfo {
         public static final String NEW_NAME = "New Name";
         public static final String NEW_PHONE = "9025554321";
+        public static final String NEW_RADIUS = "3";
     }
 }

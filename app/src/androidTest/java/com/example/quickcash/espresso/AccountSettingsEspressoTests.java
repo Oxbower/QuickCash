@@ -59,6 +59,7 @@ public class AccountSettingsEspressoTests {
             fakeEmployeeUser.phoneNumber = TestConstants.ValidUser.PHONE_NUMBER;
             fakeEmployeeUser.role = TestConstants.ValidUser.ROLE_EMPLOYEE;
             fakeEmployeeUser.totalIncome = TestConstants.ValidUser.TOTAL_INCOME;
+            fakeEmployeeUser.locationRadius = TestConstants.ValidUser.RADIUS;
             fakeEmployeeUser.setAuthManager(mockAuthManager);
 
             fakeEmployerUser = mock(UserModel.class);
@@ -99,9 +100,14 @@ public class AccountSettingsEspressoTests {
         onView(withId(R.id.editToggleButton)).perform(click());
         onView(withId(R.id.nameField)).perform(replaceText(TestConstants.UpdatedUserInfo.NEW_NAME), closeSoftKeyboard());
         onView(withId(R.id.phoneField)).perform(replaceText(TestConstants.UpdatedUserInfo.NEW_PHONE), closeSoftKeyboard());
+        onView(withId(R.id.radiusField)).perform(replaceText(TestConstants.UpdatedUserInfo.NEW_RADIUS), closeSoftKeyboard());
         onView(withId(R.id.saveButton)).perform(click());
 
         verify(fakeEmployeeUser).updateUserInformation(any(FirebaseCallback.class), any(List.class), any(HashMap.class));
+
+        onView(withId(R.id.nameField)).check(matches(withText(TestConstants.UpdatedUserInfo.NEW_NAME)));
+        onView(withId(R.id.phoneField)).check(matches(withText(TestConstants.UpdatedUserInfo.NEW_PHONE)));
+        onView(withId(R.id.radiusField)).check(matches(withText(TestConstants.UpdatedUserInfo.NEW_RADIUS)));
     }
 
     @Test
