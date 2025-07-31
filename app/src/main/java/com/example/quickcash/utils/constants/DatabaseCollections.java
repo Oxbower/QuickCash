@@ -6,4 +6,5 @@ public final class DatabaseCollections {
     public static final String CATEGORY_COLLECTION = "Categories";
     public static final String PREFERENCE_COLLECTION = "Preferences";
     public static final String NOTIFICATION_COLLECTION = "Notifications";
+    public static final String FAVOURITE_COLLECTION = "Favourites";
 }

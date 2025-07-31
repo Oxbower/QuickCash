@@ -4,6 +4,7 @@ import android.content.Context;
 import android.location.Location;
 import android.location.LocationManager;
 
+import com.example.quickcash.models.FavouriteModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.constants.DatabaseCollections;
@@ -35,6 +36,21 @@ public class UserController {
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
+                        FavouriteModel favouriteModel = new FavouriteModel();
+                        favouriteModel.setAuthManager(authManager);
+                        favouriteModel.favouriteUsers = new ArrayList<>();
+                        favouriteModel.favouriteUsers.add("1");
+
+                        FirebaseCallback<FavouriteModel> favouriteModelCallback = new FirebaseCallback<>() {
+                            @Override
+                            public void onSuccess(Response<FavouriteModel> response) {}
+
+                            @Override
+                            public void onError(Response<FavouriteModel> response) {}
+                        };
+
+                        favouriteModel.writeDocument(favouriteModelCallback);
+
                         authManager.sendVerificationEmail();
                         Logger.success(EnvironmentConstants.FIREBASE_AUTH_TAG, "Account successfully created");
                         callback.onSuccess(response);

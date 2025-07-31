@@ -2,6 +2,7 @@ package com.example.quickcash.activities;
 
 import android.app.Activity;
 import android.content.Context;
+import android.opengl.Visibility;
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
@@ -69,6 +70,7 @@ public class PostDetails extends RunApp {
     private Button acceptButton;
     private Button deleteButton;
     private Button completeButton;
+    private Button viewProfile;
     private ImageButton notificationButton;
     private ImageButton homeButton;
     private ImageButton profileButton;
@@ -106,7 +108,8 @@ public class PostDetails extends RunApp {
         // Used when regularly running app.
         if (getIntent() != null && getIntent().hasExtra("post")) {
             this.post = getSelectedPost();
-            this.isEmployer = getUserRole();
+            if (post.accepted) viewProfile.setVisibility(View.VISIBLE);
+            this.isEmployer = this.authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
             this.otherUser = this.authManager.getUserModel();
             this.displayPostDetails();
         }
@@ -144,6 +147,7 @@ public class PostDetails extends RunApp {
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
+        viewProfile = findViewById(R.id.viewProfileButton);
     }
 
     private void setupListeners() {
@@ -158,16 +162,20 @@ public class PostDetails extends RunApp {
         notificationButton.setOnClickListener(v -> moveToNotificationsActivity(viewContext));
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
-        if (isEmployer) postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
-        else postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
+
+        postingsButton.setOnClickListener(v -> {
+            if (isEmployer) moveToJobPostActivity(viewContext);
+            else moveToJobSearchActivity(viewContext);
+        });
+
+        viewProfile.setOnClickListener(v -> {
+            if (isEmployer) moveToPublicProfileActivity(viewContext, post.employeeId);
+            else moveToPublicProfileActivity(viewContext, post.employerId);
+        });
     }
 
     private PostModel getSelectedPost() {
         return this.getIntent().getSerializableExtra("post", PostModel.class);
-    }
-
-    private boolean getUserRole() {
-        return this.authManager.getUserModel().role.equals(FieldConstants.ROLE_TYPES.EMPLOYER);
     }
 
     public void displayPostDetails() {

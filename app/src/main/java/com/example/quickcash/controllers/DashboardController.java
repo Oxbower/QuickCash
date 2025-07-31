@@ -37,4 +37,8 @@ public class DashboardController {
     public String getUserRole() {
         return currentUser.role;
     }
+
+    public double getIncome() {
+        return currentUser.totalIncome;
+    }
 }

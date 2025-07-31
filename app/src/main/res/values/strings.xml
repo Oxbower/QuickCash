@@ -71,6 +71,9 @@
     <string name="payment_title">Transaction ID:</string>
     <string name="rate_experience">Rate your experience:</string>
     <string name="rating_thanks">Thank you for your feedback!</string>
+    <string name="add_to_favourites">Add to Favourites</string>
+    <string name="previously_completed_jobs">Previously Completed Jobs</string>
+    <string name="job_posts_history">Job Posts History</string>
     <string name="recommended_for_title">Recommended For:</string>
     <string name="notification_title">Notifications</string>
     <string name="recommended_jobs">Recommend Jobs</string>
@@ -81,4 +84,6 @@
     <string name="posted_by">Posted By</string>
     <string name="rate">Rate</string>
     <string name="start_date">Start Date</string>
+    <string name="view_employer_profile">View Employer Profile</string>
+    <string name="view_employee_profile">View Employee Profile</string>
 </resources>
