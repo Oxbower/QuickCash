@@ -268,17 +268,6 @@
                             android:background="@drawable/user_input_background"/>
 
                         <Button
-                            android:id="@+id/resetPasswordButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="45dp"
-                            android:layout_marginBottom="5dp"
-                            android:backgroundTint="@color/company_slate"
-                            android:text="@string/reset_password_button"
-                            android:textColor="@color/white"
-                            android:textSize="16sp"
-                            android:textStyle="bold"/>
-
-                        <Button
                             android:id="@+id/addPayPalButton"
                             android:layout_width="match_parent"
                             android:layout_height="45dp"

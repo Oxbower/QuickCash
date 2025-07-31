@@ -46,7 +46,6 @@ public class AccountSettings extends RunApp {
     private EditText phoneField;
     private Button editButton;
     private Button saveButton;
-    private Button resetPasswordButton;
     private Button addPayPalButton;
     private ImageButton logoutButton;
     private ImageButton homeButton;
@@ -127,7 +126,6 @@ public class AccountSettings extends RunApp {
         phoneField = findViewById(R.id.phoneField);
         editButton = findViewById(R.id.editToggleButton);
         saveButton = findViewById(R.id.saveButton);
-        resetPasswordButton = findViewById(R.id.resetPasswordButton);
         addPayPalButton = findViewById(R.id.addPayPalButton);
         logoutButton = findViewById(R.id.logoutButton);
         homeButton = findViewById(R.id.homeButton);
@@ -140,9 +138,6 @@ public class AccountSettings extends RunApp {
     private void setupListeners() {
         editButton.setOnClickListener(v -> toggleEditMode());
         saveButton.setOnClickListener(v -> saveAccountInformation());
-        resetPasswordButton.setOnClickListener(v -> {
-            // To be implemented in iteration 3.
-        });
         addPayPalButton.setOnClickListener(v -> validatePaypalConn());
         logoutButton.setOnClickListener(v -> {
             userController.logout();
