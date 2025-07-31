@@ -120,7 +120,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
                 if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
                 if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);
             } else {
-                Toast.makeText(this, "Paypal not linked!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, EnvironmentConstants.PAYPAL_NOT_LINKED, Toast.LENGTH_SHORT).show();
             }
         });
     }
