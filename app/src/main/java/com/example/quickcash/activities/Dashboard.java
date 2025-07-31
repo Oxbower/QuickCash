@@ -1,6 +1,8 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
 import android.location.LocationManager;
 import android.os.Bundle;
 import android.view.View;
@@ -15,8 +17,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.DashboardController;
+import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.controllers.UserController;
+import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -38,6 +42,7 @@ public class Dashboard extends RunApp {
     private DashboardController controller;
     private PostController postController;
     private UserController userController;
+    private NotificationsController notificationsController;
     private DashboardValidation validator;
 
     private TextView accountName;
@@ -62,7 +67,8 @@ public class Dashboard extends RunApp {
         setContentView(R.layout.dashboard);
         setViewCompat(this);
 
-        viewContext = Dashboard.this;
+        this.viewContext = Dashboard.this;
+        this.validator = new DashboardValidation();
         this.initializeUI();
         this.setupListeners();
 
@@ -85,16 +91,15 @@ public class Dashboard extends RunApp {
         // Used when regularly running app.
         this.controller = new DashboardController(this.authManager);
         this.postController = new PostController(this.authManager);
-        this.validator = new DashboardValidation();
+        this.notificationsController = new NotificationsController();
     }
 
-    public void dependencyInjection(AuthManager authManager, PostController postController, DashboardController controller) {
+    public void dependencyInjection(AuthManager authManager, PostController postController, DashboardController controller, NotificationsController notificationsController) {
         // Used when testing with mocks.
         this.authManager = authManager;
         this.controller = controller;
         this.postController = postController;
-        this.validator = new DashboardValidation();
-
+        this.notificationsController = notificationsController;
         onLoad();
     }
 
@@ -224,6 +229,26 @@ public class Dashboard extends RunApp {
         if (!completedJobsList.isEmpty()) viewRecyclerPopulator(completedJobsContent, completedJobsEmpty, completedJobsList);
     }
 
+    private void loadNotifications() {
+        FirebaseCallback<List<NotificationModel>> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<NotificationModel>> response) {
+                List<NotificationModel> notifications = response.data;
+
+                if (!notifications.isEmpty()) {
+                    notificationButton.setImageResource(R.drawable.flashing_notifications_button);
+                    Drawable drawable = notificationButton.getDrawable();
+                    if (drawable instanceof AnimationDrawable) ((AnimationDrawable) drawable).start();
+                }
+            }
+
+            @Override
+            public void onError(Response<List<NotificationModel>> response) {}
+        };
+
+        notificationsController.getAllUnreadUserNotifications(authManager.getUID(), firebaseResponse);
+    }
+
     public void onLoad() {
         FirebaseCallback<UserModel> firebaseResponse = new FirebaseCallback<>() {
             @Override
@@ -238,6 +263,7 @@ public class Dashboard extends RunApp {
                 if (accountName != null) accountName.setText(controller.getUserName());
                 userRating.setText(user.getPercentPositive());
                 dashboardSwitcher();
+                loadNotifications();
 
                 FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {
                     @Override

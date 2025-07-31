@@ -1,6 +1,8 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -16,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
+import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
@@ -36,11 +39,13 @@ import java.util.List;
 public class JobSearch extends RunApp {
     private Context viewContext;
     private PostController controller;
+    private NotificationsController notificationsController;
     private SearchValidation validator;
     private ArrayList<PostModel> postResults;
     private GenericAdapter<PostModel> adapter;
 
     private EditText searchBar;
+    private ImageButton notificationButton;
     private ImageButton searchButton;
     private ImageButton filterMenu;
     private FrameLayout filterPopup;
@@ -69,9 +74,10 @@ public class JobSearch extends RunApp {
         setContentView(R.layout.job_search);
         setViewCompat(this);
 
-        viewContext = JobSearch.this;
-        validator = new SearchValidation();
-        postResults = new ArrayList<>();
+        this.viewContext = JobSearch.this;
+        this.notificationsController = new NotificationsController();
+        this.validator = new SearchValidation();
+        this.postResults = new ArrayList<>();
         this.initializeUI();
         this.initializeSpinners();
         this.setUpListeners();
@@ -88,6 +94,7 @@ public class JobSearch extends RunApp {
         // Used when regularly running app.
         this.controller = new PostController(this.authManager);
         onLoad();
+        loadNotifications();
     }
 
     public void dependencyInjection(PostController controller, LocationServices locationService) {
@@ -113,6 +120,7 @@ public class JobSearch extends RunApp {
         maxDuration = findViewById(R.id.maxDuration);
         durationUnitsFilter = findViewById(R.id.durationUnits);
         urgencyFilter = findViewById(R.id.urgencyFilter);
+        notificationButton = findViewById(R.id.notificationButton);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
@@ -147,6 +155,7 @@ public class JobSearch extends RunApp {
     }
 
     private void setUpListeners() {
+        notificationButton.setOnClickListener(v -> moveToNotificationsActivity(viewContext));
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
         postingsButton.setOnClickListener(v -> moveToJobSearchActivity(viewContext));
@@ -251,13 +260,37 @@ public class JobSearch extends RunApp {
         filterPopup.setVisibility(View.GONE);
     }
 
+    private void loadNotifications() {
+        FirebaseCallback<List<NotificationModel>> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<NotificationModel>> response) {
+                List<NotificationModel> notifications = response.data;
+
+                if (!notifications.isEmpty()) {
+                    notificationButton.setImageResource(R.drawable.flashing_notifications_button);
+                    Drawable drawable = notificationButton.getDrawable();
+                    if (drawable instanceof AnimationDrawable) ((AnimationDrawable) drawable).start();
+                }
+            }
+
+            @Override
+            public void onError(Response<List<NotificationModel>> response) {}
+        };
+
+        notificationsController.getAllUnreadUserNotifications(authManager.getUID(), firebaseResponse);
+    }
+
     public void onLoad() {
         FirebaseCallback<List<PostModel>> firebaseResponse = new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<List<PostModel>> response) {
                 controller.initializePostingLists();
                 postResults.addAll(controller.openPosts);
-                viewRecyclerPopulator(postResults);
+
+                if (!postResults.isEmpty()) {
+                    statusLabel.setVisibility(View.GONE);
+                    viewRecyclerPopulator(postResults);
+                }
             }
 
             @Override

@@ -2,20 +2,16 @@ package com.example.quickcash.activities;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.os.Looper;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
-import androidx.annotation.LayoutRes;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
 import com.example.quickcash.controllers.NotificationsController;
-import com.example.quickcash.controllers.PostController;
-import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
@@ -32,10 +28,8 @@ import java.util.List;
 public class Notifications extends RunApp {
     private Context viewContext;
     private NotificationsController notificationController;
-    private PostController postController;
-    private UserController userController;
 
-    //dont use these for storing user info, only here to pull data for firebase
+    // Don't use these for storing user info, only here to pull data for firebase.
     private PostModel postPuller;
 
     private TextView notificationsHeading;
@@ -54,7 +48,7 @@ public class Notifications extends RunApp {
         setContentView(R.layout.notifications);
         setViewCompat(this);
 
-        //dont touch this!!
+        // Don't touch this!!
         postPuller = new PostModel();
 
         viewContext = Notifications.this;
@@ -74,14 +68,11 @@ public class Notifications extends RunApp {
     private void dependencyInjection() {
         // Used when regularly running app.
         this.notificationController = new NotificationsController();
-        this.postController = new PostController(this.authManager);
     }
 
-    public void dependencyInjection(NotificationsController controller, PostController postController) {
+    public void dependencyInjection(NotificationsController controller) {
         // Used when testing with mocks.
         this.notificationController = controller;
-        this.postController = postController;
-
         onLoad();
     }
 
@@ -145,21 +136,22 @@ public class Notifications extends RunApp {
                         urgency.setText(notification.urgency);
                     } else {
                         TextView accountName = itemView.findViewById(R.id.accountName);
+                        TextView rating = itemView.findViewById(R.id.userRating);
                         TextView recommendedJob = itemView.findViewById(R.id.recommendedJob);
 
                         accountName.setText(notification.matchedUserName);
+                        rating.setText(notification.rating);
                         recommendedJob.setText(notification.postTitle);
                     }
 
-                    //click listener
-                    notificationListener(itemView, isEmployer ? notification.userId : notification.postId);
+                    notificationListener(itemView, isEmployer ? notification.userId : notification.postId, notification.userId);
                 }
         );
 
         notificationsRecycler.setAdapter(adapter);
     }
 
-    public void notificationListener (View itemView, String typeId) {
+    public void notificationListener (View itemView, String typeId, String userId) {
         itemView.setOnClickListener(v -> {
             if (isEmployer) {
                 //uncomment this once us5 is merged in
@@ -181,6 +173,8 @@ public class Notifications extends RunApp {
                 nestedDoc.add(typeId);
                 postPuller.readDocument(firebaseResponse, nestedDoc, PostModel.class);
             }
+
+            notificationController.markNotificationAsRead(userId, typeId);
         });
     }
 

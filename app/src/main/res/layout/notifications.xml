@@ -29,11 +29,19 @@
             android:layout_width="145dp"
             android:layout_height="80dp"/>
 
-        <!-- Used to space logo from end -->
+        <!-- Used to space logo from notification button -->
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_weight="1"/>
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/notificationButton"
+            android:src="@drawable/notifications_button"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:scaleType="fitCenter"
+            android:background="@null"/>
     </LinearLayout>
 
     <!-- Main Content -->
@@ -60,6 +68,7 @@
             android:padding="16dp">
 
             <TextView
+                android:id="@+id/notificationsTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/notification_title"
@@ -103,7 +112,7 @@
                             android:layout_height="0dp"
                             android:layout_weight="1"
                             android:maxHeight="20dp"
-                            android:padding="15dp"
+                            android:padding="16dp"
                             android:background="@drawable/content_section_scrollable"
                             android:scrollbars="vertical"
                             android:visibility="gone"/>

@@ -1,6 +1,8 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
 import android.location.Address;
 import android.location.LocationManager;
 import android.os.Bundle;
@@ -17,7 +19,9 @@ import android.widget.Spinner;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
+import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
@@ -35,6 +39,7 @@ import java.util.List;
 public class JobPost extends RunApp {
     private Context viewContext;
     private PostController controller;
+    private NotificationsController notificationsController;
     private PostValidation validator;
 
     private EditText title;
@@ -50,6 +55,7 @@ public class JobPost extends RunApp {
     private Spinner category;
     private Spinner urgency;
     private Button postButton;
+    private ImageButton notificationButton;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
@@ -76,7 +82,8 @@ public class JobPost extends RunApp {
         setViewCompat(this);
         initLocationServices(this);
 
-        viewContext = JobPost.this;
+        this.viewContext = JobPost.this;
+        this.validator = new PostValidation();
         this.message = "";
 
         this.initializeUI();
@@ -94,17 +101,17 @@ public class JobPost extends RunApp {
     private void dependencyInjection() {
         // Used when regularly running app.
         this.controller = new PostController(this.authManager);
-        this.validator = new PostValidation();
+        this.notificationsController = new NotificationsController();
+        this.loadNotifications();
     }
 
-    public void dependencyInjection(PostController controller, PostValidation validator, LocationServices locationService, String locationTest) {
+    public void dependencyInjection(PostController controller, NotificationsController notificationsController, LocationServices locationService, String locationTest) {
         // Used when testing with mocks.
         this.controller = controller;
-        this.validator = validator;
+        this.notificationsController = notificationsController;
         this.locationService = locationService;
         this.addressChosen = locationTest;
         this.location.setAdapter(null);
-
         this.setupListeners();
     }
 
@@ -122,6 +129,7 @@ public class JobPost extends RunApp {
         category = findViewById(R.id.category);
         urgency = findViewById(R.id.urgency);
         postButton = findViewById(R.id.postButton);
+        notificationButton = findViewById(R.id.notificationButton);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
@@ -189,7 +197,31 @@ public class JobPost extends RunApp {
         urgency.setAdapter(spinnerAdapter);
     }
 
+    private void loadNotifications() {
+        FirebaseCallback<List<NotificationModel>> firebaseResponse = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<List<NotificationModel>> response) {
+                List<NotificationModel> notifications = response.data;
+
+                if (!notifications.isEmpty()) {
+                    notificationButton.setImageResource(R.drawable.flashing_notifications_button);
+                    Drawable drawable = notificationButton.getDrawable();
+                    if (drawable instanceof AnimationDrawable) ((AnimationDrawable) drawable).start();
+                }
+            }
+
+            @Override
+            public void onError(Response<List<NotificationModel>> response) {}
+        };
+
+        notificationsController.getAllUnreadUserNotifications(authManager.getUID(), firebaseResponse);
+    }
+
     private void setupListeners() {
+        notificationButton.setOnClickListener(v -> moveToNotificationsActivity(viewContext));
+        homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
+        profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
+        postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
         postButton.setOnClickListener(v -> {
             if (validateInput()) onClick();
         });
@@ -243,16 +275,12 @@ public class JobPost extends RunApp {
             public void afterTextChanged(Editable s) {}
         });
 
-        //make sure that if an address was chosen and then modified it would not be allowed to go through
+        // Make sure that if an address was chosen and then modified it would not be allowed to go through.
         location.setOnItemClickListener((parent, view, position, id) -> {
             String selectedItem = (String) parent.getItemAtPosition(position);
             location.setAdapter(null);
             addressChosen = selectedItem;
         });
-
-        homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
-        profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
-        postingsButton.setOnClickListener(v -> moveToJobPostActivity(viewContext));
     }
 
     private boolean validateInput () {

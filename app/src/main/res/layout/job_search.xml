@@ -29,11 +29,19 @@
             android:layout_width="145dp"
             android:layout_height="80dp"/>
 
-        <!-- Used to space logo from end -->
+        <!-- Used to space logo from notification button -->
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/notificationButton"
+            android:src="@drawable/notifications_button"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:scaleType="fitCenter"
+            android:background="@null"/>
     </LinearLayout>
 
     <!-- Main Content -->
@@ -114,12 +122,11 @@
             <TextView
                 android:id="@+id/statusLabel"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center|center_vertical"
                 android:text="@string/no_posts_found"
-                android:textSize="16sp"
-                android:textColor="@color/dark_grey"
-                android:textAlignment="center"
-                android:visibility="gone"/>
+                android:textSize="20sp"
+                android:textColor="@color/dark_grey"/>
         </LinearLayout>
 
         <FrameLayout

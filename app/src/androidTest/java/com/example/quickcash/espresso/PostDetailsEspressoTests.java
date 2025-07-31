@@ -2,6 +2,7 @@ package com.example.quickcash.espresso;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -144,6 +145,7 @@ public class PostDetailsEspressoTests {
     public void testUserPositiveRating() {
         mockPost.completed = true;
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockPost, mockUser, false));
+        onView(withId(R.id.positiveButton)).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withId(R.id.positiveButton)).check(matches(isDisplayed())).perform(click());
         verify(mockUser).updateRating(any(FirebaseCallback.class), any(List.class), any(String.class));
         onView(withId(R.id.ratingHeading)).check(matches(withText(R.string.rating_thanks)));
@@ -153,7 +155,9 @@ public class PostDetailsEspressoTests {
     public void testUserNegativeRating() {
         mockPost.completed = true;
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockPost, mockUser, false));
+        onView(withId(R.id.negativeButton)).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withId(R.id.negativeButton)).check(matches(isDisplayed())).perform(click());
+        verify(mockUser).updateRating(any(FirebaseCallback.class), any(List.class), any(String.class));
         onView(withId(R.id.ratingHeading)).check(matches(withText(R.string.rating_thanks)));
     }
 }
