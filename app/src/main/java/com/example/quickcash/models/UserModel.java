@@ -13,11 +13,14 @@ import java.util.Map;
 
 public class UserModel extends BaseModel<UserModel> implements Serializable {
     @Exclude
+    public String UID;
     public String password; // This does not get saved to the database; only here to lessen args.
     public String email;
     public String phoneNumber;
     public String name;
     public String role;
+    public double latitude;
+    public double longitude;
     public int upRatings;
     public int downRatings;
 

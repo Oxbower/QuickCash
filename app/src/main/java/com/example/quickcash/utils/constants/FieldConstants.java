@@ -81,6 +81,8 @@ public class FieldConstants {
         public static final String DELETED = "deleted";
         public static final String COMPLETED = "completed";
         public static final String ACCEPTED = "accepted";
+        public static final String LATITUDE = "latitude";
+        public static final String LONGITUDE = "longitude";
         public static final String RATED_BY_EMPLOYER = "ratedByEmployer";
         public static final String RATED_BY_EMPLOYEE = "ratedByEmployee";
     }
