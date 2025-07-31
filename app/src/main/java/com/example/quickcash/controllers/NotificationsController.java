@@ -25,7 +25,7 @@ public class NotificationsController {
         if (isEmployer)
             notificationModel.setEmployerNotificationModel(post.employerId, post.postId, post.title, post.category, user.UID, user.name, user.getPercentPositive());
         else
-            notificationModel.setEmployeeNotificationModel(user.UID, post.employerName, post.postId, post.title, post.category, post.pay, post.duration, post.urgency);
+            notificationModel.setEmployeeNotificationModel(user.UID, post.employerName, post.postId, post.title, post.category, post.pay, post.duration, post.urgency, post.startDate);
 
         return notificationModel;
     }

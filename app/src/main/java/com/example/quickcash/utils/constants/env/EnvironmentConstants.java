@@ -50,6 +50,4 @@ public final class EnvironmentConstants {
     public static final String NO_EMPLOYEE_FOR_NOTIFICATION = "No employees found for notification.";
     public static final String NO_PREFERENCES = "Failed to fetch preferences for employee.";
     public static final String FAILED_EMPLOYEE_RETRIEVAL = "Failed to fetch employees for notification.";
-
-
 }

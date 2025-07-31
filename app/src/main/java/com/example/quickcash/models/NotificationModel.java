@@ -15,6 +15,7 @@ public class NotificationModel extends BaseModel<NotificationModel> implements S
     public String postId;
     public String postTitle;
     public String postCategory;
+    public String postDate;
     public String payRate;
     public String duration;
     public String urgency;
@@ -25,9 +26,10 @@ public class NotificationModel extends BaseModel<NotificationModel> implements S
 
     public NotificationModel() {}
 
-    public void setEmployeeNotificationModel(String userId, String posterName, String postId, String postTitle, String postCategory, String payRate, String duration, String urgency) {
+    public void setEmployeeNotificationModel(String userId, String posterName, String postId, String postTitle, String postCategory, String payRate, String duration, String urgency, String postDate) {
         this.notificationId = postId;
         this.posterName = posterName;
+        this.postDate = postDate;
         this.userId = userId;
         this.postId = postId;
         this.postTitle = postTitle;

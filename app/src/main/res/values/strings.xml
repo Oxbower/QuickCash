@@ -76,4 +76,5 @@
     <string name="recommended_jobs">Recommend Jobs</string>
     <string name="recommended_employees">Recommended Employees</string>
     <string name="no_notifications">No notifications</string>
+    <string name="no_posts_found">No job postings found</string>
 </resources>
