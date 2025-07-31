@@ -46,6 +46,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     private TextView activePostsEmpty;
     private TextView activeJobsEmpty;
     private TextView completedJobsEmpty;
+    private ImageButton notificationButton;
     private ImageButton homeButton;
     private ImageButton profileButton;
     private ImageButton postingsButton;
@@ -103,6 +104,7 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
         activeJobsEmpty = findViewById(R.id.activeJobsEmpty);
         totalIncomeLayout = findViewById(R.id.totalIncomeContainer);
         completedJobsEmpty = findViewById(R.id.completedJobsEmpty);
+        notificationButton = findViewById(R.id.notificationButton);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
         postingsButton = findViewById(R.id.postingsButton);
@@ -112,9 +114,9 @@ public class Dashboard extends RunApp implements JobSearchRecycler.ItemClickList
     }
 
     private void setupListeners() {
+        notificationButton.setOnClickListener(v -> moveToNotificationsActivity(viewContext));
         homeButton.setOnClickListener(v -> moveToDashboardActivity(viewContext));
         profileButton.setOnClickListener(v -> moveToAccountSettingsActivity(viewContext));
-
         postingsButton.setOnClickListener(v -> {
             if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYEE)) moveToJobSearchActivity(viewContext);
             if (controller.getUserRole().equals(FieldConstants.ROLE_TYPES.EMPLOYER)) moveToJobPostActivity(viewContext);

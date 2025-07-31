@@ -5,8 +5,6 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyDouble;
-import static org.mockito.ArgumentMatchers.anyList;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
@@ -15,7 +13,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static java.util.Arrays.asList;
 
-import com.example.quickcash.controllers.NotificationController;
+import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.controllers.UserController;
 import com.example.quickcash.models.NotificationModel;
@@ -28,7 +26,6 @@ import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.firebase.DatabaseRaw;
 import com.example.quickcash.utils.services.LocationServices;
 
 import org.junit.Before;
@@ -42,7 +39,7 @@ import java.util.List;
 import java.util.Map;
 
 public class NotificationUnitTests {
-    public NotificationController notifController;
+    public NotificationsController notifController;
     public AuthManager mockAuthManager;
     public PreferenceModel mockPreferenceModel;
     public PostController postController;
@@ -84,7 +81,7 @@ public class NotificationUnitTests {
         postController = new PostController(mockAuthManager);
         mockPreferenceModel = mock(PreferenceModel.class);
         postController.preferenceModel = mockPreferenceModel;
-        notifController = new NotificationController();
+        notifController = new NotificationsController();
 
         //Store employee users and their preferences
         relevantUser = mock(UserModel.class);
@@ -245,7 +242,7 @@ public class NotificationUnitTests {
                     LocationServices.calculateDistanceBetween(anyDouble(), anyDouble(), anyDouble(), anyDouble())
             ).thenReturn(1f);
 
-            postController.notificationController = mock(NotificationController.class);
+            postController.notificationController = mock(NotificationsController.class);
             mockReturnNotifModelCallback(employeeNotifications.get(1));
             postController.jobPostMatchNotification(relevantPost);
             verify(postController.notificationController, times(2)).pushNotificationAboutPost(any(NotificationModel.class));

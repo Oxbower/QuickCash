@@ -71,4 +71,8 @@
     <string name="rate_experience">Rate your experience:</string>
     <string name="rating_thanks">Thank you for your feedback!</string>
     <string name="recommended_for_title">Recommended For:</string>
+    <string name="notification_title">Notifications</string>
+    <string name="recommended_jobs">Recommend Jobs</string>
+    <string name="recommended_employees">Recommended Employees</string>
+    <string name="no_notifications">No notifications</string>
 </resources>

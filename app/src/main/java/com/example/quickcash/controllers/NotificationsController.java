@@ -8,7 +8,6 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.DatabaseCollections;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
-import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.firebase.DatabaseRaw;
 import com.example.quickcash.utils.lib.Logger;
 
@@ -17,8 +16,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class NotificationController {
-    public NotificationController() {}
+public class NotificationsController {
+    public NotificationsController() {}
 
     public NotificationModel buildNotification (PostModel post, UserModel user, boolean isEmployer) {
         NotificationModel notificationModel = new NotificationModel();
