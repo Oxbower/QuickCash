@@ -174,8 +174,8 @@ public class UserController {
                 nestedDoc.add(userId);
 
                 Map<String, Object> coordinates = new HashMap<>();
-                coordinates.put("latitude", latitude);
-                coordinates.put("longitude", longitude);
+                coordinates.put(FieldConstants.UserModelAttributes.LATITUDE, latitude);
+                coordinates.put(FieldConstants.UserModelAttributes.LONGITUDE, longitude);
                 DatabaseRaw.updateField(DatabaseCollections.USER_COLLECTION, new FirebaseCallback<Void>() {
                     @Override
                     public void onSuccess(Response<Void> response) {

@@ -96,6 +96,8 @@ public class FieldConstants {
         public static final String UP_RATINGS = "upRatings";
         public static final String DOWN_RATINGS = "downRatings";
         public static final String TOTAL_INCOME = "totalIncome";
+        public static final String LATITUDE = "latitude";
+        public static final String LONGITUDE = "longitude";
     }
 
     public static final class PayPalAttributes {
