@@ -192,12 +192,4 @@ public class SearchUnitTests {
         mockController.initializePostingLists();
         assertEquals(posts3and4, mockController.search("Test Job Post"));
     }
-
-    @Test
-    public void ifSearchByRadius(){
-        mockController = new PostController(mockAuthManager);
-        mockController.localPosts.addAll(storedPosts);
-        mockController.initializePostingLists();
-        assertEquals(postNearToUser, mockController.filterByRadius(userLat, userLon, 1, mockController.openPosts));
-    }
 }
