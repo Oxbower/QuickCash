@@ -7,9 +7,7 @@ public final class EnvironmentConstants {
     public static final String FIREBASE_DATABASE_TAG = "FirebaseRTDB";
     public static final String PAYPAL_TAG = "PayPal";
     public static final String FIREBASE_AUTH_TAG = "FirebaseAuth";
-    public static final String UNIT_TAG = "Unit";
     public static final String ESPRESSO_TAG = "Espresso";
-    public static final String UIAUTOMATOR_TAG = "UI Automator";
     public static final String VALIDATOR_TAG = "Validator";
     public static final String LOCATIONS_TAG = "Location";
     public static final String NOTIFICATIONS_TAG = "Notification";
@@ -37,7 +35,6 @@ public final class EnvironmentConstants {
     public static final String FAILED_POSTING_JOB = "Failed to post job.";
     public static final String SUCCESSFUL_RESET_PASSWORD = "Reset link was sent to your email.";
     public static final String UNVERIFIED = "Your email is unverified.";
-    public static final String NO_POSTS_FOUND = "No job postings found.";
     public static final String EMPLOYEE_ADDED_TO_FAVOURITES = "Employee has been added to favourites.";
     public static final String EMPLOYER_ADDED_TO_FAVOURITES = "Employer has been added to favourites.";
     public static final String FAILED_TO_ADD_TO_FAVOURITES = "Failed to add user to favourites.";
