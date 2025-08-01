@@ -18,7 +18,6 @@ import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.Logger;
-import com.example.quickcash.utils.lib.DistanceCalculator;
 import com.example.quickcash.utils.lib.ObjectFilter;
 import com.example.quickcash.utils.services.LocationServices;
 
@@ -421,7 +420,7 @@ public class PostController {
         for (PostModel post : posts) {
             double postLat = post.latitude;
             double postLon = post.longitude;
-            double distanceKm = DistanceCalculator.calculateDistance(userLat, userLon, postLat, postLon);
+            double distanceKm = LocationServices.calculateDistanceBetween(userLat, userLon, postLat, postLon);
             if (distanceKm <= radius) searchResult.add(post);
         }
 

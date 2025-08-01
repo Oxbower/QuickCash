@@ -19,6 +19,7 @@ import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentConstants;
 import com.example.quickcash.utils.constants.env.EnvironmentSettings;
+import com.example.quickcash.utils.firebase.AuthManager;
 import com.example.quickcash.utils.lib.GenericAdapter;
 import com.example.quickcash.utils.lib.Logger;
 
@@ -70,8 +71,9 @@ public class Notifications extends RunApp {
         this.notificationController = new NotificationsController();
     }
 
-    public void dependencyInjection(NotificationsController controller) {
+    public void dependencyInjection(NotificationsController controller, AuthManager authManager) {
         // Used when testing with mocks.
+        this.authManager = authManager;
         this.notificationController = controller;
         onLoad();
     }
@@ -155,7 +157,7 @@ public class Notifications extends RunApp {
         itemView.setOnClickListener(v -> {
             if (isEmployer) {
                 //uncomment this once us5 is merged in
-                //moveToPublicProfileActivity(viewContext, typeId);
+                moveToPublicProfileActivity(viewContext, typeId);
             } else {
                 FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {
                     @Override

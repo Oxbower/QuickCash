@@ -2,6 +2,7 @@ package com.example.quickcash.unittests;
 
 import static com.example.quickcash.utils.constants.FieldConstants.DURATION_UNITS;
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.mock;
 
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
@@ -10,6 +11,7 @@ import com.example.quickcash.utils.constants.TestConstants.JobPost1;
 import com.example.quickcash.utils.constants.TestConstants.JobPost2;
 import com.example.quickcash.utils.constants.TestConstants.JobPost3;
 import com.example.quickcash.utils.constants.TestConstants.JobPost4;
+import com.example.quickcash.utils.firebase.AuthManager;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -20,6 +22,7 @@ import java.util.List;
 
 public class SearchUnitTests {
     public PostController mockController;
+    public AuthManager mockAuthManager;
 
     public List<PostModel> emptyPosts;
     public List<PostModel> storedPosts;
@@ -37,6 +40,8 @@ public class SearchUnitTests {
 
     @Before
     public void setup() {
+        mockAuthManager = mock(AuthManager.class);
+
         PostModel post1 = new PostModel();
         post1.setPostModel(
                 JobPost1.TITLE,
@@ -123,8 +128,8 @@ public class SearchUnitTests {
 
     @Test
     public void ifFilteredByJobPoster1() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
+        mockController = new PostController(mockAuthManager);
+        mockController.localPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         ArrayList<String> employers1 = new ArrayList<>();
         ArrayList<String> employers2 = new ArrayList<>();
@@ -136,8 +141,8 @@ public class SearchUnitTests {
 
     @Test
     public void ifFilteredByBabysitting() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
+        mockController = new PostController(mockAuthManager);
+        mockController.localPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         ArrayList<String> cat1 = new ArrayList<>();
         ArrayList<String> cat2 = new ArrayList<>();
@@ -150,48 +155,48 @@ public class SearchUnitTests {
 
     @Test
     public void ifFilteredByPay() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
+        mockController = new PostController(mockAuthManager);
+        mockController.localPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         assertEquals(pay200to400, mockController.filterByPayRange(200, 400, mockController.openPosts));
     }
 
     @Test
     public void ifFilteredByDuration() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
+        mockController = new PostController(mockAuthManager);
+        mockController.localPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         assertEquals(duration1to30Days, mockController.filterByDurationRange(1, 30, DURATION_UNITS.DAYS, mockController.openPosts));
     }
 
     @Test
     public void ifFilteredByHighUrgency() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
+        mockController = new PostController(mockAuthManager);
+        mockController.localPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         assertEquals(highPosts, mockController.filterByUrgency(FieldConstants.URGENCY_TYPES.HIGH, mockController.openPosts));
     }
 
     @Test
     public void ifSearchForPost4() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
+        mockController = new PostController(mockAuthManager);
+        mockController.localPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         assertEquals(searchPost4, mockController.search(JobPost4.TITLE));
     }
 
     @Test
     public void ifSearchForPosts3and4() {
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
+        mockController = new PostController(mockAuthManager);
+        mockController.localPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         assertEquals(posts3and4, mockController.search("Test Job Post"));
     }
 
     @Test
     public void ifSearchByRadius(){
-        mockController = new PostController(null);
-        mockController.allPosts.addAll(storedPosts);
+        mockController = new PostController(mockAuthManager);
+        mockController.localPosts.addAll(storedPosts);
         mockController.initializePostingLists();
         assertEquals(postNearToUser, mockController.filterByRadius(userLat, userLon, 1, mockController.openPosts));
     }
