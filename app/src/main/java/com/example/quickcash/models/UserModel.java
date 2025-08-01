@@ -58,7 +58,7 @@ public class UserModel extends BaseModel<UserModel> implements Serializable {
     }
 
     public String getPercentPositive() {
-        if (this.upRatings + this.downRatings == 0) return "Unrated";
+        if (this.upRatings + this.downRatings == 0) return FieldConstants.RatingAttributes.UNRATED;
         int percent = Math.round(this.upRatings / (float) (this.upRatings + this.downRatings) * 100);
         return percent + "%";
     }

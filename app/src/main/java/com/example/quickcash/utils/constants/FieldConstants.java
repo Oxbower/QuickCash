@@ -108,4 +108,8 @@ public class FieldConstants {
         public static final String RESPONSE = "response";
         public static final String ID = "id";
     }
+
+    public static final class RatingAttributes {
+        public static final String UNRATED = "Unrated";
+    }
 }
