@@ -196,9 +196,7 @@
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/activePostsRecyclerView"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:maxHeight="20dp"
+                            android:layout_height="450dp"
                             android:padding="15dp"
                             android:background="@drawable/content_section_scrollable"
                             android:scrollbars="vertical"
@@ -281,9 +279,7 @@
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/completedJobsRecyclerView"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:maxHeight="20dp"
+                            android:layout_height="450dp"
                             android:padding="15dp"
                             android:background="@drawable/content_section_scrollable"
                             android:scrollbars="vertical"
