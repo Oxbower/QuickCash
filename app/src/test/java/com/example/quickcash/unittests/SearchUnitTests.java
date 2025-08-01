@@ -56,6 +56,7 @@ public class SearchUnitTests {
                 JobPost1.URGENCY);
         post1.setEmployerID(JobPost1.POSTER_ID);
         post1.setEmployerName(JobPost1.POSTER_NAME);
+        post1.employerId = JobPost1.POSTER_ID;
         post1.setLatitude(44.651070);
         post1.setLongitude(-63.582687);
 
@@ -73,6 +74,7 @@ public class SearchUnitTests {
                 JobPost2.URGENCY);
         post2.setEmployerID(JobPost2.POSTER_ID);
         post2.setEmployerName(JobPost2.POSTER_NAME);
+        post2.employerId = JobPost2.POSTER_ID;
         post2.setLatitude(44.4933);
         post2.setLongitude(-63.915096);
 
@@ -90,6 +92,7 @@ public class SearchUnitTests {
                 JobPost3.URGENCY);
         post3.setEmployerID(JobPost3.POSTER_ID);
         post3.setEmployerName(JobPost3.POSTER_NAME);
+        post3.employerId = JobPost3.POSTER_ID;
         post3.setLatitude(45.36685);
         post3.setLongitude(-63.26538);
 
@@ -107,6 +110,7 @@ public class SearchUnitTests {
                 JobPost4.URGENCY);
         post4.setEmployerID(JobPost4.POSTER_ID);
         post4.setEmployerName(JobPost4.POSTER_NAME);
+        post4.employerId = JobPost4.POSTER_ID;
         post4.setLatitude(44.6487635);
         post4.setLongitude(-63.5752387);
 
