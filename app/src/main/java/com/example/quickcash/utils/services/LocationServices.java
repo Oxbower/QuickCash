@@ -73,8 +73,6 @@ public class LocationServices {
         });
     }
 
-    public void stopLocationUpdates() {locationManager.removeUpdates(locationListener);}
-
     public void searchAddress(String address, FirebaseCallback<List<Address>> callback) {
         geocoder.getFromLocationName(address, 10, new Geocoder.GeocodeListener() {
             @Override
@@ -85,24 +83,6 @@ public class LocationServices {
                 } else {
                     Logger.info(EnvironmentConstants.LOCATIONS_TAG, "Address provided does not exist");
                     callback.onError(new Response<>(false, null, ResponseTypes.BAD_REQUEST));
-                }
-            }
-
-            @Override
-            public void onError(String errorMessage) {
-                Logger.info(EnvironmentConstants.LOCATIONS_TAG, "Service is not responding");
-                callback.onError(new Response<>(false, null, ResponseTypes.SERVICE_UNAVAILABLE));
-            }
-        });
-    }
-
-    public void getAddressFromCoordinates(double latitude, double longitude, FirebaseCallback<Address> callback) {
-        geocoder.getFromLocation(latitude, longitude, 1, new Geocoder.GeocodeListener() {
-            @Override
-            public void onGeocode(@NonNull List<Address> addresses) {
-                if (!addresses.isEmpty()) {
-                    Logger.info(EnvironmentConstants.LOCATIONS_TAG, "Valid location");
-                    callback.onSuccess(new Response<>(true, addresses.get(0), ResponseTypes.SUCCESS));
                 }
             }
 

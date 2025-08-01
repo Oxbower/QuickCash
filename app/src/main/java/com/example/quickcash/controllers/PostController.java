@@ -4,8 +4,6 @@ import android.content.Context;
 import android.location.Address;
 import android.location.LocationManager;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 
 import com.example.quickcash.models.PostModel;
@@ -200,8 +198,6 @@ public class PostController {
         Map<String, Object> filters = new HashMap<>();
         filters.put(FieldConstants.PostModelAttributes.DELETED, false);
         filters.put(FieldConstants.PostModelAttributes.ACCEPTED, false);
-
-        //openPost should filter localPosts
         openPosts = dynamicFiltering(filters, localPosts);
 
         filters.put(FieldConstants.PostModelAttributes.DELETED, true);
@@ -237,8 +233,6 @@ public class PostController {
     }
 
     public List<PostModel> filter(@NonNull Map<String, Object> filters) {
-        //filter openPosts, however if radius is sent in as part of the filters will need to generate
-        //a new list where openPosts should be a descendant of allPosts and not localPosts
         boolean filteringByRadius = filters.containsKey(FieldConstants.FILTER_KEYS.RADIUS);
 
         List<PostModel> filteredPosts;

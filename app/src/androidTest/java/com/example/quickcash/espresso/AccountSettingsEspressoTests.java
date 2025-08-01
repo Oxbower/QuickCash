@@ -138,15 +138,6 @@ public class AccountSettingsEspressoTests {
         onView(withId(R.id.accountDetailsTitle)).check(matches(isDisplayed()));
     }
 
-//    @Test
-//    public void checkWithPayPalRedirect() {
-//        fakeEmployerUser.linkedPayPal = true;
-//        activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployerUser));
-//        onView(withId(R.id.addPayPalButton)).perform(click());
-//        onView(withId(R.id.postingsButton)).perform(click());
-//        onView(withId(R.id.title)).check(matches(isDisplayed()));
-//    }
-
     @Test
     public void checkLogoutRedirect() {
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockController, fakeEmployeeUser));

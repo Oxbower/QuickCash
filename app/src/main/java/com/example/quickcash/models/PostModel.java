@@ -111,10 +111,6 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.accepted = accepted;
     }
 
-    public boolean isDeleted() {
-        return this.deleted;
-    }
-
     public void setDeleted(boolean deleted) {
         this.deleted = deleted;
     }

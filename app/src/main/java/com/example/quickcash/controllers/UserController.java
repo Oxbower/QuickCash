@@ -33,6 +33,7 @@ public class UserController {
         this.authManager.createAccount(user.email, user.password, task -> {
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
+
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
@@ -62,6 +63,7 @@ public class UserController {
                         callback.onError(response);
                     }
                 };
+
                 user.setAuthManager(this.authManager);
                 user.writeDocument(userCallback);
             } else {
@@ -75,6 +77,7 @@ public class UserController {
         this.authManager.loginAccount(email, password, task -> {
             if (task.isSuccessful()) {
                 this.authManager.setCurrentUser();
+
                 FirebaseCallback<UserModel> userCallback = new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<UserModel> response) {
@@ -86,6 +89,7 @@ public class UserController {
                             callback.onError(new Response<>(false, null, ResponseTypes.FORBIDDEN));
                             return;
                         }
+
                         if (!userRole.equals(role)) {
                             authManager.logoutAccount();
                             Logger.warning(EnvironmentConstants.FIREBASE_AUTH_TAG, "User role did not match expected role");
@@ -101,6 +105,7 @@ public class UserController {
                         callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
                     }
                 };
+
                 UserModel user = new UserModel();
                 user.setAuthManager(this.authManager);
                 List<String> nestedDoc = new ArrayList<>();
@@ -133,16 +138,14 @@ public class UserController {
         List<String> nestedDoc = new ArrayList<>();
         DatabaseRaw.readDatabaseStaticCollection(
                 DatabaseCollections.USER_COLLECTION,
-                new FirebaseCallback<List<UserModel>>() {
+                new FirebaseCallback<>() {
                     @Override
                     public void onSuccess(Response<List<UserModel>> response) {
                         List<UserModel> users = response.data;
                         List<UserModel> employees = new ArrayList<>();
 
                         for (UserModel user : users) {
-                            if (FieldConstants.ROLE_TYPES.EMPLOYEE.equals(user.role)) {
-                                employees.add(user);
-                            }
+                            if (FieldConstants.ROLE_TYPES.EMPLOYEE.equals(user.role)) employees.add(user);
                         }
 
                         callback.onSuccess(new Response<>(true, employees, ResponseTypes.SUCCESS));
@@ -165,6 +168,7 @@ public class UserController {
             @Override
             public void onSuccess(Response<Location> response) {
                 Location location = response.data;
+
                 if (location == null) return;
 
                 double latitude = location.getLatitude();
