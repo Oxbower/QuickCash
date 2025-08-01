@@ -20,10 +20,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.quickcash.R;
 import com.example.quickcash.RunApp;
+import com.example.quickcash.controllers.FavouriteController;
 import com.example.quickcash.controllers.NotificationsController;
 import com.example.quickcash.controllers.PostController;
+import com.example.quickcash.models.FavouriteModel;
 import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
+import com.example.quickcash.models.PreferenceModel;
+import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
@@ -42,9 +46,12 @@ public class JobSearch extends RunApp {
     private Context viewContext;
     private PostController controller;
     private NotificationsController notificationsController;
+    private FavouriteController favouriteController;
     private SearchValidation validator;
     private ArrayList<PostModel> postResults;
     private GenericAdapter<PostModel> adapter;
+
+    private PreferenceModel preferencePuller;
 
     private EditText searchBar;
     private ImageButton notificationButton;
@@ -78,6 +85,7 @@ public class JobSearch extends RunApp {
         initLocationServices(this);
 
         this.viewContext = JobSearch.this;
+        this.preferencePuller = new PreferenceModel();
         this.notificationsController = new NotificationsController();
         this.validator = new SearchValidation();
         this.postResults = new ArrayList<>();
@@ -96,6 +104,7 @@ public class JobSearch extends RunApp {
     private void dependencyInjection() {
         // Used when regularly running app.
         this.controller = new PostController(this.authManager);
+        this.favouriteController = new FavouriteController(this.authManager);
         locationService.getCurrentUserLocation(new FirebaseCallback<>() {
             @Override
             public void onSuccess(Response<Location> response) {}
@@ -215,9 +224,9 @@ public class JobSearch extends RunApp {
                 return;
             }
         } else {
-            filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, 0);
-            filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, 0);
-            filters.put(FieldConstants.FILTER_KEYS.RADIUS, 0);
+            filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, 0.0);
+            filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, 0.0);
+            filters.put(FieldConstants.FILTER_KEYS.RADIUS, 0.0);
         }
 
         postResults.clear();
@@ -268,13 +277,47 @@ public class JobSearch extends RunApp {
     }
 
     public void favEmployerOnClick() {
-        // To be implemented in iteration 3.
         filterPopup.setVisibility(View.GONE);
+        FirebaseCallback<FavouriteModel> firebaseCallback = new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<FavouriteModel> response) {
+                FavouriteModel model = response.data;
+                List<PostModel> resultsPosts = controller.filterByEmployers(model.favouriteUsers, controller.openPosts);
+
+                postResults.clear();
+                postResults.addAll(resultsPosts);
+                viewRecyclerPopulator(postResults);
+            }
+
+            @Override
+            public void onError(Response<FavouriteModel> response) {}
+        };
+
+        favouriteController.getFavourites(firebaseCallback, authManager.getUID());
     }
 
     public void favJobOnClick() {
-        // To be implemented in iteration 3.
         filterPopup.setVisibility(View.GONE);
+
+        FirebaseCallback<PreferenceModel> firebaseCallback = new FirebaseCallback<>() {
+
+            @Override
+            public void onSuccess(Response<PreferenceModel> response) {
+                PreferenceModel model = response.data;
+                List<PostModel> resultsPosts = controller.filterByCategory(model.preferredCategories, controller.openPosts);
+
+                postResults.clear();
+                postResults.addAll(resultsPosts);
+                viewRecyclerPopulator(postResults);
+            }
+
+            @Override
+            public void onError(Response<PreferenceModel> response) {
+
+            }
+        };
+
+        preferencePuller.getPreferencesByUserId(this.authManager.getUID(), firebaseCallback);
     }
 
     private void loadNotifications() {
