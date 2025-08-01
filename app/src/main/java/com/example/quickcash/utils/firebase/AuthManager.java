@@ -37,10 +37,6 @@ public class AuthManager {
         return this.currentUser.isEmailVerified();
     }
 
-    public FirebaseUser getCurrentAccount() {
-        return this.currentUser;
-    }
-
     public void setUserModel(UserModel user) {
         this.user = user;
     }

@@ -1,7 +1,6 @@
 package com.example.quickcash.unittests;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyDouble;
@@ -50,7 +49,6 @@ public class NotificationUnitTests {
     public PostModel irrelevantPost;
 
     public List<UserModel> allEmployees;
-    public List<PreferenceModel> allPreferences;
     public List<NotificationModel> employeeNotifications;
     public List<NotificationModel> unreadEmployeeNotifications;
     public List<NotificationModel> employerNotifications;
@@ -83,7 +81,7 @@ public class NotificationUnitTests {
         postController.preferenceModel = mockPreferenceModel;
         notifController = new NotificationsController();
 
-        //Store employee users and their preferences
+        // Store employee users and their preferences.
         relevantUser = mock(UserModel.class);
         relevantUser.UID = TestConstants.ValidUser.UID;
         relevantUser.email = TestConstants.ValidUser.EMAIL;
@@ -108,7 +106,7 @@ public class NotificationUnitTests {
         Map<String, PreferenceModel> prefTuple = new HashMap<>();
         prefTuple.put(relevantUser.UID, mockPreferenceModel);
 
-        //Store posts
+        // Store posts.
         relevantPost = mock(PostModel.class);
         relevantPost.id = new PostModel().new UniqueID(TestConstants.JobPost.POSTER_ID, "abc123");
         relevantPost.title = TestConstants.JobPost4.TITLE;
@@ -143,7 +141,7 @@ public class NotificationUnitTests {
         irrelevantPost.accepted = false;
         irrelevantPost.completed = false;
 
-        //Notifications for the employee
+        // Notifications for the employee.
         NotificationModel postNotif1 = mock(NotificationModel.class);
         postNotif1.notificationId = TestConstants.JobPost1.POST_ID;
         postNotif1.userId = TestConstants.User1.EMPLOYEE_ID;
@@ -183,7 +181,7 @@ public class NotificationUnitTests {
         employeeNotifications = asList(postNotif1, postNotif2, postNotif3);
         unreadEmployeeNotifications = asList(postNotif1, postNotif2);
 
-        //Notifications for the employer
+        // Notifications for the employer.
         NotificationModel employeeNotif1 = mock(NotificationModel.class);
         employeeNotif1.notificationId = TestConstants.JobPost3.POST_ID + TestConstants.User1.EMPLOYEE_ID;
         employeeNotif1.userId = TestConstants.JobPost3.POSTER_ID;

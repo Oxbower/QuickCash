@@ -82,67 +82,6 @@ public final class DatabaseRaw {
     }
 
     /**
-     * Dynamic read from the database, listens for changes in the document and reflects changes in the model, allows
-     * nested querying by providing the name of the documents in the nestedDocument list, i.e., Post -> Users -> Completed.
-     *
-     * @param collection name of the table the document is inside of.
-     * @param callback data callback function so the returned values by the database can be read.
-     * @param nestedDocument document to get inside of a collection can read from nested documents by providing correct
-     *                       document name in the list.
-     * @param object the model to be keeping track of.
-     * */
-    public static <T> void readDatabaseActiveSingleValue(String collection, FirebaseCallback<T> callback, List<String> nestedDocument, Class<T> object) {
-        DatabaseReference collectionReference = parseReference(collection, nestedDocument);
-        collectionReference.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                T document = snapshot.getValue(object);
-                callback.onSuccess(new Response<>(true, document, ResponseTypes.SUCCESS));
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
-            }
-        });
-    }
-
-    /**
-     * Dynamic read of an entire collection from the database, listen for changes in the collection adn reflect changes in the model,
-     * allows nested querying by providing the name of the documents in the nestedDocument list, i.e., Post -> Users -> Completed.
-     *
-     * @param collection name of the table the document is inside of.
-     * @param callback data callback function so the returned values by the database can be read.
-     * @param nestedDocument document to get inside of a collection can read from nested documents by providing correct
-     *                       document name in the list.
-     * @param object the model to be keeping track of.
-     * */
-    public static <T> void readDatabaseActiveCollection(String collection, FirebaseCallback<List<T>> callback, List<String> nestedDocument, Class<T> object) {
-        DatabaseReference collectionReference = parseReference(collection, nestedDocument);
-        collectionReference.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                List<T> objectList = new ArrayList<>();
-
-                for (DataSnapshot document: snapshot.getChildren()) {
-                    T parsedDocument = document.getValue(object);
-
-                    if (parsedDocument != null) {
-                        objectList.add(parsedDocument);
-                    }
-                }
-
-                callback.onSuccess(new Response<>(true, objectList, ResponseTypes.SUCCESS));
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                callback.onError(new Response<>(false, null, ResponseTypes.SERVER_ERROR));
-            }
-        });
-    }
-
-    /**
      * Static read of an entire collection from the database, does not listen for changes in the collection,
      * allows nested querying by providing the name of the documents in the nestedDocument list, i.e., Post -> Users -> Completed.
      *

@@ -5,7 +5,6 @@ import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.env.ResponseTypes;
 import com.example.quickcash.utils.firebase.AuthManager;
-import com.example.quickcash.utils.lib.Logger;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,8 +28,8 @@ public class FavouriteController {
             @Override
             public void onSuccess(Response<FavouriteModel> response) {
                 FavouriteModel model = response.data;
-                if (model == null) model = new FavouriteModel();
 
+                if (model == null) model = new FavouriteModel();
                 if (!model.favouriteUsers.contains(favouriteUserId)) model.favouriteUsers.add(favouriteUserId);
 
                 model.setAuthManager(authManager);

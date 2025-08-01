@@ -178,10 +178,4 @@ public class DashboardEspressoTests {
         activity.getScenario().onActivity(activity -> activity.dependencyInjection(mockAuthManager, mockPostController, mockDashboardController, mockNotificationsController));
         onView(withId(R.id.incomeAmount)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
     }
-
-//    @Test
-//    public void checkNotificationRedirect() {
-//        onView(withId(R.id.notificationButton)).perform(click());
-//        onView(withId(R.id.notificationsTitle)).check(matches(isDisplayed()));
-//    }
 }

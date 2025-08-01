@@ -156,7 +156,6 @@ public class Notifications extends RunApp {
     public void notificationListener (View itemView, String typeId, String userId) {
         itemView.setOnClickListener(v -> {
             if (isEmployer) {
-                //uncomment this once us5 is merged in
                 moveToPublicProfileActivity(viewContext, typeId);
             } else {
                 FirebaseCallback<PostModel> firebaseResponse = new FirebaseCallback<>() {

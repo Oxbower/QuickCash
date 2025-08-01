@@ -1,17 +1,11 @@
 package com.example.quickcash.instrumented;
 
-import static com.example.quickcash.utils.constants.FieldConstants.DURATION_UNITS;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.mock;
 
 import com.example.quickcash.controllers.PostController;
 import com.example.quickcash.models.PostModel;
-import com.example.quickcash.utils.constants.FieldConstants;
 import com.example.quickcash.utils.constants.TestConstants;
-import com.example.quickcash.utils.constants.TestConstants.JobPost1;
-import com.example.quickcash.utils.constants.TestConstants.JobPost2;
-import com.example.quickcash.utils.constants.TestConstants.JobPost3;
-import com.example.quickcash.utils.constants.TestConstants.JobPost4;
 import com.example.quickcash.utils.firebase.AuthManager;
 
 import org.junit.Before;
@@ -35,7 +29,6 @@ public class RadiusFilteringTests {
     public List<PostModel> highPosts;
     public List<PostModel> searchPost4;
     public List<PostModel> posts3and4;
-    public List<PostModel> postNearToUser;
     public List<PostModel> postNearToUserWithin20km;
     public List<PostModel> postNearToUserWithin50km;
 

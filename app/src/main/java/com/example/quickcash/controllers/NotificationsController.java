@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 public class NotificationsController {
+
     public NotificationsController() {}
 
     public NotificationModel buildNotification (PostModel post, UserModel user, boolean isEmployer) {
@@ -56,10 +57,9 @@ public class NotificationsController {
                         List<NotificationModel> unreadNotifications = new ArrayList<>();
                         List<NotificationModel> notifications = response.data;
                         for (NotificationModel notification : notifications) {
-                            if (!notification.read) {
-                                unreadNotifications.add(notification);
-                            }
+                            if (!notification.read) unreadNotifications.add(notification);
                         }
+
                         callback.onSuccess(new Response<>(true, unreadNotifications, ResponseTypes.SUCCESS));
                     }
 

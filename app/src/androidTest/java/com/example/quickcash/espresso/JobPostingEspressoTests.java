@@ -270,10 +270,4 @@ public class JobPostingEspressoTests {
 
         verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
     }
-
-//    @Test
-//    public void checkNotificationRedirect() {
-//        onView(withId(R.id.notificationButton)).perform(click());
-//        onView(withId(R.id.notificationsTitle)).check(matches(isDisplayed()));
-//    }
 }

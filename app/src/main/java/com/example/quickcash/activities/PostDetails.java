@@ -2,7 +2,6 @@ package com.example.quickcash.activities;
 
 import android.app.Activity;
 import android.content.Context;
-import android.opengl.Visibility;
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
@@ -211,6 +210,7 @@ public class PostDetails extends RunApp {
                 if (!notifications.isEmpty()) {
                     notificationButton.setImageResource(R.drawable.flashing_notifications_button);
                     Drawable drawable = notificationButton.getDrawable();
+
                     if (drawable instanceof AnimationDrawable) ((AnimationDrawable) drawable).start();
                 }
             }
@@ -343,6 +343,7 @@ public class PostDetails extends RunApp {
                 result -> {
                     if (result.getResultCode() == RESULT_OK) {
                         final PaymentConfirmation confirmation = result.getData().getParcelableExtra(PaymentActivity.EXTRA_RESULT_CONFIRMATION);
+
                         if (confirmation != null) {
                             try {
                                 String paymentDetails = confirmation.toJSONObject().toString(4);
