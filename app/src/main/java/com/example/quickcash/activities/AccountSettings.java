@@ -380,7 +380,10 @@ public class AccountSettings extends RunApp {
                 //read all the userModels with the same Id's
                 for (String id : favouriteModel.favouriteUsers) {
                     //this is a stupid check but it is a necessity
-                    if (id == null) continue;
+                    if (id == null) {
+                        remainingItems[0] -= 1;
+                        continue;
+                    }
                     String trimmedId = id.replace("\"", "").trim();
                     if ("1".equals(trimmedId)) {
                         remainingItems[0] -= 1;
