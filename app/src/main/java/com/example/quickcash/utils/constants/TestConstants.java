@@ -20,7 +20,6 @@ public class TestConstants {
         public static final String EMAIL = "invalid@email";
         public static final String PHONE_NUMBER = "902555";
         public static final String PASSWORD = "InvalidPassword";
-        public static final String ROLE = "Select your role";
     }
 
     public static final class LocationConstants {
@@ -64,7 +63,6 @@ public class TestConstants {
     }
 
     public static final class JobPost2 {
-        public static final String POST_ID = "Job Post 2";
         public static final String POSTER_ID = "JobPoster2";
         public static final String POSTER_NAME = "Poster 2";
         public static final String TITLE = "Quiz Employment Listing 2";
