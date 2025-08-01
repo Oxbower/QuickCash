@@ -1,4 +1,4 @@
-package com.example.quickcash.unittests;
+package com.example.quickcash.instrumented;
 
 import static com.example.quickcash.utils.constants.FieldConstants.DURATION_UNITS;
 import static org.junit.Assert.assertEquals;

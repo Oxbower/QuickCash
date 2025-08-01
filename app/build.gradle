@@ -8,6 +8,13 @@ def credentialsPropertiesFile = rootProject.file("local.properties")
 def credentialProperties = new Properties()
 credentialProperties.load(new FileInputStream(credentialsPropertiesFile))
 
+if (credentialsPropertiesFile.exists()) {
+    credentialProperties.load(new FileInputStream(credentialsPropertiesFile))
+}
+
+def paypalClientId = credentialProperties.getProperty("PAYPAL_CLIENT_ID", "")
+
+
 android {
     namespace 'com.example.quickcash'
     compileSdk 35
@@ -23,7 +30,7 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField "String", "PAYPAL_CLIENT_ID", ("\"".concat(credentialProperties["PAYPAL_CLIENT_ID"]).concat("\""))
+        buildConfigField "String", "PAYPAL_CLIENT_ID", ("\"${paypalClientId}\"")
     }
 
     buildTypes {
