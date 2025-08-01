@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
 import android.location.Address;
+import android.location.Location;
 import android.location.LocationManager;
 import android.os.Bundle;
 import android.os.Handler;
@@ -74,6 +75,9 @@ public class JobPost extends RunApp {
 
     private ArrayAdapter<String> addressAdapter;
     private String addressChosen;
+    private List<Address> addresses;
+    private double addressLatitude;
+    private double addressLongitude;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -103,6 +107,13 @@ public class JobPost extends RunApp {
         this.controller = new PostController(this.authManager);
         this.notificationsController = new NotificationsController();
         this.loadNotifications();
+        this.validator = new PostValidation();
+        locationService.getCurrentUserLocation(new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<Location> resp) {}
+            @Override
+            public void onError(Response<Location> resp) {}
+        });
     }
 
     public void dependencyInjection(PostController controller, NotificationsController notificationsController, LocationServices locationService, String locationTest) {
@@ -244,7 +255,7 @@ public class JobPost extends RunApp {
                     FirebaseCallback<List<Address>> callback = new FirebaseCallback<List<Address>>() {
                         @Override
                         public void onSuccess(Response<List<Address>> response) {
-                            List<Address> addresses = response.data;
+                            addresses = response.data;
                             List<String> parsedAddress = new ArrayList<>();
 
                             for (Address address : addresses) {
@@ -280,6 +291,8 @@ public class JobPost extends RunApp {
             String selectedItem = (String) parent.getItemAtPosition(position);
             location.setAdapter(null);
             addressChosen = selectedItem;
+            addressLatitude = addresses.get(position).getLatitude();
+            addressLongitude = addresses.get(position).getLongitude();
         });
     }
 
@@ -302,8 +315,8 @@ public class JobPost extends RunApp {
         if (validator.validatePositiveNumber(durationText)) message += EnvironmentConstants.INVALID_DURATION + "\n";
         if (titleText.trim().isEmpty()) message += EnvironmentConstants.INVALID_TITLE + "\n";
         if (descriptionText.trim().isEmpty()) message += EnvironmentConstants.INVALID_DESCRIPTION + "\n";
-        if (urgencyText.equals(getString(R.string.base_urgency_item))) message += EnvironmentConstants.INVALID_URGENCY + "\n";
-        if (categoryText.equals(getString(R.string.base_category_item))) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
+        if (urgencyText.equals(FieldConstants.URGENCY_TYPES.SELECT)) message += EnvironmentConstants.INVALID_URGENCY + "\n";
+        if (categoryText.equals(FieldConstants.JOB_CATEGORIES.SELECT)) message += EnvironmentConstants.INVALID_CATEGORY + "\n";
         if (locationText.trim().isEmpty() || !locationText.equals(addressChosen)) message += EnvironmentConstants.INVALID_LOCATION + "\n";
 
         setStatusMessage(message);
@@ -335,7 +348,9 @@ public class JobPost extends RunApp {
                 categoryText,
                 dateText,
                 urgencyText);
+
+        post.setLongitude(addressLongitude);
+        post.setLatitude(addressLatitude);
         this.controller.createNewPost(firebaseResponse, post);
-        this.controller.setPostCoordinates(post, this, (LocationManager) getSystemService(Context.LOCATION_SERVICE));
     }
 }

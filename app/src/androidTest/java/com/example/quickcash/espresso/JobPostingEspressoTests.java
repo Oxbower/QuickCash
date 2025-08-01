@@ -144,8 +144,6 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.month)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
-        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
-        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
@@ -153,6 +151,8 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.postButton)).perform(click());
 
         verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
@@ -168,8 +168,6 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.month)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
-        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
-        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
@@ -177,6 +175,8 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.postButton)).perform(click());
 
         verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
@@ -189,8 +189,6 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.rate)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(rateFixed))).perform(click());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
-        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
-        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
@@ -198,6 +196,8 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.postButton)).perform(click());
 
         verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
@@ -214,12 +214,12 @@ public class JobPostingEspressoTests {
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
         onView(withId(R.id.amount)).perform(typeText(amount), closeSoftKeyboard());
-        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
-        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.postButton)).perform(click());
 
         verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
@@ -236,13 +236,13 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.month)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
-        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
-        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
         onView(withId(R.id.urgency)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(urgency))).perform(click());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.postButton)).perform(click());
 
         verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));
@@ -259,13 +259,13 @@ public class JobPostingEspressoTests {
         onView(withId(R.id.month)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(month))).perform(click());
         onView(withId(R.id.year)).perform(typeText(year), closeSoftKeyboard());
-        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
-        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.duration)).perform(typeText(duration), closeSoftKeyboard());
         onView(withId(R.id.durationUnit)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(durationUnit))).perform(click());
         onView(withId(R.id.category)).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(category))).perform(click());
+        onView(withId(R.id.location)).perform(typeText(location), closeSoftKeyboard());
+        verify(mockLocationService, atLeastOnce()).searchAddress(anyString(), any());
         onView(withId(R.id.postButton)).perform(click());
 
         verify(mockController, never()).createNewPost(any(FirebaseCallback.class), any(PostModel.class));

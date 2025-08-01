@@ -1,8 +1,10 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
+import android.location.Address;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
+import android.location.Location;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -60,8 +62,8 @@ public class JobSearch extends RunApp {
     private EditText maxPay;
     private EditText minDuration;
     private EditText maxDuration;
+    private EditText radius;
     private Spinner durationUnitsFilter;
-    private Spinner urgencyFilter;
     private RecyclerView recyclerView;
 
     private ImageButton homeButton;
@@ -73,6 +75,7 @@ public class JobSearch extends RunApp {
         super.onCreate(savedInstance);
         setContentView(R.layout.job_search);
         setViewCompat(this);
+        initLocationServices(this);
 
         this.viewContext = JobSearch.this;
         this.notificationsController = new NotificationsController();
@@ -93,6 +96,14 @@ public class JobSearch extends RunApp {
     private void dependencyInjection() {
         // Used when regularly running app.
         this.controller = new PostController(this.authManager);
+        locationService.getCurrentUserLocation(new FirebaseCallback<>() {
+            @Override
+            public void onSuccess(Response<Location> response) {}
+
+            @Override
+            public void onError(Response<Location> response) {}
+        });
+
         onLoad();
         loadNotifications();
     }
@@ -118,8 +129,8 @@ public class JobSearch extends RunApp {
         maxPay = findViewById(R.id.maxPay);
         minDuration = findViewById(R.id.minDuration);
         maxDuration = findViewById(R.id.maxDuration);
+        radius = findViewById(R.id.filterRadius);
         durationUnitsFilter = findViewById(R.id.durationUnits);
-        urgencyFilter = findViewById(R.id.urgencyFilter);
         notificationButton = findViewById(R.id.notificationButton);
         homeButton = findViewById(R.id.homeButton);
         profileButton = findViewById(R.id.profileButton);
@@ -130,7 +141,6 @@ public class JobSearch extends RunApp {
     private void initializeSpinners() {
         this.loadJobTypes();
         this.loadDurationUnits();
-        this.loadUrgencyTypes();
     }
 
     private void loadJobTypes() {
@@ -145,13 +155,6 @@ public class JobSearch extends RunApp {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, durationUnits);
         durationUnitsFilter.setAdapter(adapter);
-    }
-
-    private void loadUrgencyTypes() {
-        List<String> urgencyTypes = FieldConstants.URGENCY_TYPES.URGENCY_TYPES_LIST;
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, urgencyTypes);
-        urgencyFilter.setAdapter(adapter);
     }
 
     private void setUpListeners() {
@@ -190,7 +193,7 @@ public class JobSearch extends RunApp {
         String minDurationInput = minDuration.getText().toString().trim();
         String maxDurationInput = maxDuration.getText().toString().trim();
         String durationUnitsInput = durationUnitsFilter.getSelectedItem().toString().trim();
-        String urgencyInput = urgencyFilter.getSelectedItem().toString().trim();
+        String radiusStr = radius.getText().toString().trim();
 
         if (validator.isValidJobType(jobTypeInput)) filters.put(FieldConstants.FILTER_KEYS.JOB_CATEGORY, jobTypeInput);
         else filters.put(FieldConstants.FILTER_KEYS.JOB_CATEGORY, "");
@@ -199,8 +202,23 @@ public class JobSearch extends RunApp {
         buildMinMaxFilter(minDurationInput, maxDurationInput, filters, 3, 4);
         filters.put(FieldConstants.FILTER_KEYS.DURATION_UNITS, durationUnitsInput);
 
-        if (validator.isValidUrgency(urgencyInput)) filters.put(FieldConstants.FILTER_KEYS.URGENCY, urgencyInput);
-        else filters.put(FieldConstants.FILTER_KEYS.URGENCY, "");
+        if (!radiusStr.isEmpty()) {
+            try {
+                double radius = Double.parseDouble(radiusStr);
+                double userLat = locationService.getUserLatitude();
+                double userLon = locationService.getUserLongitude();
+                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, userLon);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, userLat);
+                filters.put(FieldConstants.FILTER_KEYS.RADIUS, radius);
+            } catch (NumberFormatException e) {
+                Logger.error("JOB_SEARCH", "Number Format Exception");
+                return;
+            }
+        } else {
+            filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, 0);
+            filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, 0);
+            filters.put(FieldConstants.FILTER_KEYS.RADIUS, 0);
+        }
 
         postResults.clear();
         List<PostModel> temp = controller.filter(filters);
@@ -243,7 +261,6 @@ public class JobSearch extends RunApp {
         minDuration.setText("");
         maxDuration.setText("");
         durationUnitsFilter.setSelection(0);
-        urgencyFilter.setSelection(0);
         postResults.clear();
         postResults.addAll(controller.openPosts);
         viewRecyclerPopulator(postResults);

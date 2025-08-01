@@ -35,6 +35,7 @@ public class PostController {
     public NotificationsController notificationController;
     public PreferenceModel preferenceModel = new PreferenceModel();
     public static List<PostModel> allPosts;
+    public static List<PostModel> localPosts;
     public static List<PostModel> openPosts;
     public static List<PostModel> deletedPosts;
 
@@ -44,6 +45,7 @@ public class PostController {
         this.notificationController = new NotificationsController();
         this.objectFilter = new ObjectFilter<>();
         allPosts = new ArrayList<>();
+        localPosts = new ArrayList<>();
         openPosts = new ArrayList<>();
         deletedPosts = new ArrayList<>();
     }
@@ -164,6 +166,19 @@ public class PostController {
             public void onSuccess(Response<List<PostModel>> response) {
                 List<PostModel> postList = response.data;
                 allPosts.addAll(postList);
+
+                //allow pre-filtering according to user setting, also purge db this will break everything
+                double radius = Double.parseDouble("" + authManager.getUserModel().locationRadius);
+                //these exists in us2, ill add them in here anyway :P
+                double userLat = authManager.getUserModel().latitude;
+                double userLon = authManager.getUserModel().longitude;
+
+                HashMap<String, Object> filters = new HashMap<>();
+                filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, userLon);
+                filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, userLat);
+                filters.put(FieldConstants.FILTER_KEYS.RADIUS, radius);
+
+                localPosts.addAll(filterByRadius(filters, allPosts));
                 callback.onSuccess(new Response<>(true, null, ResponseTypes.SUCCESS));
             }
 
@@ -185,10 +200,12 @@ public class PostController {
         Map<String, Object> filters = new HashMap<>();
         filters.put(FieldConstants.PostModelAttributes.DELETED, false);
         filters.put(FieldConstants.PostModelAttributes.ACCEPTED, false);
-        openPosts = dynamicFiltering(filters, allPosts);
+
+        //openPost should filter localPosts
+        openPosts = dynamicFiltering(filters, localPosts);
 
         filters.put(FieldConstants.PostModelAttributes.DELETED, true);
-        deletedPosts = dynamicFiltering(filters, allPosts);
+        deletedPosts = dynamicFiltering(filters, localPosts);
     }
 
     public List<PostModel> search(@NonNull String searchParams) {
@@ -219,12 +236,28 @@ public class PostController {
         return searchResults;
     }
 
-    public List<PostModel> filter(@NonNull HashMap<String, Object> filters) {
-        List<PostModel> filteredPosts = new ArrayList<>(openPosts);
+    public List<PostModel> filter(@NonNull Map<String, Object> filters) {
+        //filter openPosts, however if radius is sent in as part of the filters will need to generate
+        //a new list where openPosts should be a descendant of allPosts and not localPosts
+        boolean filteringByRadius = filters.containsKey(FieldConstants.FILTER_KEYS.RADIUS);
+
+        List<PostModel> filteredPosts;
+        if (filteringByRadius) {
+            Map<String, Object> innerfilters = new HashMap<>();
+            innerfilters.put(FieldConstants.PostModelAttributes.DELETED, false);
+            innerfilters.put(FieldConstants.PostModelAttributes.ACCEPTED, false);
+            filteredPosts = new ArrayList<>(dynamicFiltering(innerfilters, allPosts));
+        } else {
+            filteredPosts = new ArrayList<>(openPosts);
+        }
+
         filteredPosts = filterByCategory(filters, filteredPosts);
         filteredPosts = filterByPayRange(filters, filteredPosts);
         filteredPosts = filterByDurationRange(filters, filteredPosts);
         filteredPosts = filterByUrgency(filters, filteredPosts);
+
+        if (filteringByRadius) filteredPosts = filterByRadius(filters, filteredPosts);
+
         return filteredPosts;
     }
 
@@ -242,7 +275,7 @@ public class PostController {
         return objectFilter.multiSelectFilter(FieldConstants.PostModelAttributes.CATEGORY, new ArrayList<>(categories), posts);
     }
 
-    private List<PostModel> filterByCategory(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
+    private List<PostModel> filterByCategory(@NonNull Map<String, Object> filters, List<PostModel> filteredPosts) {
         String jobCategory = Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.JOB_CATEGORY)).toString();
 
         if (!jobCategory.isEmpty()) {
@@ -265,7 +298,7 @@ public class PostController {
         return searchResults;
     }
 
-    private List<PostModel> filterByPayRange(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
+    private List<PostModel> filterByPayRange(@NonNull Map<String, Object> filters, List<PostModel> filteredPosts) {
         int minPay = (int) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.MIN_PAY));
         int maxPay = (int) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.MAX_PAY));
         boolean minPaySet = minPay >= 0;
@@ -313,7 +346,7 @@ public class PostController {
         return searchResults;
     }
 
-    private List<PostModel> filterByDurationRange(@NonNull HashMap<String, Object> filters, List<PostModel> filteredPosts) {
+    private List<PostModel> filterByDurationRange(@NonNull Map<String, Object> filters, List<PostModel> filteredPosts) {
         int minDuration = (int) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.MIN_DURATION));
         int maxDuration = (int) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.MAX_DURATION));
         String durationUnit = (String) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.DURATION_UNITS));
@@ -366,11 +399,32 @@ public class PostController {
         return searchResults;
     }
 
-    private List<PostModel> filterByUrgency(@NonNull HashMap<String, Object> filters, List<PostModel> posts) {
+    private List<PostModel> filterByUrgency(@NonNull Map<String, Object> filters, List<PostModel> posts) {
         String urgency = (String) filters.get(FieldConstants.FILTER_KEYS.URGENCY);
         if (urgency == null) urgency = "";
 
         return filterByUrgency(urgency, posts);
+    }
+
+    private List<PostModel> filterByRadius(@NonNull Map<String, Object> filters, List<PostModel> posts) {
+        double radius = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.RADIUS));
+        double lat = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LATITUDE));
+        double lon = (double) Objects.requireNonNull(filters.get(FieldConstants.FILTER_KEYS.USER_LONGITUDE));
+
+        return filterByRadius(lat, lon, radius, posts);
+    }
+
+    public List<PostModel> filterByRadius(double userLat, double userLon, double radius, @NonNull List<PostModel> posts) {
+        List<PostModel> searchResult = new ArrayList<>();
+
+        for (PostModel post : posts) {
+            double postLat = post.latitude;
+            double postLon = post.longitude;
+            double distanceKm = LocationServices.calculateDistanceBetween(userLat, userLon, postLat, postLon);
+            if (distanceKm <= radius) searchResult.add(post);
+        }
+
+        return searchResult;
     }
 
     public void setPostCoordinates(PostModel post, Context context, LocationManager locationManager) {

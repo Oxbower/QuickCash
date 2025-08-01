@@ -38,6 +38,7 @@ public class LocationServices {
                 double latitude = location.getLatitude();
                 double longitude = location.getLongitude();
                 updateLatLong(latitude, longitude);
+                locationManager.removeUpdates(this);
             }
         };
     }
@@ -46,6 +47,10 @@ public class LocationServices {
         this.userLatitude = userLatitude;
         this.userLongitude = userLongitude;
     }
+
+    public double getUserLatitude(){return userLatitude;}
+
+    public double getUserLongitude() {return userLongitude;}
 
     public void getCurrentUserLocation(FirebaseCallback<Location> callback) {
         new Handler(Looper.getMainLooper()).post(() -> {
@@ -67,6 +72,8 @@ public class LocationServices {
             }
         });
     }
+
+    public void stopLocationUpdates() {locationManager.removeUpdates(locationListener);}
 
     public void searchAddress(String address, FirebaseCallback<List<Address>> callback) {
         geocoder.getFromLocationName(address, 10, new Geocoder.GeocodeListener() {

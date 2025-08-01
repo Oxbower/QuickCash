@@ -52,6 +52,9 @@ public class FieldConstants {
         public static final String MAX_DURATION = "Max Duration";
         public static final String DURATION_UNITS = "Duration Units";
         public static final String URGENCY = "Urgency";
+        public static final String RADIUS = "Radius";
+        public static final String USER_LATITUDE = "UserLatitude";
+        public static final String USER_LONGITUDE = "UserLongitude";
         public static List<String> FILTER_KEYS_LIST = Arrays.asList("Job Categories", "Min Pay", "Max Pay", "Min Duration", "Max Duration", "Duration Units", "Urgency");
     }
 
@@ -93,6 +96,7 @@ public class FieldConstants {
         public static final String NAME = "name";
         public static final String PAYPAL_LINKED = "linkedPayPal";
         public static final String ROLE = "role";
+        public static final String RADIUS = "locationRadius";
         public static final String UP_RATINGS = "upRatings";
         public static final String DOWN_RATINGS = "downRatings";
         public static final String TOTAL_INCOME = "totalIncome";
@@ -103,5 +107,9 @@ public class FieldConstants {
     public static final class PayPalAttributes {
         public static final String RESPONSE = "response";
         public static final String ID = "id";
+    }
+
+    public static final class RatingAttributes {
+        public static final String UNRATED = "Unrated";
     }
 }

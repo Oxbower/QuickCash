@@ -84,6 +84,8 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.completed = false;
         this.ratedByEmployer = false;
         this.ratedByEmployee = false;
+        this.latitude = 0;
+        this.longitude = 0;
     }
 
     public void genID (String poster) {
@@ -205,5 +207,12 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
 
     public void updateField(FirebaseCallback<Void> callback, List<String> nestedDoc, Map<String, Object> fieldsToUpdate) {
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, fieldsToUpdate);
+    }
+    public void setLatitude(double lat) {
+        this.latitude = lat;
+    }
+
+    public void setLongitude(double lon) {
+        this.longitude = lon;
     }
 }

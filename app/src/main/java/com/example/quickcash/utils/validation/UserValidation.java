@@ -20,5 +20,9 @@ public class UserValidation {
     public boolean validateRole(String role) {
         return !role.equals("Select your role");
     }
+
+    public boolean validateRadius(int radius) {
+        return radius > 0;
+    }
 }
 
