@@ -12,7 +12,6 @@ public class FieldConstants {
     }
 
     public static final class DURATION_UNITS {
-        public static final String HOURS = "Hours";
         public static final String DAYS = "Days";
         public static final String WEEKS = "Weeks";
         public static final String MONTHS = "Months";
@@ -20,7 +19,6 @@ public class FieldConstants {
     }
 
     public static final class RATE_TYPES {
-        public static final String FIXED = "Fixed";
         public static final List<String> RATE_TYPES_LIST = Arrays.asList("Fixed");
     }
 
@@ -38,8 +36,6 @@ public class FieldConstants {
 
     public static final class URGENCY_TYPES {
         public static final String SELECT = "Select Urgency Level";
-        public static final String LOW = "Low";
-        public static final String MEDIUM = "Medium";
         public static final String HIGH = "High";
         public static final List<String> URGENCY_TYPES_LIST = Arrays.asList("Select Urgency Level", "Low", "Medium", "High");
     }
@@ -65,18 +61,7 @@ public class FieldConstants {
     }
 
     public static final class PostModelAttributes {
-        public static final String POST_ID = "postId";
-        public static final String TITLE = "title";
-        public static final String ADDRESS = "address";
-        public static final String DURATION = "duration";
-        public static final String DURATION_UNIT = "durationUnit";
-        public static final String RATE = "rate";
-        public static final String PAY = "pay";
-        public static final String DESCRIPTION = "description";
         public static final String CATEGORY = "category";
-        public static final String START_DATE = "startDate";
-        public static final String URGENCY = "urgency";
-        public static final String EMPLOYER_NAME = "employerName";
         public static final String EMPLOYER_ID = "employerId";
         public static final String EMPLOYEE_NAME = "employeeName";
         public static final String EMPLOYEE_ID = "employeeId";
@@ -95,7 +80,6 @@ public class FieldConstants {
         public static final String PHONE_NUMBER = "phoneNumber";
         public static final String NAME = "name";
         public static final String PAYPAL_LINKED = "linkedPayPal";
-        public static final String ROLE = "role";
         public static final String RADIUS = "locationRadius";
         public static final String UP_RATINGS = "upRatings";
         public static final String DOWN_RATINGS = "downRatings";
