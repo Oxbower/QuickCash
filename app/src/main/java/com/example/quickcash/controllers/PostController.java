@@ -264,7 +264,7 @@ public class PostController {
     public List<PostModel> filterByEmployers(List<String> employerIDs, @NonNull List<PostModel> posts) {
         List<PostModel> searchResults = new ArrayList<>();
         for (PostModel posting : posts) {
-            if (employerIDs.contains(posting.id.employerId)) {
+            if (employerIDs.contains(posting.employerId)) {
                 searchResults.add(posting);
             }
         }
