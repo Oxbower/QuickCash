@@ -35,7 +35,11 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
     public boolean deleted;
     public boolean completed;
     public boolean accepted;
-
+    public double latitude;
+    public double longitude;
+    public String transactionID;
+    public boolean ratedByEmployer;
+    public boolean ratedByEmployee;
 
     public class UniqueID extends PostModel {
         @Exclude
@@ -74,9 +78,14 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.urgency = urgency;
         this.employeeId = "";
         this.employeeName = "";
+        this.transactionID = "";
         this.deleted = false;
         this.accepted = false;
         this.completed = false;
+        this.ratedByEmployer = false;
+        this.ratedByEmployee = false;
+        this.latitude = 0;
+        this.longitude = 0;
     }
 
     public void genID (String poster) {
@@ -102,12 +111,16 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         this.accepted = accepted;
     }
 
-    public boolean isDeleted() {
-        return this.deleted;
-    }
-
     public void setDeleted(boolean deleted) {
         this.deleted = deleted;
+    }
+
+    public void setRatedByEmployer() {
+        this.ratedByEmployer = true;
+    }
+
+    public void setRatedByEmployee() {
+        this.ratedByEmployee = true;
     }
 
     public void writeDocument(FirebaseCallback<PostModel> callback) {
@@ -151,13 +164,14 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
-    public void updateCompletedTage(FirebaseCallback<Void> callback) {
+    public void updateCompletedTag(FirebaseCallback<PostModel> callback, String transactionID) {
         List<String> nestedPath = new ArrayList<>();
         nestedPath.add(postId);
         setCompleted(true);
 
         Map<String, Object> fieldsToUpdate = new HashMap<>();
         fieldsToUpdate.put(FieldConstants.PostModelAttributes.COMPLETED, true);
+        fieldsToUpdate.put(FieldConstants.PostModelAttributes.TRANSACTION_ID, transactionID);
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
     }
 
@@ -169,5 +183,32 @@ public class PostModel extends BaseModel<PostModel> implements Serializable {
         Map<String, Object> fieldsToUpdate = new HashMap<>();
         fieldsToUpdate.put(FieldConstants.PostModelAttributes.DELETED, true);
         DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
+    }
+
+    public void updateRatedByTag(FirebaseCallback<UserModel> callback, String userType) {
+        List<String> nestedPath = new ArrayList<>();
+        Map<String, Object> fieldsToUpdate = new HashMap<>();
+        nestedPath.add(postId);
+
+        if (userType.equals(FieldConstants.ROLE_TYPES.EMPLOYER)) {
+            setRatedByEmployer();
+            fieldsToUpdate.put(FieldConstants.PostModelAttributes.RATED_BY_EMPLOYER, true);
+        } else {
+            setRatedByEmployee();
+            fieldsToUpdate.put(FieldConstants.PostModelAttributes.RATED_BY_EMPLOYEE, true);
+        }
+
+        DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedPath, fieldsToUpdate);
+    }
+
+    public void updateField(FirebaseCallback<Void> callback, List<String> nestedDoc, Map<String, Object> fieldsToUpdate) {
+        DatabaseRaw.updateField(DatabaseCollections.POST_COLLECTION, callback, nestedDoc, fieldsToUpdate);
+    }
+    public void setLatitude(double lat) {
+        this.latitude = lat;
+    }
+
+    public void setLongitude(double lon) {
+        this.longitude = lon;
     }
 }

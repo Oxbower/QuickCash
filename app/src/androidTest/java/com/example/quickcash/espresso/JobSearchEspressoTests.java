@@ -23,7 +23,7 @@ public class JobSearchEspressoTests {
         onView(withId(R.id.searchBar)).check(matches(isDisplayed()));
         onView(withId(R.id.searchButton)).check(matches(isDisplayed()));
         onView(withId(R.id.filterMenu)).check(matches(isDisplayed()));
-        onView(withId(R.id.resultsRecyclerView)).check(matches(isDisplayed()));
+        onView(withId(R.id.statusLabel)).check(matches(isDisplayed()));
         onView(withId(R.id.topBar)).check(matches(isDisplayed()));
         onView(withId(R.id.appLogo)).check(matches(isDisplayed()));
         onView(withId(R.id.bottomBar)).check(matches(isDisplayed()));
@@ -45,5 +45,6 @@ public class JobSearchEspressoTests {
         onView(withId(R.id.durationUnits)).check(matches(isDisplayed()));
         onView(withId(R.id.minDuration)).check(matches(isDisplayed()));
         onView(withId(R.id.maxDuration)).check(matches(isDisplayed()));
+        onView(withId(R.id.filterRadius)).check(matches(isDisplayed()));
     }
 }

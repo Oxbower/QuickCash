@@ -29,9 +29,7 @@ public class ObjectFilter<T> {
                 }
             }
 
-            if (matches) {
-                filteredObject.add(object);
-            }
+            if (matches) filteredObject.add(object);
         }
 
         return filteredObject;
@@ -43,12 +41,9 @@ public class ObjectFilter<T> {
         for (T object : objects) {
             try {
                 Field field = object.getClass().getDeclaredField(attribute);
-
                 Object value = field.get(object);
 
-                if (filters.contains(value)) {
-                    filteredObject.add(object);
-                }
+                if (filters.contains(value)) filteredObject.add(object);
             } catch (NoSuchFieldException | IllegalAccessException e) {
                 return filteredObject;
             }

@@ -12,7 +12,6 @@ public class FieldConstants {
     }
 
     public static final class DURATION_UNITS {
-        public static final String HOURS = "Hours";
         public static final String DAYS = "Days";
         public static final String WEEKS = "Weeks";
         public static final String MONTHS = "Months";
@@ -20,9 +19,7 @@ public class FieldConstants {
     }
 
     public static final class RATE_TYPES {
-        public static final String HOURLY = "Hourly";
-        public static final String FIXED = "Fixed";
-        public static final List<String> RATE_TYPES_LIST = Arrays.asList("Hourly", "Fixed");
+        public static final List<String> RATE_TYPES_LIST = Arrays.asList("Fixed");
     }
 
     public static final class JOB_CATEGORIES {
@@ -39,8 +36,6 @@ public class FieldConstants {
 
     public static final class URGENCY_TYPES {
         public static final String SELECT = "Select Urgency Level";
-        public static final String LOW = "Low";
-        public static final String MEDIUM = "Medium";
         public static final String HIGH = "High";
         public static final List<String> URGENCY_TYPES_LIST = Arrays.asList("Select Urgency Level", "Low", "Medium", "High");
     }
@@ -53,6 +48,9 @@ public class FieldConstants {
         public static final String MAX_DURATION = "Max Duration";
         public static final String DURATION_UNITS = "Duration Units";
         public static final String URGENCY = "Urgency";
+        public static final String RADIUS = "Radius";
+        public static final String USER_LATITUDE = "UserLatitude";
+        public static final String USER_LONGITUDE = "UserLongitude";
         public static List<String> FILTER_KEYS_LIST = Arrays.asList("Job Categories", "Min Pay", "Max Pay", "Min Duration", "Max Duration", "Duration Units", "Urgency");
     }
 
@@ -63,23 +61,39 @@ public class FieldConstants {
     }
 
     public static final class PostModelAttributes {
-        public static final String POST_ID = "postId";
-        public static final String TITLE = "title";
-        public static final String ADDRESS = "address";
-        public static final String DURATION = "duration";
-        public static final String DURATION_UNIT = "durationUnit";
-        public static final String RATE = "rate";
-        public static final String PAY = "pay";
-        public static final String DESCRIPTION = "description";
         public static final String CATEGORY = "category";
-        public static final String START_DATE = "startDate";
-        public static final String URGENCY = "urgency";
-        public static final String EMPLOYER_NAME = "employerName";
         public static final String EMPLOYER_ID = "employerId";
         public static final String EMPLOYEE_NAME = "employeeName";
         public static final String EMPLOYEE_ID = "employeeId";
         public static final String DELETED = "deleted";
         public static final String COMPLETED = "completed";
         public static final String ACCEPTED = "accepted";
+        public static final String LATITUDE = "latitude";
+        public static final String LONGITUDE = "longitude";
+        public static final String RATED_BY_EMPLOYER = "ratedByEmployer";
+        public static final String RATED_BY_EMPLOYEE = "ratedByEmployee";
+        public static final String TRANSACTION_ID = "transactionID";
+    }
+
+    public static final class UserModelAttributes {
+        public static final String EMAIL = "email";
+        public static final String PHONE_NUMBER = "phoneNumber";
+        public static final String NAME = "name";
+        public static final String PAYPAL_LINKED = "linkedPayPal";
+        public static final String RADIUS = "locationRadius";
+        public static final String UP_RATINGS = "upRatings";
+        public static final String DOWN_RATINGS = "downRatings";
+        public static final String TOTAL_INCOME = "totalIncome";
+        public static final String LATITUDE = "latitude";
+        public static final String LONGITUDE = "longitude";
+    }
+
+    public static final class PayPalAttributes {
+        public static final String RESPONSE = "response";
+        public static final String ID = "id";
+    }
+
+    public static final class RatingAttributes {
+        public static final String UNRATED = "Unrated";
     }
 }

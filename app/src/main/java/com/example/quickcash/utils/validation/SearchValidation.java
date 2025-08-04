@@ -10,8 +10,4 @@ public class SearchValidation {
     public boolean isValidJobType(String jobType) {
         return !jobType.equals(FieldConstants.JOB_CATEGORIES.SELECT);
     }
-
-    public boolean isValidUrgency(String urgency) {
-        return !urgency.equals(FieldConstants.URGENCY_TYPES.SELECT);
-    }
 }

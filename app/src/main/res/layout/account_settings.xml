@@ -28,8 +28,7 @@
             android:id="@+id/appLogo"
             android:src="@drawable/qcash_logo"
             android:layout_width="145dp"
-            android:layout_height="80dp"
-            android:contentDescription="@string/logo_description" />
+            android:layout_height="80dp"/>
 
         <!-- Used to space logo from logout button -->
         <View
@@ -43,8 +42,7 @@
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/logout_button_description" />
+            android:background="@null"/>
     </LinearLayout>
 
     <!-- Main Content -->
@@ -99,47 +97,48 @@
                                 android:text="@string/tmp_account_name"
                                 android:textSize="28sp"
                                 android:textStyle="bold"
-                                android:textColor="@color/black" />
+                                android:textColor="@color/black"/>
 
-                            <!-- Star Rating -->
+                            <!-- Rating -->
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
                                 android:orientation="horizontal">
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/tmp_stars"
-                                    android:textSize="16sp"
-                                    android:textColor="@color/company_slate"
-                                    android:layout_marginEnd="8dp" />
+                                <ImageView
+                                    android:src="@drawable/positive_icon"
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginEnd="5dp"
+                                    android:background="@null"/>
 
                                 <TextView
+                                    android:id="@+id/userRating"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="@string/tmp_rating"
                                     android:textSize="14sp"
-                                    android:textColor="@color/black" />
+                                    android:textColor="@color/black"/>
                             </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Profile Picture Section -->
+                        <!-- Profile Picture -->
                         <ImageView
                             android:id="@+id/userPicture"
                             android:src="@drawable/profile_active"
                             android:layout_width="75dp"
                             android:layout_height="75dp"
                             android:layout_gravity="center_vertical"
-                            android:background="@null"
-                            android:contentDescription="@string/profile_icon_description" />
+                            android:background="@null"/>
                     </LinearLayout>
 
                     <!-- Total Income -->
                     <LinearLayout
+                        android:id="@+id/totalIncomeContainer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:visibility="gone">
 
                         <TextView
                             android:id="@+id/totalIncome"
@@ -149,22 +148,19 @@
                             android:text="@string/total_income"
                             android:textSize="18sp"
                             android:textStyle="bold"
-                            android:textColor="@color/black" />
+                            android:textColor="@color/black"/>
 
                         <TextView
                             android:id="@+id/incomeAmount"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/tmp_income"
                             android:textSize="22sp"
                             android:textStyle="bold"
-                            android:textColor="@color/black" />
+                            android:textColor="@color/black"/>
                     </LinearLayout>
                 </LinearLayout>
 
-
-
-                <!-- Account Details Section -->
+                <!-- Account Details -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -173,31 +169,42 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="50dp"
                         android:orientation="horizontal"
+                        android:gravity="center_vertical"
                         android:background="@drawable/content_section_banner">
 
                         <TextView
+                            android:id="@+id/accountDetailsTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:paddingStart="16dp"
-                            android:padding="8dp"
+                            android:layout_marginStart="16dp"
                             android:text="@string/account_details_title"
                             android:textColor="@color/white"
                             android:textSize="18sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"/>
 
                         <Button
-                            android:id="@+id/editButton"
+                            android:id="@+id/editToggleButton"
                             android:layout_width="80dp"
                             android:layout_height="40dp"
-                            android:layout_gravity="center_vertical"
                             android:layout_marginEnd="16dp"
                             android:backgroundTint="@color/company_slate"
-                            android:text="Edit"
+                            android:text="@string/edit_toggle_button"
                             android:textColor="@color/white"
                             android:textSize="13sp"/>
+
+                        <Button
+                            android:id="@+id/saveButton"
+                            android:layout_width="80dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="16dp"
+                            android:backgroundTint="@color/company_slate"
+                            android:text="@string/save_button"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            android:visibility="gone"/>
                     </LinearLayout>
 
                     <LinearLayout
@@ -210,10 +217,11 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp"
                             android:layout_marginBottom="5dp"
                             android:text="@string/name_hint"
                             android:textSize="14sp"
-                            android:textColor="@color/black" />
+                            android:textColor="@color/black"/>
 
                         <EditText
                             android:id="@+id/nameField"
@@ -222,41 +230,65 @@
                             android:layout_height="40dp"
                             android:layout_marginBottom="15dp"
                             android:paddingStart="15dp"
-                            android:background="@drawable/user_input_background" />
+                            android:background="@drawable/user_input_background"/>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp"
                             android:layout_marginBottom="5dp"
                             android:text="@string/email_hint"
                             android:textSize="14sp"
-                            android:textColor="@color/black" />
+                            android:textColor="@color/black"/>
 
                         <EditText
                             android:id="@+id/emailField"
-                            android:inputType="textEmailAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="15dp"
+                            android:paddingStart="15dp"
+                            android:background="@drawable/user_input_background"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp"
+                            android:layout_marginBottom="5dp"
+                            android:text="@string/phone_hint"
+                            android:textSize="14sp"
+                            android:textColor="@color/black"/>
+
+                        <EditText
+                            android:id="@+id/phoneField"
+                            android:inputType="phone"
+                            android:layout_width="match_parent"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="15dp"
+                            android:paddingStart="15dp"
+                            android:background="@drawable/user_input_background"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp"
+                            android:layout_marginBottom="5dp"
+                            android:text="@string/radius_title"
+                            android:textSize="14sp"
+                            android:textColor="@color/black"/>
+
+                        <EditText
+                            android:id="@+id/radiusField"
+                            android:inputType="number"
                             android:layout_width="match_parent"
                             android:layout_height="40dp"
                             android:layout_marginBottom="25dp"
                             android:paddingStart="15dp"
-                            android:background="@drawable/user_input_background" />
-
-                        <Button
-                            android:id="@+id/resetPasswordButton"
-                            android:layout_width="match_parent"
-                            android:layout_height="45dp"
-                            android:layout_gravity="center"
-                            android:backgroundTint="@color/company_slate"
-                            android:text="@string/reset_password_button"
-                            android:textColor="@color/white"
-                            android:textSize="16sp"
-                            android:textStyle="bold"/>
+                            android:background="@drawable/user_input_background"/>
 
                         <Button
                             android:id="@+id/addPayPalButton"
                             android:layout_width="match_parent"
                             android:layout_height="45dp"
-                            android:layout_gravity="center"
                             android:backgroundTint="@color/company_slate"
                             android:text="@string/paypal_button"
                             android:textColor="@color/white"
@@ -265,8 +297,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Favourites Section -->
-                <!-- Favourites Section -->
+                <!-- Favourites -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -274,17 +305,16 @@
                     android:layout_margin="16dp">
 
                     <TextView
-                        android:id="@+id/activeJobsTitle"
+                        android:id="@+id/favouritesTitle"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center_vertical"
+                        android:layout_height="50dp"
+                        android:gravity="center_vertical"
                         android:paddingStart="16dp"
-                        android:padding="10dp"
                         android:background="@drawable/content_section_banner"
                         android:text="@string/favourites_title"
                         android:textColor="@color/white"
                         android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"/>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -293,7 +323,7 @@
                         android:background="@drawable/content_section_scrollable"
                         android:padding="16dp">
 
-                        <!-- Job Types Container -->
+                        <!-- Job Types -->
                         <LinearLayout
                             android:id="@+id/favoriteJobTypes"
                             android:layout_width="match_parent"
@@ -303,13 +333,12 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="10dp"
+                                android:layout_marginStart="15dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/fav_job_title"
                                 android:textSize="14sp"
-                                android:textColor="@color/black" />
+                                android:textColor="@color/black"/>
 
-                            <!-- Job Tags Row 1 -->
                             <com.google.android.flexbox.FlexboxLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -318,13 +347,14 @@
                                 flexbox:flexWrap="wrap"
                                 flexbox:flexDirection="row"
                                 flexbox:justifyContent="flex_start"
-                                android:background="@drawable/user_input_background" >
+                                android:background="@drawable/user_input_background">
 
                                 <Button
                                     android:id="@+id/babysittingButton"
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
                                     android:layout_marginEnd="10dp"
+                                    android:layout_marginBottom="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/babysitting"
                                     android:textColor="@color/white"
@@ -335,6 +365,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
                                     android:layout_marginEnd="10dp"
+                                    android:layout_marginBottom="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/yard_work"
                                     android:textColor="@color/white"
@@ -345,6 +376,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
                                     android:layout_marginEnd="10dp"
+                                    android:layout_marginBottom="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/manual_labour"
                                     android:textColor="@color/white"
@@ -355,6 +387,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
                                     android:layout_marginEnd="10dp"
+                                    android:layout_marginBottom="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/technology"
                                     android:textColor="@color/white"
@@ -365,6 +398,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
                                     android:layout_marginEnd="10dp"
+                                    android:layout_marginBottom="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/tutoring"
                                     android:textColor="@color/white"
@@ -375,6 +409,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
                                     android:layout_marginEnd="10dp"
+                                    android:layout_marginBottom="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/cleaning"
                                     android:textColor="@color/white"
@@ -385,6 +420,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="40dp"
                                     android:layout_marginEnd="10dp"
+                                    android:layout_marginBottom="10dp"
                                     android:backgroundTint="@color/company_slate"
                                     android:text="@string/other"
                                     android:textColor="@color/white"
@@ -392,30 +428,30 @@
                             </com.google.android.flexbox.FlexboxLayout>
                         </LinearLayout>
 
-                        <!-- Favourite Users Container -->
+                        <!-- Favourite Users -->
                         <LinearLayout
                             android:id="@+id/favoriteUsers"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="match_parent"
                             android:orientation="vertical">
 
                             <TextView
                                 android:id="@+id/favouriteUsersTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="10dp"
+                                android:layout_marginStart="15dp"
                                 android:layout_marginBottom="5dp"
                                 android:text="@string/fav_employers_title"
                                 android:textSize="14sp"
-                                android:textColor="@color/black" />
+                                android:textColor="@color/black"/>
 
-                            <!-- Favourite Users -->
                             <androidx.recyclerview.widget.RecyclerView
                                 android:id="@+id/usersRecyclerView"
                                 android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:padding="15dp"
-                                android:scrollbars="vertical" >
+                                android:layout_height="220dp"
+                                android:scrollbars="vertical"
+                                android:background="@drawable/content_section_scrollable"
+                                android:visibility="gone">
                             </androidx.recyclerview.widget.RecyclerView>
 
                             <TextView
@@ -424,8 +460,7 @@
                                 android:layout_height="wrap_content"
                                 android:textSize="16sp"
                                 android:textColor="@color/dark_grey"
-                                android:textAlignment="center"
-                                android:visibility="gone"/>
+                                android:textAlignment="center"/>
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
@@ -453,8 +488,7 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/home_button_description" />
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/profileButton"
@@ -465,8 +499,7 @@
             android:scaleType="fitCenter"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
-            android:background="@null"
-            android:contentDescription="@string/profile_button_description" />
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/postingsButton"
@@ -475,7 +508,6 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/postings_button_description" />
+            android:background="@null"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

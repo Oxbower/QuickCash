@@ -27,14 +27,21 @@
             android:id="@+id/appLogo"
             android:src="@drawable/qcash_logo"
             android:layout_width="145dp"
-            android:layout_height="80dp"
-            android:contentDescription="@string/logo_description" />
+            android:layout_height="80dp"/>
 
-        <!-- Used to space logo from logout button; temporary -->
+        <!-- Used to space logo from notification button -->
         <View
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/notificationButton"
+            android:src="@drawable/notifications_button"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:scaleType="fitCenter"
+            android:background="@null"/>
     </LinearLayout>
 
     <!-- Main Content -->
@@ -85,14 +92,13 @@
                     android:layout_height="50dp"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
-                    android:background="@drawable/right_input_background"
-                    android:contentDescription="@string/search_button_description" />
+                    android:background="@drawable/right_input_background"/>
 
                 <!-- Used to space search bar from filter button -->
                 <View
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:layout_weight="1" />
+                    android:layout_weight="1"/>
 
                 <ImageButton
                     android:id="@+id/filterMenu"
@@ -100,27 +106,27 @@
                     android:layout_width="50dp"
                     android:layout_height="50dp"
                     android:scaleType="fitCenter"
-                    android:background="@null"
-                    android:contentDescription="@string/filter_button_description" />
+                    android:background="@null"/>
             </LinearLayout>
 
-            <!-- Content Sections -->
+            <!-- Results -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/resultsRecyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="15dp"
-                android:scrollbars="vertical" >
+                android:scrollbars="vertical"
+                android:visibility="gone">
             </androidx.recyclerview.widget.RecyclerView>
 
             <TextView
                 android:id="@+id/statusLabel"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:textColor="@color/dark_grey"
-                android:textAlignment="center"
-                android:visibility="gone"/>
+                android:layout_height="match_parent"
+                android:gravity="center|center_vertical"
+                android:text="@string/no_posts_found"
+                android:textSize="20sp"
+                android:textColor="@color/dark_grey"/>
         </LinearLayout>
 
         <FrameLayout
@@ -137,9 +143,9 @@
                 android:orientation="vertical"
                 android:padding="20dp"
                 android:background="@drawable/filter_background"
-                android:elevation="10dp" >
+                android:elevation="10dp">
 
-                <!-- Job type filter -->
+                <!-- Job Type Filter -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -157,21 +163,21 @@
                     android:textSize="12sp"
                     android:textColor="@color/black" />
 
-                <!-- Pay filter -->
+                <!-- Pay Filter -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
                     android:text="@string/filter_pay_title"
                     android:textSize="16sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/black"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:paddingTop="5dp"
-                    android:paddingBottom="5dp" >
+                    android:paddingBottom="5dp">
 
                     <TextView
                         android:id="@+id/minPayTitle"
@@ -183,7 +189,7 @@
                         android:background="@drawable/left_input_background"
                         android:text="@string/min"
                         android:textSize="12sp"
-                        android:textColor="@color/dark_grey" />
+                        android:textColor="@color/dark_grey"/>
 
                     <EditText
                         android:id="@+id/minPay"
@@ -195,7 +201,7 @@
                         android:padding="10dp"
                         android:background="@drawable/right_input_background"
                         android:textSize="14sp"
-                        android:textColor="@color/black" />
+                        android:textColor="@color/black"/>
 
                     <TextView
                         android:id="@+id/maxPayTitle"
@@ -208,7 +214,7 @@
                         android:background="@drawable/left_input_background"
                         android:text="@string/max"
                         android:textSize="12sp"
-                        android:textColor="@color/dark_grey" />
+                        android:textColor="@color/dark_grey"/>
 
                     <EditText
                         android:id="@+id/maxPay"
@@ -219,24 +225,24 @@
                         android:padding="10dp"
                         android:background="@drawable/right_input_background"
                         android:textSize="14sp"
-                        android:textColor="@color/black" />
+                        android:textColor="@color/black"/>
                 </LinearLayout>
 
-                <!-- Duration filter -->
+                <!-- Duration Filter -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
                     android:text="@string/filter_duration_title"
                     android:textSize="16sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/black"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:paddingTop="5dp"
-                    android:paddingBottom="5dp" >
+                    android:paddingBottom="5dp">
 
                     <TextView
                         android:id="@+id/minDurationTitle"
@@ -248,7 +254,7 @@
                         android:background="@drawable/left_input_background"
                         android:text="@string/min"
                         android:textSize="12sp"
-                        android:textColor="@color/dark_grey" />
+                        android:textColor="@color/dark_grey"/>
 
                     <EditText
                         android:id="@+id/minDuration"
@@ -260,7 +266,7 @@
                         android:padding="10dp"
                         android:background="@drawable/right_input_background"
                         android:textSize="14sp"
-                        android:textColor="@color/black" />
+                        android:textColor="@color/black"/>
 
                     <TextView
                         android:id="@+id/maxDurationTitle"
@@ -273,7 +279,7 @@
                         android:background="@drawable/left_input_background"
                         android:text="@string/max"
                         android:textSize="12sp"
-                        android:textColor="@color/dark_grey" />
+                        android:textColor="@color/dark_grey"/>
 
                     <EditText
                         android:id="@+id/maxDuration"
@@ -284,7 +290,7 @@
                         android:padding="10dp"
                         android:background="@drawable/right_input_background"
                         android:textSize="14sp"
-                        android:textColor="@color/black" />
+                        android:textColor="@color/black"/>
                 </LinearLayout>
 
                 <Spinner
@@ -295,28 +301,48 @@
                     android:background="@drawable/user_input_background"
                     android:textAlignment="center"
                     android:textSize="12sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/black"/>
 
-                <!-- Urgency filter -->
+                <!-- Radius Filter -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
-                    android:text="@string/filter_urgency_title"
+                    android:text="@string/filter_radius_title"
                     android:textSize="16sp"
                     android:textColor="@color/black" />
 
-                <Spinner
-                    android:id="@+id/urgencyFilter"
-                    android:layout_width="240dp"
-                    android:layout_height="35dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@drawable/user_input_background"
-                    android:textAlignment="center"
-                    android:textSize="12sp"
-                    android:textColor="@color/black" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp">
 
-                <!-- Apply filter button -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_gravity="center_vertical"
+                        android:padding="10dp"
+                        android:background="@drawable/left_input_background"
+                        android:text="@string/radius_hint"
+                        android:textSize="12sp"
+                        android:textColor="@color/dark_grey"/>
+
+                    <EditText
+                        android:id="@+id/filterRadius"
+                        android:inputType="number"
+                        android:layout_width="0dp"
+                        android:layout_height="35dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="3dp"
+                        android:padding="10dp"
+                        android:background="@drawable/right_input_background"
+                        android:textSize="14sp"
+                        android:textColor="@color/black"/>
+                </LinearLayout>
+
+                <!-- Filter Buttons -->
                 <Button
                     android:id="@+id/filterButton"
                     android:layout_width="240dp"
@@ -324,7 +350,7 @@
                     android:layout_marginTop="25dp"
                     android:backgroundTint="@color/company_slate"
                     android:text="@string/apply_filter_button"
-                    android:textSize="16sp" />
+                    android:textSize="16sp"/>
 
                 <Button
                     android:id="@+id/clearFilterButton"
@@ -333,20 +359,21 @@
                     android:layout_marginTop="5dp"
                     android:backgroundTint="@color/company_slate"
                     android:text="@string/clear_filter_button"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"/>
 
+                <!-- Favourites Filter -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
                     android:text="Your Favourites"
                     android:textSize="16sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/black"/>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal" >
+                    android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/favEmployersButton"
@@ -356,7 +383,7 @@
                         android:layout_marginEnd="3dp"
                         android:backgroundTint="@color/company_slate"
                         android:text="Employers"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"/>
 
                     <Button
                         android:id="@+id/favJobCategoriesButton"
@@ -366,7 +393,7 @@
                         android:layout_marginStart="3dp"
                         android:backgroundTint="@color/company_slate"
                         android:text="Job Types"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"/>
                 </LinearLayout>
             </LinearLayout>
         </FrameLayout>
@@ -392,8 +419,7 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/home_button_description" />
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/profileButton"
@@ -404,8 +430,7 @@
             android:scaleType="fitCenter"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
-            android:background="@null"
-            android:contentDescription="@string/profile_button_description" />
+            android:background="@null"/>
 
         <ImageButton
             android:id="@+id/postingsButton"
@@ -414,7 +439,6 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:background="@null"
-            android:contentDescription="@string/postings_button_description" />
+            android:background="@null"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

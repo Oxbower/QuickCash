@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="false">
+
+    <item
+        android:drawable="@drawable/notifications_default"
+        android:duration="250"/>
+
+    <item
+        android:drawable="@drawable/notifications_green"
+        android:duration="250"/>
+
+    <item
+        android:drawable="@drawable/notifications_active"
+        android:duration="250"/>
+
+    <item
+        android:drawable="@drawable/notifications_dark_green"
+        android:duration="250"/>
+</animation-list>

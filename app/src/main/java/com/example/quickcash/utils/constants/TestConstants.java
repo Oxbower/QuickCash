@@ -9,6 +9,10 @@ public class TestConstants {
         public static final String ROLE_EMPLOYEE = "Employee";
         public static final String ROLE_EMPLOYER = "Employer";
         public static final String UID = "123456789";
+        public static final int UP_RATINGS = 500;
+        public static final int DOWN_RATINGS = 500;
+        public static final double TOTAL_INCOME = 300.0;
+        public static final int RADIUS = 5;
     }
 
     public static final class InvalidUser {
@@ -16,7 +20,6 @@ public class TestConstants {
         public static final String EMAIL = "invalid@email";
         public static final String PHONE_NUMBER = "902555";
         public static final String PASSWORD = "InvalidPassword";
-        public static final String ROLE = "Select your role";
     }
 
     public static final class LocationConstants {
@@ -26,7 +29,6 @@ public class TestConstants {
     }
 
     public static final class JobPost {
-        // Fix this ordering!!! -KP.
         public static final String POSTER_ID = "fake123";
         public static final String TITLE = "test creating job post";
         public static final String ADDRESS = LocationConstants.VALID;
@@ -41,9 +43,11 @@ public class TestConstants {
         public static final String START_DAY = "25";
         public static final String START_MONTH = "December";
         public static final String START_YEAR = "2025";
+        public static final String EMPLOYEE_ID = "fake456";
     }
 
     public static final class JobPost1 {
+        public static final String POST_ID = "Job Post 1";
         public static final String POSTER_ID = "JobPoster1";
         public static final String POSTER_NAME = "Poster 1";
         public static final String TITLE = "The Industrial Revolution and its Consequences 1";
@@ -74,6 +78,7 @@ public class TestConstants {
     }
 
     public static final class JobPost3 {
+        public static final String POST_ID = "Job Post 3";
         public static final String POSTER_ID = JobPost1.POSTER_ID;
         public static final String POSTER_NAME = JobPost1.POSTER_NAME;
         public static final String TITLE = "Test Job Post 3";
@@ -89,6 +94,7 @@ public class TestConstants {
     }
 
     public static final class JobPost4 {
+        public static final String POST_ID = "Job Post 4";
         public static final String POSTER_ID = "JobPoster4";
         public static final String POSTER_NAME = "Poster 4";
         public static final String TITLE = "Test Job Post 4";
@@ -101,5 +107,40 @@ public class TestConstants {
         public static final String JOB_TYPE = "Technology";
         public static final String START_DATE = "15-October-2025";
         public static final String URGENCY = "High";
+    }
+
+    public static final class User1 {
+        public static final String EMPLOYEE_ID = "ID 1";
+        public static final String ACCOUNT_NAME = "Testing User 1";
+        public static final String JOB_TITLE = "Testing Title 1";
+        public static final String USER_RATING = "80%";
+    }
+
+    public static final class User2 {
+        public static final String EMPLOYEE_ID = User1.EMPLOYEE_ID;
+        public static final String ACCOUNT_NAME = User1.ACCOUNT_NAME;
+        public static final String JOB_TITLE = "Testing Title 2";
+        public static final String USER_RATING = "80%";
+    }
+
+    public static final class User3 {
+        public static final String EMPLOYEE_ID = "ID 3";
+        public static final String ACCOUNT_NAME = "Testing User 3";
+        public static final String JOB_TITLE = "Testing Title 3";
+        public static final String USER_RATING = "50%";
+    }
+
+    public static final class UserRatingConstants {
+        public static final String positiveUserRating = "80%";
+        public static final String negativeUserRating = "20%";
+        public static final String newUserRating = "Unrated";
+        public static final int moreRatings = 8;
+        public static final int fewerRatings = 2;
+    }
+
+    public static final class UpdatedUserInfo {
+        public static final String NEW_NAME = "New Name";
+        public static final String NEW_PHONE = "9025554321";
+        public static final String NEW_RADIUS = "3";
     }
 }

@@ -20,10 +20,6 @@ public class DashboardController {
         if (user != null) this.currentUser.role = user.role;
     }
 
-    public void setUserRole(String role) {
-        this.currentUser.role = role;
-    }
-
     public void getUser(FirebaseCallback<UserModel> callback) {
         List<String> nestedDoc = new ArrayList<>();
         nestedDoc.add(currentUser.getUID());
@@ -38,15 +34,11 @@ public class DashboardController {
         return currentUser.name;
     }
 
-    public String getUserEmail() {
-        return currentUser.email;
-    }
-
     public String getUserRole() {
         return currentUser.role;
     }
 
-    public String getUserPhoneNumber() {
-        return currentUser.phoneNumber;
+    public double getIncome() {
+        return currentUser.totalIncome;
     }
 }
