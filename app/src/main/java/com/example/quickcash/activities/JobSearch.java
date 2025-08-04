@@ -1,7 +1,6 @@
 package com.example.quickcash.activities;
 
 import android.content.Context;
-import android.location.Address;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
 import android.location.Location;
@@ -27,7 +26,6 @@ import com.example.quickcash.models.FavouriteModel;
 import com.example.quickcash.models.NotificationModel;
 import com.example.quickcash.models.PostModel;
 import com.example.quickcash.models.PreferenceModel;
-import com.example.quickcash.models.UserModel;
 import com.example.quickcash.utils.FirebaseCallback;
 import com.example.quickcash.utils.Response;
 import com.example.quickcash.utils.constants.FieldConstants;
@@ -386,8 +384,8 @@ public class JobSearch extends RunApp {
                         employerName.setText(post.employerName);
                         jobType.setText(post.category);
                         startDate.setText(post.startDate);
-                        pay.setText(post.pay);
-                        duration.setText(post.duration);
+                        pay.setText("$" + post.pay);
+                        duration.setText(post.duration + " " + post.durationUnit);
                         urgency.setText(post.urgency);
 
                         itemView.setOnClickListener(v -> showItemDetails(viewContext, post));
