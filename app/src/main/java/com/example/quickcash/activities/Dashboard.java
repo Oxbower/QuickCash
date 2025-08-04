@@ -178,8 +178,8 @@ public class Dashboard extends RunApp {
                     employerName.setText(post.employerName);
                     jobType.setText(post.category);
                     startDate.setText(post.startDate);
-                    pay.setText(post.pay);
-                    duration.setText(post.duration);
+                    pay.setText("$" + post.pay);
+                    duration.setText(post.duration + " " + post.durationUnit);
                     urgency.setText(post.urgency);
 
                     itemView.setOnClickListener(v -> showItemDetails(viewContext, post));
@@ -187,6 +187,7 @@ public class Dashboard extends RunApp {
         );
 
         recyclerView.setAdapter(adapter);
+        adapter.notifyDataSetChanged();
     }
 
     private void loadEmployerPosts () {
