@@ -150,6 +150,8 @@ public class PostDetails extends RunApp {
     }
 
     private void setupListeners() {
+        viewProfile.setText(isEmployer ? R.string.view_employee_profile : R.string.view_employer_profile);
+
         if (post.completed) {
             positiveButton.setOnClickListener(v -> onClickPositiveRating());
             negativeButton.setOnClickListener(v -> onClickNegativeRating());
