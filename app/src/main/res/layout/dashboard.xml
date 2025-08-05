@@ -184,9 +184,9 @@
                         <TextView
                             android:id="@+id/activePostsTitle"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="50dp"
+                            android:gravity="center_vertical"
                             android:paddingStart="16dp"
-                            android:padding="8dp"
                             android:background="@drawable/content_section_banner"
                             android:text="@string/active_postings_title"
                             android:textColor="@color/white"
@@ -196,7 +196,7 @@
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/activePostsRecyclerView"
                             android:layout_width="match_parent"
-                            android:layout_height="450dp"
+                            android:layout_height="wrap_content"
                             android:padding="15dp"
                             android:background="@drawable/content_section_scrollable"
                             android:scrollbars="vertical"
@@ -237,9 +237,7 @@
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/activeJobsRecyclerView"
                             android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:maxHeight="20dp"
+                            android:layout_height="wrap_content"
                             android:padding="15dp"
                             android:background="@drawable/content_section_scrollable"
                             android:scrollbars="vertical"
@@ -279,7 +277,7 @@
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/completedJobsRecyclerView"
                             android:layout_width="match_parent"
-                            android:layout_height="450dp"
+                            android:layout_height="wrap_content"
                             android:padding="15dp"
                             android:background="@drawable/content_section_scrollable"
                             android:scrollbars="vertical"
