@@ -221,10 +221,6 @@ public class JobSearch extends RunApp {
                 Logger.error("JOB_SEARCH", "Number Format Exception");
                 return;
             }
-        } else {
-            filters.put(FieldConstants.FILTER_KEYS.USER_LONGITUDE, 0.0);
-            filters.put(FieldConstants.FILTER_KEYS.USER_LATITUDE, 0.0);
-            filters.put(FieldConstants.FILTER_KEYS.RADIUS, 0.0);
         }
 
         postResults.clear();
@@ -268,6 +264,7 @@ public class JobSearch extends RunApp {
         minDuration.setText("");
         maxDuration.setText("");
         durationUnitsFilter.setSelection(0);
+        radius.setText("");
         postResults.clear();
         postResults.addAll(controller.openPosts);
         viewRecyclerPopulator(postResults);

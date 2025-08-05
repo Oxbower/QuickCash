@@ -146,7 +146,7 @@ public class Notifications extends RunApp {
                         recommendedJob.setText(notification.postTitle);
                     }
 
-                    notificationListener(itemView, isEmployer ? notification.userId : notification.postId, notification.userId);
+                    notificationListener(itemView, isEmployer ? notification.matchedUserId : notification.postId, notification.userId);
                 }
         );
 
